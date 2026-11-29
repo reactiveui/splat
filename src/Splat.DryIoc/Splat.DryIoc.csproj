@@ -1,10 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>$(SplatCoreTargets)</TargetFrameworks>
+    <!-- DryIoc 6 ships .NET Framework builds for 4.7.2 and later only. -->
+    <TargetFrameworks>$(SplatModernTargets);net472;net48;net481</TargetFrameworks>
         <Description>DryIoc adapter for Splat</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DryIoc.Dll" />
+    <!-- DryIoc 6 build targets copy compile-time DI templates into the project and run dotnet t4 on every Debug
+         build. The adapter wraps a container the app supplies, so it takes only the library. -->
+    <PackageReference Include="DryIoc.Dll" ExcludeAssets="build" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Splat.Core\Splat.Core.csproj" />

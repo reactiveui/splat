@@ -86,7 +86,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_Resolve_Views()
     {
-        using var container = new Container();
+        await using var container = new Container();
         container.Register<IViewFor<ViewModelOne>, ViewOne>();
         container.Register<IViewFor<ViewModelTwo>, ViewTwo>();
         container.UseDryIocDependencyResolver();
@@ -109,7 +109,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_Resolve_Named_View()
     {
-        using var container = new Container();
+        await using var container = new Container();
         container.Register<IViewFor<ViewModelTwo>, ViewTwo>(serviceKey: "Other");
         container.UseDryIocDependencyResolver();
 
@@ -124,7 +124,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_Resolve_View_Models()
     {
-        using var container = new Container();
+        await using var container = new Container();
         container.Register<ViewModelOne>();
         container.Register<ViewModelTwo>();
         container.UseDryIocDependencyResolver();
@@ -146,7 +146,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_Resolve_Screen()
     {
-        using var builder = new Container();
+        await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton);
         builder.UseDryIocDependencyResolver();
 
@@ -161,7 +161,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_UnregisterCurrent_Screen()
     {
-        using var builder = new Container();
+        await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton);
         builder.UseDryIocDependencyResolver();
 
@@ -177,7 +177,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_UnregisterCurrent_Screen_With_Contract()
     {
-        using var builder = new Container();
+        await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton, serviceKey: nameof(MockScreen));
         builder.UseDryIocDependencyResolver();
 
@@ -193,7 +193,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_UnregisterAll_Screen()
     {
-        using var builder = new Container();
+        await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton);
         builder.UseDryIocDependencyResolver();
 
@@ -209,7 +209,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_UnregisterAll_Screen_With_Contract()
     {
-        using var builder = new Container();
+        await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton, serviceKey: nameof(MockScreen));
         builder.UseDryIocDependencyResolver();
 
@@ -242,7 +242,7 @@ public class DependencyResolverTests
         // ConsoleLogger exposes both a parameterless and a TextWriter constructor, so DryIoc must be told how to
         // choose. ConstructorWithResolvableArguments selects the greediest constructor whose arguments can be
         // resolved; with no TextWriter registered that resolves to the parameterless constructor.
-        using var c = new Container(static rules => rules.With(FactoryMethod.ConstructorWithResolvableArguments));
+        await using var c = new Container(static rules => rules.With(FactoryMethod.ConstructorWithResolvableArguments));
         c.UseDryIocDependencyResolver();
         c.Register<ILogger, ConsoleLogger>(ifAlreadyRegistered: IfAlreadyRegistered.Replace);
         AppLocator.CurrentMutable.RegisterConstant<ILogManager>(
@@ -261,7 +261,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_PreInit_Should_ReturnRegisteredLogger()
     {
-        using var c = new Container();
+        await using var c = new Container();
         c.RegisterInstance<ILogManager>(
             new FuncLogManager(static _ => new WrappingFullLogger(new ConsoleLogger())));
         c.UseDryIocDependencyResolver();
@@ -276,7 +276,7 @@ public class DependencyResolverTests
     [Test]
     public async Task DryIocDependencyResolver_Should_Resolve_AfterDuplicateKeyedRegistration()
     {
-        using var container = new Container();
+        await using var container = new Container();
         container.UseDryIocDependencyResolver();
         AppLocator.CurrentMutable.Register(static () => new ViewModelOne(), typeof(ViewModelOne), ViewModelOneContract);
         AppLocator.CurrentMutable.Register(static () => new ViewModelOne(), typeof(ViewModelOne), ViewModelOneContract);
@@ -284,6 +284,25 @@ public class DependencyResolverTests
         var viewModelOne = AppLocator.Current.GetService<ViewModelOne>(ViewModelOneContract);
 
         await Assert.That(viewModelOne).IsNotNull();
+    }
+
+    /// <summary>Removing the only default registration keeps the contract registration of the same service.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task DryIocDependencyResolver_UnregisterCurrent_Keeps_Contract_Registration()
+    {
+        await using var container = new Container();
+        using var resolver = new DryIocDependencyResolver(container);
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne), ViewModelOneContract);
+
+        resolver.UnregisterCurrent(typeof(ViewModelOne));
+
+        using (Assert.Multiple())
+        {
+            await Assert.That(resolver.GetService(typeof(ViewModelOne))).IsNull();
+            await Assert.That(resolver.GetService(typeof(ViewModelOne), ViewModelOneContract)).IsTypeOf<ViewModelOne>();
+        }
     }
 
     /// <summary>DryIoc dependency resolver should create a resolved object only once when resolving.</summary>
