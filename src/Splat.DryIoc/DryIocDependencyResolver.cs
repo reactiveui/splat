@@ -269,20 +269,12 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
             }
         }
 
-        if (matchingBinding.Equals(default(ServiceRegistrationInfo)))
+        if (serviceType is null || matchingBinding.Equals(default(ServiceRegistrationInfo)))
         {
             return;
         }
 
-        // Unregister using the specific binding's key
-        if (matchingBinding.OptionalServiceKey is not null)
-        {
-            _container.Unregister(serviceType, matchingBinding.OptionalServiceKey);
-        }
-        else
-        {
-            _container.Unregister(serviceType);
-        }
+        UnregisterRegistrations(serviceType, [matchingBinding]);
     }
 
     /// <inheritdoc/>
@@ -310,11 +302,12 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
             }
         }
 
-        // Unregister each collected registration
-        foreach (var registration in registrationsToUnregister)
+        if (serviceType is null || registrationsToUnregister.Count == 0)
         {
-            _container.Unregister(serviceType, registration.OptionalServiceKey);
+            return;
         }
+
+        UnregisterRegistrations(serviceType, registrationsToUnregister);
     }
 
     /// <inheritdoc/>
@@ -443,5 +436,81 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
 
         var run = Expression.Lambda(body, dataParam).Compile();
         return run.DynamicInvoke(data);
+    }
+
+    /// <summary>Removes the given registrations of <paramref name="serviceType"/> and keeps every other registration.</summary>
+    /// <param name="serviceType">The service type the registrations belong to.</param>
+    /// <param name="registrations">The registrations to remove.</param>
+    private void UnregisterRegistrations(Type serviceType, List<ServiceRegistrationInfo> registrations)
+    {
+        var removeIds = new HashSet<int>();
+        foreach (var registration in registrations)
+        {
+            _ = removeIds.Add(registration.Factory.FactoryID);
+        }
+
+        var keptKeyed = new List<ServiceRegistrationInfo>();
+        var keptDefaults = CollectKeptRegistrations(serviceType, removeIds, keptKeyed);
+
+        // DryIoc 6 throws a NullReferenceException when the last default registration is unregistered while keyed
+        // registrations of the same service remain. In that case every registration of the service is removed in
+        // one call and the keyed ones are registered again from their existing factories.
+        if (keptDefaults == 0 && keptKeyed.Count > 0)
+        {
+            _container.Unregister(serviceType);
+            foreach (var registration in keptKeyed)
+            {
+                _container.Register(registration.Factory, serviceType, registration.OptionalServiceKey, IfAlreadyRegistered.Replace, isStaticallyChecked: true);
+            }
+
+            return;
+        }
+
+        foreach (var registration in registrations)
+        {
+            UnregisterRegistration(serviceType, registration);
+        }
+    }
+
+    /// <summary>Finds the registrations of <paramref name="serviceType"/> that are not being removed.</summary>
+    /// <param name="serviceType">The service type the registrations belong to.</param>
+    /// <param name="removeIds">The factory identifiers of the registrations being removed.</param>
+    /// <param name="keptKeyed">Receives the kept registrations that have a contract.</param>
+    /// <returns>The number of kept registrations without a contract.</returns>
+    private int CollectKeptRegistrations(Type serviceType, HashSet<int> removeIds, List<ServiceRegistrationInfo> keptKeyed)
+    {
+        var keptDefaults = 0;
+        foreach (var registration in _container.GetServiceRegistrations())
+        {
+            if (registration.ServiceType != serviceType || removeIds.Contains(registration.Factory.FactoryID))
+            {
+                continue;
+            }
+
+            if (IsDefaultKey(registration.OptionalServiceKey))
+            {
+                keptDefaults++;
+            }
+            else
+            {
+                keptKeyed.Add(registration);
+            }
+        }
+
+        return keptDefaults;
+    }
+
+    /// <summary>Removes one registration of <paramref name="serviceType"/> by its service key.</summary>
+    /// <param name="serviceType">The service type the registration belongs to.</param>
+    /// <param name="registration">The registration to remove.</param>
+    private void UnregisterRegistration(Type serviceType, ServiceRegistrationInfo registration)
+    {
+        if (registration.OptionalServiceKey is null)
+        {
+            _container.Unregister(serviceType);
+            return;
+        }
+
+        _container.Unregister(serviceType, registration.OptionalServiceKey);
     }
 }
