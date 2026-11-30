@@ -196,7 +196,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         // Every generic registration is also added to the registry, so once a non-generic registration exists
         // the registry alone holds the full set in registration order.
         return ServiceTypeRegistry.HasNonGenericRegistrations(TypeCache<T>.Type)
-            ? SelectServices<T>(ServiceTypeRegistry.GetServices(TypeCache<T>.Type))
+            ? RegistryResults.Select<T>(ServiceTypeRegistry.GetServices(TypeCache<T>.Type))
             : Container<T>.GetAll();
     }
 
@@ -216,7 +216,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         // Every generic registration is also added to the registry, so once a non-generic registration exists
         // the registry alone holds the full set in registration order.
         return ServiceTypeRegistry.HasNonGenericRegistrations(TypeCache<T>.Type, contract)
-            ? SelectServices<T>(ServiceTypeRegistry.GetServices(TypeCache<T>.Type, contract))
+            ? RegistryResults.Select<T>(ServiceTypeRegistry.GetServices(TypeCache<T>.Type, contract))
             : ContractContainer<T>.GetAll(contract);
     }
 
@@ -855,36 +855,6 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     {
         var unwrapped = UnwrapNullServiceType(value);
         return unwrapped is T typed ? typed : default;
-    }
-
-    /// <summary>Selects the registry results that are <typeparamref name="T"/> once unwrapped.</summary>
-    /// <typeparam name="T">The element type.</typeparam>
-    /// <param name="results">Results returned by the non-generic registry.</param>
-    /// <returns>The results that are <typeparamref name="T"/>, in registration order.</returns>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="results"/> is <see langword="null"/>.</exception>
-    private static T[] SelectServices<T>(object[] results)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(results);
-
-        // Unwrap each result once: a NullServiceType runs its factory on every unwrap.
-        var selected = new T[results.Length];
-        var count = 0;
-        for (var i = 0; i < results.Length; i++)
-        {
-            if (UnwrapNullServiceType(results[i]) is T typed)
-            {
-                selected[count] = typed;
-                count++;
-            }
-        }
-
-        if (count == selected.Length)
-        {
-            return selected;
-        }
-
-        Array.Resize(ref selected, count);
-        return selected;
     }
 
     /// <summary>Marks the global resolver as having at least one registration.</summary>
