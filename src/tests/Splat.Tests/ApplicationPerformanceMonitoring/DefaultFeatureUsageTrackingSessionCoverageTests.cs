@@ -9,7 +9,7 @@ namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
 /// <summary>Coverage tests for <see cref="DefaultFeatureUsageTrackingSession"/>.</summary>
 [NotInParallel] // The session constructor resolves ILogManager from the global locator, so each test isolates it with AppLocatorScope.
-public sealed class DefaultFeatureUsageTrackingSessionCoverageTests
+public sealed partial class DefaultFeatureUsageTrackingSessionCoverageTests
 {
     /// <summary>Verifies the constructor populates a root session with the supplied feature name and no parent.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

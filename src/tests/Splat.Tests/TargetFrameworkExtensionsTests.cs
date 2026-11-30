@@ -8,7 +8,7 @@ using System.Reflection.Emit;
 namespace Splat.Tests;
 
 /// <summary>Tests for <see cref="TargetFrameworkExtensions"/>.</summary>
-public class TargetFrameworkExtensionsTests
+public partial class TargetFrameworkExtensionsTests
 {
     /// <summary>Gets the test source data for Framework names.</summary>
     public static IEnumerable<(string FrameworkName, string Expected)> FrameworkNamesTestSource { get; } = new[]

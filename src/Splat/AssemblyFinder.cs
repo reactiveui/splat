@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Reflection;
 
 namespace Splat;
@@ -47,15 +48,21 @@ internal static class AssemblyFinder
         foreach (var assembly in toSearch)
         {
             var fullName = $"{fullTypeName}, {assembly.FullName}";
-
-            var type = Type.GetType(fullName, false);
-            if (type is null)
+            try
             {
-                continue;
-            }
+                var type = Type.GetType(fullName, false);
+                if (type is null || type.IsAbstract || type.ContainsGenericParameters || !typeof(T).IsAssignableFrom(type))
+                {
+                    continue;
+                }
 
-            GC.KeepAlive(type);
-            return (T?)Activator.CreateInstance(type);
+                GC.KeepAlive(type);
+                return (T?)Activator.CreateInstance(type);
+            }
+            catch (Exception exception) when (exception is ArgumentException or FileLoadException or TypeLoadException or MemberAccessException)
+            {
+                // Even with throwOnError disabled, malformed assembly names and nonconstructible types can throw.
+            }
         }
 
         return default;
