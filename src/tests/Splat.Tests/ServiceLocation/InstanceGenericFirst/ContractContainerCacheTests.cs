@@ -61,8 +61,6 @@ public class ContractContainerCacheTests
         {
             await Assert.That(container.HasRegistrations(FirstContract)).IsFalse();
             await Assert.That(container.HasRegistrations(SecondContract)).IsFalse();
-            await Assert.That(container.GetCount(FirstContract)).IsEqualTo(EmptyCount);
-            await Assert.That(container.GetCount(SecondContract)).IsEqualTo(EmptyCount);
         }
     }
 }

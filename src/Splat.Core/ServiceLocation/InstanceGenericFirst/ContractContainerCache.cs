@@ -62,17 +62,6 @@ internal static class ContractContainerCache<T>
             return _entries.TryGetValue(contract, out var entry) && entry.HasItems;
         }
 
-        /// <summary>Gets the number of registrations for a contract.</summary>
-        /// <param name="contract">The contract key.</param>
-        /// <returns>The number of registrations for the contract.</returns>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
-        internal int GetCount(string contract)
-        {
-            ArgumentExceptionHelper.ThrowIfNull(contract);
-
-            return _entries.TryGetValue(contract, out var entry) ? entry.Count : 0;
-        }
-
         /// <summary>Attempts to resolve the most recent registration for a contract (last registration wins).</summary>
         /// <param name="contract">The contract key.</param>
         /// <param name="instance">Receives the resolved instance.</param>

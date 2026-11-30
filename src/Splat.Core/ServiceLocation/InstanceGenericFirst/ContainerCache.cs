@@ -63,11 +63,6 @@ internal static class ContainerCache<T>
             get => _entry.HasItems;
         }
 
-        /// <summary>Gets the number of registrations currently stored in this container.</summary>
-        /// <returns>The number of registrations.</returns>
-        /// <remarks>Lock-free volatile count read.</remarks>
-        internal int GetCount() => _entry.Count;
-
         /// <summary>Attempts to resolve the most recent registration (last registration wins).</summary>
         /// <param name="instance">Receives the resolved instance when available.</param>
         /// <returns>
