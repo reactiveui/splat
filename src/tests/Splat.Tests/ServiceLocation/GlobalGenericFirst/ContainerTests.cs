@@ -55,13 +55,13 @@ public class ContainerTests
     /// <summary>Tests that has registrations when empty returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistrations_WhenEmpty_ReturnsFalse() =>
+    public async Task HasRegistrationsWhenEmptyReturnsFalse() =>
         await Assert.That(Container<string>.HasRegistrations).IsFalse(); // Act & Assert
 
     /// <summary>Tests that has registrations after adding returns true.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistrations_AfterAdding_ReturnsTrue()
+    public async Task HasRegistrationsAfterAddingReturnsTrue()
     {
         // Act
         Container<string>.Add("test");
@@ -73,7 +73,7 @@ public class ContainerTests
     /// <summary>Tests that add with instance stores instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_WithInstance_StoresInstance()
+    public async Task AddWithInstanceStoresInstance()
     {
         // Arrange
         const string instance = "test value";
@@ -90,7 +90,7 @@ public class ContainerTests
     /// <summary>Tests that add with factory stores factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_WithFactory_StoresFactory()
+    public async Task AddWithFactoryStoresFactory()
     {
         // Arrange
         const int expectedValue = 42;
@@ -108,7 +108,7 @@ public class ContainerTests
     /// <summary>Tests that add multiple instances returns latest.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_MultipleInstances_ReturnsLatest()
+    public async Task AddMultipleInstancesReturnsLatest()
     {
         // Act
         Container<string>.Add(First);
@@ -125,7 +125,7 @@ public class ContainerTests
     /// <summary>Tests that try get when empty returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_WhenEmpty_ReturnsFalse()
+    public async Task TryGetWhenEmptyReturnsFalse()
     {
         // Act
         var success = Container<string>.TryGet(out var result);
@@ -138,7 +138,7 @@ public class ContainerTests
     /// <summary>Tests that try get with factory returning null returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_WithFactoryReturningNull_ReturnsFalse()
+    public async Task TryGetWithFactoryReturningNullReturnsFalse()
     {
         // Arrange
         Container<string?>.Add(static () => null);
@@ -154,7 +154,7 @@ public class ContainerTests
     /// <summary>Tests that try get invokes factory each time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_InvokesFactoryEachTime()
+    public async Task TryGetInvokesFactoryEachTime()
     {
         // Arrange
         var invocationCount = 0;
@@ -177,7 +177,7 @@ public class ContainerTests
     /// <summary>Tests that get all when empty returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_WhenEmpty_ReturnsEmptyArray()
+    public async Task GetAllWhenEmptyReturnsEmptyArray()
     {
         // Act
         var result = Container<string>.GetAll();
@@ -190,7 +190,7 @@ public class ContainerTests
     /// <summary>Tests that get all with multiple registrations returns all values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_WithMultipleRegistrations_ReturnsAllValues()
+    public async Task GetAllWithMultipleRegistrationsReturnsAllValues()
     {
         // Arrange
         Container<string>.Add(First);
@@ -210,7 +210,7 @@ public class ContainerTests
     /// <summary>Tests that get all with factories invokes all factories.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_WithFactories_InvokesAllFactories()
+    public async Task GetAllWithFactoriesInvokesAllFactories()
     {
         // Arrange
         var invocationCount = 0;
@@ -244,7 +244,7 @@ public class ContainerTests
     /// <summary>Tests that get all with mixed registrations returns all values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_WithMixedRegistrations_ReturnsAllValues()
+    public async Task GetAllWithMixedRegistrationsReturnsAllValues()
     {
         // Arrange
         Container<string>.Add("instance");
@@ -264,7 +264,7 @@ public class ContainerTests
     /// <summary>Tests that remove current when empty does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_WhenEmpty_DoesNotThrow()
+    public async Task RemoveCurrentWhenEmptyDoesNotThrow()
     {
         // Act & Assert - should not throw
         Container<string>.RemoveCurrent();
@@ -274,7 +274,7 @@ public class ContainerTests
     /// <summary>Tests that remove current with single item clears container.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_WithSingleItem_ClearsContainer()
+    public async Task RemoveCurrentWithSingleItemClearsContainer()
     {
         // Arrange
         Container<string>.Add("test");
@@ -291,7 +291,7 @@ public class ContainerTests
     /// <summary>Tests that remove current with multiple items removes latest.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_WithMultipleItems_RemovesLatest()
+    public async Task RemoveCurrentWithMultipleItemsRemovesLatest()
     {
         // Arrange
         Container<string>.Add(First);
@@ -310,7 +310,7 @@ public class ContainerTests
     /// <summary>Tests that remove current multiple removes in reverse order.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_Multiple_RemovesInReverseOrder()
+    public async Task RemoveCurrentMultipleRemovesInReverseOrder()
     {
         // Arrange
         Container<int>.Add(FirstValue);
@@ -334,7 +334,7 @@ public class ContainerTests
     /// <summary>Tests that clear removes all registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Clear_RemovesAllRegistrations()
+    public async Task ClearRemovesAllRegistrations()
     {
         // Arrange
         Container<string>.Add(First);
@@ -353,7 +353,7 @@ public class ContainerTests
     /// <summary>Tests that clear when empty does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Clear_WhenEmpty_DoesNotThrow()
+    public async Task ClearWhenEmptyDoesNotThrow()
     {
         // Act & Assert - should not throw
         Container<string>.Clear();
@@ -363,7 +363,7 @@ public class ContainerTests
     /// <summary>Tests that container with complex type works correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Container_WithComplexType_WorksCorrectly()
+    public async Task ContainerWithComplexTypeWorksCorrectly()
     {
         // Arrange
         var service = new TestService { Id = 1, Name = "Test" };
@@ -382,7 +382,7 @@ public class ContainerTests
     /// <summary>Tests that container thread safety concurrent adds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Container_ThreadSafety_ConcurrentAdds()
+    public async Task ContainerThreadSafetyConcurrentAdds()
     {
         // Arrange
         var tasks = new List<Task>();
@@ -406,7 +406,7 @@ public class ContainerTests
     /// <summary>Tests that container different types are isolated.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Container_DifferentTypes_AreIsolated()
+    public async Task ContainerDifferentTypesAreIsolated()
     {
         // Arrange & Act
         Container<string>.Add("string value");
@@ -423,7 +423,7 @@ public class ContainerTests
     /// <summary>Tests that add large number of items maintains performance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_LargeNumberOfItems_MaintainsPerformance()
+    public async Task AddLargeNumberOfItemsMaintainsPerformance()
     {
         // Arrange
         const int itemCount = 1000;

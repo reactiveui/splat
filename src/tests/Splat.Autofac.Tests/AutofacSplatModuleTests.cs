@@ -16,7 +16,7 @@ public class AutofacSplatModuleTests
     /// <summary>Configure should register the Autofac resolver instance so it can be resolved from the built container.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_RegistersResolverForRetrievalFromBuiltContainer()
+    public async Task ConfigureRegistersResolverForRetrievalFromBuiltContainer()
     {
         using var scope = new AppLocatorScope();
         var builder = new ContainerBuilder();

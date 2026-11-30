@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 using Ninject;
 
@@ -12,11 +13,12 @@ namespace Splat.Ninject;
 /// Provides an implementation of the IDependencyResolver interface using the Ninject IoC container. Enables
 /// registration, resolution, and management of service dependencies within an application.
 /// </summary>
+/// <param name="kernel">The Ninject kernel instance used to manage service bindings and resolve dependencies. Cannot be null.</param>
 /// <remarks>This resolver integrates Ninject's binding and resolution capabilities with a standard dependency
 /// resolver interface, allowing for flexible service registration and retrieval. Thread safety is ensured for disposal
 /// operations, but individual service factories should be thread-safe if used in multi-threaded scenarios. Disposing
 /// the resolver will also dispose the underlying Ninject kernel, releasing all managed resources.</remarks>
-/// <param name="kernel">The Ninject kernel instance used to manage service bindings and resolve dependencies. Cannot be null.</param>
+[System.Diagnostics.DebuggerDisplay("NinjectDependencyResolver: {_isDisposed}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -41,10 +43,12 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T? GetService<T>() =>
         Last(GetServices<T>());
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T? GetService<T>(string? contract) =>
         Last(GetServices<T>(contract));
 
@@ -213,10 +217,12 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() =>
         HasRegistration(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>(string? contract) =>
         HasRegistration(typeof(T), contract);
 
@@ -244,6 +250,7 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory) =>
         kernel.Bind<T>().ToMethod(_ => factory()!);
 
@@ -261,6 +268,7 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>()
         where TService : class
         where TImplementation : class, TService, new() =>
@@ -376,10 +384,12 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>() =>
         UnregisterCurrent(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>(string? contract) =>
         UnregisterCurrent(typeof(T), contract);
 
@@ -424,10 +434,12 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>() =>
         UnregisterAll(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>(string? contract) =>
         UnregisterAll(typeof(T), contract);
 
@@ -440,10 +452,12 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
         throw new NotSupportedException("ServiceRegistrationCallback is not supported by the NInject framework");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), callback);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(string? contract, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), contract, callback);
 

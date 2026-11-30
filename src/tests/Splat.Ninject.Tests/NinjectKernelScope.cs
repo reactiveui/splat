@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Ninject;
 
 using Splat.Common.Test;
@@ -21,19 +22,20 @@ public sealed class NinjectKernelScope : IDisposable
     private readonly List<IKernel> _kernels = [];
 
     /// <summary>A value indicating whether this scope has already been disposed.</summary>
-    private bool _disposed;
+    private int _disposed;
 
     /// <summary>Initializes a new instance of the <see cref="NinjectKernelScope"/> class. Creates a fresh AppLocator state for the test.</summary>
     public NinjectKernelScope() => _appLocatorScope = new();
 
     /// <summary>Tracks a kernel for disposal at the end of the test.</summary>
     /// <param name="kernel">The kernel to track.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrackKernel(IKernel kernel) => _kernels.Add(kernel);
 
     /// <summary>Disposes all tracked kernels and restores AppLocator state.</summary>
     public void Dispose()
     {
-        if (_disposed)
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
         {
             return;
         }
@@ -48,7 +50,5 @@ public sealed class NinjectKernelScope : IDisposable
 
         // Restore AppLocator state
         _appLocatorScope?.Dispose();
-
-        _disposed = true;
     }
 }

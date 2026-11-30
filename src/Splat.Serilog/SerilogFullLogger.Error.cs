@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -10,9 +12,11 @@ namespace Splat;
 public partial class SerilogFullLogger
 {
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(T value) => _logger.Error(value?.ToString() ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _logger.Error(MessageTemplate, string.Format(formatProvider, _valueCompositeFormat, value));
@@ -21,22 +25,28 @@ public partial class SerilogFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(Exception exception, string? message) => _logger.Error(exception, message ?? exception?.Message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(IFormatProvider formatProvider, [Localizable(false)] string message, params object[] args) =>
         _logger.Error(MessageTemplate, string.Format(formatProvider, message, args));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error([Localizable(false)] string? message) => _logger.Error(message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>([Localizable(false)] string? message) => _logger.ForContext<T>().Error(message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error([Localizable(false)] string message, params object[] args) => _logger.Error(message, args);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>([Localizable(false)] string message, params object[] args) => _logger.ForContext<T>().Error(message, args);
 
     /// <inheritdoc />
@@ -79,6 +89,7 @@ public partial class SerilogFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ErrorException([Localizable(false)] string? message, Exception exception) => _logger.Error(exception, message ?? exception?.Message ?? string.Empty);
 
     /// <inheritdoc />

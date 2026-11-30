@@ -23,7 +23,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should resolve nulls.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Can_Register_And_Resolve_Null_Types()
+    public async Task CanRegisterAndResolveNullTypes()
     {
         var builder = new ContainerBuilder();
         var autofacResolver = builder.UseAutofacDependencyResolver();
@@ -79,7 +79,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should resolve views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AutofacDependencyResolver_Should_Resolve_Views()
+    public async Task AutofacDependencyResolverShouldResolveViews()
     {
         var builder = new ContainerBuilder();
         _ = builder.RegisterType<ViewOne>().As<IViewFor<ViewModelOne>>();
@@ -104,7 +104,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should resolve named view.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AutofacDependencyResolver_Should_Resolve_Named_View()
+    public async Task AutofacDependencyResolverShouldResolveNamedView()
     {
         var builder = new ContainerBuilder();
         _ = builder.RegisterType<ViewTwo>().Named<IViewFor<ViewModelTwo>>("Other");
@@ -121,7 +121,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should resolve view models.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AutofacDependencyResolver_Should_Resolve_View_Models()
+    public async Task AutofacDependencyResolverShouldResolveViewModels()
     {
         var builder = new ContainerBuilder();
         _ = builder.RegisterType<ViewModelOne>().AsSelf();
@@ -143,7 +143,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should resolve screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AutofacDependencyResolver_Should_Resolve_Screen()
+    public async Task AutofacDependencyResolverShouldResolveScreen()
     {
         var builder = new ContainerBuilder();
         _ = builder.RegisterType<MockScreen>().As<IScreen>().SingleInstance();
@@ -159,79 +159,73 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
 
     /// <summary>Should throw an exception if service registration callback is called.</summary>
     [Test]
-    public void AutofacDependencyResolver_Should_Throw_If_ServiceRegistrationCallback_Called()
+    public void AutofacDependencyResolverShouldThrowIfServiceRegistrationCallbackCalled()
     {
         var builder = new ContainerBuilder();
         var autofacResolver = builder.UseAutofacDependencyResolver();
         autofacResolver.SetLifetimeScope(builder.Build());
 
         _ = Assert.Throws<NotSupportedException>(static () =>
-            Locator.CurrentMutable.ServiceRegistrationCallback(typeof(IScreen), static _ => { }));
+            Locator.CurrentMutable.ServiceRegistrationCallback(TestType.Erase(typeof(IScreen)), static _ => { }));
     }
 
     /// <summary>Verifies that UnregisterCurrent throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
-    public override Task UnregisterCurrent_Doesnt_Throw_When_List_Empty()
+    public override Task UnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(typeof(string)));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(TestType.Erase(typeof(string))));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that UnregisterCurrent throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
-    public override Task UnregisterCurrent_Remove_Last()
+    public override Task UnregisterCurrentRemoveLast()
     {
         var resolver = GetDependencyResolver();
 
         // Register a value so the scenario reflects removing the last registration; Autofac still throws.
         resolver.Register(static () => "last", typeof(string));
-        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(typeof(string)));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(TestType.Erase(typeof(string))));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that UnregisterCurrent with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
-    public override Task UnregisterCurrentByName_Doesnt_Throw_When_List_Empty()
+    public override Task UnregisterCurrentByNameDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(typeof(string), ContractName));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(TestType.Erase(typeof(string)), ContractName));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that UnregisterAll throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
-    public override Task UnregisterAll_UnregisterCurrent_Doesnt_Throw_When_List_Empty()
+    public override Task UnregisterAllUnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll(typeof(string)));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll(TestType.Erase(typeof(string))));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that UnregisterAll with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
-    public override Task UnregisterAllByContract_UnregisterCurrent_Doesnt_Throw_When_List_Empty()
+    public override Task UnregisterAllByContractUnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll(typeof(string), ContractName));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll(TestType.Erase(typeof(string)), ContractName));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that generic UnregisterCurrent throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
-    public override Task UnregisterCurrent_Generic_RemovesLastRegistration()
+    public override Task UnregisterCurrentGenericRemovesLastRegistration()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent<ViewModelOne>());
@@ -241,8 +235,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterCurrent with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
-    public override Task UnregisterCurrent_Generic_WithContract_RemovesRegistration()
+    public override Task UnregisterCurrentGenericWithContractRemovesRegistration()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent<ViewModelOne>(ContractName));
@@ -252,8 +245,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterAll throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
-    public override Task UnregisterAll_Generic_RemovesAllRegistrations()
+    public override Task UnregisterAllGenericRemovesAllRegistrations()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll<ViewModelOne>());
@@ -263,8 +255,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterAll with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
-    public override Task UnregisterAll_Generic_WithContract_RemovesAllContractRegistrations()
+    public override Task UnregisterAllGenericWithContractRemovesAllContractRegistrations()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll<ViewModelOne>(ContractName));
@@ -274,7 +265,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should check registration with and without contracts.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Obsolete")]
 #pragma warning disable CS0809 // Obsolete member overrides non-obsolete member
     public override async Task HasRegistration()
 #pragma warning restore CS0809 // Obsolete member overrides non-obsolete member
@@ -319,7 +309,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that ServiceRegistrationCallback throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
@@ -329,7 +319,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that ServiceRegistrationCallback throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_WithExistingRegistration_InvokesImmediately()
+    public override Task ServiceRegistrationCallbackGenericWithExistingRegistrationInvokesImmediately()
     {
         var resolver = GetDependencyResolver();
 
@@ -342,7 +332,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that ServiceRegistrationCallback with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_WithContract_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>("test", static _ => { }));
@@ -352,27 +342,27 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that non-generic ServiceRegistrationCallback throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_NonGeneric_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackNonGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), static _ => { }));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that non-generic ServiceRegistrationCallback with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_NonGeneric_WithContract_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackNonGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), "test", static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), "test", static _ => { }));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that ServiceRegistrationCallback disposal throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Disposal_StopsReceivingNotifications()
+    public override Task ServiceRegistrationCallbackDisposalStopsReceivingNotifications()
     {
         var resolver = GetDependencyResolver();
 
@@ -384,7 +374,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that ServiceRegistrationCallback with null callback throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task ServiceRegistrationCallback_NullCallback_Throws()
+    public override async Task ServiceRegistrationCallbackNullCallbackThrows()
     {
         var resolver = GetDependencyResolver();
 
@@ -399,7 +389,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Autofac doesn't invoke callbacks on disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_InvokesCallbacks()
+    public override async Task DisposeInvokesCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -416,7 +406,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Autofac manages disposal of registered services itself.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_DisposesRegisteredServices()
+    public override async Task DisposeDisposesRegisteredServices()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterConstant(new DisposableTestService());
@@ -432,7 +422,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Autofac handles lazy singletons itself.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_WithLazySingleton_DoesNotCreateIfNotAccessed()
+    public override async Task DisposeWithLazySingletonDoesNotCreateIfNotAccessed()
     {
         var resolver = GetDependencyResolver();
         var factoryCalled = false;
@@ -453,7 +443,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterCurrent generic with null contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task UnregisterCurrent_Generic_WithNullContract_DelegatesToNonContract()
+    public override Task UnregisterCurrentGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent<ViewModelOne>(null));
@@ -463,7 +453,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterCurrent non-generic with null contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task UnregisterCurrent_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public override Task UnregisterCurrentNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(typeof(ViewModelOne), null));
@@ -473,7 +463,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterAll generic with null contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task UnregisterAll_Generic_WithNullContract_DelegatesToNonContract()
+    public override Task UnregisterAllGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll<ViewModelOne>(null));
@@ -483,7 +473,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterAll non-generic with null contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task UnregisterAll_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public override Task UnregisterAllNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll(typeof(ViewModelOne), null));
@@ -493,7 +483,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterCurrent with null type throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task UnregisterCurrent_NonGeneric_WithNullType_HandlesNullServiceType()
+    public override Task UnregisterCurrentNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterCurrent(null));
@@ -503,7 +493,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterAll with null type throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task UnregisterAll_NonGeneric_WithNullType_HandlesNullServiceType()
+    public override Task UnregisterAllNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.UnregisterAll(null));
@@ -513,7 +503,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that Register after dispose throws NotSupportedException for Autofac (due to callbacks not implemented).</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task Register_AfterDispose_DoesNotInvokeCallbacks()
+    public override Task RegisterAfterDisposeDoesNotInvokeCallbacks()
     {
         var resolver = GetDependencyResolver();
         resolver.Dispose();
@@ -526,7 +516,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that ServiceRegistrationCallback invokes for each throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_InvokesForEachExistingRegistration()
+    public override Task ServiceRegistrationCallbackGenericInvokesForEachExistingRegistration()
     {
         var resolver = GetDependencyResolver();
 
@@ -540,7 +530,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that Dispose suppresses exceptions from callbacks (NotApplicable for Autofac as callbacks throw).</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task Dispose_SuppressesExceptionsFromCallbacks()
+    public override Task DisposeSuppressesExceptionsFromCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -553,7 +543,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Autofac handles lazy singletons itself.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_WithAccessedLazySingleton_DisposesValue()
+    public override async Task DisposeWithAccessedLazySingletonDisposesValue()
     {
         var resolver = GetDependencyResolver();
         var disposableService = new DisposableTestService();
@@ -571,7 +561,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Autofac manages disposal of services under construction itself.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_WhileLazySingletonUnderConstruction_DisposesServiceAndThrowsException()
+    public override async Task DisposeWhileLazySingletonUnderConstructionDisposesServiceAndThrowsException()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterLazySingleton(static () => new DisposableTestService());
@@ -587,7 +577,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies GetService with null type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task GetService_NonGeneric_WithNullType_HandlesNullServiceType()
+    public override async Task GetServiceNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         var instance = new ViewModelOne();
@@ -601,7 +591,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies GetServices with null type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task GetServices_NonGeneric_WithNullType_HandlesNullServiceType()
+    public override async Task GetServicesNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         resolver.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);
@@ -614,7 +604,7 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies HasRegistration with null type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task HasRegistration_NonGeneric_WithNullType_HandlesNullServiceType()
+    public override async Task HasRegistrationNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         resolver.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);

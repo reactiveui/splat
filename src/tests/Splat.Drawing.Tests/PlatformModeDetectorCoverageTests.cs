@@ -11,7 +11,7 @@ public sealed class PlatformModeDetectorCoverageTests
     /// <summary>Verifies that <see cref="PlatformModeDetector.OverrideModeDetector"/> causes delegation to the supplied detector.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task OverrideModeDetector_DelegatesToProvidedDetector()
+    public async Task OverrideModeDetectorDelegatesToProvidedDetector()
     {
         var saved = PlatformModeDetector.GetState();
         try
@@ -29,7 +29,7 @@ public sealed class PlatformModeDetectorCoverageTests
     /// <summary>Verifies that overriding with a detector that reports false yields false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task OverrideModeDetector_FalseDetector_ReturnsFalse()
+    public async Task OverrideModeDetectorFalseDetectorReturnsFalse()
     {
         var saved = PlatformModeDetector.GetState();
         try
@@ -47,7 +47,7 @@ public sealed class PlatformModeDetectorCoverageTests
     /// <summary>Verifies that a repeat query reports the memoized result instead of asking the detector again.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_OnRepeatQuery_ReportsMemoizedResult()
+    public async Task InDesignModeOnRepeatQueryReportsMemoizedResult()
     {
         var saved = PlatformModeDetector.GetState();
         try
@@ -74,7 +74,7 @@ public sealed class PlatformModeDetectorCoverageTests
     /// <summary>Verifies that a null design-mode result falls back to false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_NullResult_FallsBackToFalse()
+    public async Task InDesignModeNullResultFallsBackToFalse()
     {
         var saved = PlatformModeDetector.GetState();
         try
@@ -92,7 +92,7 @@ public sealed class PlatformModeDetectorCoverageTests
     /// <summary>Verifies that <see cref="PlatformModeDetector.ResetState"/> restores the default detector behaviour.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResetState_RestoresDefaultDetector()
+    public async Task ResetStateRestoresDefaultDetector()
     {
         var saved = PlatformModeDetector.GetState();
         try

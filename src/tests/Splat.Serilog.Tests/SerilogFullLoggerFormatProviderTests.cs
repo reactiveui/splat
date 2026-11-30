@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 using Serilog;
 using Serilog.Core;
@@ -30,7 +31,7 @@ public class SerilogFullLoggerFormatProviderTests
     /// <summary>Test that the Debug single-value format-provider overload forwards the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task DebugWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, sink) = CreateLogger();
 
@@ -42,7 +43,7 @@ public class SerilogFullLoggerFormatProviderTests
     /// <summary>Test that the Info single-value format-provider overload forwards the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task InfoWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, sink) = CreateLogger();
 
@@ -54,7 +55,7 @@ public class SerilogFullLoggerFormatProviderTests
     /// <summary>Test that the Warn single-value format-provider overload forwards the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task WarnWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, sink) = CreateLogger();
 
@@ -66,7 +67,7 @@ public class SerilogFullLoggerFormatProviderTests
     /// <summary>Test that the Error single-value format-provider overload forwards the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task ErrorWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, sink) = CreateLogger();
 
@@ -78,7 +79,7 @@ public class SerilogFullLoggerFormatProviderTests
     /// <summary>Test that the Fatal single-value format-provider overload forwards the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task FatalWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, sink) = CreateLogger();
 
@@ -90,7 +91,7 @@ public class SerilogFullLoggerFormatProviderTests
     /// <summary>Test that the Level setter is a no-op and does not alter the level reported by the getter.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_Setter_Is_A_No_Op()
+    public async Task LevelSetterIsANoOp()
     {
         var (logger, _) = CreateLogger();
         var before = logger.Level;
@@ -102,8 +103,9 @@ public class SerilogFullLoggerFormatProviderTests
 
     /// <summary>Test that the Debug one/two/three-argument format-provider overloads forward the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Debug_With_FormatProvider_Arguments_Forwards_Formatted_Text() =>
+    public Task DebugWithFormatProviderArgumentsForwardsFormattedText() =>
         AssertFormatProviderArgumentsAsync(
             static logger => logger.Debug(CultureInfo.InvariantCulture, Format1, Arg1),
             static logger => logger.Debug(CultureInfo.InvariantCulture, Format2, Arg1, Arg2),
@@ -111,8 +113,9 @@ public class SerilogFullLoggerFormatProviderTests
 
     /// <summary>Test that the Info one/two/three-argument format-provider overloads forward the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Info_With_FormatProvider_Arguments_Forwards_Formatted_Text() =>
+    public Task InfoWithFormatProviderArgumentsForwardsFormattedText() =>
         AssertFormatProviderArgumentsAsync(
             static logger => logger.Info(CultureInfo.InvariantCulture, Format1, Arg1),
             static logger => logger.Info(CultureInfo.InvariantCulture, Format2, Arg1, Arg2),
@@ -120,8 +123,9 @@ public class SerilogFullLoggerFormatProviderTests
 
     /// <summary>Test that the Warn one/two/three-argument format-provider overloads forward the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Warn_With_FormatProvider_Arguments_Forwards_Formatted_Text() =>
+    public Task WarnWithFormatProviderArgumentsForwardsFormattedText() =>
         AssertFormatProviderArgumentsAsync(
             static logger => logger.Warn(CultureInfo.InvariantCulture, Format1, Arg1),
             static logger => logger.Warn(CultureInfo.InvariantCulture, Format2, Arg1, Arg2),
@@ -129,8 +133,9 @@ public class SerilogFullLoggerFormatProviderTests
 
     /// <summary>Test that the Error one/two/three-argument format-provider overloads forward the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Error_With_FormatProvider_Arguments_Forwards_Formatted_Text() =>
+    public Task ErrorWithFormatProviderArgumentsForwardsFormattedText() =>
         AssertFormatProviderArgumentsAsync(
             static logger => logger.Error(CultureInfo.InvariantCulture, Format1, Arg1),
             static logger => logger.Error(CultureInfo.InvariantCulture, Format2, Arg1, Arg2),
@@ -138,8 +143,9 @@ public class SerilogFullLoggerFormatProviderTests
 
     /// <summary>Test that the Fatal one/two/three-argument format-provider overloads forward the formatted text.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Fatal_With_FormatProvider_Arguments_Forwards_Formatted_Text() =>
+    public Task FatalWithFormatProviderArgumentsForwardsFormattedText() =>
         AssertFormatProviderArgumentsAsync(
             static logger => logger.Fatal(CultureInfo.InvariantCulture, Format1, Arg1),
             static logger => logger.Fatal(CultureInfo.InvariantCulture, Format2, Arg1, Arg2),

@@ -97,7 +97,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that a color created from a known color reports as known, named, and not empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromKnownColor_ReportsKnownAndNamed()
+    public async Task FromKnownColorReportsKnownAndNamed()
     {
         var color = SplatColor.FromKnownColor(KnownColor.DarkBlue);
 
@@ -112,7 +112,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that an out-of-range known color falls back to an empty named color.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromKnownColor_OutOfRange_IsNamedEmpty()
+    public async Task FromKnownColorOutOfRangeIsNamedEmpty()
     {
         var color = SplatColor.FromKnownColor((KnownColor)(-1));
 
@@ -126,7 +126,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that a plain ARGB color that has no known match is neither known nor named.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromArgb_NonKnownValue_IsNotKnownOrNamed()
+    public async Task FromArgbNonKnownValueIsNotKnownOrNamed()
     {
         var color = SplatColor.FromArgb(SampleAlpha, SampleRed, SampleGreen, SampleBlue);
 
@@ -141,7 +141,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that the name of an unnamed ARGB color is its hexadecimal ARGB value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Name_ForUnnamedColor_IsHexValue()
+    public async Task NameForUnnamedColorIsHexValue()
     {
         var color = SplatColor.FromArgb(SampleAlpha, SampleRed, SampleGreen, SampleBlue);
 
@@ -151,7 +151,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that the A, R, G, and B components are extracted correctly from a packed value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Components_AreExtractedCorrectly()
+    public async Task ComponentsAreExtractedCorrectly()
     {
         var color = SplatColor.FromArgb(AlphaComponent, RedComponent, GreenComponent, BlueComponent);
 
@@ -167,7 +167,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that <see cref="SplatColor.ToArgb"/> round-trips through <see cref="SplatColor.FromArgb(uint)"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromArgbUint_RoundTrips()
+    public async Task FromArgbUintRoundTrips()
     {
         const uint packed = 0x12345678;
         var color = SplatColor.FromArgb(packed);
@@ -178,7 +178,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that equal colors produce equal hash codes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetHashCode_IsEqualForEqualColors()
+    public async Task GetHashCodeIsEqualForEqualColors()
     {
         var first = SplatColor.FromArgb(FullAlpha, 0, 0, DarkBlueBlue);
         var second = SplatColor.FromKnownColor(KnownColor.DarkBlue);
@@ -189,7 +189,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that comparing a color to a non-color object returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Equals_WithNonColorObject_IsFalse()
+    public async Task EqualsWithNonColorObjectIsFalse()
     {
         var color = SplatColor.FromArgb(AlphaComponent, RedComponent, GreenComponent, BlueComponent);
 
@@ -199,7 +199,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that the equality operator reports equal colors as equal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task EqualityOperator_ForEqualColors_IsTrue()
+    public async Task EqualityOperatorForEqualColorsIsTrue()
     {
         var first = SplatColor.FromArgb(0, 0, DarkBlueBlue);
         var second = SplatColor.FromArgb(FullAlpha, 0, 0, DarkBlueBlue);
@@ -210,7 +210,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that the inequality operator reports differing colors as not equal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InequalityOperator_ForDifferingColors_IsTrue()
+    public async Task InequalityOperatorForDifferingColorsIsTrue()
     {
         var first = SplatColor.FromArgb(0, 0, BaseBlue);
         var second = SplatColor.FromArgb(0, 0, DifferentBlue);
@@ -221,12 +221,12 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that <see cref="SplatColor.Empty"/> stringifies to its empty form.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ToString_ForEmpty_GivesEmptyForm() => await Assert.That(SplatColor.Empty.ToString()).IsEqualTo("SplatColor [Empty]");
+    public async Task ToStringForEmptyGivesEmptyForm() => await Assert.That(SplatColor.Empty.ToString()).IsEqualTo("SplatColor [Empty]");
 
     /// <summary>Verifies that a system known color reports as a system color.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromKnownColor_SystemColor_IsSystemColor()
+    public async Task FromKnownColorSystemColorIsSystemColor()
     {
         var color = SplatColor.FromKnownColor(KnownColor.Control);
 
@@ -236,7 +236,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that a light color whose channel sum exceeds a single channel maximum uses the high-sum saturation branch.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetSaturation_ForLightColor_UsesHighSumBranch()
+    public async Task GetSaturationForLightColorUsesHighSumBranch()
     {
         var color = SplatColor.FromArgb(FullAlpha, LightRed, LightGreen, LightBlue);
 
@@ -246,7 +246,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that a red-dominant color produces a hue that wraps back past a full circle.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetHue_ForRedDominantColor_WrapsPastFullCircle()
+    public async Task GetHueForRedDominantColorWrapsPastFullCircle()
     {
         var color = SplatColor.FromArgb(FullAlpha, RedDominantRed, RedDominantGreen, RedDominantBlue);
 
@@ -256,7 +256,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that a green-dominant color produces a hue in the green sextant.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetHue_ForGreenDominantColor_UsesGreenSextant()
+    public async Task GetHueForGreenDominantColorUsesGreenSextant()
     {
         var color = SplatColor.FromArgb(FullAlpha, GreenDominantRed, GreenDominantGreen, GreenDominantBlue);
 
@@ -266,7 +266,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that colors differing only in their alpha component are not equal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Equals_WhenAlphaDiffers_IsFalse()
+    public async Task EqualsWhenAlphaDiffersIsFalse()
     {
         var first = SplatColor.FromArgb(SampleAlpha, SampleRed, SampleGreen, SampleBlue);
         var second = SplatColor.FromArgb(DifferentAlpha, SampleRed, SampleGreen, SampleBlue);
@@ -277,7 +277,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that colors differing only in their red component are not equal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Equals_WhenRedDiffers_IsFalse()
+    public async Task EqualsWhenRedDiffersIsFalse()
     {
         var first = SplatColor.FromArgb(SampleAlpha, SampleRed, SampleGreen, SampleBlue);
         var second = SplatColor.FromArgb(SampleAlpha, DifferentRed, SampleGreen, SampleBlue);
@@ -288,7 +288,7 @@ public sealed class SplatColorCoverageTests
     /// <summary>Verifies that colors differing only in their green component are not equal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Equals_WhenGreenDiffers_IsFalse()
+    public async Task EqualsWhenGreenDiffersIsFalse()
     {
         var first = SplatColor.FromArgb(SampleAlpha, SampleRed, SampleGreen, SampleBlue);
         var second = SplatColor.FromArgb(SampleAlpha, SampleRed, DifferentGreen, SampleBlue);

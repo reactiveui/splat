@@ -9,6 +9,7 @@ using System.IO;
 #if NETFRAMEWORK
 using System.Reflection;
 #endif
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -96,6 +97,7 @@ public class DefaultPlatformModeDetector : IPlatformModeDetector
     /// <summary>Runs the design-mode probes and reports whether any of them detected a designer.</summary>
     /// <param name="hostExecutablePath">The path of the executable hosting the current process, or <see langword="null"/>.</param>
     /// <returns><see langword="true"/> when a designer is hosting the application; otherwise <see langword="false"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static bool DetectDesignMode(string? hostExecutablePath) =>
 #if MONO
         IsDesignEnvironmentEntry(hostExecutablePath);
@@ -115,6 +117,7 @@ public class DefaultPlatformModeDetector : IPlatformModeDetector
 
     /// <summary>Gets the memoized design-mode result. Used by test scopes.</summary>
     /// <returns>The memoized result, or <see langword="null"/> when the probes have not run yet.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static bool? GetState() => _cachedInDesignModeResult;
 
     /// <summary>Restores the memoized design-mode result. Used by test scopes.</summary>

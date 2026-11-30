@@ -17,7 +17,7 @@ public class RectEdgeTests
     [Arguments(RectEdge.Top)]
     [Arguments(RectEdge.Right)]
     [Arguments(RectEdge.Bottom)]
-    public async Task RectEdge_AllValues_WorkWithDivide(RectEdge edge)
+    public async Task RectEdgeAllValuesWorkWithDivide(RectEdge edge)
     {
         // Arrange
         const float rectSize = 100.0F;
@@ -47,7 +47,7 @@ public class RectEdgeTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "TUnitAssertions0005:Assert.That(...) should not be used with a constant value", Justification = "Deliberately checking constant value")]
-    public async Task RectEdge_HasExpectedValues()
+    public async Task RectEdgeHasExpectedValues()
     {
         using (Assert.Multiple())
         {
@@ -65,7 +65,7 @@ public class RectEdgeTests
     /// <summary>Test that RectEdge enum has all expected names.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RectEdge_HasAllExpectedNames()
+    public async Task RectEdgeHasAllExpectedNames()
     {
         var expectedNames = new[] { "Left", "Top", "Right", "Bottom" };
 #if NET8_0_OR_GREATER
@@ -93,7 +93,7 @@ public class RectEdgeTests
     [Arguments("Top", RectEdge.Top)]
     [Arguments("Right", RectEdge.Right)]
     [Arguments("Bottom", RectEdge.Bottom)]
-    public async Task RectEdge_CanBeParsedFromString(string edgeName, RectEdge expectedEdge)
+    public async Task RectEdgeCanBeParsedFromString(string edgeName, RectEdge expectedEdge)
     {
 #if NET8_0_OR_GREATER
         var parsed = Enum.Parse<RectEdge>(edgeName);
@@ -106,7 +106,7 @@ public class RectEdgeTests
     /// <summary>Test that each RectEdge value produces different results with Divide.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RectEdge_ProducesDifferentResultsWithDivide()
+    public async Task RectEdgeProducesDifferentResultsWithDivide()
     {
         // Arrange
         const float rectX = 10.0F;

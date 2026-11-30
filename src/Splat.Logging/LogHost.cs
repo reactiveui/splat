@@ -19,10 +19,16 @@ public static class LogHost
     {
         get
         {
-            var factory = AppLocator.Current.GetService<ILogManager>() ?? throw new LoggingException("ILogManager is null. This should never happen, your dependency resolver is broken");
+            var factory = GetLogManager();
             var fullLogger = factory.GetLogger(typeof(LogHost));
 
             return new StaticFullLogger(fullLogger);
         }
     }
+
+    /// <summary>Gets the registered log manager.</summary>
+    /// <returns>The registered <see cref="ILogManager"/>.</returns>
+    /// <exception cref="LoggingException">Thrown when no <see cref="ILogManager"/> is registered.</exception>
+    private static ILogManager GetLogManager() =>
+        AppLocator.Current.GetService<ILogManager>() ?? throw new LoggingException("ILogManager is null. This should never happen, your dependency resolver is broken");
 }

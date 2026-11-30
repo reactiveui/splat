@@ -17,35 +17,15 @@ namespace Splat.Tests.Logging.WrappingFullLoggers;
 [InheritsTests]
 public class ExceptionlessLoggerTests : FullLoggerTestBase
 {
-    /// <summary>Maps each Exceptionless log level to the equivalent Splat <see cref="LogLevel"/>.</summary>
-    private static readonly Dictionary<global::Exceptionless.Logging.LogLevel, LogLevel> _exceptionless2Splat = new()
-    {
-        { global::Exceptionless.Logging.LogLevel.Debug, LogLevel.Debug },
-        { global::Exceptionless.Logging.LogLevel.Info, LogLevel.Info },
-        { global::Exceptionless.Logging.LogLevel.Warn, LogLevel.Warn },
-        { global::Exceptionless.Logging.LogLevel.Error, LogLevel.Error },
-        { global::Exceptionless.Logging.LogLevel.Fatal, LogLevel.Fatal },
-    };
-
-    /// <summary>Maps each Splat <see cref="LogLevel"/> to the equivalent Exceptionless log level.</summary>
-    private static readonly Dictionary<LogLevel, global::Exceptionless.Logging.LogLevel> _splat2Exceptionless = new()
-    {
-        { LogLevel.Debug, global::Exceptionless.Logging.LogLevel.Debug },
-        { LogLevel.Info, global::Exceptionless.Logging.LogLevel.Info },
-        { LogLevel.Warn, global::Exceptionless.Logging.LogLevel.Warn },
-        { LogLevel.Error, global::Exceptionless.Logging.LogLevel.Error },
-        { LogLevel.Fatal, global::Exceptionless.Logging.LogLevel.Fatal },
-    };
-
     /// <inheritdoc/>
-    protected override (IFullLogger logger, IMockLogTarget mockTarget) GetLogger(LogLevel minimumLogLevel)
+    protected override (IFullLogger Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel)
     {
         var logTarget = new InMemoryExceptionlessLogTarget();
 
         var exceptionlessClient = new ExceptionlessClient();
         exceptionlessClient.Configuration.ApiKey = "someapikey";
 
-        var exceptionlessMinLogLevel = _splat2Exceptionless[minimumLogLevel];
+        var exceptionlessMinLogLevel = MapSplat2Exceptionless(minimumLogLevel);
         _ = exceptionlessClient.Configuration.UseInMemoryLogger(exceptionlessMinLogLevel);
         exceptionlessClient.Configuration.SetDefaultMinLogLevel(exceptionlessMinLogLevel);
         exceptionlessClient.Configuration.AddPlugin("Use Mock Log Target Interceptor", context => PluginAction(context, logTarget));
@@ -56,7 +36,7 @@ public class ExceptionlessLoggerTests : FullLoggerTestBase
     /// <summary>Maps an Exceptionless log level to a Splat log level.</summary>
     /// <param name="logLevel">The Exceptionless log level.</param>
     /// <returns>The equivalent Splat log level.</returns>
-    private static LogLevel GetSplatLogLevel(global::Exceptionless.Logging.LogLevel logLevel) => _exceptionless2Splat[logLevel];
+    private static LogLevel GetSplatLogLevel(global::Exceptionless.Logging.LogLevel logLevel) => MapExceptionless2Splat(logLevel);
 
     /// <summary>Intercepts an Exceptionless event and records it in the mock log target.</summary>
     /// <param name="obj">The event plugin context.</param>
@@ -77,8 +57,76 @@ public class ExceptionlessLoggerTests : FullLoggerTestBase
         var exception = obj.ContextData.HasException() ? obj.ContextData.GetException() : null;
 
         var exceptionMessageSuffix = exception is not null ? $" {exception}" : string.Empty;
-        (LogLevel logLevel, string message) tuple = (splatLogLevel, obj.Event.Message + exceptionMessageSuffix);
+        (LogLevel LogLevel, string Message) tuple = (splatLogLevel, obj.Event.Message + exceptionMessageSuffix);
         logTarget.Logs.Add(tuple);
+    }
+
+    /// <summary>Maps each Exceptionless log level to the equivalent Splat <see cref="LogLevel"/>.</summary>
+    /// <param name="key">The key to map.</param>
+    /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
+    private static LogLevel MapExceptionless2Splat(global::Exceptionless.Logging.LogLevel key)
+    {
+        if (Equals(key, global::Exceptionless.Logging.LogLevel.Debug))
+        {
+            return LogLevel.Debug;
+        }
+
+        if (Equals(key, global::Exceptionless.Logging.LogLevel.Info))
+        {
+            return LogLevel.Info;
+        }
+
+        if (Equals(key, global::Exceptionless.Logging.LogLevel.Warn))
+        {
+            return LogLevel.Warn;
+        }
+
+        if (Equals(key, global::Exceptionless.Logging.LogLevel.Error))
+        {
+            return LogLevel.Error;
+        }
+
+        if (Equals(key, global::Exceptionless.Logging.LogLevel.Fatal))
+        {
+            return LogLevel.Fatal;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(key));
+    }
+
+    /// <summary>Maps each Splat <see cref="LogLevel"/> to the equivalent Exceptionless log level.</summary>
+    /// <param name="key">The key to map.</param>
+    /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
+    private static global::Exceptionless.Logging.LogLevel MapSplat2Exceptionless(LogLevel key)
+    {
+        if (key == LogLevel.Debug)
+        {
+            return global::Exceptionless.Logging.LogLevel.Debug;
+        }
+
+        if (key == LogLevel.Info)
+        {
+            return global::Exceptionless.Logging.LogLevel.Info;
+        }
+
+        if (key == LogLevel.Warn)
+        {
+            return global::Exceptionless.Logging.LogLevel.Warn;
+        }
+
+        if (key == LogLevel.Error)
+        {
+            return global::Exceptionless.Logging.LogLevel.Error;
+        }
+
+        if (key == LogLevel.Fatal)
+        {
+            return global::Exceptionless.Logging.LogLevel.Fatal;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(key));
     }
 
     /// <summary>An in-memory <see cref="IMockLogTarget"/> that captures Exceptionless log events.</summary>
@@ -88,7 +136,7 @@ public class ExceptionlessLoggerTests : FullLoggerTestBase
         public InMemoryExceptionlessLogTarget() => Logs = [];
 
         /// <inheritdoc />
-        public ICollection<(LogLevel logLevel, string message)> Logs { get; }
+        public ICollection<(LogLevel LogLevel, string Message)> Logs { get; }
     }
 }
 #endif

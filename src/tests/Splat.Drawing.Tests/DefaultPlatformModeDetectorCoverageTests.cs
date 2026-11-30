@@ -17,7 +17,7 @@ public sealed class DefaultPlatformModeDetectorCoverageTests
     /// <summary>Verifies that <see cref="DefaultPlatformModeDetector.InDesignMode"/> does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_DoesNotThrow()
+    public async Task InDesignModeDoesNotThrow()
     {
         var detector = new DefaultPlatformModeDetector();
 
@@ -27,7 +27,7 @@ public sealed class DefaultPlatformModeDetectorCoverageTests
     /// <summary>Verifies that <see cref="DefaultPlatformModeDetector.InDesignMode"/> reports not in design mode under the test runner.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_ReturnsFalseUnderTestRunner()
+    public async Task InDesignModeReturnsFalseUnderTestRunner()
     {
         var detector = new DefaultPlatformModeDetector();
 
@@ -37,7 +37,7 @@ public sealed class DefaultPlatformModeDetectorCoverageTests
     /// <summary>Verifies that repeated calls return the same cached value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_IsStableAcrossCalls()
+    public async Task InDesignModeIsStableAcrossCalls()
     {
         var detector = new DefaultPlatformModeDetector();
 
@@ -50,18 +50,18 @@ public sealed class DefaultPlatformModeDetectorCoverageTests
     /// <summary>Verifies that a null entry-point path is not treated as a design environment.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithNullEntry_IsFalse() =>
+    public async Task IsDesignEnvironmentEntryWithNullEntryIsFalse() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry(null)).IsFalse();
 
     /// <summary>Verifies that a known design-environment host executable is recognised as a design environment.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithDesignHostExecutable_IsTrue() =>
+    public async Task IsDesignEnvironmentEntryWithDesignHostExecutableIsTrue() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry(DesignHostPath)).IsTrue();
 
     /// <summary>Verifies that an ordinary host executable is not treated as a design environment.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithNonDesignExecutable_IsFalse() =>
+    public async Task IsDesignEnvironmentEntryWithNonDesignExecutableIsFalse() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry(RegularHostPath)).IsFalse();
 }

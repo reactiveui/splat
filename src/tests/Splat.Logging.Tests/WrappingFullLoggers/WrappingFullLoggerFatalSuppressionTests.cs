@@ -23,7 +23,7 @@ public sealed class WrappingFullLoggerFatalSuppressionTests
     /// <summary>Verifies none of the typed-argument Fatal overloads write when fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalTypedArguments_WhenFatalIsDisabled_WriteNothing()
+    public async Task FatalTypedArgumentsWhenFatalIsDisabledWriteNothing()
     {
         var (logger, target) = CreateSuppressedLogger();
 
@@ -44,7 +44,7 @@ public sealed class WrappingFullLoggerFatalSuppressionTests
     /// <summary>Verifies none of the exception-carrying Fatal overloads write when fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalTypedArgumentsWithException_WhenFatalIsDisabled_WriteNothing()
+    public async Task FatalTypedArgumentsWithExceptionWhenFatalIsDisabledWriteNothing()
     {
         var (logger, target) = CreateSuppressedLogger();
         var exception = new InvalidOperationException("suppressed");

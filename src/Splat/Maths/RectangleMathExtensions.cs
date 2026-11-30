@@ -24,16 +24,17 @@ public static class RectangleMathExtensions
         public PointF Center() => new(value.X + (value.Width / CenterDivisor), value.Y + (value.Height / CenterDivisor));
 
         /// <summary>Divides the specified rectangle into two rectangles by splitting off a region of the given size from one edge.</summary>
-        /// <remarks>If the specified amount is zero, the first rectangle will have zero width or height,
-        /// depending on the edge, and the second rectangle will be equal to the original. If the amount equals the
-        /// rectangle's width or height (as appropriate), the second rectangle will have zero width or height. Throws an
-        /// exception if the amount is negative or exceeds the rectangle's dimension along the specified edge.</remarks>
         /// <param name="amount">The size, in the same units as the rectangle, of the region to split from the specified edge. Must be
         /// non-negative and less than or equal to the corresponding dimension of the rectangle.</param>
         /// <param name="fromEdge">The edge from which to split the region. Specifies which side of the rectangle the split is performed from.</param>
         /// <returns>A tuple containing two rectangles: the first is the region split from the specified edge with the given size,
         /// and the second is the remainder of the original rectangle. The sum of their areas equals the area of the
         /// original rectangle.</returns>
+        /// <exception cref="ArgumentException">Thrown when <paramref name="fromEdge"/> is not a valid edge.</exception>
+        /// <remarks>If the specified amount is zero, the first rectangle will have zero width or height,
+        /// depending on the edge, and the second rectangle will be equal to the original. If the amount equals the
+        /// rectangle's width or height (as appropriate), the second rectangle will have zero width or height. Throws an
+        /// exception if the amount is negative or exceeds the rectangle's dimension along the specified edge.</remarks>
         public Tuple<RectangleF, RectangleF> Divide(float amount, RectEdge fromEdge) => fromEdge switch
         {
             RectEdge.Left => Tuple.Create(
@@ -52,9 +53,6 @@ public static class RectangleMathExtensions
         };
 
         /// <summary>Divides the specified rectangle into two regions along the given edge, separating them by a specified padding.</summary>
-        /// <remarks>If the sum of sliceAmount and padding exceeds the corresponding dimension of the rectangle,
-        /// the resulting rectangles may have zero or negative size. The method does not modify the original
-        /// rectangle.</remarks>
         /// <param name="sliceAmount">The size, in the same units as the rectangle, of the first region to slice from the specified edge. Must be
         /// non-negative.</param>
         /// <param name="padding">The size, in the same units as the rectangle, of the padding to insert between the two resulting regions. Must
@@ -62,6 +60,9 @@ public static class RectangleMathExtensions
         /// <param name="fromEdge">The edge of the rectangle from which to perform the division.</param>
         /// <returns>A tuple containing two rectangles: the first is the sliced region, and the second is the remaining region after
         /// the slice and padding have been removed.</returns>
+        /// <remarks>If the sum of sliceAmount and padding exceeds the corresponding dimension of the rectangle,
+        /// the resulting rectangles may have zero or negative size. The method does not modify the original
+        /// rectangle.</remarks>
         public Tuple<RectangleF, RectangleF> DivideWithPadding(float sliceAmount, float padding, RectEdge fromEdge)
         {
             var slice = value.Divide(sliceAmount, fromEdge);
@@ -70,21 +71,21 @@ public static class RectangleMathExtensions
         }
 
         /// <summary>Returns a new rectangle that is vertically inverted within the specified containing rectangle.</summary>
-        /// <remarks>The method inverts the Y-coordinate of the rectangle so that its position is mirrored
-        /// vertically within the containing rectangle. This is commonly used to convert between coordinate systems with
-        /// different vertical origins.</remarks>
         /// <param name="containingRect">The rectangle that defines the bounds within which to invert the position of this rectangle.</param>
         /// <returns>A <see cref="RectangleF"/> representing the vertically inverted position of this rectangle within
         /// <paramref name="containingRect"/>. The size of the rectangle remains unchanged.</returns>
+        /// <remarks>The method inverts the Y-coordinate of the rectangle so that its position is mirrored
+        /// vertically within the containing rectangle. This is commonly used to convert between coordinate systems with
+        /// different vertical origins.</remarks>
         public RectangleF InvertWithin(RectangleF containingRect) =>
             value with { Y = containingRect.Height - value.Bottom };
 
         /// <summary>Creates a copy of the specified rectangle, optionally overriding one or more of its position or size components.</summary>
+        /// <param name="options">The set of component overrides to apply. Any component left <see langword="null"/> keeps the original value.</param>
+        /// <returns>A new <see cref="RectangleF"/> instance with the specified components replaced as provided.</returns>
         /// <remarks>If both <see cref="RectangleCopyOptions.Y"/> and <see cref="RectangleCopyOptions.Top"/> are specified, or both
         /// <see cref="RectangleCopyOptions.Height"/> and <see cref="RectangleCopyOptions.Bottom"/> are specified, an exception is thrown
         /// due to conflicting overrides.</remarks>
-        /// <param name="options">The set of component overrides to apply. Any component left <see langword="null"/> keeps the original value.</param>
-        /// <returns>A new <see cref="RectangleF"/> instance with the specified components replaced as provided.</returns>
         public RectangleF Copy(RectangleCopyOptions options)
         {
             var newRect = new RectangleF(value.Location, value.Size);

@@ -23,7 +23,7 @@ public sealed class ExceptionlessSplatLoggerLevelTests
     /// <summary>Verifies a write below the effective level is not submitted, while a write at or above it is.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_BelowEffectiveLevel_IsFilteredOut()
+    public async Task WriteBelowEffectiveLevelIsFilteredOut()
     {
         var (logger, submitted, _) = CreateLogger(global::Exceptionless.Logging.LogLevel.Warn);
         await Assert.That(logger.Level).IsEqualTo(LogLevel.Warn);
@@ -38,7 +38,7 @@ public sealed class ExceptionlessSplatLoggerLevelTests
     /// <summary>Verifies writes for a type without a full name are submitted under the unknown source.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_WithType_LackingFullName_UsesUnknownSource()
+    public async Task WriteWithTypeLackingFullNameUsesUnknownSource()
     {
         var typeWithoutFullName = typeof(List<>).GetGenericArguments()[0];
         var (logger, submitted, _) = CreateLogger(global::Exceptionless.Logging.LogLevel.Debug);
@@ -57,7 +57,7 @@ public sealed class ExceptionlessSplatLoggerLevelTests
     /// <summary>Verifies the logger recomputes its effective level when the client configuration changes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Reconfiguration_UpdatesEffectiveLevel()
+    public async Task ReconfigurationUpdatesEffectiveLevel()
     {
         var (logger, _, client) = CreateLogger(global::Exceptionless.Logging.LogLevel.Warn);
         await Assert.That(logger.Level).IsEqualTo(LogLevel.Warn);
@@ -72,7 +72,7 @@ public sealed class ExceptionlessSplatLoggerLevelTests
     /// <summary>Verifies a configured level with no Splat equivalent leaves the effective level where it was.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Reconfiguration_ToLevelWithoutSplatEquivalent_KeepsPreviousLevel()
+    public async Task ReconfigurationToLevelWithoutSplatEquivalentKeepsPreviousLevel()
     {
         var (logger, _, client) = CreateLogger(global::Exceptionless.Logging.LogLevel.Warn);
         await Assert.That(logger.Level).IsEqualTo(LogLevel.Warn);

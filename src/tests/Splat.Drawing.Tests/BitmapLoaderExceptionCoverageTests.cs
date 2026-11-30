@@ -10,7 +10,7 @@ public sealed class BitmapLoaderExceptionCoverageTests
     /// <summary>Verifies the parameterless constructor produces a usable exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultConstructor_CreatesInstance()
+    public async Task DefaultConstructorCreatesInstance()
     {
         var exception = new BitmapLoaderException();
 
@@ -20,7 +20,7 @@ public sealed class BitmapLoaderExceptionCoverageTests
     /// <summary>Verifies the message constructor stores the supplied message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MessageConstructor_StoresMessage()
+    public async Task MessageConstructorStoresMessage()
     {
         const string message = "boom";
         var exception = new BitmapLoaderException(message);
@@ -31,7 +31,7 @@ public sealed class BitmapLoaderExceptionCoverageTests
     /// <summary>Verifies the message and inner-exception constructor stores both values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MessageAndInnerConstructor_StoresBoth()
+    public async Task MessageAndInnerConstructorStoresBoth()
     {
         const string message = "boom";
         var inner = new InvalidOperationException("inner");

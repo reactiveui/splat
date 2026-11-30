@@ -19,73 +19,73 @@ public sealed class DesignModeDetectionTests
     /// <summary>Verifies that a probe reporting a design environment is what the detector reports, rather than being discarded.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DetectDesignMode_WithDesignHostExecutable_ReportsDesignMode() =>
+    public async Task DetectDesignModeWithDesignHostExecutableReportsDesignMode() =>
         await Assert.That(DefaultPlatformModeDetector.DetectDesignMode(DesignHostPath)).IsTrue();
 
     /// <summary>Verifies that an ordinary application host is not reported as a designer.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DetectDesignMode_WithApplicationExecutable_ReportsRuntime() =>
+    public async Task DetectDesignModeWithApplicationExecutableReportsRuntime() =>
         await Assert.That(DefaultPlatformModeDetector.DetectDesignMode(ApplicationHostPath)).IsFalse();
 
     /// <summary>Verifies that an unavailable host path is not reported as a designer.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DetectDesignMode_WithUnavailableHostPath_ReportsRuntime() =>
+    public async Task DetectDesignModeWithUnavailableHostPathReportsRuntime() =>
         await Assert.That(DefaultPlatformModeDetector.DetectDesignMode(null)).IsFalse();
 
     /// <summary>Verifies that a WPF designer signal is reported even when nothing else indicates design mode.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolveDesignMode_WhenWpfProbeReportsDesigner_ReportsDesignMode() =>
+    public async Task ResolveDesignModeWhenWpfProbeReportsDesignerReportsDesignMode() =>
         await Assert.That(DefaultPlatformModeDetector.ResolveDesignMode(true, false, ApplicationHostPath)).IsTrue();
 
     /// <summary>Verifies that a Windows Runtime designer signal is reported even when nothing else indicates design mode.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolveDesignMode_WhenWinRtProbeReportsDesigner_ReportsDesignMode() =>
+    public async Task ResolveDesignModeWhenWinRtProbeReportsDesignerReportsDesignMode() =>
         await Assert.That(DefaultPlatformModeDetector.ResolveDesignMode(false, true, ApplicationHostPath)).IsTrue();
 
     /// <summary>Verifies that the host executable decides when neither designer probe reports anything.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolveDesignMode_WhenNoProbeReportsDesigner_FallsBackToHostExecutable() =>
+    public async Task ResolveDesignModeWhenNoProbeReportsDesignerFallsBackToHostExecutable() =>
         await Assert.That(DefaultPlatformModeDetector.ResolveDesignMode(false, false, DesignHostPath)).IsTrue();
 
     /// <summary>Verifies that nothing indicating design mode reports a running application.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolveDesignMode_WhenNothingReportsDesigner_ReportsRuntime() =>
+    public async Task ResolveDesignModeWhenNothingReportsDesignerReportsRuntime() =>
         await Assert.That(DefaultPlatformModeDetector.ResolveDesignMode(false, false, ApplicationHostPath)).IsFalse();
 
     /// <summary>Verifies that the design-host match ignores case, as Windows executable names do.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithDifferentlyCasedDesignHost_IsTrue() =>
+    public async Task IsDesignEnvironmentEntryWithDifferentlyCasedDesignHostIsTrue() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry("/apps/design/Blend.exe")).IsTrue();
 
     /// <summary>Verifies that a directory path, which has no executable name, is not treated as a design environment.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithDirectoryPath_IsFalse() =>
+    public async Task IsDesignEnvironmentEntryWithDirectoryPathIsFalse() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry("/apps/myapp/bin/")).IsFalse();
 
     /// <summary>Verifies that an empty entry path is not treated as a design environment.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithEmptyEntry_IsFalse() =>
+    public async Task IsDesignEnvironmentEntryWithEmptyEntryIsFalse() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry(string.Empty)).IsFalse();
 
     /// <summary>Verifies that an executable whose name is merely a fragment of a design host name is not a match.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsDesignEnvironmentEntry_WithNameFragmentOfDesignHost_IsFalse() =>
+    public async Task IsDesignEnvironmentEntryWithNameFragmentOfDesignHostIsFalse() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry("/apps/myapp/END.EXE")).IsFalse();
 
     /// <summary>Verifies that the host path names an executable file rather than the directory it lives in.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HostExecutablePath_NamesAnExecutableFile()
+    public async Task HostExecutablePathNamesAnExecutableFile()
     {
         var hostExecutablePath = DefaultPlatformModeDetector.HostExecutablePath;
 
@@ -96,13 +96,13 @@ public sealed class DesignModeDetectionTests
     /// <summary>Verifies that the running test host is not mistaken for a design environment.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HostExecutablePath_IsNotADesignEnvironment() =>
+    public async Task HostExecutablePathIsNotADesignEnvironment() =>
         await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry(DefaultPlatformModeDetector.HostExecutablePath)).IsFalse();
 
     /// <summary>Verifies that the detector reports the memoized result rather than re-probing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_ReportsMemoizedResult()
+    public async Task InDesignModeReportsMemoizedResult()
     {
         var saved = DefaultPlatformModeDetector.GetState();
         try
@@ -120,7 +120,7 @@ public sealed class DesignModeDetectionTests
     /// <summary>Verifies that discarding the memoized result makes the detector probe again.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InDesignMode_AfterStateReset_ProbesAgain()
+    public async Task InDesignModeAfterStateResetProbesAgain()
     {
         var saved = DefaultPlatformModeDetector.GetState();
         try

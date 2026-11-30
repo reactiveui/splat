@@ -6,6 +6,7 @@ namespace Splat;
 
 /// <summary>Specifies selective component overrides for <see cref="RectangleMathExtensions.Copy"/>.</summary>
 /// <remarks>Any property left <see langword="null"/> leaves the corresponding component of the source rectangle unchanged.</remarks>
+[System.Diagnostics.DebuggerDisplay("RectangleCopyOptions: {X}")]
 public readonly record struct RectangleCopyOptions
 {
     /// <summary>Gets the X-coordinate override; <see langword="null"/> keeps the original.</summary>

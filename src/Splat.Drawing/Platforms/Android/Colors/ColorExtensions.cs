@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Android.Graphics;
 
 namespace Splat;
@@ -18,6 +19,7 @@ public static class ColorExtensions
     {
         /// <summary>Converts from a android native color to a <see cref="System.Drawing.Color"/>.</summary>
         /// <returns>A System.Drawing.Color.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public System.Drawing.Color FromNative() => System.Drawing.Color.FromArgb(other.A, other.R, other.G, other.B);
     }
 

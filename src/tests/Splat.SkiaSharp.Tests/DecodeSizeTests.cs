@@ -21,7 +21,7 @@ public sealed class DecodeSizeTests
     /// <summary>Verifies that an unconstrained request keeps the image's own size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ChooseTargetSize_Unconstrained_KeepsTheSourceSize() =>
+    public async Task ChooseTargetSizeUnconstrainedKeepsTheSourceSize() =>
         await Assert.That(SkiaBitmapLoader.ChooseTargetSize(_source, null, null)).IsEqualTo(_source);
 
     /// <summary>Verifies that the dimension the caller left out is derived from the image's proportions.</summary>
@@ -35,7 +35,7 @@ public sealed class DecodeSizeTests
     [Arguments(-1F, 50F, 100, 50)]
     [Arguments(300F, -1F, 300, 150)]
     [Arguments(-1F, 150F, 300, 150)]
-    public async Task ChooseTargetSize_OneDimension_DerivesTheOther(float desiredWidth, float desiredHeight, int expectedWidth, int expectedHeight)
+    public async Task ChooseTargetSizeOneDimensionDerivesTheOther(float desiredWidth, float desiredHeight, int expectedWidth, int expectedHeight)
     {
         var target = SkiaBitmapLoader.ChooseTargetSize(_source, Requested(desiredWidth), Requested(desiredHeight));
 
@@ -57,7 +57,7 @@ public sealed class DecodeSizeTests
     [Arguments(1000F, 50F, 100, 50)]
     [Arguments(100F, 50F, 100, 50)]
     [Arguments(800F, 800F, 800, 400)]
-    public async Task ChooseTargetSize_BothDimensions_FitsInsideTheBox(float desiredWidth, float desiredHeight, int expectedWidth, int expectedHeight)
+    public async Task ChooseTargetSizeBothDimensionsFitsInsideTheBox(float desiredWidth, float desiredHeight, int expectedWidth, int expectedHeight)
     {
         var target = SkiaBitmapLoader.ChooseTargetSize(_source, desiredWidth, desiredHeight);
 
@@ -76,7 +76,7 @@ public sealed class DecodeSizeTests
     [Arguments(0F)]
     [Arguments(-5F)]
     [Arguments(1F)]
-    public async Task ChooseTargetSize_BelowOnePixel_ClampsToOnePixel(float desiredWidth)
+    public async Task ChooseTargetSizeBelowOnePixelClampsToOnePixel(float desiredWidth)
     {
         var target = SkiaBitmapLoader.ChooseTargetSize(_source, desiredWidth, null);
 
@@ -96,7 +96,7 @@ public sealed class DecodeSizeTests
     [Test]
     [Arguments(3, 7, 2F, 5)]
     [Arguments(7, 3, 2F, 1)]
-    public async Task ChooseTargetSize_UnevenProportions_RoundsToTheNearestPixel(int sourceWidth, int sourceHeight, float desiredWidth, int expectedHeight)
+    public async Task ChooseTargetSizeUnevenProportionsRoundsToTheNearestPixel(int sourceWidth, int sourceHeight, float desiredWidth, int expectedHeight)
     {
         var target = SkiaBitmapLoader.ChooseTargetSize(new(sourceWidth, sourceHeight), desiredWidth, null);
 

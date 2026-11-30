@@ -16,6 +16,7 @@ namespace Splat.SimpleInjector;
 /// the same service type. Thread safety is ensured for all registration and resolution operations. This implementation
 /// is suitable for scenarios where lightweight, in-memory dependency resolution is required without advanced features
 /// such as scopes.</remarks>
+[System.Diagnostics.DebuggerDisplay("SimpleInjectorInitializer: {RegisteredFactories}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",

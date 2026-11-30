@@ -258,6 +258,7 @@ public static class ServiceLocationDrawingInitializationExtensions
         public void RegisterPlatformBitmapLoader() { }
     }
 }
+[System.Diagnostics.DebuggerDisplay("SplatColor: {IsEmpty}")]
 [System.Runtime.Serialization.DataContract]
 public struct SplatColor : System.IEquatable<Splat.SplatColor>
 {
@@ -418,15 +419,20 @@ public struct SplatColor : System.IEquatable<Splat.SplatColor>
     public override readonly int GetHashCode() { }
     public readonly float GetHue() { }
     public readonly float GetSaturation() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public readonly uint ToArgb() { }
     public readonly Splat.KnownColor ToKnownColor() { }
     public override readonly string ToString() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(uint argb) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(int alpha, Splat.SplatColor baseColor) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(int red, int green, int blue) { }
     public static Splat.SplatColor FromArgb(int alpha, int red, int green, int blue) { }
     public static Splat.SplatColor FromKnownColor(Splat.KnownColor color) { }
     public static Splat.SplatColor FromName(string name) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static bool operator ==(Splat.SplatColor left, Splat.SplatColor right) { }
     public static bool operator !=(Splat.SplatColor left, Splat.SplatColor right) { }
 }

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Common.Test;
 
 namespace Splat.Tests.ServiceLocation;
@@ -17,7 +18,11 @@ public sealed class InternalLocatorTests
     private InternalLocator _locator = null!;
 
     /// <summary>Marker service interface used by the tests.</summary>
-    private interface ITestService;
+    private interface ITestService
+    {
+        /// <summary>Gets the name.</summary>
+        string Name { get; }
+    }
 
     /// <summary>Creates a fresh locator scope before each test.</summary>
     [Before(Test)]
@@ -38,7 +43,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that the constructor initializes with the default resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ShouldInitializeWithDefaultResolver()
+    public async Task ConstructorShouldInitializeWithDefaultResolver()
     {
         await Assert.That(_locator.Internal).IsNotNull();
         await Assert.That(_locator.Internal).IsTypeOf<InstanceGenericFirstDependencyResolver>();
@@ -47,22 +52,22 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that Current returns the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Current_ShouldReturnInternal() => await Assert.That(_locator.Current).IsEqualTo(_locator.Internal);
+    public async Task CurrentShouldReturnInternal() => await Assert.That(_locator.Current).IsEqualTo(_locator.Internal);
 
     /// <summary>Verifies that CurrentMutable returns the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CurrentMutable_ShouldReturnInternal() => await Assert.That(_locator.CurrentMutable).IsEqualTo(_locator.Internal);
+    public async Task CurrentMutableShouldReturnInternal() => await Assert.That(_locator.CurrentMutable).IsEqualTo(_locator.Internal);
 
     /// <summary>Verifies that SetLocator throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_WithNullResolver_ShouldThrowArgumentNullException() => await Assert.That(() => _locator.SetLocator(null!)).ThrowsExactly<ArgumentNullException>();
+    public async Task SetLocatorWithNullResolverShouldThrowArgumentNullException() => await Assert.That(() => _locator.SetLocator(null!)).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that SetLocator updates the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_ShouldUpdateInternal()
+    public async Task SetLocatorShouldUpdateInternal()
     {
         var newResolver = new FuncDependencyResolver(
             static (_, _) => null!,
@@ -78,7 +83,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that SetLocator invokes registered change callbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_ShouldInvokeRegisteredCallbacks()
+    public async Task SetLocatorShouldInvokeRegisteredCallbacks()
     {
         var callbackInvoked = false;
 
@@ -98,7 +103,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that SetLocator does not invoke callbacks while notifications are suppressed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_WithSuppressedNotifications_ShouldNotInvokeCallbacks()
+    public async Task SetLocatorWithSuppressedNotificationsShouldNotInvokeCallbacks()
     {
         var callbackInvoked = false;
 
@@ -119,16 +124,16 @@ public sealed class InternalLocatorTests
     }
 
     /// <summary>Verifies that RegisterResolverCallbackChanged throws when the callback is null.</summary>
-    /// <remarks>InternalLocator does not validate the parameter, so the null reaches the delegate invocation.</remarks>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <remarks>InternalLocator does not validate the parameter, so the null reaches the delegate invocation.</remarks>
     [Test]
-    public async Task RegisterResolverCallbackChanged_WithNullCallback_ShouldThrowNullReferenceException() =>
+    public async Task RegisterResolverCallbackChangedWithNullCallbackShouldThrowNullReferenceException() =>
         await Assert.That(() => _locator.RegisterResolverCallbackChanged(null!)).ThrowsExactly<NullReferenceException>();
 
     /// <summary>Verifies that RegisterResolverCallbackChanged invokes the callback immediately.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterResolverCallbackChanged_ShouldInvokeCallbackImmediately()
+    public async Task RegisterResolverCallbackChangedShouldInvokeCallbackImmediately()
     {
         var callbackInvoked = false;
 
@@ -140,7 +145,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that disposing the subscription removes the change callback.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterResolverCallbackChanged_WhenDisposed_ShouldRemoveCallback()
+    public async Task RegisterResolverCallbackChangedWhenDisposedShouldRemoveCallback()
     {
         var callCount = 0;
 
@@ -162,7 +167,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that all registered change callbacks are invoked.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterResolverCallbackChanged_WithMultipleCallbacks_ShouldInvokeAll()
+    public async Task RegisterResolverCallbackChangedWithMultipleCallbacksShouldInvokeAll()
     {
         var callback1Invoked = false;
         var callback2Invoked = false;
@@ -187,7 +192,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that SuppressResolverCallbackChangedNotifications disables callbacks within the scope.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SuppressResolverCallbackChangedNotifications_ShouldDisableCallbacks()
+    public async Task SuppressResolverCallbackChangedNotificationsShouldDisableCallbacks()
     {
         await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
 
@@ -202,7 +207,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that suppression scopes can be nested.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SuppressResolverCallbackChangedNotifications_CanBeNested()
+    public async Task SuppressResolverCallbackChangedNotificationsCanBeNested()
     {
         using (_locator.SuppressResolverCallbackChangedNotifications())
         {
@@ -222,7 +227,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that a callback registered while suppressed is not invoked immediately.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterResolverCallbackChanged_WithSuppressedNotifications_ShouldNotInvokeImmediately()
+    public async Task RegisterResolverCallbackChangedWithSuppressedNotificationsShouldNotInvokeImmediately()
     {
         var callbackInvoked = false;
 
@@ -240,7 +245,7 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that Dispose disposes the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_ShouldDisposeInternal()
+    public async Task DisposeShouldDisposeInternal()
     {
         var locator = new InternalLocator();
         var resolver = locator.Internal;
@@ -251,14 +256,14 @@ public sealed class InternalLocatorTests
 
         // The Internal resolver is disposed, subsequent operations should check the disposed state
         // For InstanceGenericFirstDependencyResolver, GetService on disposed resolver throws ObjectDisposedException
-        var result = resolver.GetService(typeof(ITestService));
+        var result = resolver.GetService(TestType.Erase(typeof(ITestService)));
         await Assert.That(result).IsNull();
     }
 
     /// <summary>Verifies that calling Dispose multiple times does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_CalledMultipleTimes_ShouldNotThrow()
+    public async Task DisposeCalledMultipleTimesShouldNotThrow()
     {
         var locator = new InternalLocator();
 
@@ -267,10 +272,23 @@ public sealed class InternalLocatorTests
         await Assert.That(() => locator.Dispose()).ThrowsNothing();
     }
 
+    /// <summary>Verifies the finalizer dispose path leaves the managed resolver usable.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task DisposeWithoutManagedResourcesKeepsResolverUsable()
+    {
+        using var locator = new FinalizerPathLocator();
+        locator.Internal.Register<ITestService>(static () => new TestService());
+
+        locator.DisposeUnmanagedOnly();
+
+        await Assert.That(locator.Internal.GetService<ITestService>()).IsNotNull();
+    }
+
     /// <summary>Verifies that a reentrant callback during SetLocator does not deadlock.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_ShouldNotCauseDeadlockWithReentrantCallback()
+    public async Task SetLocatorShouldNotCauseDeadlockWithReentrantCallback()
     {
         var callCount = 0;
 
@@ -298,11 +316,11 @@ public sealed class InternalLocatorTests
     /// <summary>Verifies that the constructor callback exits early when CurrentMutable is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_Callback_WhenCurrentMutableIsNull_ShouldExitEarly()
+    public async Task ConstructorCallbackWhenCurrentMutableIsNullShouldExitEarly()
     {
         // This test covers the early return path in the constructor's callback
         // when CurrentMutable is null. This can happen during disposal or in edge cases.
-        var locator = new InternalLocator() { Internal = null! };
+        var locator = new InternalLocator { Internal = null! };
 
         // Now trigger a resolver change which will invoke the constructor's callback
         // The callback should handle CurrentMutable being null gracefully
@@ -316,5 +334,20 @@ public sealed class InternalLocatorTests
         await Assert.That(() => locator.SetLocator(newResolver)).ThrowsNothing();
 
         locator.Dispose();
+    }
+
+    /// <summary>Service implementation registered by the dispose tests.</summary>
+    private sealed class TestService : ITestService
+    {
+        /// <inheritdoc/>
+        public string Name => nameof(TestService);
+    }
+
+    /// <summary>Exposes the finalizer path of <see cref="InternalLocator.Dispose(bool)"/>.</summary>
+    private sealed class FinalizerPathLocator : InternalLocator
+    {
+        /// <summary>Runs the dispose path a finalizer takes.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void DisposeUnmanagedOnly() => Dispose(false);
     }
 }

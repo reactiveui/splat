@@ -4,6 +4,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 using Splat.Common.Test;
 
@@ -71,7 +72,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that basic service registration and resolution works in AOT scenarios.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task BasicServiceRegistration_WorksWithAot()
+    public async Task BasicServiceRegistrationWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -99,7 +100,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that all registration mixins work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegistrationMixins_WorksWithAot()
+    public async Task RegistrationMixinsWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -131,7 +132,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that service callbacks work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallbacks_WorksWithAot()
+    public async Task ServiceRegistrationCallbacksWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         var callbackTriggered = false;
@@ -149,7 +150,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that logging functionality works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Logging_WorksWithAot()
+    public async Task LoggingWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -173,7 +174,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that mode detection works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModeDetection_WorksWithAot()
+    public async Task ModeDetectionWorksWithAot()
     {
         var modeDetector = new DefaultModeDetector();
 
@@ -188,7 +189,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that lazy singleton registration works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task LazySingleton_WorksWithAot()
+    public async Task LazySingletonWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         var creationCount = 0;
@@ -214,7 +215,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that unregistering services works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceUnregistration_WorksWithAot()
+    public async Task ServiceUnregistrationWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -231,7 +232,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that target framework extensions work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TargetFrameworkExtensions_WorksWithAot()
+    public async Task TargetFrameworkExtensionsWorksWithAot()
     {
         var assembly = typeof(CoreAotCompatibilityTests).Assembly;
 
@@ -249,7 +250,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that multiple service registration works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MultipleServiceRegistration_WorksWithAot()
+    public async Task MultipleServiceRegistrationWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -269,7 +270,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that locator static methods work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task LocatorStatic_WorksWithAot()
+    public async Task LocatorStaticWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -290,7 +291,7 @@ public class CoreAotCompatibilityTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GenericTypeRegistrationWithConstraints_WorksWithAot()
+    public async Task GenericTypeRegistrationWithConstraintsWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -311,7 +312,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that service registrations with contracts work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContractBasedRegistration_WorksWithAot()
+    public async Task ContractBasedRegistrationWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         const string contract1 = "Contract1";
@@ -336,14 +337,14 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that type-based service queries work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeBasedServiceQueries_WorksWithAot()
+    public async Task TypeBasedServiceQueriesWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant(new DebugLogger(), typeof(ILogger));
         resolver.RegisterConstant(new DefaultLogManager(resolver), typeof(ILogManager));
-        var logger = resolver.GetService(typeof(ILogger));
-        var logManager = resolver.GetService(typeof(ILogManager));
-        var services = resolver.GetServices(typeof(ILogger)).ToList();
+        var logger = resolver.GetService(TestType.Erase(typeof(ILogger)));
+        var logManager = resolver.GetService(TestType.Erase(typeof(ILogManager)));
+        var services = resolver.GetServices(TestType.Erase(typeof(ILogger))).ToList();
 
         using (Assert.Multiple())
         {
@@ -356,15 +357,15 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that HasRegistration queries work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistrationQueries_WorksWithAot()
+    public async Task HasRegistrationQueriesWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
         // Before registration
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsFalse();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), Contract)).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), Contract)).IsFalse();
         }
 
         // After registration
@@ -373,15 +374,15 @@ public class CoreAotCompatibilityTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), Contract)).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), Contract)).IsTrue();
         }
     }
 
     /// <summary>Test that comprehensive logging functionality works with AOT. This tests generic logging methods with type parameters.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ComprehensiveLogging_WorksWithAot()
+    public async Task ComprehensiveLoggingWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -420,7 +421,7 @@ public class CoreAotCompatibilityTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AllocationFreeLogging_WorksWithAot()
+    public async Task AllocationFreeLoggingWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -456,7 +457,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that static logging host works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task StaticLoggingHost_WorksWithAot()
+    public async Task StaticLoggingHostWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -477,7 +478,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that WrappingFullLogger works correctly with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WrappingFullLogger_WorksWithAot()
+    public async Task WrappingFullLoggerWorksWithAot()
     {
         var baseLogger = new DebugLogger();
         var wrappingLogger = new WrappingFullLogger(baseLogger);
@@ -510,7 +511,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that platform mode detector works with AOT including design mode detection.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PlatformModeDetector_WorksWithAot()
+    public async Task PlatformModeDetectorWorksWithAot()
     {
         var defaultDetector = new DefaultModeDetector();
         var platformDetector = new DefaultPlatformModeDetector();
@@ -531,7 +532,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that service registration callbacks with different parameters work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallbacksWithContracts_WorksWithAot()
+    public async Task ServiceRegistrationCallbacksWithContractsWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         var defaultCallbackTriggered = false;
@@ -544,7 +545,7 @@ public class CoreAotCompatibilityTests
             _ => defaultCallbackTriggered = true);
 
         using var contractSubscription = resolver.ServiceRegistrationCallback(
-            typeof(ITestInterface),
+            TestType.Erase(typeof(ITestInterface)),
             contract,
             _ => contractCallbackTriggered = true);
 
@@ -561,7 +562,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that service unregistration scenarios work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ComprehensiveServiceUnregistration_WorksWithAot()
+    public async Task ComprehensiveServiceUnregistrationWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         const string contract = "TestContract";
@@ -574,44 +575,44 @@ public class CoreAotCompatibilityTests
         // Verify initial registrations
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), contract)).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), FactoryContract)).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), contract)).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), FactoryContract)).IsTrue();
         }
 
         // Unregister current (default contract)
         resolver.UnregisterCurrent<ITestInterface>();
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsFalse();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), contract)).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), contract)).IsTrue();
         }
 
         // Unregister current with contract
         resolver.UnregisterCurrent<ITestInterface>(contract);
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), contract)).IsFalse();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), FactoryContract)).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), contract)).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), FactoryContract)).IsTrue();
         }
 
         // Unregister all (default contract only)
         resolver.RegisterConstant<ITestInterface>(new TestImplementation());
         resolver.Register<ITestInterface>(static () => new AlternateTestImplementation());
-        await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsTrue();
 
         resolver.UnregisterAll<ITestInterface>();
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsFalse();
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface), FactoryContract)).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)), FactoryContract)).IsTrue();
         }
     }
 
     /// <summary>Test that fluent registration APIs work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FluentRegistrationApis_WorksWithAot()
+    public async Task FluentRegistrationApisWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -622,10 +623,10 @@ public class CoreAotCompatibilityTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(ILogger))).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(ILogManager))).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(IEnableLogger))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ILogger)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ILogManager)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IEnableLogger)))).IsTrue();
         }
 
         var testInterface = resolver.GetService<ITestInterface>();
@@ -645,7 +646,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that resolver scoping and isolation work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolverScoping_WorksWithAot()
+    public async Task ResolverScopingWorksWithAot()
     {
         using var originalResolver = new InstanceGenericFirstDependencyResolver();
         originalResolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -680,7 +681,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that callback suppression works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CallbackSuppression_WorksWithAot()
+    public async Task CallbackSuppressionWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         var resolverCallbackTriggered = false;
@@ -728,7 +729,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that cross-casting and type conversions work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeConversions_WorksWithAot()
+    public async Task TypeConversionsWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -751,7 +752,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that complex nested generic scenarios work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NestedGenericScenarios_WorksWithAot()
+    public async Task NestedGenericScenariosWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -778,7 +779,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Tests concurrent access scenarios with AOT compatibility.</summary>
     /// <returns>A task that represents the asynchronous test operation.</returns>
     [Test]
-    public async Task ConcurrentAccess_WorksWithAot()
+    public async Task ConcurrentAccessWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterLazySingleton<ILogger>(static () => new DebugLogger());
@@ -801,7 +802,7 @@ public class CoreAotCompatibilityTests
                         var services = resolver.GetServices<ILogger>();
                         await Assert.That(services).IsNotNull();
 
-                        var hasRegistration = resolver.HasRegistration(typeof(ILogger));
+                        var hasRegistration = resolver.HasRegistration(TestType.Erase(typeof(ILogger)));
                         await Assert.That(hasRegistration).IsTrue();
                     }
                 }
@@ -823,7 +824,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that null service type handling works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NullServiceTypeHandling_WorksWithAot()
+    public async Task NullServiceTypeHandlingWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -841,14 +842,14 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that dependency resolver extension methods work with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DependencyResolverExtensions_WorksWithAot()
+    public async Task DependencyResolverExtensionsWorksWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
-        await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsFalse();
 
         resolver.RegisterConstant<ITestInterface>(new TestImplementation());
-        await Assert.That(resolver.HasRegistration(typeof(ITestInterface))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ITestInterface)))).IsTrue();
 
         var service = resolver.GetService<ITestInterface>();
         var services = resolver.GetServices<ITestInterface>();
@@ -864,7 +865,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that dependency injection with parameterized constructors works with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ParameterizedConstructors_WorkWithAot()
+    public async Task ParameterizedConstructorsWorkWithAot()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
@@ -886,7 +887,7 @@ public class CoreAotCompatibilityTests
     /// <summary>Test that service disposal works correctly with AOT.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceDisposal_WorksWithAot()
+    public async Task ServiceDisposalWorksWithAot()
     {
         var disposableService = new DisposableTestService();
         var resolver = new InstanceGenericFirstDependencyResolver();
@@ -901,6 +902,7 @@ public class CoreAotCompatibilityTests
     private sealed class TestImplementation : ITestInterface
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public string GetValue() => "Test Implementation";
     }
 
@@ -908,6 +910,7 @@ public class CoreAotCompatibilityTests
     private sealed class AlternateTestImplementation : ITestInterface
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public string GetValue() => "Alternate Test Implementation";
     }
 
@@ -919,6 +922,7 @@ public class CoreAotCompatibilityTests
         public ILogger Logger { get; } = logger;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public string GetValue() => "Test Implementation With Dependency";
     }
 
@@ -929,6 +933,7 @@ public class CoreAotCompatibilityTests
         public bool IsDisposed { get; private set; }
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public string GetValue() => "Disposable Test Service";
 
         /// <inheritdoc />
@@ -949,6 +954,7 @@ public class CoreAotCompatibilityTests
         public IFullLogger? Logger { get; set; }
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public string GetValue() => "Multi-Interface Service";
     }
 }

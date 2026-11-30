@@ -14,12 +14,12 @@ namespace Splat;
 internal static class AssemblyFinder
 {
     /// <summary>Attempts to load a type by its fully qualified name and create an instance of it, returning the instance if successful.</summary>
-    /// <remarks>This method uses reflection to dynamically load types from the current assembly or its
-    /// portable variant. It is not compatible with ahead-of-time (AOT) compilation and may not work in environments
-    /// where reflection is restricted. The method returns null if the type cannot be found or instantiated.</remarks>
     /// <typeparam name="T">The type to instantiate. Must have a public parameterless constructor.</typeparam>
     /// <param name="fullTypeName">The fully qualified name of the type to load, including its namespace.</param>
     /// <returns>An instance of type T if the type is found and instantiated successfully; otherwise, null.</returns>
+    /// <remarks>This method uses reflection to dynamically load types from the current assembly or its
+    /// portable variant. It is not compatible with ahead-of-time (AOT) compilation and may not work in environments
+    /// where reflection is restricted. The method returns null if the type cannot be found or instantiated.</remarks>
     [RequiresUnreferencedCode("This method uses reflection to dynamically load types and cannot be made AOT-compatible.")]
     [SuppressMessage(
         "StyleSharp",
@@ -46,7 +46,7 @@ internal static class AssemblyFinder
 
         foreach (var assembly in toSearch)
         {
-            string fullName = $"{fullTypeName}, {assembly.FullName}";
+            var fullName = $"{fullTypeName}, {assembly.FullName}";
 
             var type = Type.GetType(fullName, false);
             if (type is null)

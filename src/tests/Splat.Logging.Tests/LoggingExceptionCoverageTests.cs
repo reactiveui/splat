@@ -10,7 +10,7 @@ public class LoggingExceptionCoverageTests
     /// <summary>Test that the parameterless constructor produces an exception with no inner exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Default_Constructor_Should_Create_Exception()
+    public async Task DefaultConstructorShouldCreateException()
     {
         var exception = new LoggingException();
 
@@ -24,7 +24,7 @@ public class LoggingExceptionCoverageTests
     /// <summary>Test that the message constructor sets the message and leaves no inner exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Message_Constructor_Should_Set_Message_And_No_Inner()
+    public async Task MessageConstructorShouldSetMessageAndNoInner()
     {
         const string message = "logging failed";
         var exception = new LoggingException(message);
@@ -39,7 +39,7 @@ public class LoggingExceptionCoverageTests
     /// <summary>Test that the message and inner constructor sets both values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Message_And_Inner_Constructor_Should_Set_Both()
+    public async Task MessageAndInnerConstructorShouldSetBoth()
     {
         const string message = "logging failed";
         var inner = new InvalidOperationException("inner");

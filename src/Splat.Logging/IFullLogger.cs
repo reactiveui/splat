@@ -88,12 +88,14 @@ public partial interface IFullLogger : IAllocationFreeLogger
     /// <summary>Emits a debug log message. This will emit details about a exception. This type of logging is not able to be localized.</summary>
     /// <param name="message">A message to emit.</param>
     /// <param name="exception">The exception which to emit in the log.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Debug(Exception exception, [Localizable(false)] string? message)")]
     void DebugException([Localizable(false)] string? message, Exception exception);
 
     /// <summary>Sends the value provided by the provided delegate, only if Debug is enabled.</summary>
     /// <param name="function">The function to evaluate if Debug logging is enabled.</param>
     /// <param name="exception">A exception to log about.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Debug(Exception exception, Func<string> function)")]
     void DebugException(Func<string> function, Exception exception);
 
@@ -160,12 +162,14 @@ public partial interface IFullLogger : IAllocationFreeLogger
     /// <summary>Emits a info log message. This will emit details about a exception. This type of logging is not able to be localized.</summary>
     /// <param name="message">A message to emit.</param>
     /// <param name="exception">The exception which to emit in the log.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Info(Exception exception, [Localizable(false)] string? message)")]
     void InfoException([Localizable(false)] string? message, Exception exception);
 
     /// <summary>Sends the value provided by the provided delegate, only if Info is enabled.</summary>
     /// <param name="function">The function to evaluate if Info logging is enabled.</param>
     /// <param name="exception">A exception to log about.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Info(Exception exception, Func<string> function)")]
     void InfoException(Func<string> function, Exception exception);
 
@@ -236,12 +240,14 @@ public partial interface IFullLogger : IAllocationFreeLogger
     /// </summary>
     /// <param name="message">A message to emit.</param>
     /// <param name="exception">The exception which to emit in the log.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Warn(Exception exception, [Localizable(false)] string? message)")]
     void WarnException([Localizable(false)] string? message, Exception exception);
 
     /// <summary>Sends the value provided by the provided delegate, only if Warn is enabled.</summary>
     /// <param name="function">The function to evaluate if Warn logging is enabled.</param>
     /// <param name="exception">A exception to log about.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Warn(Exception exception, Func<string> function)")]
     void WarnException(Func<string> function, Exception exception);
 
@@ -308,12 +314,14 @@ public partial interface IFullLogger : IAllocationFreeLogger
     /// <summary>Emits a error log message. This will emit details about a exception. This type of logging is not able to be localized.</summary>
     /// <param name="message">A message to emit.</param>
     /// <param name="exception">The exception which to emit in the log.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Error(Exception exception, [Localizable(false)] string? message)")]
     void ErrorException([Localizable(false)] string? message, Exception exception);
 
     /// <summary>Sends the value provided by the provided delegate, only if Error is enabled.</summary>
     /// <param name="function">The function to evaluate if Error logging is enabled.</param>
     /// <param name="exception">A exception to log about.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Error(Exception exception, Func<string> function)")]
     void ErrorException(Func<string> function, Exception exception);
 
@@ -380,12 +388,14 @@ public partial interface IFullLogger : IAllocationFreeLogger
     /// <summary>Emits a fatal log message. This will emit details about a exception. This type of logging is not able to be localized.</summary>
     /// <param name="message">A message to emit.</param>
     /// <param name="exception">The exception which to emit in the log.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Fatal(Exception exception, [Localizable(false)] string? message)")]
     void FatalException([Localizable(false)] string? message, Exception exception);
 
     /// <summary>Sends the value provided by the provided delegate, only if Fatal is enabled.</summary>
     /// <param name="function">The function to evaluate if Fatal logging is enabled.</param>
     /// <param name="exception">A exception to log about.</param>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete("Use void Fatal(Exception exception, Func<string> function)")]
     void FatalException(Func<string> function, Exception exception);
 }

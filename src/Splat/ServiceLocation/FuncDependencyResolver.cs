@@ -3,12 +3,18 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 using ReactiveUI.Primitives.Disposables;
 
 namespace Splat;
 
 /// <summary>A lightweight adapter <see cref="IDependencyResolver"/> that delegates all operations to supplied callbacks.</summary>
+/// <param name="getAllServices">A func which will return all the services contained for the specified service type and contract.</param>
+/// <param name="register">A func which will be called when a service type and contract are registered.</param>
+/// <param name="unregisterCurrent">A func which will unregister the current registered element for a service type and contract.</param>
+/// <param name="unregisterAll">A func which will unregister all the registered elements for a service type and contract.</param>
+/// <param name="toDispose">A optional disposable which is called when this resolver is disposed.</param>
 /// <remarks>
 /// <para>
 /// This resolver is intentionally minimal: it is primarily useful for bridging to another container or
@@ -30,11 +36,7 @@ namespace Splat;
 /// </list>
 /// </para>
 /// </remarks>
-/// <param name="getAllServices">A func which will return all the services contained for the specified service type and contract.</param>
-/// <param name="register">A func which will be called when a service type and contract are registered.</param>
-/// <param name="unregisterCurrent">A func which will unregister the current registered element for a service type and contract.</param>
-/// <param name="unregisterAll">A func which will unregister all the registered elements for a service type and contract.</param>
-/// <param name="toDispose">A optional disposable which is called when this resolver is disposed.</param>
+[System.Diagnostics.DebuggerDisplay("FuncDependencyResolver: {_callbackRegistry}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -47,15 +49,15 @@ public class FuncDependencyResolver(
     IDisposable? toDispose = null) : IDependencyResolver
 {
     /// <summary>Stores registration callbacks keyed by (service type, contract).</summary>
+    /// <summary>The initial capacity used when creating a callback list for a newly seen registration key.</summary>
     /// <remarks>
     /// When a service is registered via <c>Register*</c>, callbacks registered for that key are invoked.
     /// A callback may dispose the provided token to indicate it should be removed (one-shot semantics).
     /// </remarks>
-    /// <summary>The initial capacity used when creating a callback list for a newly seen registration key.</summary>
     private const int InitialCallbackListCapacity = 4;
 
     /// <summary>Maps a (service type, contract) key to the change callbacks registered for it.</summary>
-    private readonly Dictionary<(Type? type, string? contract), List<Action<IDisposable>>> _callbackRegistry = [with(16)];
+    private readonly Dictionary<(Type? Type, string? Contract), List<Action<IDisposable>>> _callbackRegistry = [with(16)];
 
     /// <summary>Stores deferred disposal actions associated with registrations made by this resolver.</summary>
     /// <remarks>
@@ -75,13 +77,15 @@ public class FuncDependencyResolver(
     /// <remarks>
     /// Used to prevent double-dispose and to reject registrations after disposal.
     /// </remarks>
-    private bool _isDisposed;
+    private int _isDisposed;
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public object? GetService(Type? serviceType) =>
         GetLastOrDefault(GetServices(serviceType));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public object? GetService(Type? serviceType, string? contract) =>
         GetLastOrDefault(GetServices(serviceType, contract));
 
@@ -93,17 +97,21 @@ public class FuncDependencyResolver(
         (T?)GetService(typeof(T), contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<object> GetServices(Type? serviceType) =>
         GetServicesCore(serviceType, string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<object> GetServices(Type? serviceType, string? contract) =>
         GetServicesCore(serviceType, contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<T> GetServices<T>() => EnumerateAs<T>(GetServices(typeof(T)));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<T> GetServices<T>(string? contract) =>
         EnumerateAs<T>(GetServices(typeof(T), contract));
 
@@ -122,17 +130,21 @@ public class FuncDependencyResolver(
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() => HasRegistration(typeof(T));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>(string? contract) =>
         HasRegistration(typeof(T), contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register(Func<object?> factory, Type? serviceType) =>
         RegisterCore(factory, serviceType, string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register(Func<object?> factory, Type? serviceType, string? contract) =>
         RegisterCore(factory, serviceType, contract);
 
@@ -151,32 +163,38 @@ public class FuncDependencyResolver(
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>()
         where TService : class
         where TImplementation : class, TService, new() =>
         Register(static () => new TImplementation(), typeof(TService));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>(string? contract)
         where TService : class
         where TImplementation : class, TService, new() =>
         Register(static () => new TImplementation(), typeof(TService), contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RegisterConstant<T>(T? value)
         where T : class => Register(() => value, typeof(T));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RegisterConstant<T>(T? value, string? contract)
         where T : class => Register(() => value, typeof(T), contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RegisterLazySingleton<
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Func<T?> valueFactory)
         where T : class =>
         RegisterLazySingletonCore(valueFactory, string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RegisterLazySingleton<
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Func<T?> valueFactory, string? contract)
         where T : class =>
@@ -207,9 +225,11 @@ public class FuncDependencyResolver(
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>() => UnregisterCurrent(typeof(T));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>(string? contract) => UnregisterCurrent(typeof(T), contract);
 
     /// <inheritdoc />
@@ -237,12 +257,15 @@ public class FuncDependencyResolver(
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>() => UnregisterAll(typeof(T));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>(string? contract) => UnregisterAll(typeof(T), contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback(Type serviceType, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(serviceType, string.Empty, callback);
 
@@ -305,25 +328,20 @@ public class FuncDependencyResolver(
     /// <param name="isDisposing">If we are currently disposing managed resources.</param>
     protected virtual void Dispose(bool isDisposing)
     {
-        if (_isDisposed)
+        if (Interlocked.Exchange(ref _isDisposed, 1) != 0 || !isDisposing)
         {
             return;
         }
 
-        if (isDisposing)
-        {
-            SignalCallbacksOnDispose();
-            _callbackRegistry.Clear();
+        SignalCallbacksOnDispose();
+        _callbackRegistry.Clear();
 
-            ExecuteDisposalActions();
-            _disposalActions.Clear();
+        ExecuteDisposalActions();
+        _disposalActions.Clear();
 
-            DisposeRegisteredServices();
+        DisposeRegisteredServices();
 
-            Interlocked.Exchange(ref _inner, EmptyDisposable.Instance).Dispose();
-        }
-
-        _isDisposed = true;
+        Interlocked.Exchange(ref _inner, EmptyDisposable.Instance).Dispose();
     }
 
     /// <summary>Returns the last element of an <see cref="IEnumerable{T}"/> if present; otherwise returns <see langword="null"/>.</summary>
@@ -501,7 +519,7 @@ public class FuncDependencyResolver(
     private void RegisterCore(Func<object?> factory, Type? serviceType, string? contract)
     {
         ArgumentExceptionHelper.ThrowIfNull(factory);
-        ObjectDisposedExceptionHelper.ThrowIf(_isDisposed, this);
+        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
 
         if (register is null)
         {
@@ -567,7 +585,7 @@ public class FuncDependencyResolver(
             () =>
             {
                 var value = lazy.Value;
-                if (Volatile.Read(ref _isDisposed))
+                if (Volatile.Read(ref _isDisposed) != 0)
                 {
                     (value as IDisposable)?.Dispose();
                     ObjectDisposedExceptionHelper.ThrowIf(true, this);

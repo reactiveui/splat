@@ -16,7 +16,7 @@ public sealed class MutableDependencyResolverExtensionsCoverageTests
     /// <summary>Verifies that the extension registers an <see cref="ILogManager"/> on a fresh resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseExceptionlessWithWrappingFullLogger_Should_Register_LogManager()
+    public async Task UseExceptionlessWithWrappingFullLoggerShouldRegisterLogManager()
     {
         using var resolver = new ModernDependencyResolver();
         var client = CreateClient();
@@ -30,7 +30,7 @@ public sealed class MutableDependencyResolverExtensionsCoverageTests
     /// <summary>Verifies the registered log manager produces a logger for the requested type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseExceptionlessWithWrappingFullLogger_Registered_LogManager_Should_Provide_Logger()
+    public async Task UseExceptionlessWithWrappingFullLoggerRegisteredLogManagerShouldProvideLogger()
     {
         using var resolver = new ModernDependencyResolver();
         var client = CreateClient();

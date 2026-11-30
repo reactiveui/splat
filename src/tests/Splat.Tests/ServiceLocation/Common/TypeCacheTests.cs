@@ -12,7 +12,7 @@ public class TypeCacheTests
     /// <summary>Verifies that TypeCache returns the correct type for each generic argument.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeCache_Should_ReturnCorrectType()
+    public async Task TypeCacheShouldReturnCorrectType()
     {
         // Act
         var stringType = TypeCache<string>.Type;
@@ -28,7 +28,7 @@ public class TypeCacheTests
     /// <summary>Verifies that TypeCache returns the same cached instance for repeated requests of the same type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeCache_Should_ReturnSameInstanceForSameType()
+    public async Task TypeCacheShouldReturnSameInstanceForSameType()
     {
         // Act
         var type1 = TypeCache<string>.Type;
@@ -41,7 +41,7 @@ public class TypeCacheTests
     /// <summary>Verifies that TypeCache returns different instances for different types.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeCache_Should_ReturnDifferentInstancesForDifferentTypes()
+    public async Task TypeCacheShouldReturnDifferentInstancesForDifferentTypes()
     {
         // Act
         var stringType = TypeCache<string>.Type;
@@ -55,7 +55,7 @@ public class TypeCacheTests
     /// <summary>Verifies that TypeCache works correctly with nullable value types.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeCache_Should_WorkWithNullableTypes()
+    public async Task TypeCacheShouldWorkWithNullableTypes()
     {
         // Act
         var nullableIntType = TypeCache<int?>.Type;
@@ -69,7 +69,7 @@ public class TypeCacheTests
     /// <summary>Verifies that TypeCache works correctly with closed generic types.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeCache_Should_WorkWithGenericTypes()
+    public async Task TypeCacheShouldWorkWithGenericTypes()
     {
         // Act
         var listStringType = TypeCache<List<string>>.Type;
@@ -84,7 +84,7 @@ public class TypeCacheTests
     /// <summary>Verifies that TypeCache works correctly with interface types.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TypeCache_Should_WorkWithInterfaces()
+    public async Task TypeCacheShouldWorkWithInterfaces()
     {
         // Act
         var ienumerableType = TypeCache<IEnumerable<string>>.Type;

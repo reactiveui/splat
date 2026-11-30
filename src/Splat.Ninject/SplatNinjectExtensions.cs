@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Ninject;
 
 namespace Splat.Ninject;
@@ -17,6 +18,7 @@ public static class SplatNinjectExtensions
     extension(IKernel kernel)
     {
         /// <summary>Initializes an instance of <see cref="NinjectDependencyResolver"/> that overrides the default <see cref="AppLocator"/>.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void UseNinjectDependencyResolver() =>
             AppLocator.SetLocator(new NinjectDependencyResolver(kernel));
     }

@@ -2,8 +2,11 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Ninject;
 using Ninject.Planning.Bindings;
+
+using Splat.Common.Test;
 
 namespace Splat.Ninject.Tests;
 
@@ -19,12 +22,16 @@ public class NinjectDependencyResolverActivationTests
     private const string Contract = "contract";
 
     /// <summary>A marker service used by the activation tests.</summary>
-    private interface IActivatable;
+    private interface IActivatable
+    {
+        /// <summary>Gets the name.</summary>
+        string Name { get; }
+    }
 
     /// <summary>Verifies that a binding which throws during activation is skipped by the non-keyed and generic enumerations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WhenBindingFailsToActivate_SkipsBinding()
+    public async Task GetServicesWhenBindingFailsToActivateSkipsBinding()
     {
         var kernel = new StandardKernel();
         _ = kernel.Bind<IActivatable>().ToMethod(static _ => throw new ActivationException("cannot activate"));
@@ -32,7 +39,7 @@ public class NinjectDependencyResolverActivationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.GetServices(typeof(IActivatable))).IsEmpty();
+            await Assert.That(resolver.GetServices(TestType.Erase(typeof(IActivatable)))).IsEmpty();
             await Assert.That(resolver.GetServices<IActivatable>()).IsEmpty();
         }
     }
@@ -40,7 +47,7 @@ public class NinjectDependencyResolverActivationTests
     /// <summary>Verifies that a named binding which throws during activation is skipped by the keyed enumerations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithContract_WhenBindingFailsToActivate_SkipsBinding()
+    public async Task GetServicesWithContractWhenBindingFailsToActivateSkipsBinding()
     {
         var kernel = new StandardKernel();
         _ = kernel.Bind<IActivatable>().ToMethod(static _ => throw new ActivationException("cannot activate")).Named(Contract);
@@ -48,7 +55,7 @@ public class NinjectDependencyResolverActivationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.GetServices(typeof(IActivatable), Contract)).IsEmpty();
+            await Assert.That(resolver.GetServices(TestType.Erase(typeof(IActivatable)), Contract)).IsEmpty();
             await Assert.That(resolver.GetServices<IActivatable>(Contract)).IsEmpty();
         }
     }
@@ -56,15 +63,15 @@ public class NinjectDependencyResolverActivationTests
     /// <summary>Verifies that when the kernel fails to enumerate bindings with an activation error, every enumeration returns empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WhenKernelFailsToEnumerateBindings_ReturnsEmpty()
+    public async Task GetServicesWhenKernelFailsToEnumerateBindingsReturnsEmpty()
     {
         var kernel = new ThrowingBindingsKernel();
         using var resolver = new NinjectDependencyResolver(kernel);
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.GetServices(typeof(IActivatable))).IsEmpty();
-            await Assert.That(resolver.GetServices(typeof(IActivatable), Contract)).IsEmpty();
+            await Assert.That(resolver.GetServices(TestType.Erase(typeof(IActivatable)))).IsEmpty();
+            await Assert.That(resolver.GetServices(TestType.Erase(typeof(IActivatable)), Contract)).IsEmpty();
             await Assert.That(resolver.GetServices<IActivatable>()).IsEmpty();
             await Assert.That(resolver.GetServices<IActivatable>(Contract)).IsEmpty();
         }
@@ -73,39 +80,39 @@ public class NinjectDependencyResolverActivationTests
     /// <summary>Verifies that unregistering a type with no bindings is a no-op across all four unregister methods.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Unregister_WithNoBindings_DoesNotThrow()
+    public async Task UnregisterWithNoBindingsDoesNotThrow()
     {
         var kernel = new StandardKernel();
         using var resolver = new NinjectDependencyResolver(kernel);
 
         await Assert.That(() =>
         {
-            resolver.UnregisterCurrent(typeof(IActivatable));
-            resolver.UnregisterCurrent(typeof(IActivatable), Contract);
-            resolver.UnregisterAll(typeof(IActivatable));
-            resolver.UnregisterAll(typeof(IActivatable), Contract);
+            resolver.UnregisterCurrent(TestType.Erase(typeof(IActivatable)));
+            resolver.UnregisterCurrent(TestType.Erase(typeof(IActivatable)), Contract);
+            resolver.UnregisterAll(TestType.Erase(typeof(IActivatable)));
+            resolver.UnregisterAll(TestType.Erase(typeof(IActivatable)), Contract);
         }).ThrowsNothing();
     }
 
     /// <summary>Verifies that unregistering all for a contract leaves an existing non-matching binding in place.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_WithContract_WhenNoBindingMatchesContract_LeavesBinding()
+    public async Task UnregisterAllWithContractWhenNoBindingMatchesContractLeavesBinding()
     {
         var kernel = new StandardKernel();
         _ = kernel.Bind<IActivatable>().ToConstant(new SimpleActivatable());
         using var resolver = new NinjectDependencyResolver(kernel);
 
-        resolver.UnregisterAll(typeof(IActivatable), Contract);
+        resolver.UnregisterAll(TestType.Erase(typeof(IActivatable)), Contract);
 
         // The only binding is unnamed, so a contract-scoped unregister matches nothing and removes nothing.
-        await Assert.That(resolver.HasRegistration(typeof(IActivatable))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IActivatable)))).IsTrue();
     }
 
     /// <summary>Verifies that the finalizer disposal path leaves the kernel usable, while the deterministic path disposes it.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_FinalizerPath_DoesNotDisposeKernel()
+    public async Task DisposeFinalizerPathDoesNotDisposeKernel()
     {
         var kernel = new StandardKernel();
         _ = kernel.Bind<IActivatable>().ToConstant(new SimpleActivatable());
@@ -114,11 +121,15 @@ public class NinjectDependencyResolverActivationTests
         // Finalizer path: managed cleanup is skipped, so the kernel stays alive and resolvable.
         resolver.InvokeDispose(false);
 
-        await Assert.That(resolver.GetService(typeof(IActivatable))).IsNotNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(IActivatable)))).IsNotNull();
     }
 
     /// <summary>A trivially constructible implementation of <see cref="IActivatable"/>.</summary>
-    private sealed class SimpleActivatable : IActivatable;
+    private sealed class SimpleActivatable : IActivatable
+    {
+        /// <summary>Gets the name.</summary>
+        public string Name => nameof(SimpleActivatable);
+    }
 
     /// <summary>A kernel whose binding enumeration always fails with an <see cref="ActivationException"/>.</summary>
     private sealed class ThrowingBindingsKernel : StandardKernel
@@ -134,6 +145,7 @@ public class NinjectDependencyResolverActivationTests
     {
         /// <summary>Invokes the protected disposal method.</summary>
         /// <param name="disposing">Whether the deterministic (<see langword="true"/>) or finalizer (<see langword="false"/>) path is taken.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void InvokeDispose(bool disposing) => Dispose(disposing);
     }
 }

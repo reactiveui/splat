@@ -14,7 +14,7 @@ public sealed class DefaultFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies the constructor populates a root session with the supplied feature name and no parent.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_SetsRootSessionProperties()
+    public async Task ConstructorSetsRootSessionProperties()
     {
         using var scope = new AppLocatorScope();
         var featureName = Guid.NewGuid().ToString();
@@ -31,13 +31,13 @@ public sealed class DefaultFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies the constructor throws when the feature name is null or whitespace.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ThrowsForInvalidFeatureName() =>
+    public async Task ConstructorThrowsForInvalidFeatureName() =>
         await Assert.That(static () => new DefaultFeatureUsageTrackingSession("  ")).Throws<ArgumentException>();
 
     /// <summary>Verifies that SubFeature returns a child session referencing the parent feature.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubFeature_ReturnsChildSessionWithParentReference()
+    public async Task SubFeatureReturnsChildSessionWithParentReference()
     {
         using var scope = new AppLocatorScope();
         var featureName = Guid.NewGuid().ToString();
@@ -59,7 +59,7 @@ public sealed class DefaultFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies that OnException does not throw when reporting an exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task OnException_DoesNotThrow()
+    public async Task OnExceptionDoesNotThrow()
     {
         using var scope = new AppLocatorScope();
         using var instance = new DefaultFeatureUsageTrackingSession(Guid.NewGuid().ToString());
@@ -70,7 +70,7 @@ public sealed class DefaultFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies that Dispose does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_DoesNotThrow()
+    public async Task DisposeDoesNotThrow()
     {
         using var scope = new AppLocatorScope();
         var instance = new DefaultFeatureUsageTrackingSession(Guid.NewGuid().ToString());

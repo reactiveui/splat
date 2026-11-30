@@ -21,6 +21,7 @@ namespace Splat;
 /// a full IoC container.
 /// </para>
 /// </summary>
+[System.Diagnostics.DebuggerDisplay("ModernDependencyResolver: {_gate}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -56,7 +57,7 @@ public class ModernDependencyResolver : IDependencyResolver
     /// <remarks>Each entry maps a tuple of service type and optional contract name to a list of actions to be
     /// invoked when the corresponding IDisposable instance is available. This registry enables tracking and invocation
     /// of callbacks for specific service registrations.</remarks>
-    private readonly Dictionary<(Type serviceType, string? contract), List<Action<IDisposable>>> _callbackRegistry;
+    private readonly Dictionary<(Type ServiceType, string? Contract), List<Action<IDisposable>>> _callbackRegistry;
 
     /// <summary>Tracks singleton instances and lazy wrappers for disposal.</summary>
     /// <remarks>
@@ -91,9 +92,10 @@ public class ModernDependencyResolver : IDependencyResolver
     /// <remarks>
     /// When provided, the registry is deep-copied at the list level to avoid sharing mutable lists between resolvers.
     /// </remarks>
+    [SuppressMessage("Style", "SST1316:Tuple element casing", Justification = "The tuple element names are part of the shipped public API baseline.")]
     protected ModernDependencyResolver(Dictionary<(Type serviceType, string? contract), List<Func<object?>>>? registry)
     {
-        Dictionary<(Type serviceType, string? contract), List<Func<object?>>> reg;
+        Dictionary<(Type ServiceType, string? Contract), List<Func<object?>>> reg;
         if (registry is not null)
         {
             reg = [with(registry.Count)];
@@ -113,6 +115,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration(Type? serviceType) => HasRegistration(serviceType, null);
 
     /// <inheritdoc />
@@ -131,6 +134,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() => HasRegistration<T>(null);
 
     /// <inheritdoc />
@@ -147,6 +151,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register(Func<object?> factory, Type? serviceType) => Register(factory, serviceType, null);
 
     /// <inheritdoc />
@@ -197,6 +202,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory) => Register(factory, null);
 
     /// <inheritdoc />
@@ -241,18 +247,21 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>()
         where TService : class
         where TImplementation : class, TService, new() =>
         Register(static () => new TImplementation(), typeof(TService), null);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>(string? contract)
         where TService : class
         where TImplementation : class, TService, new() =>
         Register(static () => new TImplementation(), typeof(TService), contract);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public object? GetService(Type? serviceType) => GetService(serviceType, null);
 
     /// <inheritdoc />
@@ -287,6 +296,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T? GetService<T>() => GetService<T>(null);
 
     /// <inheritdoc />
@@ -320,6 +330,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<object> GetServices(Type? serviceType) => GetServices(serviceType, null);
 
     /// <inheritdoc />
@@ -354,6 +365,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<T> GetServices<T>() => GetServices<T>(null);
 
     /// <inheritdoc />
@@ -385,6 +397,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent(Type? serviceType) => UnregisterCurrent(serviceType, null);
 
     /// <inheritdoc />
@@ -417,6 +430,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>() => UnregisterCurrent<T>(null);
 
     /// <inheritdoc />
@@ -448,6 +462,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll(Type? serviceType) => UnregisterAll(serviceType, null);
 
     /// <inheritdoc />
@@ -472,6 +487,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>() => UnregisterAll<T>(null);
 
     /// <inheritdoc />
@@ -495,6 +511,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback(Type serviceType, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(serviceType, null, callback);
 
@@ -529,6 +546,7 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback<T>(null, callback);
 
@@ -664,7 +682,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
     /// <summary>Invokes each registration callback with a token so one-shot callbacks observe disposal.</summary>
     /// <param name="callbacksSnapshot">Snapshot of the callback registry taken under the gate.</param>
-    private static void DisposeCallbacks(Dictionary<(Type serviceType, string? contract), List<Action<IDisposable>>>? callbacksSnapshot)
+    private static void DisposeCallbacks(Dictionary<(Type ServiceType, string? Contract), List<Action<IDisposable>>>? callbacksSnapshot)
     {
         if (callbacksSnapshot is null)
         {
@@ -731,12 +749,12 @@ public class ModernDependencyResolver : IDependencyResolver
     /// Lists are cloned only when mutated (copy-on-write at the list level).
     /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static Dictionary<(Type serviceType, string? contract), List<Func<object?>>> CloneRegistryShallow(
-        Dictionary<(Type serviceType, string? contract), List<Func<object?>>> source)
+    private static Dictionary<(Type ServiceType, string? Contract), List<Func<object?>>> CloneRegistryShallow(
+        Dictionary<(Type ServiceType, string? Contract), List<Func<object?>>> source)
     {
         ArgumentExceptionHelper.ThrowIfNull(source);
 
-        var clone = new Dictionary<(Type serviceType, string? contract), List<Func<object?>>>(source.Count);
+        var clone = new Dictionary<(Type ServiceType, string? Contract), List<Func<object?>>>(source.Count);
         foreach (var kvp in source)
         {
             clone[kvp.Key] = kvp.Value;
@@ -753,7 +771,7 @@ public class ModernDependencyResolver : IDependencyResolver
     /// Thrown if <paramref name="serviceType"/> is <see langword="null"/>. Callers normalize null service types before calling.
     /// </exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static (Type type, string contract) GetKey(Type? serviceType, string? contract = null) =>
+    private static (Type Type, string Contract) GetKey(Type? serviceType, string? contract = null) =>
         (serviceType!, contract ?? string.Empty);
 
     /// <summary>Returns the last factory delegate in a registration list, or <see langword="null"/> if the list is empty.</summary>
@@ -813,7 +831,7 @@ public class ModernDependencyResolver : IDependencyResolver
     /// Callbacks are invoked outside the resolver gate to avoid deadlocks and to prevent user code
     /// from blocking registration writes. A callback may dispose the supplied token to indicate it should be removed.
     /// </remarks>
-    private void RunCallbacks(List<Action<IDisposable>> callbacksToRun, (Type type, string contract) pair)
+    private void RunCallbacks(List<Action<IDisposable>> callbacksToRun, (Type Type, string Contract) pair)
     {
         ArgumentExceptionHelper.ThrowIfNull(callbacksToRun);
 
@@ -877,7 +895,7 @@ public class ModernDependencyResolver : IDependencyResolver
     /// removal path stays asserted in <see cref="RemoveCallbackFromRegistry"/>.
     /// </remarks>
     [ExcludeFromCodeCoverage] // Defensive: the in-gate disposed branch only fires under a concurrent Dispose racing the pre-gate check.
-    private IDisposable AddCallbackToken((Type type, string contract) pair, Action<IDisposable> callback)
+    private IDisposable AddCallbackToken((Type Type, string Contract) pair, Action<IDisposable> callback)
     {
         lock (_gate)
         {
@@ -896,7 +914,7 @@ public class ModernDependencyResolver : IDependencyResolver
     /// <summary>Removes <paramref name="callback"/> from the callback-registry entry for <paramref name="pair"/> under the gate.</summary>
     /// <param name="pair">The registry key the callback was registered under.</param>
     /// <param name="callback">The callback to remove.</param>
-    private void RemoveCallbackFromRegistry((Type type, string contract) pair, Action<IDisposable> callback)
+    private void RemoveCallbackFromRegistry((Type Type, string Contract) pair, Action<IDisposable> callback)
     {
         lock (_gate)
         {
@@ -919,7 +937,7 @@ public class ModernDependencyResolver : IDependencyResolver
     {
         // Snapshot state under the gate to prevent concurrent mutation races,
         // but execute user code (callbacks / Dispose) outside the lock.
-        Dictionary<(Type serviceType, string? contract), List<Action<IDisposable>>>? callbacksSnapshot;
+        Dictionary<(Type ServiceType, string? Contract), List<Action<IDisposable>>>? callbacksSnapshot;
         List<object>? disposablesSnapshot;
 
         lock (_gate)
@@ -954,5 +972,5 @@ public class ModernDependencyResolver : IDependencyResolver
     /// This type enables lock-free reads: readers access an immutable reference to the dictionary,
     /// while writers publish a new snapshot after applying mutations.
     /// </remarks>
-    private sealed record Snapshot(Dictionary<(Type serviceType, string? contract), List<Func<object?>>> Registry);
+    private sealed record Snapshot(Dictionary<(Type ServiceType, string? Contract), List<Func<object?>>> Registry);
 }

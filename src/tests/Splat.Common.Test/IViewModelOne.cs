@@ -5,4 +5,8 @@
 namespace Splat.Common.Test;
 
 /// <summary>Interface for ViewModelOne.</summary>
-public interface IViewModelOne;
+public interface IViewModelOne
+{
+    /// <summary>Gets the name of the implementation.</summary>
+    string Name { get; }
+}

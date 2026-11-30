@@ -43,7 +43,7 @@ public static class ApplicationInsightsViewTrackingTests
         /// <summary>Verifies that navigating by name sends a page view carrying that name.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task OnViewNavigation_WithName_Sends_PageView()
+        public async Task OnViewNavigationWithNameSendsPageView()
         {
             var (client, channel) = CapturingTelemetryChannel.CreateClient();
             var viewTracking = new ApplicationInsightsViewTracking(client);
@@ -57,7 +57,7 @@ public static class ApplicationInsightsViewTrackingTests
         /// <summary>Verifies that navigating with supplied telemetry sends that same telemetry instance.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task OnViewNavigation_WithTelemetry_Sends_ProvidedPageView()
+        public async Task OnViewNavigationWithTelemetrySendsProvidedPageView()
         {
             var (client, channel) = CapturingTelemetryChannel.CreateClient();
             var viewTracking = new ApplicationInsightsViewTracking(client);

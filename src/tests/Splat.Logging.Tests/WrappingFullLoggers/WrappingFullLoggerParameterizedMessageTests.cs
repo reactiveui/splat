@@ -23,7 +23,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that Debug renders its arguments and forwards the text at Debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Params_Forwards_Rendered_Text()
+    public async Task DebugParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -35,7 +35,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that the generic Debug renders its arguments and forwards the text at Debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Generic_Params_Forwards_Rendered_Text()
+    public async Task DebugGenericParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -47,7 +47,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that Info renders its arguments and forwards the text at Info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Params_Forwards_Rendered_Text()
+    public async Task InfoParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Info);
 
@@ -59,7 +59,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that the generic Info renders its arguments and forwards the text at Info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Generic_Params_Forwards_Rendered_Text()
+    public async Task InfoGenericParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Info);
 
@@ -71,7 +71,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that Warn renders its arguments and forwards the text at Warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Params_Forwards_Rendered_Text()
+    public async Task WarnParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Warn);
 
@@ -83,7 +83,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that the generic Warn renders its arguments and forwards the text at Warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Generic_Params_Forwards_Rendered_Text()
+    public async Task WarnGenericParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Warn);
 
@@ -95,7 +95,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that Error renders its arguments and forwards the text at Error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Params_Forwards_Rendered_Text()
+    public async Task ErrorParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Error);
 
@@ -107,7 +107,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that the generic Error renders its arguments and forwards the text at Error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Generic_Params_Forwards_Rendered_Text()
+    public async Task ErrorGenericParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Error);
 
@@ -119,7 +119,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that Fatal renders its arguments and forwards the text at Fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Params_Forwards_Rendered_Text()
+    public async Task FatalParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -131,7 +131,7 @@ public class WrappingFullLoggerParameterizedMessageTests
     /// <summary>Test that the generic Fatal renders its arguments and forwards the text at Fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Generic_Params_Forwards_Rendered_Text()
+    public async Task FatalGenericParamsForwardsRenderedText()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -149,8 +149,8 @@ public class WrappingFullLoggerParameterizedMessageTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(Expected1);
-            await Assert.That(entry.logLevel).IsEqualTo(expectedLevel);
+            await Assert.That(entry.Message).IsEqualTo(Expected1);
+            await Assert.That(entry.LogLevel).IsEqualTo(expectedLevel);
         }
     }
 }

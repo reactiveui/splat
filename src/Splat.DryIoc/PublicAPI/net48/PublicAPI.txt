@@ -1,57 +1,79 @@
 namespace Splat.Builder
 {
+    [System.Diagnostics.DebuggerDisplay("DryIocSplatModule: {_container}")]
     public sealed class DryIocSplatModule : Splat.Builder.IModule
     {
         public DryIocSplatModule(DryIoc.IContainer container) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Configure(Splat.IMutableDependencyResolver resolver) { }
     }
 }
 namespace Splat.DryIoc
 {
+    [System.Diagnostics.DebuggerDisplay("DryIocDependencyResolver: {_container}")]
     public class DryIocDependencyResolver : Splat.IDependencyResolver
     {
         public DryIocDependencyResolver(DryIoc.IContainer? container = null) { }
         public void Dispose() { }
         protected virtual void Dispose(bool disposing) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public object? GetService(System.Type? serviceType) { }
         public virtual object? GetService(System.Type? serviceType, string? contract) { }
         public T? GetService<T>() { }
         public T? GetService<T>(string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Collections.Generic.IEnumerable<object> GetServices(System.Type? serviceType) { }
         public virtual System.Collections.Generic.IEnumerable<object> GetServices(System.Type? serviceType, string? contract) { }
         public System.Collections.Generic.IEnumerable<T> GetServices<T>() { }
         public System.Collections.Generic.IEnumerable<T> GetServices<T>(string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration(System.Type? serviceType) { }
         public bool HasRegistration(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>(string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register(System.Func<object?> factory, System.Type? serviceType) { }
         public virtual void Register(System.Func<object?> factory, System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<T>(System.Func<T?> factory) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<T>(System.Func<T?> factory, string? contract) { }
         public void RegisterConstant<T>(T? value) where T : class { }
         public void RegisterConstant<T>(T? value, string? contract) where T : class { }
         public void RegisterLazySingleton<T>(System.Func<T?> valueFactory) where T : class { }
         public void RegisterLazySingleton<T>(System.Func<T?> valueFactory, string? contract) where T : class { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback(System.Type serviceType, System.Action<System.IDisposable> callback) { }
         public virtual System.IDisposable ServiceRegistrationCallback(System.Type serviceType, string? contract, System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(string? contract, System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         void Splat.IMutableDependencyResolver.Register<TService, TImplementation>() where TService : class where TImplementation : class, TService, new() { }
         void Splat.IMutableDependencyResolver.Register<TService, TImplementation>(string? contract) where TService : class where TImplementation : class, TService, new() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll(System.Type? serviceType) { }
         public virtual void UnregisterAll(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>(string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent(System.Type? serviceType) { }
         public virtual void UnregisterCurrent(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>(string? contract) { }
     }
     public static class SplatDryIocExtensions
     {
         extension(DryIoc.IContainer container)
         {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
             public void UseDryIocDependencyResolver() { }
         }
     }

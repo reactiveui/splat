@@ -31,13 +31,13 @@ public sealed class EncodedOrientationTests
     [Arguments(SKEncodedOrigin.RightTop, true)]
     [Arguments(SKEncodedOrigin.RightBottom, true)]
     [Arguments(SKEncodedOrigin.LeftBottom, true)]
-    public async Task SwapsDimensions_ReportsTheSidewaysOrientations(SKEncodedOrigin origin, bool expected) =>
+    public async Task SwapsDimensionsReportsTheSidewaysOrientations(SKEncodedOrigin origin, bool expected) =>
         await Assert.That(SkiaBitmapLoader.SwapsDimensions(origin)).IsEqualTo(expected);
 
     /// <summary>Verifies that an image already the right way up is left untouched.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ApplyEncodedOrigin_TopLeft_ReturnsTheSameBitmap()
+    public async Task ApplyEncodedOriginTopLeftReturnsTheSameBitmap()
     {
         using var source = TestImages.CreateCornerMarked(SourceWidth, SourceHeight);
 
@@ -49,7 +49,7 @@ public sealed class EncodedOrientationTests
     /// <summary>Verifies that an upright orientation asks for no transform at all.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CreateOriginMatrix_TopLeft_IsTheIdentity()
+    public async Task CreateOriginMatrixTopLeftIsTheIdentity()
     {
         var matrix = SkiaBitmapLoader.CreateOriginMatrix(SKEncodedOrigin.TopLeft, SourceWidth, SourceHeight);
 
@@ -57,16 +57,16 @@ public sealed class EncodedOrientationTests
     }
 
     /// <summary>Verifies that each orientation moves the marked corner where the standard says it belongs.</summary>
-    /// <remarks>
-    /// The four rotations and their mirror images each send the encoded top left corner to a different
-    /// corner of the upright image, so the marker's position identifies the transform on its own.
-    /// </remarks>
     /// <param name="origin">The orientation to apply.</param>
     /// <param name="expectedWidth">The width the upright image should have.</param>
     /// <param name="expectedHeight">The height the upright image should have.</param>
     /// <param name="expectedX">The column the marked corner should end up in.</param>
     /// <param name="expectedY">The row the marked corner should end up in.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <remarks>
+    /// The four rotations and their mirror images each send the encoded top left corner to a different
+    /// corner of the upright image, so the marker's position identifies the transform on its own.
+    /// </remarks>
     [Test]
     [Arguments(SKEncodedOrigin.TopLeft, SourceWidth, SourceHeight, 0, 0)]
     [Arguments(SKEncodedOrigin.TopRight, SourceWidth, SourceHeight, 3, 0)]
@@ -76,7 +76,7 @@ public sealed class EncodedOrientationTests
     [Arguments(SKEncodedOrigin.RightTop, SourceHeight, SourceWidth, 1, 0)]
     [Arguments(SKEncodedOrigin.RightBottom, SourceHeight, SourceWidth, 1, 3)]
     [Arguments(SKEncodedOrigin.LeftBottom, SourceHeight, SourceWidth, 0, 3)]
-    public async Task ApplyEncodedOrigin_MovesTheMarkedCorner(SKEncodedOrigin origin, int expectedWidth, int expectedHeight, int expectedX, int expectedY)
+    public async Task ApplyEncodedOriginMovesTheMarkedCorner(SKEncodedOrigin origin, int expectedWidth, int expectedHeight, int expectedX, int expectedY)
     {
         using var upright = SkiaBitmapLoader.ApplyEncodedOrigin(TestImages.CreateCornerMarked(SourceWidth, SourceHeight), origin, _nearest, CancellationToken.None);
 

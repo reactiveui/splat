@@ -4,15 +4,17 @@
 
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
 /// <summary>Base class for a logger the provides allocation free logging.</summary>
-/// <seealso cref="IAllocationFreeLogger" />
+/// <param name="inner">The <see cref="ILogger" /> to wrap in this class.</param>
 /// <remarks>
 /// Initializes a new instance of the <see cref="AllocationFreeLoggerBase"/> class.
 /// </remarks>
-/// <param name="inner">The <see cref="ILogger" /> to wrap in this class.</param>
+/// <seealso cref="IAllocationFreeLogger" />
+[System.Diagnostics.DebuggerDisplay("AllocationFreeLoggerBase: {Level}")]
 [SuppressMessage("Naming", "CA1716:Identifiers should not match keywords", Justification = "Existing API")]
 [SuppressMessage("Design", "SST1496:An abstract type declares nothing abstract", Justification = "Deliberate shared base class providing implementation, not a contract.")]
 public abstract partial class AllocationFreeLoggerBase(ILogger inner) : IAllocationFreeLogger
@@ -36,14 +38,18 @@ public abstract partial class AllocationFreeLoggerBase(ILogger inner) : IAllocat
     public bool IsFatalEnabled => Level <= LogLevel.Fatal;
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write([Localizable(false)] string message, LogLevel logLevel) => inner.Write(message, logLevel);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, [Localizable(false)] string message, LogLevel logLevel) => inner.Write(exception, message, logLevel);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write([Localizable(false)] string message, [Localizable(false)] Type type, LogLevel logLevel) => inner.Write(message, type, logLevel);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, [Localizable(false)] string message, [Localizable(false)] Type type, LogLevel logLevel) => inner.Write(exception, message, type, logLevel);
 }

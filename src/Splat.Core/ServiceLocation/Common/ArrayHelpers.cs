@@ -73,6 +73,7 @@ internal static class ArrayHelpers
     /// <typeparam name="T">The service type.</typeparam>
     /// <param name="registrations">Registrations to materialize.</param>
     /// <returns>An array of materialized, non-null instances.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="registrations"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// <para>
     /// Factories are invoked exactly once per factory registration.
@@ -81,7 +82,6 @@ internal static class ArrayHelpers
     /// Any exception thrown by a factory is not caught and will propagate to the caller.
     /// </para>
     /// </remarks>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="registrations"/> is <see langword="null"/>.</exception>
 #if NET8_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
 #else
@@ -123,11 +123,13 @@ internal static class ArrayHelpers
 
             // Instance registration path.
             var instance = reg.GetInstance();
-            if (instance is not null)
+            if (instance is null)
             {
-                tmp[idx] = instance;
-                idx++;
+                continue;
             }
+
+            tmp[idx] = instance;
+            idx++;
         }
 
         if (idx == 0)
@@ -148,6 +150,7 @@ internal static class ArrayHelpers
     }
 
     /// <summary>A concurrent, snapshot-backed list used as the per-registration storage primitive.</summary>
+    /// <typeparam name="TValue">The value type stored in the entry.</typeparam>
     /// <remarks>
     /// <para>
     /// Writes (<see cref="Add"/>, <see cref="RemoveCurrent"/>, <see cref="Clear"/>) are O(1) and run under a
@@ -164,7 +167,6 @@ internal static class ArrayHelpers
     /// on earlier targets it resolves to <see cref="object"/> and the <c>lock</c> statement falls back to <see cref="System.Threading.Monitor"/>.
     /// </para>
     /// </remarks>
-    /// <typeparam name="TValue">The value type stored in the entry.</typeparam>
     internal sealed class Entry<TValue>
     {
         /// <summary>Serializes mutations so committed state and version counters advance atomically.</summary>
@@ -296,8 +298,8 @@ internal static class ArrayHelpers
 
         /// <summary>Appends all current items to <paramref name="destination"/> under the gate.</summary>
         /// <param name="destination">The list to append the current items to.</param>
-        /// <remarks>Used by disposal enumeration, which needs every item without invoking factories.</remarks>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="destination"/> is <see langword="null"/>.</exception>
+        /// <remarks>Used by disposal enumeration, which needs every item without invoking factories.</remarks>
         internal void CopyItemsTo(List<TValue> destination)
         {
             ArgumentExceptionHelper.ThrowIfNull(destination);

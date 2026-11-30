@@ -16,7 +16,7 @@ public class DefaultModeDetectorTests
     /// <summary>Test that DefaultModeDetector can detect unit test runner.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_CanDetectUnitTestRunner()
+    public async Task DefaultModeDetectorCanDetectUnitTestRunner()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -36,7 +36,7 @@ public class DefaultModeDetectorTests
     /// <summary>Test that DefaultModeDetector implements IModeDetector.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_ImplementsIModeDetector()
+    public async Task DefaultModeDetectorImplementsIModeDetector()
     {
         // Arrange & Act
         var detector = new DefaultModeDetector();
@@ -48,7 +48,7 @@ public class DefaultModeDetectorTests
     /// <summary>Test that DefaultModeDetector implements IEnableLogger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_ImplementsIEnableLogger()
+    public async Task DefaultModeDetectorImplementsIEnableLogger()
     {
         // Arrange & Act
         var detector = new DefaultModeDetector();
@@ -60,7 +60,7 @@ public class DefaultModeDetectorTests
     /// <summary>Test that DefaultModeDetector handles exceptions gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_HandlesExceptionsGracefully()
+    public async Task DefaultModeDetectorHandlesExceptionsGracefully()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -72,7 +72,7 @@ public class DefaultModeDetectorTests
     /// <summary>Test that DefaultModeDetector returns consistent results.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_ReturnsConsistentResults()
+    public async Task DefaultModeDetectorReturnsConsistentResults()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -94,7 +94,7 @@ public class DefaultModeDetectorTests
     /// <summary>
     /// Verifies that DefaultModeDetector correctly detects when running in a unit test runner
     /// by evaluating the explicit DOTNET_RUNNING_IN_TEST environment variable with commonly
-    /// used true-value representations.
+    /// used true-value representations; non-affirmative values are not an explicit signal but detection still succeeds through the runner scan.
     /// </summary>
     /// <param name="value">The value to set for the DOTNET_RUNNING_IN_TEST environment variable to test detection logic.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -104,7 +104,10 @@ public class DefaultModeDetectorTests
     [Arguments("TRUE")]
     [Arguments("yes")]
     [Arguments("YES")]
-    public async Task DefaultModeDetector_ExplicitEnvVar_DotnetRunningInTest_TrueVariants(string value)
+    [Arguments("0")]
+    [Arguments("no")]
+    [Arguments("false")]
+    public async Task DefaultModeDetectorExplicitEnvVarValuesDetectViaRunner(string value)
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -140,7 +143,7 @@ public class DefaultModeDetectorTests
     /// <summary>Verifies explicit AppContext-based detection using DOTNET_RUNNING_IN_TEST data.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_AppContext_DotnetRunningInTest_ReturnsTrue()
+    public async Task DefaultModeDetectorAppContextDotnetRunningInTestReturnsTrue()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -175,7 +178,7 @@ public class DefaultModeDetectorTests
     /// <summary>Verifies detection via exact test runner environment variables.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_ExactEnvVar_NUnitTest_ReturnsTrue()
+    public async Task DefaultModeDetectorExactEnvVarNUnitTestReturnsTrue()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -213,7 +216,7 @@ public class DefaultModeDetectorTests
     /// <summary>Verifies detection via environment variable prefix signals (e.g., VSTEST_*, XUNIT_*).</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_EnvPrefix_VSTEST_ReturnsTrue()
+    public async Task DefaultModeDetectorEnvPrefixVSTESTReturnsTrue()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -248,54 +251,13 @@ public class DefaultModeDetectorTests
     }
 #endif
 
-#if NET8_0_OR_GREATER
-    /// <summary>
-    /// Verifies that a non-affirmative DOTNET_RUNNING_IN_TEST value is not treated as an explicit test signal,
-    /// exercising the length-based value switch, while detection still succeeds via the test-runner assembly scan.
-    /// </summary>
-    /// <param name="value">A DOTNET_RUNNING_IN_TEST value that must not be interpreted as an affirmative signal.</param>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-    [Test]
-    [Arguments("0")]
-    [Arguments("no")]
-    [Arguments("false")]
-    public async Task DefaultModeDetector_ExplicitEnvVar_NonAffirmativeValues_StillDetectViaRunner(string value)
-    {
-        // Arrange
-        var detector = new DefaultModeDetector();
-        var oldEnv = Environment.GetEnvironmentVariable(DotnetRunningInTest);
-        var oldAppCtx = AppContext.GetData(DotnetRunningInTest);
-
-        try
-        {
-            Environment.SetEnvironmentVariable(DotnetRunningInTest, value);
-            AppContext.SetData(DotnetRunningInTest, null);
-
-            // Act - the explicit value is rejected, but the runner is still detected by the later assembly scan.
-            var result = detector.InUnitTestRunner();
-
-            // Assert
-            using (Assert.Multiple())
-            {
-                await Assert.That(result.HasValue).IsTrue();
-                await Assert.That(result!.Value).IsTrue();
-            }
-        }
-        finally
-        {
-            Environment.SetEnvironmentVariable(DotnetRunningInTest, oldEnv);
-            AppContext.SetData(DotnetRunningInTest, oldAppCtx);
-        }
-    }
-#endif
-
     /// <summary>
     /// Verifies that DefaultModeDetector can detect Microsoft Testing Platform (MTP) via assembly scan.
     /// This test ensures MTP is recognized as a unit test framework.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_DetectsMicrosoftTestingPlatform()
+    public async Task DefaultModeDetectorDetectsMicrosoftTestingPlatform()
     {
         // Arrange
         var detector = new DefaultModeDetector();
@@ -309,12 +271,13 @@ public class DefaultModeDetectorTests
         foreach (var assembly in assemblies)
         {
             var fullName = assembly.FullName;
-            if (!string.IsNullOrEmpty(fullName)
-                && fullName.Contains("Microsoft.Testing.Platform", StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrEmpty(fullName) || !fullName.Contains("Microsoft.Testing.Platform", StringComparison.OrdinalIgnoreCase))
             {
-                hasMTPAssembly = true;
-                break;
+                continue;
             }
+
+            hasMTPAssembly = true;
+            break;
         }
 
         // Assert - When running under Microsoft Testing Platform, should return true
@@ -335,7 +298,7 @@ public class DefaultModeDetectorTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultModeDetector_IncludesMTPAssemblyMarker()
+    public async Task DefaultModeDetectorIncludesMTPAssemblyMarker()
     {
         // Arrange & Act
         // Check if any loaded assemblies contain Microsoft.Testing.Platform
@@ -373,7 +336,7 @@ public class DefaultModeDetectorTests
     [Arguments("just-an-ordinary-app", false)]
     [Arguments("MyTestHostRunner", true)]
     [Arguments("some/path/to/VSTEST.console", true)]
-    public async Task NameContainsAnyMarker_MatchesExpected(string? name, bool expected)
+    public async Task NameContainsAnyMarkerMatchesExpected(string? name, bool expected)
     {
         var markers = new[] { "testhost", "vstest" };
 

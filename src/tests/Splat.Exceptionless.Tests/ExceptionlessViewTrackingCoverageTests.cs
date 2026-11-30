@@ -14,13 +14,13 @@ public sealed class ExceptionlessViewTrackingCoverageTests
     /// <summary>Verifies the constructor throws when the Exceptionless client is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_Should_Throw_When_Client_Is_Null() =>
+    public async Task ConstructorShouldThrowWhenClientIsNull() =>
         await Assert.That(static () => new ExceptionlessViewTracking(null!)).Throws<ArgumentNullException>();
 
     /// <summary>Verifies the constructor succeeds with a valid Exceptionless client.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_Should_Create_Instance_With_Valid_Client()
+    public async Task ConstructorShouldCreateInstanceWithValidClient()
     {
         var client = CreateClient();
         var tracking = new ExceptionlessViewTracking(client);
@@ -31,7 +31,7 @@ public sealed class ExceptionlessViewTrackingCoverageTests
     /// <summary>Verifies <see cref="ExceptionlessViewTracking.OnViewNavigation(string)"/> does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task OnViewNavigation_Should_Not_Throw()
+    public async Task OnViewNavigationShouldNotThrow()
     {
         var client = CreateClient();
         var tracking = new ExceptionlessViewTracking(client);

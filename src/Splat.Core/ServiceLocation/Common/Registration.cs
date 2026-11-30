@@ -7,6 +7,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Splat;
 
 /// <summary>Represents a service registration that is either a constant instance or a factory delegate.</summary>
+/// <typeparam name="T">The registered service type.</typeparam>
 /// <remarks>
 /// <para>
 /// This type is intentionally small and allocation-free:
@@ -24,7 +25,6 @@ namespace Splat;
 /// Callers should branch on <see cref="IsFactory"/> first, or use <see cref="TryGetInstance"/> / <see cref="TryGetFactory"/>.
 /// </para>
 /// </remarks>
-/// <typeparam name="T">The registered service type.</typeparam>
 internal readonly record struct Registration<T>
 {
     /// <summary>Stored instance for instance-mode registrations; otherwise <see langword="null"/>.</summary>

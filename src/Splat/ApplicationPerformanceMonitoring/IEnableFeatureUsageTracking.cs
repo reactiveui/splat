@@ -14,6 +14,10 @@ namespace Splat.ApplicationPerformanceMonitoring;
 [ComVisible(false)]
 [SuppressMessage(
     "Design",
+    "CA1040:Avoid empty interfaces",
+    Justification = "Marker interface for feature usage tracking; removing it would change the shipped public API.")]
+[SuppressMessage(
+    "Design",
     "SST1437:Avoid empty interfaces",
     Justification = "Marker interface for feature usage tracking; the tracking extension methods key off it.")]
 public interface IEnableFeatureUsageTracking;

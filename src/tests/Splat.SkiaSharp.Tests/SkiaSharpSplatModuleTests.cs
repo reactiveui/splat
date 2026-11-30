@@ -14,7 +14,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <summary>Verifies that the module registers a loader that can be resolved.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_RegistersTheBitmapLoader()
+    public async Task ConfigureRegistersTheBitmapLoader()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -22,7 +22,7 @@ public sealed class SkiaSharpSplatModuleTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(IBitmapLoader))).IsTrue();
+            await Assert.That(resolver.HasRegistration<IBitmapLoader>()).IsTrue();
             await Assert.That(resolver.GetService<IBitmapLoader>()).IsTypeOf<SkiaBitmapLoader>();
         }
     }
@@ -30,7 +30,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <summary>Verifies that a module built with a sampling passes it to the loader.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_WithASampling_PassesItToTheLoader()
+    public async Task ConfigureWithASamplingPassesItToTheLoader()
     {
         using var resolver = new ModernDependencyResolver();
         var sampling = new SKSamplingOptions(SKFilterMode.Nearest);
@@ -43,7 +43,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <summary>Verifies that configuring twice leaves a usable registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_Twice_LeavesAUsableRegistration()
+    public async Task ConfigureTwiceLeavesAUsableRegistration()
     {
         using var resolver = new ModernDependencyResolver();
         var module = new SkiaSharpSplatModule();
@@ -57,13 +57,13 @@ public sealed class SkiaSharpSplatModuleTests
     /// <summary>Verifies that the module rejects a missing resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_WithoutAResolver_Throws() =>
+    public async Task ConfigureWithoutAResolverThrows() =>
         await Assert.That(static () => new SkiaSharpSplatModule().Configure(null!)).Throws<ArgumentNullException>();
 
     /// <summary>Verifies that the registration extension registers a loader that can be resolved.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseSkiaSharpBitmapLoader_RegistersTheBitmapLoader()
+    public async Task UseSkiaSharpBitmapLoaderRegistersTheBitmapLoader()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -77,7 +77,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [Arguments(0.33F)]
-    public async Task UseSkiaSharpBitmapLoader_WithASampling_PassesItToTheLoader(float resampler)
+    public async Task UseSkiaSharpBitmapLoaderWithASamplingPassesItToTheLoader(float resampler)
     {
         using var resolver = new ModernDependencyResolver();
         var sampling = new SKSamplingOptions(new SKCubicResampler(resampler, resampler));
@@ -90,7 +90,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <summary>Verifies that the registration extensions reject a missing resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseSkiaSharpBitmapLoader_WithoutAResolver_Throws()
+    public async Task UseSkiaSharpBitmapLoaderWithoutAResolverThrows()
     {
         const IMutableDependencyResolver resolver = null!;
         var sampling = new SKSamplingOptions(SKFilterMode.Nearest);
@@ -106,7 +106,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [NotInParallel] // Mutates the builder's global built state.
-    public async Task UsingModule_RegistersTheBitmapLoaderOnTheBuildersResolver()
+    public async Task UsingModuleRegistersTheBitmapLoaderOnTheBuildersResolver()
     {
         using var resolver = new ModernDependencyResolver();
         AppBuilder.ResetBuilderStateForTests();

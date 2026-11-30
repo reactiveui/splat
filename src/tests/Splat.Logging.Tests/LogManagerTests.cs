@@ -12,7 +12,7 @@ public class LogManagerTests
     /// <summary>Test that DefaultLogManager creates WrappingFullLogger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultLogManager_Should_Create_WrappingFullLogger()
+    public async Task DefaultLogManagerShouldCreateWrappingFullLogger()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register<ILogger>(static () => new TextLogger());
@@ -25,7 +25,7 @@ public class LogManagerTests
     /// <summary>Test that FuncLogManager uses provided factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FuncLogManager_Should_Use_Factory()
+    public async Task FuncLogManagerShouldUseFactory()
     {
         const int expectedFactoryCallCount = 2;
         var callCount = 0;
@@ -49,7 +49,7 @@ public class LogManagerTests
     /// <summary>Test that LogManagerMixin creates IFullLogger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task LogManagerMixin_Should_Create_FullLogger()
+    public async Task LogManagerMixinShouldCreateFullLogger()
     {
         var logManager = new FuncLogManager(static _ => new WrappingFullLogger(new TextLogger()));
         var logger = logManager.GetLogger<LogManagerTests>();
@@ -63,7 +63,7 @@ public class LogManagerTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultLogManager_Should_Return_Shared_NullLogger_For_Cache_Type()
+    public async Task DefaultLogManagerShouldReturnSharedNullLoggerForCacheType()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register<ILogger>(static () => new TextLogger());
@@ -82,7 +82,7 @@ public class LogManagerTests
     /// <summary>Test that <see cref="DefaultLogManager"/> throws when the dependency resolver supplies no logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DefaultLogManager_Should_Throw_When_Resolver_Has_No_Logger()
+    public async Task DefaultLogManagerShouldThrowWhenResolverHasNoLogger()
     {
         var resolver = new ModernDependencyResolver();
         var logManager = new DefaultLogManager(resolver);

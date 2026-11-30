@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -51,9 +52,9 @@ public static class AppLocator
     internal static Action<IMutableDependencyResolver> ReInit { get; set; } = static _ => { };
 
     /// <summary>Registers the action that initializes each resolver as it is set or reset for the application.</summary>
+    /// <param name="initializer">The action invoked with each newly set mutable resolver.</param>
     /// <remarks>This is the hook Splat (and libraries built on it) use to re-register their services against every
     /// new resolver. Most applications never need to call this directly.</remarks>
-    /// <param name="initializer">The action invoked with each newly set mutable resolver.</param>
     public static void RegisterResolverInitializer(Action<IMutableDependencyResolver> initializer)
     {
         ArgumentExceptionHelper.ThrowIfNull(initializer);
@@ -62,17 +63,19 @@ public static class AppLocator
     }
 
     /// <summary>Sets the dependency resolver to be used by the application.</summary>
+    /// <param name="dependencyResolver">The dependency resolver instance that provides service resolution for the application. Cannot be null.</param>
     /// <remarks>Call this method at application startup to configure the global dependency resolver.
     /// Subsequent calls will replace the existing resolver. Inside a <c>WithResolver</c> scope the new resolver is
     /// confined to the calling async flow and is discarded when that scope ends.</remarks>
-    /// <param name="dependencyResolver">The dependency resolver instance that provides service resolution for the application. Cannot be null.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void SetLocator(IDependencyResolver dependencyResolver) => InternalLocator.SetLocator(dependencyResolver);
 
     /// <summary>Gets the current dependency resolver instance used by the application.</summary>
+    /// <returns>An <see cref="IDependencyResolver"/> representing the application's current dependency resolver.</returns>
     /// <remarks>The returned resolver provides access to registered services and dependencies. Callers inside a
     /// <c>WithResolver</c> scope get that scope's resolver; everyone else gets the process-wide one. This method is
     /// intended for advanced scenarios where direct access to the dependency resolver is required.</remarks>
-    /// <returns>An <see cref="IDependencyResolver"/> representing the application's current dependency resolver.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [SuppressMessage("Design", "CA1024:Use properties where appropriate", Justification = "Existing API")]
     public static IDependencyResolver GetLocator() => InternalLocator.Internal;
 
@@ -97,21 +100,25 @@ public static class AppLocator
     /// <summary>This method will prevent resolver changed notifications from happening until the returned <see cref="IDisposable"/> is disposed.</summary>
     /// <returns>A disposable which when disposed will indicate the change
     /// notification is no longer needed.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IDisposable SuppressResolverCallbackChangedNotifications() => InternalLocator.SuppressResolverCallbackChangedNotifications();
 
     /// <summary>Indicates if the we are notifying external classes of updates to the resolver being changed.</summary>
     /// <returns>A value indicating whether the notifications are happening.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool AreResolverCallbackChangedNotificationsEnabled() => InternalLocator.AreResolverCallbackChangedNotificationsEnabled();
 
     /// <summary>Gets an instance of the given service type. Must return <c>null</c> if the service is not available (must not throw).</summary>
     /// <typeparam name="T">The object type.</typeparam>
     /// <returns>The requested object, if found; <c>null</c> otherwise.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static T? GetService<T>() => Current.GetService<T>();
 
     /// <summary>Gets an instance of the given service type. Must return <c>null</c> if the service is not available (must not throw).</summary>
     /// <typeparam name="T">The object type.</typeparam>
     /// <param name="contract">A value which will retrieve only a object registered with the same contract.</param>
     /// <returns>The requested object, if found; <c>null</c> otherwise.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static T? GetService<T>(string contract) => Current.GetService<T>(contract);
 
     /// <summary>
@@ -121,6 +128,7 @@ public static class AppLocator
     /// <typeparam name="T">The object type.</typeparam>
     /// <returns>A sequence of instances of the requested service type. The sequence
     /// should be empty (not <c>null</c>) if no objects of the given type are available.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IEnumerable<T> GetServices<T>() => Current.GetServices<T>();
 
     /// <summary>
@@ -131,33 +139,39 @@ public static class AppLocator
     /// <param name="contract">A value which will retrieve only objects registered with the same contract.</param>
     /// <returns>A sequence of instances of the requested service type. The sequence
     /// should be empty (not <c>null</c>) if no objects of the given type are available.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IEnumerable<T> GetServices<T>(string contract) => Current.GetServices<T>(contract);
 
     /// <summary>Check to see if a resolver has a registration for a type.</summary>
     /// <typeparam name="T">The type to check for registration.</typeparam>
     /// <returns>Whether there is a registration for the type.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool HasRegistration<T>() => CurrentMutable.HasRegistration<T>();
 
     /// <summary>Check to see if a resolver has a registration for a type.</summary>
     /// <typeparam name="T">The type to check for registration.</typeparam>
     /// <param name="contract">A contract value which will indicates to only check for the registration if this contract is specified.</param>
     /// <returns>Whether there is a registration for the type.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool HasRegistration<T>(string contract) => CurrentMutable.HasRegistration<T>(contract);
 
     /// <summary>Register a function with the resolver which will generate an object for the specified service type.</summary>
     /// <typeparam name="T">The type which is used for the registration.</typeparam>
     /// <param name="factory">The factory function which generates our object.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Register<T>(Func<T?> factory) => CurrentMutable.Register(factory);
 
     /// <summary>Register a function with the resolver which will generate an object for the specified service type.</summary>
     /// <typeparam name="T">The type which is used for the registration.</typeparam>
     /// <param name="factory">The factory function which generates our object.</param>
     /// <param name="contract">A contract value which will indicates to only generate the value if this contract is specified.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Register<T>(Func<T?> factory, string contract) => CurrentMutable.Register(factory, contract);
 
     /// <summary>Registers a constant value which will always return the specified object instance.</summary>
     /// <typeparam name="T">The service type to register for (must be a reference type).</typeparam>
     /// <param name="value">The specified instance to always return.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void RegisterConstant<T>(T? value)
         where T : class => CurrentMutable.RegisterConstant(value);
 
@@ -165,6 +179,7 @@ public static class AppLocator
     /// <typeparam name="T">The service type to register for (must be a reference type).</typeparam>
     /// <param name="value">The specified instance to always return.</param>
     /// <param name="contract">A contract value which will indicates to only return the value if this contract is specified.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void RegisterConstant<T>(T? value, string contract)
         where T : class => CurrentMutable.RegisterConstant(value, contract);
 
@@ -174,6 +189,7 @@ public static class AppLocator
     /// </summary>
     /// <typeparam name="T">The service type to register for (must be a reference type).</typeparam>
     /// <param name="valueFactory">A factory method for generating a object of the specified type.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void RegisterLazySingleton<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Func<T?> valueFactory)
         where T : class =>
         CurrentMutable.RegisterLazySingleton(valueFactory);
@@ -185,25 +201,30 @@ public static class AppLocator
     /// <typeparam name="T">The service type to register for (must be a reference type).</typeparam>
     /// <param name="valueFactory">A factory method for generating a object of the specified type.</param>
     /// <param name="contract">A contract value which will indicates to only return the value if this contract is specified.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void RegisterLazySingleton<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Func<T?> valueFactory, string contract)
         where T : class =>
         CurrentMutable.RegisterLazySingleton(valueFactory, contract);
 
     /// <summary>Unregisters the current the value for the specified type and the optional contract.</summary>
     /// <typeparam name="T">The type of item to unregister.</typeparam>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void UnregisterCurrent<T>() => CurrentMutable.UnregisterCurrent<T>();
 
     /// <summary>Unregisters the current the value for the specified type and the optional contract.</summary>
     /// <typeparam name="T">The type of item to unregister.</typeparam>
     /// <param name="contract">A contract which indicates to only removed the item registered with this contract.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void UnregisterCurrent<T>(string contract) => CurrentMutable.UnregisterCurrent<T>(contract);
 
     /// <summary>Unregisters the all the values for the specified type and the optional contract.</summary>
     /// <typeparam name="T">The type of items to unregister.</typeparam>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void UnregisterAll<T>() => CurrentMutable.UnregisterAll<T>();
 
     /// <summary>Unregisters the all the values for the specified type and the optional contract.</summary>
     /// <typeparam name="T">The type of items to unregister.</typeparam>
     /// <param name="contract">A contract which indicates to only removed those items registered with this contract.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void UnregisterAll<T>(string contract) => CurrentMutable.UnregisterAll<T>(contract);
 }

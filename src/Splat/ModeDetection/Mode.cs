@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.ModeDetection;
 
 /// <summary>
@@ -12,6 +14,7 @@ namespace Splat.ModeDetection;
 /// execution and test environments. This type is typically used to alter behavior based on the current execution
 /// context, such as enabling test-specific logic or bypassing certain runtime checks during automated
 /// testing.</remarks>
+[System.Diagnostics.DebuggerDisplay("Mode: {_inUnitTestRunner}")]
 public sealed class Mode : IModeDetector
 {
     /// <summary>The default implementation of the run mode.</summary>
@@ -28,5 +31,6 @@ public sealed class Mode : IModeDetector
     private Mode(bool inUnitTestRunner) => _inUnitTestRunner = inUnitTestRunner;
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool? InUnitTestRunner() => _inUnitTestRunner;
 }

@@ -28,7 +28,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Debug forwards the exception and message at Debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Exception_Message_Forwards_At_Debug()
+    public async Task DebugExceptionMessageForwardsAtDebug()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -40,7 +40,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Debug substitutes the placeholder for a null exception message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Exception_Null_Message_Forwards_Placeholder()
+    public async Task DebugExceptionNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -52,7 +52,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that DebugException forwards the message and exception at Debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugException_Forwards_At_Debug()
+    public async Task DebugExceptionForwardsAtDebug()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -64,7 +64,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Info forwards the exception and message at Info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Exception_Message_Forwards_At_Info()
+    public async Task InfoExceptionMessageForwardsAtInfo()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -76,7 +76,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Info substitutes the placeholder for a null exception message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Exception_Null_Message_Forwards_Placeholder()
+    public async Task InfoExceptionNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -88,7 +88,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that InfoException forwards the message and exception at Info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoException_Forwards_At_Info()
+    public async Task InfoExceptionForwardsAtInfo()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -100,7 +100,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Warn forwards the exception and message at Warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Exception_Message_Forwards_At_Warn()
+    public async Task WarnExceptionMessageForwardsAtWarn()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -112,7 +112,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Warn substitutes the placeholder for a null exception message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Exception_Null_Message_Forwards_Placeholder()
+    public async Task WarnExceptionNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -124,7 +124,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that WarnException forwards the message and exception at Warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnException_Forwards_At_Warn()
+    public async Task WarnExceptionForwardsAtWarn()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -136,7 +136,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Error forwards the exception and message at Error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Exception_Message_Forwards_At_Error()
+    public async Task ErrorExceptionMessageForwardsAtError()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -148,7 +148,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Error substitutes the placeholder for a null exception message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Exception_Null_Message_Forwards_Placeholder()
+    public async Task ErrorExceptionNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -160,7 +160,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that ErrorException forwards the message and exception at Error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorException_Forwards_At_Error()
+    public async Task ErrorExceptionForwardsAtError()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -172,7 +172,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Fatal forwards the exception and message at Fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Exception_Message_Forwards_At_Fatal()
+    public async Task FatalExceptionMessageForwardsAtFatal()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -184,7 +184,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that Fatal substitutes the placeholder for a null exception message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Exception_Null_Message_Forwards_Placeholder()
+    public async Task FatalExceptionNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -196,7 +196,7 @@ public class WrappingFullLoggerExceptionMessageTests
     /// <summary>Test that FatalException forwards the message and exception at Fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalException_Forwards_At_Fatal()
+    public async Task FatalExceptionForwardsAtFatal()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -215,8 +215,8 @@ public class WrappingFullLoggerExceptionMessageTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).Contains(expectedText);
-            await Assert.That(entry.logLevel).IsEqualTo(expectedLevel);
+            await Assert.That(entry.Message).Contains(expectedText);
+            await Assert.That(entry.LogLevel).IsEqualTo(expectedLevel);
         }
     }
 }

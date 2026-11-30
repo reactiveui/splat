@@ -16,7 +16,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MicrosoftDependencyResolver_Should_Resolve_Views()
+    public async Task MicrosoftDependencyResolverShouldResolveViews()
     {
         var wrapper = new ContainerWrapper();
         var services = wrapper.ServiceCollection;
@@ -41,11 +41,10 @@ public class DependencyResolverTests
     /// <summary>Should resolve views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MicrosoftDependencyResolver_Should_Resolve_Named_View()
+    public async Task MicrosoftDependencyResolverShouldResolveNamedView()
     {
         var wrapper = new ContainerWrapper();
-        var services = wrapper.ServiceCollection;
-        _ = services.AddTransient<IViewFor<ViewModelTwo>, ViewTwo>();
+        _ = wrapper.ServiceCollection.AddTransient<IViewFor<ViewModelTwo>, ViewTwo>();
 
         wrapper.BuildAndUse();
 
@@ -58,7 +57,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve view models.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MicrosoftDependencyResolver_Should_Resolve_View_Models()
+    public async Task MicrosoftDependencyResolverShouldResolveViewModels()
     {
         var wrapper = new ContainerWrapper();
         var services = wrapper.ServiceCollection;
@@ -80,11 +79,10 @@ public class DependencyResolverTests
     /// <summary>Should resolve screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MicrosoftDependencyResolver_Should_Resolve_Screen()
+    public async Task MicrosoftDependencyResolverShouldResolveScreen()
     {
         var wrapper = new ContainerWrapper();
-        var services = wrapper.ServiceCollection;
-        _ = services.AddSingleton<IScreen>(new MockScreen());
+        _ = wrapper.ServiceCollection.AddSingleton<IScreen>(new MockScreen());
 
         wrapper.BuildAndUse();
 
@@ -97,12 +95,11 @@ public class DependencyResolverTests
     /// <summary>Should unregister all.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MicrosoftDependencyResolver_Should_UnregisterAll()
+    public async Task MicrosoftDependencyResolverShouldUnregisterAll()
     {
         var wrapper = new ContainerWrapper();
-        var services = wrapper.ServiceCollection;
 
-        _ = services.AddSingleton<IScreen>(new MockScreen());
+        _ = wrapper.ServiceCollection.AddSingleton<IScreen>(new MockScreen());
 
         await Assert.That(AppLocator.CurrentMutable.HasRegistration<IScreen>()).IsTrue();
 
@@ -114,18 +111,18 @@ public class DependencyResolverTests
 
     /// <summary>Should throw an exception if service registration callback is called.</summary>
     [Test]
-    public void MicrosoftDependencyResolver_Should_Throw_If_ServiceRegistrationCallback_Called()
+    public void MicrosoftDependencyResolverShouldThrowIfServiceRegistrationCallbackCalled()
     {
         var wrapper = new ContainerWrapper();
         wrapper.BuildAndUse();
 
         _ = Assert.Throws<NotSupportedException>(static () =>
-            AppLocator.CurrentMutable.ServiceRegistrationCallback(typeof(IScreen), static _ => { }));
+            AppLocator.CurrentMutable.ServiceRegistrationCallback(TestType.Erase(typeof(IScreen)), static _ => { }));
     }
 
     /// <summary>Should throw an exception if trying to register services when the container is registered as immutable.</summary>
     [Test]
-    public void MicrosoftDependencyResolver_Should_Throw_If_Attempt_Registration_After_Build()
+    public void MicrosoftDependencyResolverShouldThrowIfAttemptRegistrationAfterBuild()
     {
         var wrapper = new ContainerWrapper();
         wrapper.BuildAndUse();
@@ -137,7 +134,7 @@ public class DependencyResolverTests
     /// <summary>Using the provider extension when the current locator is not a Microsoft resolver installs a new resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseMicrosoftDependencyResolver_FromProvider_WhenCurrentIsNotMicrosoftResolver_SetsNewResolver()
+    public async Task UseMicrosoftDependencyResolverFromProviderWhenCurrentIsNotMicrosoftResolverSetsNewResolver()
     {
         using var scope = new AppLocatorScope();
 
@@ -154,7 +151,7 @@ public class DependencyResolverTests
     /// <summary>Tests to ensure NLog registers correctly with different service locators. Based on issue reported in #553.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ILogManager_Resolvable()
+    public async Task ILogManagerResolvable()
     {
         var wrapper = new ContainerWrapper();
         var services = wrapper.ServiceCollection;

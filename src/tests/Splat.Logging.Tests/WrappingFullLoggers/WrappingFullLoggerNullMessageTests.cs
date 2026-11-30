@@ -21,7 +21,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that Debug substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Null_Message_Forwards_Placeholder()
+    public async Task DebugNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -33,7 +33,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that the generic Debug substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Generic_Null_Message_Forwards_Placeholder()
+    public async Task DebugGenericNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -45,7 +45,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that Info substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Null_Message_Forwards_Placeholder()
+    public async Task InfoNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -57,7 +57,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that the generic Info substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Generic_Null_Message_Forwards_Placeholder()
+    public async Task InfoGenericNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -69,7 +69,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that Warn substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Null_Message_Forwards_Placeholder()
+    public async Task WarnNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -81,7 +81,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that the generic Warn substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Generic_Null_Message_Forwards_Placeholder()
+    public async Task WarnGenericNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -93,7 +93,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that Error substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Null_Message_Forwards_Placeholder()
+    public async Task ErrorNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -105,7 +105,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that the generic Error substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Generic_Null_Message_Forwards_Placeholder()
+    public async Task ErrorGenericNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -117,7 +117,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that Fatal substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Null_Message_Forwards_Placeholder()
+    public async Task FatalNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -129,7 +129,7 @@ public class WrappingFullLoggerNullMessageTests
     /// <summary>Test that the generic Fatal substitutes the placeholder for a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Generic_Null_Message_Forwards_Placeholder()
+    public async Task FatalGenericNullMessageForwardsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -147,8 +147,8 @@ public class WrappingFullLoggerNullMessageTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(NullPlaceholder);
-            await Assert.That(entry.logLevel).IsEqualTo(expectedLevel);
+            await Assert.That(entry.Message).IsEqualTo(NullPlaceholder);
+            await Assert.That(entry.LogLevel).IsEqualTo(expectedLevel);
         }
     }
 }

@@ -19,6 +19,7 @@ internal static class ArgumentGuard
     /// <param name="condition">The condition to evaluate.</param>
     /// <param name="message">The message to include in the exception.</param>
     /// <param name="paramName">The name of the offending parameter.</param>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="condition"/> is <see langword="true"/>.</exception>
     internal static void ThrowIf(
         [DoesNotReturnIf(true)] bool condition,
         string message,
@@ -36,6 +37,7 @@ internal static class ArgumentGuard
     /// <param name="argument">The argument to validate as non-null.</param>
     /// <param name="message">The message to include in the exception.</param>
     /// <param name="paramName">The name of the parameter with which <paramref name="argument"/> corresponds.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="argument"/> is <see langword="null"/>.</exception>
     internal static void ThrowIfNullWithMessage(
         [NotNull] object? argument,
         string message,

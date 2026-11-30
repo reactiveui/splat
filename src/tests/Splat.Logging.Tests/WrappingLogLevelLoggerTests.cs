@@ -18,7 +18,7 @@ public class WrappingLogLevelLoggerTests
     /// <summary>Test that WrappingLogLevelLogger adds level prefix to messages.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Should_Add_LogLevel_Prefix()
+    public async Task WriteShouldAddLogLevelPrefix()
     {
         var inner = new TextLogger { Level = LogLevel.Debug };
         var logger = new WrappingLogLevelLogger(inner);
@@ -32,16 +32,16 @@ public class WrappingLogLevelLoggerTests
         using (Assert.Multiple())
         {
             await Assert.That(logsList).Count().IsEqualTo(ExpectedLogCount);
-            await Assert.That(logsList[0].message).IsEqualTo("Debug: Test message");
-            await Assert.That(logsList[1].message).IsEqualTo("Info: Info message");
-            await Assert.That(logsList[WarnLogIndex].message).IsEqualTo("Warn: Warn message");
+            await Assert.That(logsList[0].Message).IsEqualTo("Debug: Test message");
+            await Assert.That(logsList[1].Message).IsEqualTo("Info: Info message");
+            await Assert.That(logsList[WarnLogIndex].Message).IsEqualTo("Warn: Warn message");
         }
     }
 
     /// <summary>Test that Level property is forwarded.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_Should_Be_Forwarded_From_Inner()
+    public async Task LevelShouldBeForwardedFromInner()
     {
         var inner = new TextLogger { Level = LogLevel.Error };
         var logger = new WrappingLogLevelLogger(inner);

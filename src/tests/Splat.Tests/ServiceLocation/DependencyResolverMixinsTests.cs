@@ -14,7 +14,11 @@ public sealed class DependencyResolverMixinsTests
     private AppLocatorScope? _scope;
 
     /// <summary>Marker service interface used by the tests.</summary>
-    private interface ITestService;
+    private interface ITestService
+    {
+        /// <summary>Gets the name.</summary>
+        string Name { get; }
+    }
 
     /// <summary>Creates a fresh locator scope before each test.</summary>
     [Before(Test)]
@@ -31,7 +35,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that WithResolver throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_WithNullResolver_ShouldThrow()
+    public async Task WithResolverWithNullResolverShouldThrow()
     {
         const IDependencyResolver resolver = null!;
 
@@ -41,7 +45,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that WithResolver temporarily overrides the active resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_ShouldTemporarilyOverrideResolver()
+    public async Task WithResolverShouldTemporarilyOverrideResolver()
     {
         var originalResolver = AppLocator.GetLocator();
         var testResolver = new InstanceGenericFirstDependencyResolver();
@@ -57,7 +61,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that WithResolver suppresses callbacks when suppression is requested.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_WithSuppressTrue_ShouldSuppressCallbacks()
+    public async Task WithResolverWithSuppressTrueShouldSuppressCallbacks()
     {
         var callbackInvoked = false;
         _ = AppLocator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
@@ -76,7 +80,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that WithResolver invokes callbacks when suppression is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_WithSuppressFalse_ShouldInvokeCallbacks()
+    public async Task WithResolverWithSuppressFalseShouldInvokeCallbacks()
     {
         var callbackInvoked = false;
         _ = AppLocator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
@@ -95,7 +99,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that a scope nested inside a suppressed scope keeps notifications suppressed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_NestedInsideASuppressedScope_StaysSuppressed()
+    public async Task WithResolverNestedInsideASuppressedScopeStaysSuppressed()
     {
         var notifications = 0;
         using var subscription = AppLocator.RegisterResolverCallbackChanged(() => notifications++);
@@ -116,7 +120,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that disposing a scope twice raises the change notification only once.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_DisposedTwice_RaisesTheChangeNotificationOnce()
+    public async Task WithResolverDisposedTwiceRaisesTheChangeNotificationOnce()
     {
         var notifications = 0;
         using var subscription = AppLocator.RegisterResolverCallbackChanged(() => notifications++);
@@ -140,7 +144,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterConstant throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstant_TypeBased_WithNullResolver_ShouldThrow()
+    public async Task RegisterConstantTypeBasedWithNullResolverShouldThrow()
     {
         const IMutableDependencyResolver resolver = null!;
 
@@ -151,7 +155,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterConstant registers a constant instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstant_TypeBased_ShouldRegisterInstance()
+    public async Task RegisterConstantTypeBasedShouldRegisterInstance()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -165,7 +169,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterConstant with a contract registers a constant instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstant_TypeBased_WithContract_ShouldRegisterInstance()
+    public async Task RegisterConstantTypeBasedWithContractShouldRegisterInstance()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -179,7 +183,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterLazySingleton throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_TypeBased_WithNullResolver_ShouldThrow()
+    public async Task RegisterLazySingletonTypeBasedWithNullResolverShouldThrow()
     {
         const IMutableDependencyResolver resolver = null!;
 
@@ -190,7 +194,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterLazySingleton defers creation until first resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_TypeBased_ShouldRegisterLazily()
+    public async Task RegisterLazySingletonTypeBasedShouldRegisterLazily()
     {
         var resolver = AppLocator.CurrentMutable;
         var callCount = 0;
@@ -216,7 +220,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterLazySingleton with a contract defers creation until first resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_TypeBased_WithContract_ShouldRegisterLazily()
+    public async Task RegisterLazySingletonTypeBasedWithContractShouldRegisterLazily()
     {
         var resolver = AppLocator.CurrentMutable;
         var callCount = 0;
@@ -239,11 +243,9 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based Register produces a new instance on each resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_TypeBased_ShouldCreateNewInstanceEachTime()
+    public async Task RegisterTypeBasedShouldCreateNewInstanceEachTime()
     {
-        var resolver = AppLocator.CurrentMutable;
-
-        resolver.Register<ITestService, TestService>();
+        AppLocator.CurrentMutable.Register<ITestService, TestService>();
 
         var service1 = AppLocator.GetService<ITestService>();
         var service2 = AppLocator.GetService<ITestService>();
@@ -254,5 +256,9 @@ public sealed class DependencyResolverMixinsTests
     }
 
     /// <summary>Concrete test service implementation.</summary>
-    private sealed class TestService : ITestService;
+    private sealed class TestService : ITestService
+    {
+        /// <summary>Gets the name.</summary>
+        public string Name => nameof(TestService);
+    }
 }

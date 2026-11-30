@@ -10,7 +10,7 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that the constructor preserves the supplied factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ShouldPreserveFactory()
+    public async Task ConstructorShouldPreserveFactory()
     {
         var expected = new object();
         Func<object?> factory = () => expected;
@@ -24,7 +24,7 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that the Factory delegate can be invoked.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Factory_ShouldBeInvokable()
+    public async Task FactoryShouldBeInvokable()
     {
         var expected = new object();
         Func<object?> factory = () => expected;
@@ -38,7 +38,7 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that the Factory delegate may return null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Factory_CanReturnNull()
+    public async Task FactoryCanReturnNull()
     {
         Func<object?> factory = static () => null;
 
@@ -51,17 +51,12 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that CachedType is the NullServiceType type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CachedType_ShouldBeNullServiceType()
-    {
-        var cachedType = NullServiceType.CachedType;
-
-        await Assert.That(cachedType).IsEqualTo(typeof(NullServiceType));
-    }
+    public async Task CachedTypeShouldBeNullServiceType() => await Assert.That(NullServiceType.CachedType).IsEqualTo(typeof(NullServiceType));
 
     /// <summary>Verifies that CachedType returns the same instance on repeated access.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CachedType_ShouldBeSameInstance()
+    public async Task CachedTypeShouldBeSameInstance()
     {
         var firstAccess = NullServiceType.CachedType;
         var secondAccess = NullServiceType.CachedType;
@@ -73,7 +68,7 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that separate instances retain independent factories.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MultipleInstances_CanHaveDifferentFactories()
+    public async Task MultipleInstancesCanHaveDifferentFactories()
     {
         const string value1 = "first";
         const string value2 = "second";
@@ -88,7 +83,7 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that the Factory delegate can capture closure state.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Factory_CanBeClosure()
+    public async Task FactoryCanBeClosure()
     {
         var counter = 0;
         var nullServiceType = new NullServiceType(() =>

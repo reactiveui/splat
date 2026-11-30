@@ -12,7 +12,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf returns true when sizes are within epsilon.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_ReturnsTrue_WhenSizesAreWithinEpsilon()
+    public async Task WithinEpsilonOfReturnsTrueWhenSizesAreWithinEpsilon()
     {
         // Arrange
         const float size1Width = 10.0F;
@@ -33,7 +33,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf returns false when sizes are not within epsilon.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_ReturnsFalse_WhenSizesAreNotWithinEpsilon()
+    public async Task WithinEpsilonOfReturnsFalseWhenSizesAreNotWithinEpsilon()
     {
         // Arrange
         const float size1Width = 10.0F;
@@ -54,7 +54,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf handles identical sizes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_HandlesIdenticalSizes()
+    public async Task WithinEpsilonOfHandlesIdenticalSizes()
     {
         // Arrange
         const float sizeWidth = 10.0F;
@@ -72,7 +72,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf calculates distance correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_CalculatesDistanceCorrectly()
+    public async Task WithinEpsilonOfCalculatesDistanceCorrectly()
     {
         // Arrange
         var size1 = new SizeF(0.0F, 0.0F);
@@ -91,7 +91,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf returns false when distance exceeds epsilon.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_ReturnsFalse_WhenDistanceExceedsEpsilon()
+    public async Task WithinEpsilonOfReturnsFalseWhenDistanceExceedsEpsilon()
     {
         // Arrange
         var size1 = new SizeF(0.0F, 0.0F);
@@ -110,7 +110,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf handles negative sizes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_HandlesNegativeSizes()
+    public async Task WithinEpsilonOfHandlesNegativeSizes()
     {
         // Arrange
         const float size1Width = -10.0F;
@@ -131,7 +131,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that ScaledBy scales size correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_ScalesSizeCorrectly()
+    public async Task ScaledByScalesSizeCorrectly()
     {
         // Arrange
         const float width = 4.0F;
@@ -153,7 +153,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that ScaledBy handles zero factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesZeroFactor()
+    public async Task ScaledByHandlesZeroFactor()
     {
         // Arrange
         const float width = 4.0F;
@@ -175,7 +175,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that ScaledBy handles negative factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesNegativeFactor()
+    public async Task ScaledByHandlesNegativeFactor()
     {
         // Arrange
         const float width = 4.0F;
@@ -197,7 +197,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that ScaledBy handles fractional factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesFractionalFactor()
+    public async Task ScaledByHandlesFractionalFactor()
     {
         // Arrange
         const float width = 10.0F;
@@ -219,7 +219,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that ScaledBy handles very large factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesVeryLargeFactor()
+    public async Task ScaledByHandlesVeryLargeFactor()
     {
         // Arrange
         const float width = 1.0F;
@@ -241,7 +241,7 @@ public class SizeMathExtensionsTests
     /// <summary>Test that ScaledBy handles very small factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesVerySmallFactor()
+    public async Task ScaledByHandlesVerySmallFactor()
     {
         // Arrange
         const float width = 100.0F;

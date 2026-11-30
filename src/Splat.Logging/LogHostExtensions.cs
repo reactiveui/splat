@@ -8,13 +8,14 @@ namespace Splat;
 public static class LogHostExtensions
 {
     /// <summary>Call this method to write log entries on behalf of the current class.</summary>
-    /// <param name="logClassInstance">The class we are getting the logger for.</param>
     /// <typeparam name="T">The type to get the <see cref="IFullLogger"/> for.</typeparam>
+    /// <param name="logClassInstance">The class we are getting the logger for.</param>
     extension<T>(T logClassInstance)
         where T : IEnableLogger
     {
         /// <summary>Call this method to write log entries on behalf of the current class.</summary>
         /// <returns>The <see cref="IFullLogger"/> for the class type.</returns>
+        /// <exception cref="InvalidOperationException">Thrown when no <see cref="ILogManager"/> is registered.</exception>
         public IFullLogger Log()
         {
             // The receiver supplies T for logger selection; null is supported.

@@ -5,4 +5,8 @@
 namespace Splat.Common.Test;
 
 /// <summary>Represents a screen.</summary>
-public interface IScreen;
+public interface IScreen
+{
+    /// <summary>Gets the name of the implementation.</summary>
+    string Name { get; }
+}

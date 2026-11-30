@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using System.Windows.Media;
 
 namespace Splat;
@@ -18,6 +19,7 @@ public static class ColorExtensions
     {
         /// <summary>Converts a <see cref="Color"/> into the <see cref="System.Drawing.Color"/>.</summary>
         /// <returns>The <see cref="System.Drawing.Color"/> generated.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public System.Drawing.Color FromNative() => System.Drawing.Color.FromArgb(value.A, value.R, value.G, value.B);
     }
 
@@ -27,6 +29,7 @@ public static class ColorExtensions
     {
         /// <summary>Converts a <see cref="System.Drawing.Color"/> to a XAML native color.</summary>
         /// <returns>A native XAML color.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Color ToNative() => Color.FromArgb(value.A, value.R, value.G, value.B);
 
         /// <summary>Converts a <see cref="System.Drawing.Color"/> into the cocoa native <see cref="SolidColorBrush"/>.</summary>

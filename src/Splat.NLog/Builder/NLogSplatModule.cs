@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.NLog;
 
 namespace Splat.Builder;
@@ -13,5 +14,6 @@ namespace Splat.Builder;
 public sealed class NLogSplatModule : IModule
 {
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Configure(IMutableDependencyResolver resolver) => resolver.UseNLogWithWrappingFullLogger();
 }

@@ -20,7 +20,7 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that the wrapper reports the dimensions of the bitmap it holds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dimensions_ComeFromTheWrappedBitmap()
+    public async Task DimensionsComeFromTheWrappedBitmap()
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
 
@@ -34,7 +34,7 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that a disposed bitmap reports no size and hands out nothing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_ReleasesTheWrappedBitmap()
+    public async Task DisposeReleasesTheWrappedBitmap()
     {
         var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
 
@@ -52,13 +52,13 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that a bitmap has to be supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithoutABitmap_Throws() =>
+    public async Task ConstructorWithoutABitmapThrows() =>
         await Assert.That(static () => new SkiaBitmap(null!)).Throws<ArgumentNullException>();
 
     /// <summary>Verifies that a bitmap with no recorded orientation reports the upright one.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task EncodedOrigin_DefaultsToUpright()
+    public async Task EncodedOriginDefaultsToUpright()
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
 
@@ -68,7 +68,7 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that the orientation the source recorded is kept.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task EncodedOrigin_KeepsWhatTheSourceRecorded()
+    public async Task EncodedOriginKeepsWhatTheSourceRecorded()
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight), SKEncodedOrigin.RightTop);
 
@@ -83,7 +83,7 @@ public sealed class SkiaBitmapTests
     [Test]
     [Arguments(CompressedBitmapFormat.Png, 0.8F, SKEncodedImageFormat.Png)]
     [Arguments(CompressedBitmapFormat.Jpeg, 0.8F, SKEncodedImageFormat.Jpeg)]
-    public async Task Save_WritesTheRequestedCompressedFormat(CompressedBitmapFormat format, float quality, SKEncodedImageFormat expected)
+    public async Task SaveWritesTheRequestedCompressedFormat(CompressedBitmapFormat format, float quality, SKEncodedImageFormat expected)
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
         await using var target = new MemoryStream();
@@ -100,7 +100,7 @@ public sealed class SkiaBitmapTests
     [Arguments(SKEncodedImageFormat.Webp)]
     [Arguments(SKEncodedImageFormat.Png)]
     [Arguments(SKEncodedImageFormat.Jpeg)]
-    public async Task Save_WritesAnyFormatTheNativeLibraryCanEncode(SKEncodedImageFormat format)
+    public async Task SaveWritesAnyFormatTheNativeLibraryCanEncode(SKEncodedImageFormat format)
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
         await using var target = new MemoryStream();
@@ -119,7 +119,7 @@ public sealed class SkiaBitmapTests
     [Arguments(0.5F)]
     [Arguments(1F)]
     [Arguments(5F)]
-    public async Task Save_WithAQualityOutsideTheRange_StillEncodes(float quality)
+    public async Task SaveWithAQualityOutsideTheRangeStillEncodes(float quality)
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
         await using var target = new MemoryStream();
@@ -132,7 +132,7 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that a format the native library only reads is reported rather than written empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Save_WithoutAnEncoder_Throws()
+    public async Task SaveWithoutAnEncoderThrows()
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
         await using var target = new MemoryStream();
@@ -143,7 +143,7 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that a target stream has to be supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Save_WithoutATarget_Throws()
+    public async Task SaveWithoutATargetThrows()
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
 
@@ -153,7 +153,7 @@ public sealed class SkiaBitmapTests
     /// <summary>Verifies that saving a released bitmap says so rather than writing nothing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Save_AfterDispose_Throws()
+    public async Task SaveAfterDisposeThrows()
     {
         var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
         bitmap.Dispose();

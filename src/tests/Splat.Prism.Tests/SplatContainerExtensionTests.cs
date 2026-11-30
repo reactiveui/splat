@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Common.Test;
 
 namespace Splat.Prism.Tests;
@@ -19,7 +20,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that reading the unsupported <c>CurrentScope</c> property throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CurrentScope_Throws_NotSupportedException()
+    public async Task CurrentScopeThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -29,7 +30,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that the type-to-type scoped registration overload throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterScoped_TypeToType_Throws_NotSupportedException()
+    public async Task RegisterScopedTypeToTypeThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -40,7 +41,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that the provider-factory scoped registration overload throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterScoped_ProviderFactory_Throws_NotSupportedException()
+    public async Task RegisterScopedProviderFactoryThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -51,7 +52,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering with an explicit default creation func resolves via that func.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithDefaultCreationFunc_Resolves()
+    public async Task RegisterWithDefaultCreationFuncResolves()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IScreen), typeof(MockScreen), static () => new MockScreen());
@@ -62,7 +63,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering a type with a plain factory resolves via that factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_TypeWithFactory_Resolves()
+    public async Task RegisterTypeWithFactoryResolves()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IScreen), static () => new MockScreen());
@@ -73,7 +74,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering a type with a provider-aware factory passes the container and resolves.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_TypeWithProviderFactory_PassesContainerAndResolves()
+    public async Task RegisterTypeWithProviderFactoryPassesContainerAndResolves()
     {
         using var container = new SplatContainerExtension();
         IContainerProvider? capturedProvider = null;
@@ -95,7 +96,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering with a name and default creation func resolves the named registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithNameAndDefaultCreationFunc_Resolves()
+    public async Task RegisterWithNameAndDefaultCreationFuncResolves()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IScreen), typeof(MockScreen), Name, static () => new MockScreen());
@@ -106,7 +107,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that <c>RegisterMany</c> with a null service-type array returns the registry without registering.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterMany_WithNullServiceTypes_ReturnsRegistry()
+    public async Task RegisterManyWithNullServiceTypesReturnsRegistry()
     {
         using var container = new SplatContainerExtension();
 
@@ -122,7 +123,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering an instance with a name resolves the named singleton.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterInstance_WithName_Resolves()
+    public async Task RegisterInstanceWithNameResolves()
     {
         using var container = new SplatContainerExtension();
         var screen = new MockScreen();
@@ -134,7 +135,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering a singleton with a default creation func resolves the same instance each time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterSingleton_WithDefaultCreationFunc_ResolvesSameInstance()
+    public async Task RegisterSingletonWithDefaultCreationFuncResolvesSameInstance()
     {
         using var container = new SplatContainerExtension();
         _ = container.RegisterSingleton(typeof(IScreen), typeof(MockScreen), static () => new MockScreen());
@@ -148,7 +149,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that registering a named singleton with a default creation func resolves the same named instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterSingleton_WithNameAndDefaultCreationFunc_ResolvesSameInstance()
+    public async Task RegisterSingletonWithNameAndDefaultCreationFuncResolvesSameInstance()
     {
         using var container = new SplatContainerExtension();
         _ = container.RegisterSingleton(typeof(IScreen), typeof(MockScreen), Name, static () => new MockScreen());
@@ -162,7 +163,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that the plain-factory singleton registration overload throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterSingleton_TypeWithFactory_Throws_NotSupportedException()
+    public async Task RegisterSingletonTypeWithFactoryThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -173,7 +174,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that the provider-factory singleton registration overload throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterSingleton_TypeWithProviderFactory_Throws_NotSupportedException()
+    public async Task RegisterSingletonTypeWithProviderFactoryThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -184,7 +185,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that named parameterized resolution of an unregistered type throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Resolve_WithNameAndParameters_WhenNotRegistered_Throws()
+    public async Task ResolveWithNameAndParametersWhenNotRegisteredThrows()
     {
         using var container = new SplatContainerExtension();
 
@@ -195,7 +196,7 @@ public class SplatContainerExtensionTests
     /// <summary>Verifies that the finalizer disposal path leaves the global locator untouched.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_FinalizerPath_DoesNotResetLocator()
+    public async Task DisposeFinalizerPathDoesNotResetLocator()
     {
         using var container = new DisposeSpyContainer();
         _ = container.Register(typeof(IScreen), typeof(MockScreen));
@@ -213,6 +214,7 @@ public class SplatContainerExtensionTests
     {
         /// <summary>Invokes the protected disposal method.</summary>
         /// <param name="isDisposing">Whether the deterministic (<see langword="true"/>) or finalizer (<see langword="false"/>) path is taken.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void InvokeDispose(bool isDisposing) => Dispose(isDisposing);
     }
 }

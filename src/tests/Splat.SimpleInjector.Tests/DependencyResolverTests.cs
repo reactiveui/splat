@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using SimpleInjector;
 
 using Splat.Common.Test;
@@ -16,7 +17,7 @@ public class DependencyResolverTests
     /// <summary>Simples the injector dependency resolver should resolve a view model.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_Should_Resolve_View_Model()
+    public async Task SimpleInjectorDependencyResolverShouldResolveViewModel()
     {
         await using var container = new Container();
         container.Register<ViewModelOne>();
@@ -31,7 +32,7 @@ public class DependencyResolverTests
     /// <summary>Simples the injector dependency resolver should resolve a view model.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_Should_Resolve_View_Model_Directly()
+    public async Task SimpleInjectorDependencyResolverShouldResolveViewModelDirectly()
     {
         using var container = new SimpleInjectorInitializer();
         container.Register(static () => new ViewModelOne());
@@ -45,7 +46,7 @@ public class DependencyResolverTests
     /// <summary>Simples the injector dependency resolver should resolve a view.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_Should_Resolve_View()
+    public async Task SimpleInjectorDependencyResolverShouldResolveView()
     {
         await using var container = new Container();
         container.Register<IViewFor<ViewModelOne>, ViewOne>();
@@ -60,7 +61,7 @@ public class DependencyResolverTests
     /// <summary>Simples the injector dependency resolver should resolve the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_Should_Resolve_Screen()
+    public async Task SimpleInjectorDependencyResolverShouldResolveScreen()
     {
         await using var container = new Container();
         container.RegisterSingleton<IScreen, MockScreen>();
@@ -74,7 +75,7 @@ public class DependencyResolverTests
 
     /// <summary>Should not throw during initialization of ReactiveUI.</summary>
     [Test]
-    public void SimpleInjectorDependencyResolver_Splat_Initialization_ShouldNotThrow()
+    public void SimpleInjectorDependencyResolverSplatInitializationShouldNotThrow()
     {
         using Container container = new();
         SimpleInjectorInitializer initializer = new();
@@ -87,7 +88,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve dependency registered during Splat initialization.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ShouldResolveSplatRegisteredDependency()
+    public async Task SimpleInjectorDependencyResolverShouldResolveSplatRegisteredDependency()
     {
         await using Container container = new();
         SimpleInjectorInitializer initializer = new();
@@ -103,7 +104,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve dependency registered during Splat initialization.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_CollectionShouldNeverReturnNull()
+    public async Task SimpleInjectorDependencyResolverCollectionShouldNeverReturnNull()
     {
         await using var container = new Container();
         container.UseSimpleInjectorDependencyResolver(new());
@@ -115,7 +116,7 @@ public class DependencyResolverTests
     /// <summary>A registration made through the resolver once the locator is wired up must win over Splat's default.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterAfterWiringLocator_ReplacesSplatDefaultLogManager()
+    public async Task SimpleInjectorDependencyResolverRegisterAfterWiringLocatorReplacesSplatDefaultLogManager()
     {
         await using var container = new Container();
         container.UseSimpleInjectorDependencyResolver(new());
@@ -129,7 +130,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic Register overload should store every factory and expose them from GetServices.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_NonGenericRegister_ReturnsAllServicesFromGetServices()
+    public async Task SimpleInjectorInitializerNonGenericRegisterReturnsAllServicesFromGetServices()
     {
         const int expectedServiceCount = 2;
         using var initializer = new SimpleInjectorInitializer();
@@ -138,7 +139,7 @@ public class DependencyResolverTests
         initializer.Register((Func<object?>)(() => first), typeof(IViewModelOne));
         initializer.Register((Func<object?>)(() => second), typeof(IViewModelOne));
 
-        var services = initializer.GetServices(typeof(IViewModelOne)).ToList();
+        var services = initializer.GetServices(TestType.Erase(typeof(IViewModelOne))).ToList();
 
         using (Assert.Multiple())
         {
@@ -151,7 +152,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's generic GetServices should return the registered instances when a registration exists.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServicesGeneric_WithRegistration_ReturnsInstances()
+    public async Task SimpleInjectorInitializerGetServicesGenericWithRegistrationReturnsInstances()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -169,7 +170,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's generic GetServices should return an empty sequence when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServicesGeneric_WithoutRegistration_ReturnsEmpty()
+    public async Task SimpleInjectorInitializerGetServicesGenericWithoutRegistrationReturnsEmpty()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -181,7 +182,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's service/implementation Register overload should resolve to the implementation type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterServiceImplementation_ResolvesImplementation()
+    public async Task SimpleInjectorInitializerRegisterServiceImplementationResolvesImplementation()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register<IViewModelOne, ViewModelOne>();
@@ -195,7 +196,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's RegisterLazySingleton should resolve the same instance on every resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterLazySingleton_ResolvesSameInstance()
+    public async Task SimpleInjectorInitializerRegisterLazySingletonResolvesSameInstance()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.RegisterLazySingleton(static () => new ViewModelOne());
@@ -210,7 +211,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's RegisterLazySingleton should resolve the same singleton instance on repeated resolutions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterLazySingleton_ResolvesSameSingleton()
+    public async Task SimpleInjectorDependencyResolverRegisterLazySingletonResolvesSameSingleton()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         resolver.RegisterLazySingleton(static () => new ViewModelOne());
@@ -225,7 +226,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic GetService should return the last registered factory's result.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServiceByType_ReturnsLastRegisteredFactoryResult()
+    public async Task SimpleInjectorInitializerGetServiceByTypeReturnsLastRegisteredFactoryResult()
     {
         using var initializer = new SimpleInjectorInitializer();
         var first = new ViewModelOne();
@@ -233,7 +234,7 @@ public class DependencyResolverTests
         initializer.Register((Func<object?>)(() => first), typeof(IViewModelOne));
         initializer.Register((Func<object?>)(() => second), typeof(IViewModelOne));
 
-        var service = initializer.GetService(typeof(IViewModelOne));
+        var service = initializer.GetService(TestType.Erase(typeof(IViewModelOne)));
 
         await Assert.That(service).IsSameReferenceAs(second);
     }
@@ -241,11 +242,11 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic GetService should return null rather than throw when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServiceByType_WithoutRegistration_ReturnsNull()
+    public async Task SimpleInjectorInitializerGetServiceByTypeWithoutRegistrationReturnsNull()
     {
         using var initializer = new SimpleInjectorInitializer();
 
-        var service = initializer.GetService(typeof(IViewModelOne));
+        var service = initializer.GetService(TestType.Erase(typeof(IViewModelOne)));
 
         await Assert.That(service).IsNull();
     }
@@ -253,11 +254,11 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic GetServices should return an empty sequence rather than throw when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServicesByType_WithoutRegistration_ReturnsEmpty()
+    public async Task SimpleInjectorInitializerGetServicesByTypeWithoutRegistrationReturnsEmpty()
     {
         using var initializer = new SimpleInjectorInitializer();
 
-        var services = initializer.GetServices(typeof(IViewModelOne)).ToList();
+        var services = initializer.GetServices(TestType.Erase(typeof(IViewModelOne))).ToList();
 
         await Assert.That(services).Count().IsEqualTo(0);
     }
@@ -265,7 +266,7 @@ public class DependencyResolverTests
     /// <summary>Registering under a null service type should round-trip through the NullServiceType wrapper via the non-generic GetService.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServiceByNullType_ResolvesNullServiceTypeWrapper()
+    public async Task SimpleInjectorInitializerGetServiceByNullTypeResolvesNullServiceTypeWrapper()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -279,7 +280,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's generic GetService should return the default value when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServiceGeneric_WithoutRegistration_ReturnsDefault()
+    public async Task SimpleInjectorInitializerGetServiceGenericWithoutRegistrationReturnsDefault()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -291,7 +292,7 @@ public class DependencyResolverTests
     /// <summary>Registering under a null service type should be resolvable through the non-generic GetServices.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServicesByNullType_ResolvesNullServiceTypeWrapper()
+    public async Task SimpleInjectorInitializerGetServicesByNullTypeResolvesNullServiceTypeWrapper()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -309,13 +310,13 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic HasRegistration should reflect whether a factory has been registered for a type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_HasRegistrationByType_ReflectsRegistrationState()
+    public async Task SimpleInjectorInitializerHasRegistrationByTypeReflectsRegistrationState()
     {
         using var initializer = new SimpleInjectorInitializer();
 
-        var before = initializer.HasRegistration(typeof(IViewModelOne));
+        var before = initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)));
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne));
-        var after = initializer.HasRegistration(typeof(IViewModelOne));
+        var after = initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)));
 
         using (Assert.Multiple())
         {
@@ -327,7 +328,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic HasRegistration should return false for a null service type when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_HasRegistrationByNullType_ReturnsFalseWhenUnregistered()
+    public async Task SimpleInjectorInitializerHasRegistrationByNullTypeReturnsFalseWhenUnregistered()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -339,28 +340,28 @@ public class DependencyResolverTests
     /// <summary>The initializer does not support unregistering the current registration by type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterCurrentByType_Throws()
+    public async Task SimpleInjectorInitializerUnregisterCurrentByTypeThrows()
     {
         using var initializer = new SimpleInjectorInitializer();
 
-        await Assert.That(() => initializer.UnregisterCurrent(typeof(IViewModelOne))).Throws<NotSupportedException>();
+        await Assert.That(() => initializer.UnregisterCurrent(TestType.Erase(typeof(IViewModelOne)))).Throws<NotSupportedException>();
     }
 
     /// <summary>The initializer does not support unregistering the current registration by type with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterCurrentByTypeWithContract_Throws()
+    public async Task SimpleInjectorInitializerUnregisterCurrentByTypeWithContractThrows()
     {
         const string contract = "contract";
         using var initializer = new SimpleInjectorInitializer();
 
-        await Assert.That(() => initializer.UnregisterCurrent(typeof(IViewModelOne), contract)).Throws<NotSupportedException>();
+        await Assert.That(() => initializer.UnregisterCurrent(TestType.Erase(typeof(IViewModelOne)), contract)).Throws<NotSupportedException>();
     }
 
     /// <summary>The initializer does not support unregistering the current registration generically.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterCurrentGeneric_Throws()
+    public async Task SimpleInjectorInitializerUnregisterCurrentGenericThrows()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -370,7 +371,7 @@ public class DependencyResolverTests
     /// <summary>The initializer does not support unregistering the current registration generically with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterCurrentGenericWithContract_Throws()
+    public async Task SimpleInjectorInitializerUnregisterCurrentGenericWithContractThrows()
     {
         const string contract = "contract";
         using var initializer = new SimpleInjectorInitializer();
@@ -381,20 +382,20 @@ public class DependencyResolverTests
     /// <summary>The initializer's non-generic UnregisterAll should remove every factory for the type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllByType_RemovesRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllByTypeRemovesRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne));
 
-        initializer.UnregisterAll(typeof(IViewModelOne));
+        initializer.UnregisterAll(TestType.Erase(typeof(IViewModelOne)));
 
-        await Assert.That(initializer.HasRegistration(typeof(IViewModelOne))).IsFalse();
+        await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsFalse();
     }
 
     /// <summary>The initializer's non-generic UnregisterAll should remove factories registered under a null service type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllByNullType_RemovesRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllByNullTypeRemovesRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);
@@ -407,7 +408,7 @@ public class DependencyResolverTests
     /// <summary>The initializer's generic UnregisterAll should remove every factory for the type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllGeneric_RemovesRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllGenericRemovesRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register<IViewModelOne, ViewModelOne>();
@@ -420,28 +421,28 @@ public class DependencyResolverTests
     /// <summary>The initializer does not support service registration callbacks by type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ServiceRegistrationCallbackByType_Throws()
+    public async Task SimpleInjectorInitializerServiceRegistrationCallbackByTypeThrows()
     {
         using var initializer = new SimpleInjectorInitializer();
 
-        await Assert.That(() => initializer.ServiceRegistrationCallback(typeof(IViewModelOne), static _ => { })).Throws<NotSupportedException>();
+        await Assert.That(() => initializer.ServiceRegistrationCallback(TestType.Erase(typeof(IViewModelOne)), static _ => { })).Throws<NotSupportedException>();
     }
 
     /// <summary>The initializer does not support service registration callbacks by type with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ServiceRegistrationCallbackByTypeWithContract_Throws()
+    public async Task SimpleInjectorInitializerServiceRegistrationCallbackByTypeWithContractThrows()
     {
         const string contract = "contract";
         using var initializer = new SimpleInjectorInitializer();
 
-        await Assert.That(() => initializer.ServiceRegistrationCallback(typeof(IViewModelOne), contract, static _ => { })).Throws<NotSupportedException>();
+        await Assert.That(() => initializer.ServiceRegistrationCallback(TestType.Erase(typeof(IViewModelOne)), contract, static _ => { })).Throws<NotSupportedException>();
     }
 
     /// <summary>The initializer does not support service registration callbacks generically.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ServiceRegistrationCallbackGeneric_Throws()
+    public async Task SimpleInjectorInitializerServiceRegistrationCallbackGenericThrows()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -451,7 +452,7 @@ public class DependencyResolverTests
     /// <summary>The initializer does not support service registration callbacks generically with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ServiceRegistrationCallbackGenericWithContract_Throws()
+    public async Task SimpleInjectorInitializerServiceRegistrationCallbackGenericWithContractThrows()
     {
         const string contract = "contract";
         using var initializer = new SimpleInjectorInitializer();
@@ -462,7 +463,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic Register should put the factory into the container so the service resolves.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByType_MakesServiceResolvable()
+    public async Task SimpleInjectorDependencyResolverRegisterByTypeMakesServiceResolvable()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -471,15 +472,15 @@ public class DependencyResolverTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(IViewModelOne))).IsTrue();
-            await Assert.That(resolver.GetService(typeof(IViewModelOne))).IsSameReferenceAs(instance);
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsTrue();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)))).IsSameReferenceAs(instance);
         }
     }
 
     /// <summary>The resolver's generic Register should put the factory into the container so the service resolves.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterGeneric_MakesServiceResolvable()
+    public async Task SimpleInjectorDependencyResolverRegisterGenericMakesServiceResolvable()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -492,7 +493,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic Register should resolve the most recently registered factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByType_ResolvesLastRegisteredFactory()
+    public async Task SimpleInjectorDependencyResolverRegisterByTypeResolvesLastRegisteredFactory()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var first = new ViewModelOne();
@@ -501,13 +502,13 @@ public class DependencyResolverTests
         resolver.Register((Func<object?>)(() => first), typeof(IViewModelOne));
         resolver.Register((Func<object?>)(() => second), typeof(IViewModelOne));
 
-        await Assert.That(resolver.GetService(typeof(IViewModelOne))).IsSameReferenceAs(second);
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)))).IsSameReferenceAs(second);
     }
 
     /// <summary>The resolver's non-generic Register should wrap a null service type in the NullServiceType marker.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByNullType_ResolvesNullServiceTypeWrapper()
+    public async Task SimpleInjectorDependencyResolverRegisterByNullTypeResolvesNullServiceTypeWrapper()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -520,7 +521,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic Register should reject a null factory instead of accepting it silently.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByType_NullFactory_Throws()
+    public async Task SimpleInjectorDependencyResolverRegisterByTypeNullFactoryThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -530,10 +531,10 @@ public class DependencyResolverTests
     /// <summary>SimpleInjector locks its container on the first resolution, so a later registration must fail loudly rather than be dropped.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByType_AfterFirstResolution_Throws()
+    public async Task SimpleInjectorDependencyResolverRegisterByTypeAfterFirstResolutionThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
-        _ = resolver.GetService(typeof(IViewModelOne));
+        _ = resolver.GetService(TestType.Erase(typeof(IViewModelOne)));
 
         await Assert.That(() => resolver.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne)))
             .Throws<InvalidOperationException>();
@@ -542,25 +543,25 @@ public class DependencyResolverTests
     /// <summary>The resolver should report the registrations the initializer staged into the container.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_HasRegistrationByType_SeesInitializerRegistrations()
+    public async Task SimpleInjectorDependencyResolverHasRegistrationByTypeSeesInitializerRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne));
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), initializer);
 
-        await Assert.That(resolver.HasRegistration(typeof(IViewModelOne))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsTrue();
     }
 
     /// <summary>The resolver's non-generic GetService should fall back to the registered collection when no single registration exists.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServiceByType_FallsBackToCollection()
+    public async Task SimpleInjectorDependencyResolverGetServiceByTypeFallsBackToCollection()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne));
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), initializer);
 
-        var service = resolver.GetService(typeof(IViewModelOne));
+        var service = resolver.GetService(TestType.Erase(typeof(IViewModelOne)));
 
         await Assert.That(service).IsNotNull();
         await Assert.That(service).IsTypeOf<ViewModelOne>();
@@ -569,11 +570,11 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic GetService should return null when the service type cannot be resolved.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServiceByType_UnresolvableReturnsNull()
+    public async Task SimpleInjectorDependencyResolverGetServiceByTypeUnresolvableReturnsNull()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        var service = resolver.GetService(typeof(IViewModelOne));
+        var service = resolver.GetService(TestType.Erase(typeof(IViewModelOne)));
 
         await Assert.That(service).IsNull();
     }
@@ -581,7 +582,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic GetService should treat a null service type as the null service type and return null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServiceByNullType_ReturnsNull()
+    public async Task SimpleInjectorDependencyResolverGetServiceByNullTypeReturnsNull()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -593,14 +594,14 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic GetServices should return the single registration when no collection registration exists.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServicesByType_ReturnsSingleRegistration()
+    public async Task SimpleInjectorDependencyResolverGetServicesByTypeReturnsSingleRegistration()
     {
         const int expectedCount = 1;
         var container = new Container();
         container.RegisterSingleton<IScreen, MockScreen>();
         using var resolver = new SimpleInjectorDependencyResolver(container, new SimpleInjectorInitializer());
 
-        var services = resolver.GetServices(typeof(IScreen)).ToList();
+        var services = resolver.GetServices(TestType.Erase(typeof(IScreen))).ToList();
 
         using (Assert.Multiple())
         {
@@ -612,7 +613,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic GetServices should return an empty sequence for a null service type when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServicesByNullType_ReturnsEmpty()
+    public async Task SimpleInjectorDependencyResolverGetServicesByNullTypeReturnsEmpty()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -624,7 +625,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's non-generic HasRegistration should reflect whether the container has a registration for a type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_HasRegistrationByType_ReflectsContainerState()
+    public async Task SimpleInjectorDependencyResolverHasRegistrationByTypeReflectsContainerState()
     {
         var container = new Container();
         container.RegisterSingleton<IScreen, MockScreen>();
@@ -632,15 +633,15 @@ public class DependencyResolverTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(IScreen))).IsTrue();
-            await Assert.That(resolver.HasRegistration(typeof(IViewModelOne))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IScreen)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsFalse();
         }
     }
 
     /// <summary>The resolver's non-generic HasRegistration should return false for a null service type when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_HasRegistrationByNullType_ReturnsFalse()
+    public async Task SimpleInjectorDependencyResolverHasRegistrationByNullTypeReturnsFalse()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -650,7 +651,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's service/implementation Register overload should register directly into the container and resolve the implementation.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterServiceImplementation_ResolvesImplementation()
+    public async Task SimpleInjectorDependencyResolverRegisterServiceImplementationResolvesImplementation()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -662,28 +663,28 @@ public class DependencyResolverTests
     /// <summary>The resolver does not support unregistering the current registration by type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterCurrentByType_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterCurrentByTypeThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.UnregisterCurrent(typeof(IViewModelOne))).Throws<NotSupportedException>();
+        await Assert.That(() => resolver.UnregisterCurrent(TestType.Erase(typeof(IViewModelOne)))).Throws<NotSupportedException>();
     }
 
     /// <summary>The resolver does not support unregistering the current registration by type with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterCurrentByTypeWithContract_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterCurrentByTypeWithContractThrows()
     {
         const string contract = "contract";
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.UnregisterCurrent(typeof(IViewModelOne), contract)).Throws<NotSupportedException>();
+        await Assert.That(() => resolver.UnregisterCurrent(TestType.Erase(typeof(IViewModelOne)), contract)).Throws<NotSupportedException>();
     }
 
     /// <summary>The resolver does not support unregistering the current registration generically.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterCurrentGeneric_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterCurrentGenericThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -693,7 +694,7 @@ public class DependencyResolverTests
     /// <summary>The resolver does not support unregistering the current registration generically with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterCurrentGenericWithContract_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterCurrentGenericWithContractThrows()
     {
         const string contract = "contract";
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
@@ -704,28 +705,28 @@ public class DependencyResolverTests
     /// <summary>The resolver does not support unregistering all registrations by type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterAllByType_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterAllByTypeThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.UnregisterAll(typeof(IViewModelOne))).Throws<NotSupportedException>();
+        await Assert.That(() => resolver.UnregisterAll(TestType.Erase(typeof(IViewModelOne)))).Throws<NotSupportedException>();
     }
 
     /// <summary>The resolver does not support unregistering all registrations by type with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterAllByTypeWithContract_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterAllByTypeWithContractThrows()
     {
         const string contract = "contract";
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.UnregisterAll(typeof(IViewModelOne), contract)).Throws<NotSupportedException>();
+        await Assert.That(() => resolver.UnregisterAll(TestType.Erase(typeof(IViewModelOne)), contract)).Throws<NotSupportedException>();
     }
 
     /// <summary>The resolver does not support unregistering all registrations generically.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterAllGeneric_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterAllGenericThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -735,7 +736,7 @@ public class DependencyResolverTests
     /// <summary>The resolver does not support unregistering all registrations generically with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_UnregisterAllGenericWithContract_Throws()
+    public async Task SimpleInjectorDependencyResolverUnregisterAllGenericWithContractThrows()
     {
         const string contract = "contract";
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
@@ -746,28 +747,28 @@ public class DependencyResolverTests
     /// <summary>The resolver does not support service registration callbacks by type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ServiceRegistrationCallbackByType_Throws()
+    public async Task SimpleInjectorDependencyResolverServiceRegistrationCallbackByTypeThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(IViewModelOne), static _ => { })).Throws<NotSupportedException>();
+        await Assert.That(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(IViewModelOne)), static _ => { })).Throws<NotSupportedException>();
     }
 
     /// <summary>The resolver does not support service registration callbacks by type with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ServiceRegistrationCallbackByTypeWithContract_Throws()
+    public async Task SimpleInjectorDependencyResolverServiceRegistrationCallbackByTypeWithContractThrows()
     {
         const string contract = "contract";
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(IViewModelOne), contract, static _ => { })).Throws<NotSupportedException>();
+        await Assert.That(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(IViewModelOne)), contract, static _ => { })).Throws<NotSupportedException>();
     }
 
     /// <summary>The resolver does not support service registration callbacks generically.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ServiceRegistrationCallbackGeneric_Throws()
+    public async Task SimpleInjectorDependencyResolverServiceRegistrationCallbackGenericThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -777,7 +778,7 @@ public class DependencyResolverTests
     /// <summary>The resolver does not support service registration callbacks generically with a contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ServiceRegistrationCallbackGenericWithContract_Throws()
+    public async Task SimpleInjectorDependencyResolverServiceRegistrationCallbackGenericWithContractThrows()
     {
         const string contract = "contract";
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
@@ -788,7 +789,7 @@ public class DependencyResolverTests
     /// <summary>Disposing the resolver without disposing managed resources should leave the underlying container usable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_DisposeWithoutManagedResources_LeavesContainerUsable()
+    public async Task SimpleInjectorDependencyResolverDisposeWithoutManagedResourcesLeavesContainerUsable()
     {
         var container = new Container();
         container.Register<ViewModelOne>();
@@ -802,7 +803,7 @@ public class DependencyResolverTests
     /// <summary>The resolver's generic GetServices should return the container's registrations typed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServicesGeneric_ReturnsTypedRegistrations()
+    public async Task SimpleInjectorDependencyResolverGetServicesGenericReturnsTypedRegistrations()
     {
         const int expectedCount = 1;
         var container = new Container();
@@ -821,18 +822,18 @@ public class DependencyResolverTests
     /// <summary>The initializer should report no service when the registered factory list for a type is empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServiceByType_WithEmptyFactoryList_ReturnsNull()
+    public async Task SimpleInjectorInitializerGetServiceByTypeWithEmptyFactoryListReturnsNull()
     {
         var initializer = new SimpleInjectorInitializer();
         initializer.RegisteredFactories[typeof(IScreen)] = [];
 
-        await Assert.That(initializer.GetService(typeof(IScreen))).IsNull();
+        await Assert.That(initializer.GetService(TestType.Erase(typeof(IScreen)))).IsNull();
     }
 
     /// <summary>The initializer's generic GetService should report no service when the registered factory list is empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServiceGeneric_WithEmptyFactoryList_ReturnsDefault()
+    public async Task SimpleInjectorInitializerGetServiceGenericWithEmptyFactoryListReturnsDefault()
     {
         var initializer = new SimpleInjectorInitializer();
         initializer.RegisteredFactories[typeof(IScreen)] = [];
@@ -847,6 +848,7 @@ public class DependencyResolverTests
     {
         /// <summary>Invokes the protected dispose with the supplied flag.</summary>
         /// <param name="disposing">Whether managed resources should be released.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void InvokeDispose(bool disposing) => Dispose(disposing);
     }
 }

@@ -13,7 +13,7 @@ public class LoggingExceptionTests
     /// <summary>Test that LoggingException can be constructed with message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_With_Message_Should_Set_Message()
+    public async Task ConstructorWithMessageShouldSetMessage()
     {
         var exception = new LoggingException(TestExceptionMessage);
 
@@ -23,7 +23,7 @@ public class LoggingExceptionTests
     /// <summary>Test that LoggingException can be constructed with message and inner exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_With_Message_And_InnerException_Should_Set_Both()
+    public async Task ConstructorWithMessageAndInnerExceptionShouldSetBoth()
     {
         var inner = new InvalidOperationException("Inner");
         var exception = new LoggingException(TestExceptionMessage, inner);
@@ -37,8 +37,9 @@ public class LoggingExceptionTests
 
     /// <summary>Test that LoggingException can be thrown and caught.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <exception cref="LoggingException">Thrown and caught within the test.</exception>
     [Test]
-    public async Task LoggingException_Can_Be_Thrown_And_Caught()
+    public async Task LoggingExceptionCanBeThrownAndCaught()
     {
         var wasCaught = false;
         try

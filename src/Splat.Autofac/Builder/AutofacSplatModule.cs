@@ -12,6 +12,7 @@ namespace Splat.Builder;
 /// <remarks>This module enables the use of Autofac as the dependency resolver for Splat-based applications. It is
 /// typically used to configure dependency injection in applications that leverage both Autofac and Splat. The module
 /// should be initialized with a valid Autofac ContainerBuilder instance before configuring the resolver.</remarks>
+[System.Diagnostics.DebuggerDisplay("AutofacSplatModule: {_builder}")]
 public sealed class AutofacSplatModule : IModule
 {
     /// <summary>The Autofac builder that registrations are applied to when the module runs.</summary>

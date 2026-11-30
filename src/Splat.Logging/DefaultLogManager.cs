@@ -8,6 +8,7 @@ namespace Splat;
 /// <remarks>This class retrieves loggers using a dependency resolver and caches them for efficient reuse. It is
 /// typically used as the standard log manager in applications that require logging support. Thread safety is ensured
 /// for logger retrieval operations.</remarks>
+[System.Diagnostics.DebuggerDisplay("DefaultLogManager: {_loggerCache}")]
 public sealed class DefaultLogManager : ILogManager
 {
     /// <summary>Maximum number of loggers retained by the most-recently-used cache.</summary>

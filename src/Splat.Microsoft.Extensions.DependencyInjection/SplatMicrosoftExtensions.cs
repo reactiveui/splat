@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Splat.Microsoft.Extensions.DependencyInjection;
@@ -21,6 +22,7 @@ public static class SplatMicrosoftExtensions
     extension(IServiceCollection serviceCollection)
     {
         /// <summary>Initializes an instance of <see cref="MicrosoftDependencyResolver"/> that overrides the default <see cref="AppLocator"/>.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void UseMicrosoftDependencyResolver() =>
             AppLocator.SetLocator(new MicrosoftDependencyResolver(serviceCollection)); // Will be disposed with the InternalLocator
     }

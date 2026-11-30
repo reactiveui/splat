@@ -27,7 +27,7 @@ public class ContractRegistrationTests
     /// <summary>A contract registration on the initializer must not answer a contract-less lookup.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ContractRegistration_IsInvisibleToContractlessLookup()
+    public async Task SimpleInjectorInitializerContractRegistrationIsInvisibleToContractlessLookup()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -35,16 +35,16 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(initializer.HasRegistration(typeof(IViewModelOne))).IsFalse();
-            await Assert.That(initializer.GetService(typeof(IViewModelOne))).IsNull();
-            await Assert.That(initializer.GetServices(typeof(IViewModelOne))).IsEmpty();
+            await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsFalse();
+            await Assert.That(initializer.GetService(TestType.Erase(typeof(IViewModelOne)))).IsNull();
+            await Assert.That(initializer.GetServices(TestType.Erase(typeof(IViewModelOne)))).IsEmpty();
         }
     }
 
     /// <summary>A contract-less registration on the initializer must not answer a contract lookup.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ContractlessRegistration_IsInvisibleToContractLookup()
+    public async Task SimpleInjectorInitializerContractlessRegistrationIsInvisibleToContractLookup()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -52,11 +52,11 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(initializer.HasRegistration(typeof(IViewModelOne), Contract)).IsFalse();
+            await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)), Contract)).IsFalse();
             await Assert.That(initializer.HasRegistration<IViewModelOne>(Contract)).IsFalse();
-            await Assert.That(initializer.GetService(typeof(IViewModelOne), Contract)).IsNull();
+            await Assert.That(initializer.GetService(TestType.Erase(typeof(IViewModelOne)), Contract)).IsNull();
             await Assert.That(initializer.GetService<IViewModelOne>(Contract)).IsNull();
-            await Assert.That(initializer.GetServices(typeof(IViewModelOne), Contract)).IsEmpty();
+            await Assert.That(initializer.GetServices(TestType.Erase(typeof(IViewModelOne)), Contract)).IsEmpty();
             await Assert.That(initializer.GetServices<IViewModelOne>(Contract)).IsEmpty();
         }
     }
@@ -64,7 +64,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer must keep two implementations registered under different contracts apart.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_DifferentContracts_ResolveDistinctServices()
+    public async Task SimpleInjectorInitializerDifferentContractsResolveDistinctServices()
     {
         using var initializer = new SimpleInjectorInitializer();
         var left = new ViewModelOne();
@@ -83,7 +83,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's non-generic Register with a contract should resolve under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterByTypeWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorInitializerRegisterByTypeWithContractResolvesUnderThatContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -92,15 +92,15 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(initializer.HasRegistration(typeof(IViewModelOne), Contract)).IsTrue();
-            await Assert.That(initializer.GetService(typeof(IViewModelOne), Contract)).IsSameReferenceAs(instance);
+            await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)), Contract)).IsTrue();
+            await Assert.That(initializer.GetService(TestType.Erase(typeof(IViewModelOne)), Contract)).IsSameReferenceAs(instance);
         }
     }
 
     /// <summary>The initializer's generic Register with a contract should resolve under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterGenericWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorInitializerRegisterGenericWithContractResolvesUnderThatContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -117,7 +117,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's service/implementation Register with a contract should resolve under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterServiceImplementationWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorInitializerRegisterServiceImplementationWithContractResolvesUnderThatContract()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -133,7 +133,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's RegisterConstant with a contract should resolve the same instance under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterConstantWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorInitializerRegisterConstantWithContractResolvesUnderThatContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -150,7 +150,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's RegisterLazySingleton with a contract should resolve the same instance every time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterLazySingletonWithContract_ResolvesSameInstance()
+    public async Task SimpleInjectorInitializerRegisterLazySingletonWithContractResolvesSameInstance()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.RegisterLazySingleton(static () => new ViewModelOne(), Contract);
@@ -169,7 +169,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's GetServices with a contract should return every registration made under it, in order.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_GetServicesWithContract_ReturnsEveryContractRegistration()
+    public async Task SimpleInjectorInitializerGetServicesWithContractReturnsEveryContractRegistration()
     {
         using var initializer = new SimpleInjectorInitializer();
         var first = new ViewModelOne();
@@ -177,7 +177,7 @@ public class ContractRegistrationTests
         initializer.Register<IViewModelOne>(() => first, Contract);
         initializer.Register<IViewModelOne>(() => second, Contract);
 
-        var services = initializer.GetServices(typeof(IViewModelOne), Contract).ToList();
+        var services = initializer.GetServices(TestType.Erase(typeof(IViewModelOne)), Contract).ToList();
 
         using (Assert.Multiple())
         {
@@ -190,25 +190,25 @@ public class ContractRegistrationTests
     /// <summary>The initializer's non-generic UnregisterAll with a contract should leave the contract-less registrations alone.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllByTypeWithContract_LeavesContractlessRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllByTypeWithContractLeavesContractlessRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne));
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne), Contract);
 
-        initializer.UnregisterAll(typeof(IViewModelOne), Contract);
+        initializer.UnregisterAll(TestType.Erase(typeof(IViewModelOne)), Contract);
 
         using (Assert.Multiple())
         {
-            await Assert.That(initializer.HasRegistration(typeof(IViewModelOne), Contract)).IsFalse();
-            await Assert.That(initializer.HasRegistration(typeof(IViewModelOne))).IsTrue();
+            await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)), Contract)).IsFalse();
+            await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsTrue();
         }
     }
 
     /// <summary>The initializer's generic UnregisterAll with a contract should remove only that contract's registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllGenericWithContract_RemovesOnlyThatContract()
+    public async Task SimpleInjectorInitializerUnregisterAllGenericWithContractRemovesOnlyThatContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register<IViewModelOne, ViewModelOne>(LeftContract);
@@ -226,7 +226,7 @@ public class ContractRegistrationTests
     /// <summary>A null contract on the initializer means "no contract" and must register into the contract-less table.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorInitializerRegisterWithNullContractRegistersWithoutContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -244,7 +244,7 @@ public class ContractRegistrationTests
     /// <summary>A contract registration under a null service type should round-trip through the NullServiceType wrapper.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterByNullTypeWithContract_ResolvesNullServiceTypeWrapper()
+    public async Task SimpleInjectorInitializerRegisterByNullTypeWithContractResolvesNullServiceTypeWrapper()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -262,7 +262,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's generic UnregisterAll with a null contract should remove the contract-less registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllGenericWithNullContract_RemovesContractlessRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllGenericWithNullContractRemovesContractlessRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register<IViewModelOne, ViewModelOne>();
@@ -275,7 +275,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's non-generic UnregisterAll with a contract should remove registrations made under a null service type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllByNullTypeWithContract_RemovesContractRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllByNullTypeWithContractRemovesContractRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null, Contract);
@@ -288,7 +288,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's generic reads with a null contract must fall through to the contract-less lookup.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_ReadGenericWithNullContract_DelegatesToContractlessLookup()
+    public async Task SimpleInjectorInitializerReadGenericWithNullContractDelegatesToContractlessLookup()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -305,7 +305,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's generic Register with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterGenericWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorInitializerRegisterGenericWithNullContractRegistersWithoutContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -318,7 +318,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's service/implementation Register with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterServiceImplementationWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorInitializerRegisterServiceImplementationWithNullContractRegistersWithoutContract()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -330,7 +330,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's RegisterConstant with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterConstantWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorInitializerRegisterConstantWithNullContractRegistersWithoutContract()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -343,7 +343,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's RegisterLazySingleton with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterLazySingletonWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorInitializerRegisterLazySingletonWithNullContractRegistersWithoutContract()
     {
         using var initializer = new SimpleInjectorInitializer();
 
@@ -358,20 +358,20 @@ public class ContractRegistrationTests
     /// <summary>The initializer's non-generic UnregisterAll with a null contract must remove the contract-less registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_UnregisterAllByTypeWithNullContract_RemovesContractlessRegistrations()
+    public async Task SimpleInjectorInitializerUnregisterAllByTypeWithNullContractRemovesContractlessRegistrations()
     {
         using var initializer = new SimpleInjectorInitializer();
         initializer.Register((Func<object?>)(static () => new ViewModelOne()), typeof(IViewModelOne));
 
         initializer.UnregisterAll(typeof(IViewModelOne), null);
 
-        await Assert.That(initializer.HasRegistration(typeof(IViewModelOne))).IsFalse();
+        await Assert.That(initializer.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsFalse();
     }
 
     /// <summary>The contract registrations staged on the initializer must survive the handover to the resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_InheritsContractRegistrationsFromInitializer()
+    public async Task SimpleInjectorDependencyResolverInheritsContractRegistrationsFromInitializer()
     {
         using var initializer = new SimpleInjectorInitializer();
         var instance = new ViewModelOne();
@@ -388,7 +388,7 @@ public class ContractRegistrationTests
     /// <summary>A contract registration on the resolver must not answer a contract-less lookup.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ContractRegistration_IsInvisibleToContractlessLookup()
+    public async Task SimpleInjectorDependencyResolverContractRegistrationIsInvisibleToContractlessLookup()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -396,15 +396,15 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(IViewModelOne))).IsFalse();
-            await Assert.That(resolver.GetService(typeof(IViewModelOne))).IsNull();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsFalse();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)))).IsNull();
         }
     }
 
     /// <summary>A registration made straight against the container must not answer a contract lookup.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_ContainerRegistration_IsInvisibleToContractLookup()
+    public async Task SimpleInjectorDependencyResolverContainerRegistrationIsInvisibleToContractLookup()
     {
         var container = new Container();
         container.RegisterSingleton<IScreen, MockScreen>();
@@ -412,11 +412,11 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(IScreen), Contract)).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IScreen)), Contract)).IsFalse();
             await Assert.That(resolver.HasRegistration<IScreen>(Contract)).IsFalse();
-            await Assert.That(resolver.GetService(typeof(IScreen), Contract)).IsNull();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(IScreen)), Contract)).IsNull();
             await Assert.That(resolver.GetService<IScreen>(Contract)).IsNull();
-            await Assert.That(resolver.GetServices(typeof(IScreen), Contract)).IsEmpty();
+            await Assert.That(resolver.GetServices(TestType.Erase(typeof(IScreen)), Contract)).IsEmpty();
             await Assert.That(resolver.GetServices<IScreen>(Contract)).IsEmpty();
         }
     }
@@ -424,7 +424,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver must keep two implementations registered under different contracts apart.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_DifferentContracts_ResolveDistinctServices()
+    public async Task SimpleInjectorDependencyResolverDifferentContractsResolveDistinctServices()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var left = new ViewModelOne();
@@ -443,7 +443,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's non-generic Register with a contract should resolve under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByTypeWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorDependencyResolverRegisterByTypeWithContractResolvesUnderThatContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -452,15 +452,15 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(IViewModelOne), Contract)).IsTrue();
-            await Assert.That(resolver.GetService(typeof(IViewModelOne), Contract)).IsSameReferenceAs(instance);
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IViewModelOne)), Contract)).IsTrue();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)), Contract)).IsSameReferenceAs(instance);
         }
     }
 
     /// <summary>The resolver's service/implementation Register with a contract should resolve under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterServiceImplementationWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorDependencyResolverRegisterServiceImplementationWithContractResolvesUnderThatContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -469,14 +469,14 @@ public class ContractRegistrationTests
         using (Assert.Multiple())
         {
             await Assert.That(resolver.GetService<IViewModelOne>(Contract)).IsTypeOf<ViewModelOne>();
-            await Assert.That(resolver.HasRegistration(typeof(IViewModelOne))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(IViewModelOne)))).IsFalse();
         }
     }
 
     /// <summary>The resolver's RegisterConstant with a contract should resolve the same instance under that contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterConstantWithContract_ResolvesUnderThatContract()
+    public async Task SimpleInjectorDependencyResolverRegisterConstantWithContractResolvesUnderThatContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -486,14 +486,14 @@ public class ContractRegistrationTests
         using (Assert.Multiple())
         {
             await Assert.That(resolver.GetService<ViewModelOne>(Contract)).IsSameReferenceAs(instance);
-            await Assert.That(resolver.HasRegistration(typeof(ViewModelOne))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsFalse();
         }
     }
 
     /// <summary>The resolver's RegisterLazySingleton with a contract should resolve the same instance every time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterLazySingletonWithContract_ResolvesSameInstance()
+    public async Task SimpleInjectorDependencyResolverRegisterLazySingletonWithContractResolvesSameInstance()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         resolver.RegisterLazySingleton(static () => new ViewModelOne(), Contract);
@@ -511,7 +511,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's GetServices with a contract should return every registration made under it, in order.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServicesWithContract_ReturnsEveryContractRegistration()
+    public async Task SimpleInjectorDependencyResolverGetServicesWithContractReturnsEveryContractRegistration()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var first = new ViewModelOne();
@@ -532,7 +532,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's contract lookups should return nothing when the contract was never registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_GetServiceWithUnknownContract_ReturnsNull()
+    public async Task SimpleInjectorDependencyResolverGetServiceWithUnknownContractReturnsNull()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         resolver.Register<IViewModelOne>(static () => new ViewModelOne(), LeftContract);
@@ -540,14 +540,14 @@ public class ContractRegistrationTests
         using (Assert.Multiple())
         {
             await Assert.That(resolver.GetService<IViewModelOne>(RightContract)).IsNull();
-            await Assert.That(resolver.GetService(typeof(IViewModelOne), RightContract)).IsNull();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)), RightContract)).IsNull();
         }
     }
 
     /// <summary>The resolver's contract registrations should reject a null factory instead of accepting it silently.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterWithContract_NullFactory_Throws()
+    public async Task SimpleInjectorDependencyResolverRegisterWithContractNullFactoryThrows()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -563,7 +563,7 @@ public class ContractRegistrationTests
     /// <summary>A null contract on the resolver means "no contract" and must register into the container.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorDependencyResolverRegisterWithNullContractRegistersWithoutContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -581,7 +581,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's generic registrations with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterGenericWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorDependencyResolverRegisterGenericWithNullContractRegistersWithoutContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -599,7 +599,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's constant and singleton registrations with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterConstantWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorDependencyResolverRegisterConstantWithNullContractRegistersWithoutContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -612,7 +612,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's lazy singleton with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterLazySingletonWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorDependencyResolverRegisterLazySingletonWithNullContractRegistersWithoutContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -627,7 +627,7 @@ public class ContractRegistrationTests
     /// <summary>The resolver's service/implementation registration with a null contract must land on the contract-less path.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterServiceImplementationWithNullContract_RegistersWithoutContract()
+    public async Task SimpleInjectorDependencyResolverRegisterServiceImplementationWithNullContractRegistersWithoutContract()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
@@ -639,7 +639,7 @@ public class ContractRegistrationTests
     /// <summary>A contract registration on the resolver under a null service type should round-trip through the NullServiceType wrapper.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorDependencyResolver_RegisterByNullTypeWithContract_ResolvesNullServiceTypeWrapper()
+    public async Task SimpleInjectorDependencyResolverRegisterByNullTypeWithContractResolvesNullServiceTypeWrapper()
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
         var instance = new ViewModelOne();
@@ -657,7 +657,7 @@ public class ContractRegistrationTests
     /// <summary>The initializer's contract registrations should reject a null factory instead of accepting it silently.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SimpleInjectorInitializer_RegisterWithContract_NullFactory_Throws()
+    public async Task SimpleInjectorInitializerRegisterWithContractNullFactoryThrows()
     {
         using var initializer = new SimpleInjectorInitializer();
 

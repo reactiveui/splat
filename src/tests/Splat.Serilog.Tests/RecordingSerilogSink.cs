@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 using Serilog;
 using Serilog.Core;
@@ -49,6 +50,7 @@ internal sealed class RecordingSerilogSink : ILogEventSink
 
     /// <summary>Creates a logger whose underlying Serilog instance captures every level.</summary>
     /// <returns>The full logger and the sink recording its output.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static (SerilogFullLogger Logger, RecordingSerilogSink Sink) Create() => CreateWithMinimumLevel(LogEventLevel.Verbose);
 
     /// <summary>Creates a logger whose underlying Serilog instance is enabled from <paramref name="minimumLevel"/> upward.</summary>

@@ -11,7 +11,7 @@ public class NullLoggerTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2201:Do not raise reserved exception types", Justification = "Deliberate usage of Exception")]
-    public async Task Write_Should_Not_Throw()
+    public async Task WriteShouldNotThrow()
     {
         var logger = new NullLogger();
 
@@ -28,7 +28,7 @@ public class NullLoggerTests
     /// <summary>Test that Level property can be set and retrieved.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_Should_Be_Settable()
+    public async Task LevelShouldBeSettable()
     {
         var logger = new NullLogger { Level = LogLevel.Debug };
 

@@ -14,23 +14,6 @@ namespace Splat;
 /// diagnostics, tooling, or compatibility checks.</remarks>
 public static class TargetFrameworkExtensions
 {
-    /// <summary>Extension members for retrieving target framework information from an <see cref="Assembly"/>.</summary>
-    /// <param name="assembly">The assembly the extension members operate on.</param>
-    extension(Assembly assembly)
-    {
-        /// <summary>Retrieves the target framework name specified for the given assembly, if available.</summary>
-        /// <remarks>The target framework name is typically defined by the TargetFrameworkAttribute applied to the
-        /// assembly. If the attribute is not present, this method returns null.</remarks>
-        /// <returns>A string containing the target framework name (for example, ".NETCoreApp,Version=v8.0"), or null if the assembly
-        /// does not specify a target framework.</returns>
-        public string? GetTargetFrameworkName()
-        {
-            var targetFrameworkAttribute = assembly.GetCustomAttribute<TargetFrameworkAttribute>();
-
-            return TargetFrameworkExtensions.GetTargetFrameworkName(targetFrameworkAttribute?.FrameworkName);
-        }
-    }
-
     /// <summary>Maps full framework monikers (for example, ".NETCoreApp,Version=v8.0") to their short TFMs (for example, "net8.0").</summary>
     private static readonly Dictionary<string, string> _frameworkNameToShortName = new(StringComparer.Ordinal)
     {
@@ -75,11 +58,32 @@ public static class TargetFrameworkExtensions
         [".NETFramework,Version=v1.1"] = "net11",
     };
 
-    /// <summary>Maps a full framework moniker (for example, ".NETCoreApp,Version=v8.0") to its short TFM (for example, "net8.0").</summary>
+    /// <summary>Extension members for retrieving target framework information from an <see cref="Assembly"/>.</summary>
+    /// <param name="assembly">The assembly the extension members operate on.</param>
+    extension(Assembly assembly)
+    {
+        /// <summary>Retrieves the target framework name specified for the given assembly, if available.</summary>
+        /// <returns>A string containing the target framework name (for example, ".NETCoreApp,Version=v8.0"), or null if the assembly
+        /// does not specify a target framework.</returns>
+        /// <remarks>The target framework name is typically defined by the TargetFrameworkAttribute applied to the
+        /// assembly. If the attribute is not present, this method returns null.</remarks>
+        public string? GetTargetFrameworkName()
+        {
+            var targetFrameworkAttribute = assembly.GetCustomAttribute<TargetFrameworkAttribute>();
+
+            return targetFrameworkAttribute?.FrameworkName.GetTargetFrameworkName();
+        }
+    }
+
+    /// <summary>Extension members for retrieving a short target framework moniker from a full framework name.</summary>
     /// <param name="frameworkName">The full framework name, or <see langword="null"/>.</param>
-    /// <returns>The short target framework moniker, or <see langword="null"/> when the framework is unknown.</returns>
-    internal static string? GetTargetFrameworkName(string? frameworkName) =>
-        frameworkName is not null && _frameworkNameToShortName.TryGetValue(frameworkName, out var shortName)
-            ? shortName
-            : null;
+    extension(string? frameworkName)
+    {
+        /// <summary>Maps a full framework moniker (for example, ".NETCoreApp,Version=v8.0") to its short TFM (for example, "net8.0").</summary>
+        /// <returns>The short target framework moniker, or <see langword="null"/> when the framework is unknown.</returns>
+        internal string? GetTargetFrameworkName() =>
+            frameworkName is not null && _frameworkNameToShortName.TryGetValue(frameworkName, out var shortName)
+                ? shortName
+                : null;
+    }
 }

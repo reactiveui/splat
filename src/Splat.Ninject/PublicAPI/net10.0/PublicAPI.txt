@@ -1,13 +1,16 @@
 namespace Splat.Builder
 {
+    [System.Diagnostics.DebuggerDisplay("NinjectSplatModule: {_container}")]
     public sealed class NinjectSplatModule : Splat.Builder.IModule
     {
         public NinjectSplatModule(Ninject.IKernel kernel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Configure(Splat.IMutableDependencyResolver resolver) { }
     }
 }
 namespace Splat.Ninject
 {
+    [System.Diagnostics.DebuggerDisplay("NinjectDependencyResolver: {_isDisposed}")]
     public class NinjectDependencyResolver : Splat.IDependencyResolver
     {
         public NinjectDependencyResolver(Ninject.IKernel kernel) { }
@@ -15,7 +18,9 @@ namespace Splat.Ninject
         protected virtual void Dispose(bool disposing) { }
         public virtual object? GetService(System.Type? serviceType) { }
         public virtual object? GetService(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public T? GetService<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public T? GetService<T>(string? contract) { }
         public virtual System.Collections.Generic.IEnumerable<object> GetServices(System.Type? serviceType) { }
         public virtual System.Collections.Generic.IEnumerable<object> GetServices(System.Type? serviceType, string? contract) { }
@@ -23,12 +28,16 @@ namespace Splat.Ninject
         public System.Collections.Generic.IEnumerable<T> GetServices<T>(string? contract) { }
         public bool HasRegistration(System.Type? serviceType) { }
         public bool HasRegistration(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>(string? contract) { }
         public virtual void Register(System.Func<object?> factory, System.Type? serviceType) { }
         public virtual void Register(System.Func<object?> factory, System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<T>(System.Func<T?> factory) { }
         public void Register<T>(System.Func<T?> factory, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<TService, TImplementation>() where TService : class where TImplementation : class, TService, new() { }
         public void Register<TService, TImplementation>(string? contract) where TService : class where TImplementation : class, TService, new() { }
         public void RegisterConstant<T>(T? value) where T : class { }
@@ -37,21 +46,28 @@ namespace Splat.Ninject
         public void RegisterLazySingleton<T>(System.Func<T?> valueFactory, string? contract) where T : class { }
         public virtual System.IDisposable ServiceRegistrationCallback(System.Type serviceType, System.Action<System.IDisposable> callback) { }
         public virtual System.IDisposable ServiceRegistrationCallback(System.Type serviceType, string? contract, System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(string? contract, System.Action<System.IDisposable> callback) { }
         public virtual void UnregisterAll(System.Type? serviceType) { }
         public virtual void UnregisterAll(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>(string? contract) { }
         public virtual void UnregisterCurrent(System.Type? serviceType) { }
         public virtual void UnregisterCurrent(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>(string? contract) { }
     }
     public static class SplatNinjectExtensions
     {
         extension(Ninject.IKernel kernel)
         {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
             public void UseNinjectDependencyResolver() { }
         }
     }

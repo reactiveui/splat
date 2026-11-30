@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -10,9 +12,11 @@ namespace Splat;
 public partial class SerilogFullLogger
 {
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(T value) => _logger.Information(value?.ToString() ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _logger.Information(MessageTemplate, string.Format(formatProvider, _valueCompositeFormat, value));
@@ -21,22 +25,28 @@ public partial class SerilogFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(Exception exception, string? message) => _logger.Information(exception, message ?? exception?.Message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(IFormatProvider formatProvider, [Localizable(false)] string message, params object[] args) =>
         _logger.Information(MessageTemplate, string.Format(formatProvider, message, args));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info([Localizable(false)] string? message) => _logger.Information(message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>([Localizable(false)] string? message) => _logger.ForContext<T>().Information(message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info([Localizable(false)] string message, params object[] args) => _logger.Information(message, args);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>([Localizable(false)] string message, params object[] args) => _logger.ForContext<T>().Information(message, args);
 
     /// <inheritdoc />
@@ -79,6 +89,7 @@ public partial class SerilogFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void InfoException([Localizable(false)] string? message, Exception exception) => _logger.Information(exception, message ?? exception?.Message ?? string.Empty);
 
     /// <inheritdoc />

@@ -22,7 +22,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that a disabled Debug level does not emit a value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Disabled_Does_Not_Emit_Value()
+    public async Task DebugDisabledDoesNotEmitValue()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -34,7 +34,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Debug does not emit a null value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Null_Value_Does_Not_Emit()
+    public async Task DebugNullValueDoesNotEmit()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -46,7 +46,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Debug substitutes the placeholder when the value renders to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Null_ToString_Emits_Placeholder()
+    public async Task DebugNullToStringEmitsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
@@ -58,7 +58,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that a disabled Info level does not emit a value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Disabled_Does_Not_Emit_Value()
+    public async Task InfoDisabledDoesNotEmitValue()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -70,7 +70,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Info does not emit a null value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Null_Value_Does_Not_Emit()
+    public async Task InfoNullValueDoesNotEmit()
     {
         var (logger, target) = CreateLogger(LogLevel.Info);
 
@@ -82,7 +82,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Info substitutes the placeholder when the value renders to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Null_ToString_Emits_Placeholder()
+    public async Task InfoNullToStringEmitsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Info);
 
@@ -94,7 +94,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that a disabled Warn level does not emit a value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Disabled_Does_Not_Emit_Value()
+    public async Task WarnDisabledDoesNotEmitValue()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -106,7 +106,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Warn does not emit a null value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Null_Value_Does_Not_Emit()
+    public async Task WarnNullValueDoesNotEmit()
     {
         var (logger, target) = CreateLogger(LogLevel.Warn);
 
@@ -118,7 +118,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Warn substitutes the placeholder when the value renders to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Null_ToString_Emits_Placeholder()
+    public async Task WarnNullToStringEmitsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Warn);
 
@@ -130,7 +130,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that a disabled Error level does not emit a value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Disabled_Does_Not_Emit_Value()
+    public async Task ErrorDisabledDoesNotEmitValue()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -142,7 +142,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Error does not emit a null value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Null_Value_Does_Not_Emit()
+    public async Task ErrorNullValueDoesNotEmit()
     {
         var (logger, target) = CreateLogger(LogLevel.Error);
 
@@ -154,7 +154,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Error substitutes the placeholder when the value renders to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Null_ToString_Emits_Placeholder()
+    public async Task ErrorNullToStringEmitsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Error);
 
@@ -166,7 +166,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that a level above Fatal does not emit a Fatal value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Disabled_Does_Not_Emit_Value()
+    public async Task FatalDisabledDoesNotEmitValue()
     {
         var (logger, target) = CreateLogger(AboveFatal);
 
@@ -178,7 +178,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Fatal does not emit a null value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Null_Value_Does_Not_Emit()
+    public async Task FatalNullValueDoesNotEmit()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -190,7 +190,7 @@ public class WrappingFullLoggerValueTests
     /// <summary>Test that Fatal substitutes the placeholder when the value renders to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Null_ToString_Emits_Placeholder()
+    public async Task FatalNullToStringEmitsPlaceholder()
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
@@ -208,8 +208,8 @@ public class WrappingFullLoggerValueTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(NullPlaceholder);
-            await Assert.That(entry.logLevel).IsEqualTo(expectedLevel);
+            await Assert.That(entry.Message).IsEqualTo(NullPlaceholder);
+            await Assert.That(entry.LogLevel).IsEqualTo(expectedLevel);
         }
     }
 

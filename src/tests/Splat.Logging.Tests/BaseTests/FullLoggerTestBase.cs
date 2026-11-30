@@ -17,7 +17,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the debug emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Disabled_Should_Not_Emit()
+    public async Task DebugDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -39,7 +39,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Enabled_Should_Emit()
+    public async Task DebugEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -53,7 +53,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -61,7 +61,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Info emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Disabled_Should_Not_Emit()
+    public async Task InfoDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -83,7 +83,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Info emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Enabled_Should_Emit()
+    public async Task InfoEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -97,7 +97,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -105,7 +105,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Warn emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Disabled_Should_Not_Emit()
+    public async Task WarnDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -127,7 +127,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Warn emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Enabled_Should_Emit()
+    public async Task WarnEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -141,7 +141,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -149,7 +149,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Error emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Disabled_Should_Not_Emit()
+    public async Task ErrorDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -171,7 +171,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Error emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Enabled_Should_Emit()
+    public async Task ErrorEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -185,7 +185,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -193,7 +193,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the Fatal emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Enabled_Should_Emit()
+    public async Task FatalEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -207,7 +207,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -215,307 +215,307 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Write_Message()
+    public async Task DebugWithGenericTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Write_Message_Provided()
+    public async Task DebugWithGenericTypeShouldWriteMessageProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Write_Message()
+    public async Task InfoWithGenericTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Info<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Write_Message_Provided()
+    public async Task InfoWithGenericTypeShouldWriteMessageProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Info<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Write_Message()
+    public async Task WarnWithGenericTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Warn<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Write_Message_Provided()
+    public async Task WarnWithGenericTypeShouldWriteMessageProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Warn<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Write_Message()
+    public async Task ErrorWithGenericTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Error<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Write_Message_Provided()
+    public async Task ErrorWithGenericTypeShouldWriteMessageProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Error<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Write_Message()
+    public async Task FatalWithGenericTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Fatal<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Write_Message_Provided()
+    public async Task FatalWithGenericTypeShouldWriteMessageProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Fatal<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Enabled_FormatProvider_Should_Emit()
+    public async Task DebugEnabledFormatProviderShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug(CultureInfo.InvariantCulture, TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Message_Should_Emit()
+    public async Task DebugMessageShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Object_Should_Emit()
+    public async Task DebugObjectShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug(new DummyObjectClass1());
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
     }
 
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Enabled_FormatProvider_Should_Emit()
+    public async Task InfoEnabledFormatProviderShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
 
         logger.Info(CultureInfo.InvariantCulture, TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Object_Should_Emit()
+    public async Task InfoObjectShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
 
         logger.Info(new DummyObjectClass1());
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Message_Should_Emit()
+    public async Task InfoMessageShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
 
         logger.Info(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Enabled_FormatProvider_Should_Emit()
+    public async Task WarnEnabledFormatProviderShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
 
         logger.Warn(CultureInfo.InvariantCulture, TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Message_Should_Emit()
+    public async Task WarnMessageShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
 
         logger.Warn(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Object_Should_Emit()
+    public async Task WarnObjectShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
 
         logger.Warn(new DummyObjectClass1());
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
     }
 
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Enabled_FormatProvider_Should_Emit()
+    public async Task ErrorEnabledFormatProviderShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
 
         logger.Error(CultureInfo.InvariantCulture, TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Message_Should_Emit()
+    public async Task ErrorMessageShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
 
         logger.Error(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Object_Should_Emit()
+    public async Task ErrorObjectShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
 
         logger.Error(new DummyObjectClass1());
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
     }
 
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Enabled_FormatProvider_Should_Emit()
+    public async Task FatalEnabledFormatProviderShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
 
         logger.Fatal(CultureInfo.InvariantCulture, TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Object_Should_Emit()
+    public async Task FatalObjectShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
 
         logger.Fatal(new DummyObjectClass1());
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(typeof(DummyObjectClass1).ToString());
     }
 
     /// <summary>Test to make sure that when enabled debug emits values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Message_Should_Emit()
+    public async Task FatalMessageShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
 
         logger.Fatal(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the debug func emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Func_Disabled_Should_Not_Emit()
+    public async Task DebugFuncDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -536,7 +536,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the debug func emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Func_Enabled_Should_Emit()
+    public async Task DebugFuncEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -549,7 +549,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -557,7 +557,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the info func emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Func_Disabled_Should_Not_Emit()
+    public async Task InfoFuncDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -578,7 +578,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the info func emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Func_Enabled_Should_Emit()
+    public async Task InfoFuncEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -591,7 +591,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -599,7 +599,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the warn func emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Func_Disabled_Should_Not_Emit()
+    public async Task WarnFuncDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -620,7 +620,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the warn func emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Func_Enabled_Should_Emit()
+    public async Task WarnFuncEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -633,7 +633,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -641,7 +641,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the error func emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Func_Disabled_Should_Not_Emit()
+    public async Task ErrorFuncDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -662,7 +662,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the error func emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Func_Enabled_Should_Emit()
+    public async Task ErrorFuncEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -675,7 +675,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -683,7 +683,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
     /// <summary>Test to make sure the fatal func emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Func_Enabled_Should_Emit()
+    public async Task FatalFuncEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -696,7 +696,7 @@ public abstract class FullLoggerTestBase : AllocationFreeLoggerBaseTestBase<IFul
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }

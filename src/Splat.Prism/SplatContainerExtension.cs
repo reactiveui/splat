@@ -4,6 +4,7 @@
 
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat.Prism;
 
@@ -16,6 +17,7 @@ namespace Splat.Prism;
 /// registration features are not supported and will throw exceptions if used. The container is primarily intended for
 /// simple singleton and transient registrations. Thread safety is provided for registration mappings. Disposing the
 /// extension resets the global Splat locator to its default state.</remarks>
+[System.Diagnostics.DebuggerDisplay("SplatContainerExtension: {Instance}")]
 public class SplatContainerExtension : IContainerExtension<IDependencyResolver>, IDisposable
 {
     /// <summary>Message thrown when a scoped-container operation is requested.</summary>
@@ -28,7 +30,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     private const string MustBeValidValueMessage = "Must be a valid value";
 
     /// <summary>Maps a (type, contract) key to the concrete type registered for it.</summary>
-    private readonly ConcurrentDictionary<(Type type, string? contract), Type> _types = new();
+    private readonly ConcurrentDictionary<(Type Type, string? Contract), Type> _types = new();
 
     /// <summary>Action run on disposal to reset the global Splat locator; <see langword="null"/> once invoked.</summary>
     private Action? _disposeAction;
@@ -71,10 +73,12 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
         throw new NotSupportedException(ScopedNotSupportedMessage);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsRegistered(Type type) =>
         Instance.HasRegistration(type);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsRegistered(Type type, string name) =>
         Instance.HasRegistration(type, name);
 
