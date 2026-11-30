@@ -43,7 +43,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test to ensure Unregister doesn't cause an IndexOutOfRangeException.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_Doesnt_Throw_When_List_Empty()
+    public virtual async Task UnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
         var type = typeof(ILogManager);
@@ -61,7 +61,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test to ensure UnregisterCurrent removes last entry.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_Remove_Last()
+    public virtual async Task UnregisterCurrentRemoveLast()
     {
         var resolver = GetDependencyResolver();
         var type = typeof(ILogManager);
@@ -82,7 +82,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test to ensure Unregister doesn't cause an IndexOutOfRangeException.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrentByName_Doesnt_Throw_When_List_Empty()
+    public virtual async Task UnregisterCurrentByNameDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
         var type = typeof(ILogManager);
@@ -101,7 +101,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test to ensure Unregister doesn't cause an IndexOutOfRangeException.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAll_UnregisterCurrent_Doesnt_Throw_When_List_Empty()
+    public virtual async Task UnregisterAllUnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
         var type = typeof(ILogManager);
@@ -119,7 +119,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test to ensure Unregister doesn't cause an IndexOutOfRangeException.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAllByContract_UnregisterCurrent_Doesnt_Throw_When_List_Empty()
+    public virtual async Task UnregisterAllByContractUnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
         var type = typeof(ILogManager);
@@ -138,7 +138,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Ensures <see cref="IReadonlyDependencyResolver.GetServices(Type, string)"/> never returns null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_Should_Never_Return_Null()
+    public async Task GetServicesShouldNeverReturnNull()
     {
         var resolver = GetDependencyResolver();
 
@@ -240,7 +240,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic GetService without contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_Generic_WithoutContract_ReturnsService()
+    public virtual async Task GetServiceGenericWithoutContractReturnsService()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -253,7 +253,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic GetService with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_Generic_WithContract_ReturnsService()
+    public virtual async Task GetServiceGenericWithContractReturnsService()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -267,7 +267,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic GetService returns null for unregistered service.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_Generic_Unregistered_ReturnsNull()
+    public virtual async Task GetServiceGenericUnregisteredReturnsNull()
     {
         var resolver = GetDependencyResolver();
 
@@ -279,7 +279,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic GetServices returns all registered services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_Generic_ReturnsAllServices()
+    public virtual async Task GetServicesGenericReturnsAllServices()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -293,7 +293,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic GetServices with contract returns only contract services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_Generic_WithContract_ReturnsContractServices()
+    public virtual async Task GetServicesGenericWithContractReturnsContractServices()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -308,7 +308,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic HasRegistration returns true when registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_Generic_WithoutContract_ReturnsTrueWhenRegistered()
+    public virtual async Task HasRegistrationGenericWithoutContractReturnsTrueWhenRegistered()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -321,7 +321,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic HasRegistration with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_Generic_WithContract_ReturnsTrueWhenRegistered()
+    public virtual async Task HasRegistrationGenericWithContractReturnsTrueWhenRegistered()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -335,7 +335,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic HasRegistration returns false when not registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_Generic_NotRegistered_ReturnsFalse()
+    public virtual async Task HasRegistrationGenericNotRegisteredReturnsFalse()
     {
         var resolver = GetDependencyResolver();
 
@@ -347,7 +347,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic Register with factory function.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_Generic_WithFactory_RegistersService()
+    public virtual async Task RegisterGenericWithFactoryRegistersService()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -360,7 +360,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic Register with factory and contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_Generic_WithFactoryAndContract_RegistersService()
+    public virtual async Task RegisterGenericWithFactoryAndContractRegistersService()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -374,7 +374,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic Register with TService and TImplementation.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_Generic_WithServiceAndImplementation_RegistersService()
+    public virtual async Task RegisterGenericWithServiceAndImplementationRegistersService()
     {
         var resolver = GetDependencyResolver();
         resolver.Register<IViewModelOne, ViewModelOne>();
@@ -388,7 +388,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic Register with TService, TImplementation, and contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_Generic_WithServiceImplementationAndContract_RegistersService()
+    public virtual async Task RegisterGenericWithServiceImplementationAndContractRegistersService()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -403,7 +403,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic RegisterConstant creates singleton.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task RegisterConstant_Generic_CreatesSingleton()
+    public virtual async Task RegisterConstantGenericCreatesSingleton()
     {
         var resolver = GetDependencyResolver();
         var instance = new ViewModelOne();
@@ -419,7 +419,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic RegisterConstant with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task RegisterConstant_Generic_WithContract_CreatesSingleton()
+    public virtual async Task RegisterConstantGenericWithContractCreatesSingleton()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -434,7 +434,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic RegisterLazySingleton creates singleton on first access.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task RegisterLazySingleton_Generic_CreatesSingletonOnFirstAccess()
+    public virtual async Task RegisterLazySingletonGenericCreatesSingletonOnFirstAccess()
     {
         var resolver = GetDependencyResolver();
         var callCount = 0;
@@ -460,7 +460,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic RegisterLazySingleton with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task RegisterLazySingleton_Generic_WithContract_CreatesSingleton()
+    public virtual async Task RegisterLazySingletonGenericWithContractCreatesSingleton()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -477,7 +477,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic UnregisterCurrent removes last registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_Generic_RemovesLastRegistration()
+    public virtual async Task UnregisterCurrentGenericRemovesLastRegistration()
     {
         var resolver = GetDependencyResolver();
         var instance1 = new ViewModelOne();
@@ -498,7 +498,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic UnregisterCurrent with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_Generic_WithContract_RemovesRegistration()
+    public virtual async Task UnregisterCurrentGenericWithContractRemovesRegistration()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -514,7 +514,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic UnregisterAll removes all registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAll_Generic_RemovesAllRegistrations()
+    public virtual async Task UnregisterAllGenericRemovesAllRegistrations()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -530,7 +530,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test generic UnregisterAll with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAll_Generic_WithContract_RemovesAllContractRegistrations()
+    public virtual async Task UnregisterAllGenericWithContractRemovesAllContractRegistrations()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -547,7 +547,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback generic version is invoked when service is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_Generic_InvokedWhenServiceRegistered()
+    public virtual async Task ServiceRegistrationCallbackGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         var callbackInvoked = false;
@@ -564,7 +564,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback generic version with existing registration invokes immediately.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_Generic_WithExistingRegistration_InvokesImmediately()
+    public virtual async Task ServiceRegistrationCallbackGenericWithExistingRegistrationInvokesImmediately()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -579,7 +579,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback generic with contract version is invoked.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_Generic_WithContract_InvokedWhenServiceRegistered()
+    public virtual async Task ServiceRegistrationCallbackGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -597,12 +597,12 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback non-generic version is invoked.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_NonGeneric_InvokedWhenServiceRegistered()
+    public virtual async Task ServiceRegistrationCallbackNonGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         var callbackInvoked = false;
 
-        using var subscription = resolver.ServiceRegistrationCallback(typeof(ViewModelOne), _ => callbackInvoked = true);
+        using var subscription = resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), _ => callbackInvoked = true);
 
         await Assert.That(callbackInvoked).IsFalse();
 
@@ -614,14 +614,14 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback non-generic with contract version is invoked.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_NonGeneric_WithContract_InvokedWhenServiceRegistered()
+    public virtual async Task ServiceRegistrationCallbackNonGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
         var callbackInvoked = false;
 
         using var subscription = resolver.ServiceRegistrationCallback(
-            typeof(ViewModelOne),
+            TestType.Erase(typeof(ViewModelOne)),
             contract,
             _ => callbackInvoked = true);
 
@@ -635,7 +635,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback disposal stops receiving notifications.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_Disposal_StopsReceivingNotifications()
+    public virtual async Task ServiceRegistrationCallbackDisposalStopsReceivingNotifications()
     {
         var resolver = GetDependencyResolver();
         var callbackCount = 0;
@@ -654,7 +654,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback with null callback throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_NullCallback_Throws()
+    public virtual async Task ServiceRegistrationCallbackNullCallbackThrows()
     {
         var resolver = GetDependencyResolver();
 
@@ -668,7 +668,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Dispose can be called multiple times without throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_DoubleDispose_DoesNotThrow()
+    public virtual async Task DisposeDoubleDisposeDoesNotThrow()
     {
         var resolver = GetDependencyResolver();
 
@@ -683,7 +683,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Dispose disposes registered IDisposable services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_DisposesRegisteredServices()
+    public virtual async Task DisposeDisposesRegisteredServices()
     {
         var resolver = GetDependencyResolver();
         var disposableService = new DisposableTestService();
@@ -700,7 +700,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Dispose does not create lazy services just to dispose them.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_WithLazySingleton_DoesNotCreateIfNotAccessed()
+    public virtual async Task DisposeWithLazySingletonDoesNotCreateIfNotAccessed()
     {
         var resolver = GetDependencyResolver();
         var factoryCalled = false;
@@ -722,7 +722,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Dispose invokes registered callbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_InvokesCallbacks()
+    public virtual async Task DisposeInvokesCallbacks()
     {
         var resolver = GetDependencyResolver();
         var callbackInvoked = false;
@@ -737,7 +737,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetService with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task GetServiceGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         var instance = new ViewModelOne();
@@ -751,11 +751,11 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetService non-generic with null contract returns null when no registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_NonGeneric_WithContract_ReturnsNullWhenEmpty()
+    public virtual async Task GetServiceNonGenericWithContractReturnsNullWhenEmpty()
     {
         var resolver = GetDependencyResolver();
 
-        var result = resolver.GetService(typeof(ViewModelOne), "test");
+        var result = resolver.GetService(TestType.Erase(typeof(ViewModelOne)), "test");
 
         await Assert.That(result).IsNull();
     }
@@ -763,7 +763,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetServices with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task GetServicesGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -776,7 +776,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetServices non-generic with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public virtual async Task GetServicesNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
@@ -789,11 +789,11 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetServices non-generic with contract returns empty when no registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_NonGeneric_WithContract_ReturnsEmptyWhenNoRegistrations()
+    public virtual async Task GetServicesNonGenericWithContractReturnsEmptyWhenNoRegistrations()
     {
         var resolver = GetDependencyResolver();
 
-        var results = resolver.GetServices(typeof(ViewModelOne), "test").ToList();
+        var results = resolver.GetServices(TestType.Erase(typeof(ViewModelOne)), "test").ToList();
 
         await Assert.That(results).IsEmpty();
     }
@@ -801,7 +801,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test HasRegistration with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task HasRegistrationGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -814,7 +814,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test HasRegistration generic with contract returns false when no registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_Generic_WithContract_ReturnsFalseWhenEmpty()
+    public virtual async Task HasRegistrationGenericWithContractReturnsFalseWhenEmpty()
     {
         var resolver = GetDependencyResolver();
 
@@ -826,7 +826,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test HasRegistration non-generic with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public virtual async Task HasRegistrationNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
@@ -839,7 +839,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Register with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task RegisterGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), null);
@@ -852,12 +852,12 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Register non-generic with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public virtual async Task RegisterNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne), null);
 
-        var result = resolver.GetService(typeof(ViewModelOne));
+        var result = resolver.GetService(TestType.Erase(typeof(ViewModelOne)));
 
         await Assert.That(result).IsNotNull();
     }
@@ -865,7 +865,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Register with TService and TImplementation and null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_Generic_WithServiceImplementationAndNullContract_DelegatesToNonContract()
+    public virtual async Task RegisterGenericWithServiceImplementationAndNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register<IViewModelOne, ViewModelOne>(null);
@@ -879,7 +879,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test RegisterConstant with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task RegisterConstant_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task RegisterConstantGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         var instance = new ViewModelOne();
@@ -893,7 +893,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test RegisterLazySingleton with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task RegisterLazySingleton_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task RegisterLazySingletonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterLazySingleton<ViewModelOne>(static () => new(), null);
@@ -908,7 +908,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test UnregisterCurrent with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task UnregisterCurrentGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         var instance1 = new ViewModelOne();
@@ -926,7 +926,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test UnregisterCurrent non-generic with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public virtual async Task UnregisterCurrentNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
@@ -934,13 +934,13 @@ public abstract class BaseDependencyResolverTests<T>
 
         resolver.UnregisterCurrent(typeof(ViewModelOne), null);
 
-        await Assert.That(resolver.HasRegistration(typeof(ViewModelOne))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsTrue();
     }
 
     /// <summary>Test UnregisterAll with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAll_Generic_WithNullContract_DelegatesToNonContract()
+    public virtual async Task UnregisterAllGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -954,7 +954,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test UnregisterAll non-generic with null contract delegates to non-contract version.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAll_NonGeneric_WithNullContract_DelegatesToNonContract()
+    public virtual async Task UnregisterAllNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
@@ -962,13 +962,13 @@ public abstract class BaseDependencyResolverTests<T>
 
         resolver.UnregisterAll(typeof(ViewModelOne), null);
 
-        await Assert.That(resolver.HasRegistration(typeof(ViewModelOne))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsFalse();
     }
 
     /// <summary>Test GetServices combines generic and non-generic registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_Generic_CombinesGenericAndNonGenericResults()
+    public virtual async Task GetServicesGenericCombinesGenericAndNonGenericResults()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -982,7 +982,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetServices with contract combines generic and non-generic registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_Generic_WithContract_CombinesGenericAndNonGenericResults()
+    public virtual async Task GetServicesGenericWithContractCombinesGenericAndNonGenericResults()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -997,7 +997,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test ServiceRegistrationCallback invokes callback for each existing registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task ServiceRegistrationCallback_Generic_InvokesForEachExistingRegistration()
+    public virtual async Task ServiceRegistrationCallbackGenericInvokesForEachExistingRegistration()
     {
         var resolver = GetDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -1014,7 +1014,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Dispose handles exceptions from callbacks gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_SuppressesExceptionsFromCallbacks()
+    public virtual async Task DisposeSuppressesExceptionsFromCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -1030,7 +1030,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test Dispose handles exceptions from service disposal gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_SuppressesExceptionsFromServiceDisposal()
+    public virtual async Task DisposeSuppressesExceptionsFromServiceDisposal()
     {
         var resolver = GetDependencyResolver();
         var throwingService = new ThrowingDisposableService();
@@ -1047,7 +1047,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test registration callbacks are not invoked after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Register_AfterDispose_DoesNotInvokeCallbacks()
+    public virtual async Task RegisterAfterDisposeDoesNotInvokeCallbacks()
     {
         var resolver = GetDependencyResolver();
         var callbackCount = 0;
@@ -1066,7 +1066,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test RegisterLazySingleton unwrapping in non-generic GetService.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_NonGeneric_UnwrapsLazySingleton()
+    public virtual async Task GetServiceNonGenericUnwrapsLazySingleton()
     {
         var resolver = GetDependencyResolver();
         var factoryCalled = false;
@@ -1079,18 +1079,18 @@ public abstract class BaseDependencyResolverTests<T>
 
         await Assert.That(factoryCalled).IsFalse();
 
-        var result1 = resolver.GetService(typeof(ViewModelOne));
+        var result1 = resolver.GetService(TestType.Erase(typeof(ViewModelOne)));
         await Assert.That(factoryCalled).IsTrue();
         await Assert.That(result1).IsNotNull();
 
-        var result2 = resolver.GetService(typeof(ViewModelOne));
+        var result2 = resolver.GetService(TestType.Erase(typeof(ViewModelOne)));
         await Assert.That(result1).IsSameReferenceAs(result2);
     }
 
     /// <summary>Test RegisterLazySingleton unwrapping in non-generic GetService with contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_NonGeneric_WithContract_UnwrapsLazySingleton()
+    public virtual async Task GetServiceNonGenericWithContractUnwrapsLazySingleton()
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
@@ -1106,18 +1106,18 @@ public abstract class BaseDependencyResolverTests<T>
 
         await Assert.That(factoryCalled).IsFalse();
 
-        var result1 = resolver.GetService(typeof(ViewModelOne), contract);
+        var result1 = resolver.GetService(TestType.Erase(typeof(ViewModelOne)), contract);
         await Assert.That(factoryCalled).IsTrue();
         await Assert.That(result1).IsNotNull();
 
-        var result2 = resolver.GetService(typeof(ViewModelOne), contract);
+        var result2 = resolver.GetService(TestType.Erase(typeof(ViewModelOne)), contract);
         await Assert.That(result1).IsSameReferenceAs(result2);
     }
 
     /// <summary>Test Dispose checks Lazy.IsValueCreated before disposing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_WithAccessedLazySingleton_DisposesValue()
+    public virtual async Task DisposeWithAccessedLazySingletonDisposesValue()
     {
         var resolver = GetDependencyResolver();
         var disposableService = new DisposableTestService();
@@ -1136,7 +1136,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test that Dispose does NOT create transient services. Transient services should never be instantiated during disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_WithTransientServices_DoesNotCreateInstances()
+    public virtual async Task DisposeWithTransientServicesDoesNotCreateInstances()
     {
         var resolver = GetDependencyResolver();
         var transientCreatedCount = 0;
@@ -1174,7 +1174,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetService with null serviceType uses NullServiceType.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetService_NonGeneric_WithNullType_HandlesNullServiceType()
+    public virtual async Task GetServiceNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         var instance = new ViewModelOne();
@@ -1189,7 +1189,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test GetServices with null serviceType uses NullServiceType.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task GetServices_NonGeneric_WithNullType_HandlesNullServiceType()
+    public virtual async Task GetServicesNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         resolver.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);
@@ -1202,7 +1202,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test HasRegistration with null serviceType uses NullServiceType.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task HasRegistration_NonGeneric_WithNullType_HandlesNullServiceType()
+    public virtual async Task HasRegistrationNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         resolver.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);
@@ -1215,7 +1215,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test UnregisterCurrent with null serviceType uses NullServiceType.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterCurrent_NonGeneric_WithNullType_HandlesNullServiceType()
+    public virtual async Task UnregisterCurrentNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         resolver.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);
@@ -1229,7 +1229,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// <summary>Test UnregisterAll with null serviceType uses NullServiceType.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task UnregisterAll_NonGeneric_WithNullType_HandlesNullServiceType()
+    public virtual async Task UnregisterAllNonGenericWithNullTypeHandlesNullServiceType()
     {
         var resolver = GetDependencyResolver();
         resolver.Register((Func<object?>)(static () => new ViewModelOne()), (Type?)null);
@@ -1246,7 +1246,7 @@ public abstract class BaseDependencyResolverTests<T>
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public virtual async Task Dispose_WhileLazySingletonUnderConstruction_DisposesServiceAndThrowsException()
+    public virtual async Task DisposeWhileLazySingletonUnderConstructionDisposesServiceAndThrowsException()
     {
         var resolver = GetDependencyResolver();
 

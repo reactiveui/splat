@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat;
 
 /// <summary>
@@ -23,6 +25,7 @@ namespace Splat;
 /// Locator.CurrentMutable.RegisterConstant&lt;IBitmapLoader&gt;(loader);
 /// </code>
 /// </example>
+[System.Diagnostics.DebuggerDisplay("PlatformBitmapLoader: {DrawableType}")]
 public class PlatformBitmapLoader<TDrawable> : IBitmapLoader, IEnableLogger
 {
     /// <summary>Resolves a drawable resource name to its integer resource id.</summary>
@@ -52,6 +55,7 @@ public class PlatformBitmapLoader<TDrawable> : IBitmapLoader, IEnableLogger
     public Type DrawableType => typeof(TDrawable);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight) =>
         PlatformBitmapLoaderHelpers.LoadFromStream(sourceStream, desiredWidth, desiredHeight, this);
 
@@ -85,6 +89,7 @@ public class PlatformBitmapLoader<TDrawable> : IBitmapLoader, IEnableLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IBitmap? Create(float width, float height) =>
         PlatformBitmapLoaderHelpers.CreateBitmap(width, height);
 }

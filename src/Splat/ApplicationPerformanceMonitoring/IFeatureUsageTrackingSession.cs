@@ -18,11 +18,11 @@ public interface IFeatureUsageTrackingSession : IDisposable
     string FeatureName { get; }
 
     /// <summary>Creates a new sub-feature tracking session with the specified description.</summary>
+    /// <param name="description">A string that describes the sub-feature to be tracked. Cannot be null or empty.</param>
+    /// <returns>An <see cref="IFeatureUsageTrackingSession"/> instance for tracking usage of the specified sub-feature.</returns>
     /// <remarks>Use sub-feature tracking sessions to record usage metrics for distinct operations or
     /// components within a larger feature. Each sub-feature session is independent and should be disposed when tracking
     /// is complete.</remarks>
-    /// <param name="description">A string that describes the sub-feature to be tracked. Cannot be null or empty.</param>
-    /// <returns>An <see cref="IFeatureUsageTrackingSession"/> instance for tracking usage of the specified sub-feature.</returns>
     IFeatureUsageTrackingSession SubFeature(string description);
 
     /// <summary>Notify the APM toolset an exception has occurred in the current tracking session.</summary>

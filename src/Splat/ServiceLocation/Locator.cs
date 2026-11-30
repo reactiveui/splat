@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat;
 
 /// <summary>
@@ -32,13 +34,15 @@ public static class Locator
     public static IMutableDependencyResolver CurrentMutable => AppLocator.CurrentMutable;
 
     /// <summary>Sets the dependency resolver to be used by the application for resolving service dependencies.</summary>
+    /// <param name="dependencyResolver">The dependency resolver instance that provides service resolution for the application. Cannot be null.</param>
     /// <remarks>Call this method during application startup to configure the global dependency resolution
     /// strategy. Subsequent service resolutions will use the specified resolver until it is replaced.</remarks>
-    /// <param name="dependencyResolver">The dependency resolver instance that provides service resolution for the application. Cannot be null.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void SetLocator(IDependencyResolver dependencyResolver) => AppLocator.SetLocator(dependencyResolver);
 
     /// <summary>Gets the full locator. Note you should use <see cref="Current"/> or <see cref="CurrentMutable"/> in most situations.</summary>
     /// <returns>The locator.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IDependencyResolver GetLocator() => AppLocator.GetLocator();
 
     /// <summary>
@@ -60,13 +64,15 @@ public static class Locator
     }
 
     /// <summary>Temporarily suppresses notifications for resolver callback changes until the returned object is disposed.</summary>
+    /// <returns>An <see cref="IDisposable"/> that, when disposed, restores resolver callback change notifications.</returns>
     /// <remarks>Use this method to prevent resolver callback change notifications from being raised during a
     /// batch of operations. Notifications will resume automatically when the returned object is disposed. This method
     /// is thread-safe.</remarks>
-    /// <returns>An <see cref="IDisposable"/> that, when disposed, restores resolver callback change notifications.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IDisposable SuppressResolverCallbackChangedNotifications() => AppLocator.SuppressResolverCallbackChangedNotifications();
 
     /// <summary>Determines whether notifications are enabled when the resolver callback changes.</summary>
     /// <returns>true if resolver callback changed notifications are enabled; otherwise, false.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool AreResolverCallbackChangedNotificationsEnabled() => AppLocator.AreResolverCallbackChangedNotificationsEnabled();
 }

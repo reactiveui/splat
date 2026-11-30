@@ -19,7 +19,7 @@ public class SerilogFullLoggerDisabledLevelTests
     /// <summary>Verifies the <c>Level</c> getter defaults to Fatal when no mapped level is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_WhenEveryLevelDisabled_DefaultsToFatal()
+    public async Task LevelWhenEveryLevelDisabledDefaultsToFatal()
     {
         var (logger, _) = RecordingSerilogSink.CreateWithAllLevelsDisabled();
 
@@ -29,7 +29,7 @@ public class SerilogFullLoggerDisabledLevelTests
     /// <summary>Verifies the deferred Fatal callbacks are skipped while Fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Functions_WhenDisabled_DoNotInvokeCallback()
+    public async Task FatalFunctionsWhenDisabledDoNotInvokeCallback()
     {
         var (logger, sink) = RecordingSerilogSink.CreateWithAllLevelsDisabled();
         var functionInvoked = false;

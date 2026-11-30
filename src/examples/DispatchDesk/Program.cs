@@ -25,7 +25,7 @@ internal static class Program
         var builder = new AppBuilder(resolver, resolver);
         var labelsRegistered = false;
         using var watch = resolver.ServiceRegistrationCallback<StringBuilder>(_ => labelsRegistered = true);
-        IAppInstance app = builder.UsingModule(new DispatchModule())
+        var app = builder.UsingModule(new DispatchModule())
             .WithCustomRegistration(static services => services.RegisterConstant(DayDepot, Depot))
             .Build();
         var services = app.Current ?? throw new InvalidOperationException("The dispatch desk requires a read resolver.");

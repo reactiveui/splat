@@ -58,8 +58,7 @@ internal static class ParcelLabel
             },
             CachedSizes);
         var center = centers.Get(labelSize);
-        var scale = (float)previewSize / labelSize;
-        var previewCenter = center.ScaledBy(scale);
+        var previewCenter = center.ScaledBy((float)previewSize / labelSize);
         if (!centers.TryGet(labelSize, out var cached) || cached != center
             || previewCenter != centers.Get(previewSize))
         {

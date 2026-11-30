@@ -24,16 +24,6 @@ public class SerilogLoggerTests : FullLoggerTestBase
     /// <summary>The newline characters used to trim log messages.</summary>
     private static readonly char[] _newLine = Environment.NewLine.ToCharArray();
 
-    /// <summary>Gets a list of mappings of Serilog levels and equivalent Splat log levels.</summary>
-    private static readonly Dictionary<LogLevel, LogEventLevel> _mappingsToSerilog = new()
-    {
-        { LogLevel.Debug, LogEventLevel.Debug },
-        { LogLevel.Info, LogEventLevel.Information },
-        { LogLevel.Warn, LogEventLevel.Warning },
-        { LogLevel.Error, LogEventLevel.Error },
-        { LogLevel.Fatal, LogEventLevel.Fatal },
-    };
-
     /// <summary>The app locator scope used to isolate registrations per test.</summary>
     private AppLocatorScope? _appLocatorScope;
 
@@ -52,7 +42,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
     /// <summary>Test to make sure the calling `UseSerilogWithWrappingFullLogger` logs.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configuring_With_Static_Log_Should_Write_Message()
+    public async Task ConfiguringWithStaticLogShouldWriteMessage()
     {
         var (seriLogger, target) = CreateSerilogger(LogLevel.Debug);
         Log.Logger = seriLogger;
@@ -67,14 +57,14 @@ public class SerilogLoggerTests : FullLoggerTestBase
         using (Assert.Multiple())
         {
             await Assert.That(target.Logs).Count().IsEqualTo(1);
-            await Assert.That(target.Logs.Last().message.Trim(_newLine).Trim()).IsEqualTo(LoggerTestConstants.TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(_newLine).Trim()).IsEqualTo(LoggerTestConstants.TestMessage);
         }
     }
 
     /// <summary>Test to make calling `UseSerilogWithWrappingFullLogger(Serilog.ILogger)` logs.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configuring_With_PreConfigured_Log_Should_Write_Message()
+    public async Task ConfiguringWithPreConfiguredLogShouldWriteMessage()
     {
         var (seriLogger, target) = CreateSerilogger(LogLevel.Debug);
         AppLocator.CurrentMutable.UseSerilogFullLogger(seriLogger);
@@ -86,12 +76,12 @@ public class SerilogLoggerTests : FullLoggerTestBase
         using (Assert.Multiple())
         {
             await Assert.That(target.Logs).Count().IsEqualTo(1);
-            await Assert.That(target.Logs.Last().message.Trim(_newLine).Trim()).IsEqualTo(LoggerTestConstants.TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(_newLine).Trim()).IsEqualTo(LoggerTestConstants.TestMessage);
         }
     }
 
     /// <inheritdoc/>
-    protected override (IFullLogger logger, IMockLogTarget mockTarget) GetLogger(LogLevel minimumLogLevel)
+    protected override (IFullLogger Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel)
     {
         var (log, messages) = CreateSerilogger(minimumLogLevel);
         return (new SerilogFullLogger(log), messages);
@@ -100,7 +90,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
     /// <summary>Creates a Serilog logger and its associated mock log target.</summary>
     /// <param name="minimumLogLevel">The minimum log level to capture.</param>
     /// <returns>A tuple containing the Serilog logger and the mock log target.</returns>
-    private static (Logger logger, IMockLogTarget mockTarget) CreateSerilogger(LogLevel minimumLogLevel)
+    private static (Logger Logger, IMockLogTarget MockTarget) CreateSerilogger(LogLevel minimumLogLevel)
     {
         var messages = new LogTarget();
 
@@ -108,7 +98,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
             .Enrich
             .WithExceptionDetails()
             .MinimumLevel
-            .Is(_mappingsToSerilog[minimumLogLevel])
+            .Is(MapMappingsToSerilog(minimumLogLevel))
             .WriteTo
             .Sink(messages)
             .CreateLogger();
@@ -116,37 +106,95 @@ public class SerilogLoggerTests : FullLoggerTestBase
         return (log, messages);
     }
 
+    /// <summary>Gets a list of mappings of Serilog levels and equivalent Splat log levels.</summary>
+    /// <param name="key">The key to map.</param>
+    /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
+    private static LogEventLevel MapMappingsToSerilog(LogLevel key)
+    {
+        if (key == LogLevel.Debug)
+        {
+            return LogEventLevel.Debug;
+        }
+
+        if (key == LogLevel.Info)
+        {
+            return LogEventLevel.Information;
+        }
+
+        if (key == LogLevel.Warn)
+        {
+            return LogEventLevel.Warning;
+        }
+
+        if (key == LogLevel.Error)
+        {
+            return LogEventLevel.Error;
+        }
+
+        if (key == LogLevel.Fatal)
+        {
+            return LogEventLevel.Fatal;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(key));
+    }
+
     /// <summary>A Serilog sink that captures emitted log events for assertions.</summary>
     private sealed class LogTarget : ILogEventSink, IMockLogTarget
     {
-        /// <summary>Gets a list of mappings of Serilog levels and equivalent Splat log levels.</summary>
-        private static readonly Dictionary<LogEventLevel, LogLevel> _mappingsToSplat = new()
-        {
-            { LogEventLevel.Debug, LogLevel.Debug },
-            { LogEventLevel.Information, LogLevel.Info },
-            { LogEventLevel.Warning, LogLevel.Warn },
-            { LogEventLevel.Error, LogLevel.Error },
-            { LogEventLevel.Fatal, LogLevel.Fatal },
-        };
-
         /// <summary>The formatter used to render captured log events.</summary>
         private static readonly MessageTemplateTextFormatter _formatter = new("{Message} {Exception}", CultureInfo.InvariantCulture);
 
         /// <summary>The captured log entries.</summary>
-        private readonly List<(LogLevel logLevel, string message)> _logs = [];
+        private readonly List<(LogLevel LogLevel, string Message)> _logs = [];
 
         /// <inheritdoc/>
-        public ICollection<(LogLevel logLevel, string message)> Logs => _logs;
+        public ICollection<(LogLevel LogLevel, string Message)> Logs => _logs;
 
         /// <inheritdoc/>
         public void Emit(LogEvent logEvent)
         {
             using var buffer = new StringWriter();
-            var logLevel = _mappingsToSplat[logEvent.Level];
+            var logLevel = MapMappingsToSplat(logEvent.Level);
             _formatter.Format(logEvent, buffer);
             var message = buffer.ToString();
 
             _logs.Add((logLevel, message));
+        }
+
+        /// <summary>Gets a list of mappings of Serilog levels and equivalent Splat log levels.</summary>
+        /// <param name="key">The key to map.</param>
+        /// <returns>The mapped value.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
+        private static LogLevel MapMappingsToSplat(LogEventLevel key)
+        {
+            if (key == LogEventLevel.Debug)
+            {
+                return LogLevel.Debug;
+            }
+
+            if (key == LogEventLevel.Information)
+            {
+                return LogLevel.Info;
+            }
+
+            if (key == LogEventLevel.Warning)
+            {
+                return LogLevel.Warn;
+            }
+
+            if (key == LogEventLevel.Error)
+            {
+                return LogLevel.Error;
+            }
+
+            if (key == LogEventLevel.Fatal)
+            {
+                return LogLevel.Fatal;
+            }
+
+            throw new ArgumentOutOfRangeException(nameof(key));
         }
     }
 }

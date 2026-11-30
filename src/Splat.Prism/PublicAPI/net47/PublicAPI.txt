@@ -1,5 +1,6 @@
 namespace Splat.Prism;
 
+[System.Diagnostics.DebuggerDisplay("SplatContainerExtension: {Instance}")]
 public class SplatContainerExtension : Prism.Ioc.IContainerExtension<Splat.IDependencyResolver>, System.IDisposable
 {
     public SplatContainerExtension() { }
@@ -8,7 +9,9 @@ public class SplatContainerExtension : Prism.Ioc.IContainerExtension<Splat.IDepe
     public Prism.Ioc.IScopedProvider CreateScope() { }
     public void Dispose() { }
     protected virtual void Dispose(bool isDisposing) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public bool IsRegistered(System.Type type) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public bool IsRegistered(System.Type type, string name) { }
     public Prism.Ioc.IContainerRegistry Register(System.Type type, System.Func<Prism.Ioc.IContainerProvider, object> factoryMethod) { }
     public Prism.Ioc.IContainerRegistry Register(System.Type type, System.Func<object> factoryMethod) { }

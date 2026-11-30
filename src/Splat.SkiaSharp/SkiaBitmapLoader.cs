@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 
 using SkiaSharp;
 
@@ -14,6 +15,7 @@ namespace Splat.SkiaSharp;
 /// server, console, container and Linux hosts. It reads whatever the native library was built with
 /// - PNG, JPEG, WebP and GIF everywhere, and more besides on some platforms.
 /// </remarks>
+[System.Diagnostics.DebuggerDisplay("SkiaBitmapLoader: {Sampling}")]
 public sealed class SkiaBitmapLoader : IBitmapLoader
 {
     /// <summary>The buffer size used when opening a file, matching the framework's own default.</summary>
@@ -58,6 +60,7 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     /// <param name="desiredWidth">The desired width, or null to leave it unconstrained.</param>
     /// <param name="desiredHeight">The desired height, or null to leave it unconstrained.</param>
     /// <returns>The decoded bitmap, or null when the memory does not contain a recognised image.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IBitmap? LoadFromMemory(ReadOnlyMemory<byte> source, float? desiredWidth, float? desiredHeight) =>
         LoadFromMemory(source, desiredWidth, desiredHeight, CancellationToken.None);
 
@@ -106,14 +109,14 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Works out the size to decode to, honouring the image's proportions.</summary>
-    /// <remarks>
-    /// Supplying both dimensions asks for a fit rather than a stretch, so the constraint that produces the
-    /// smaller scale factor binds and the other is derived from it.
-    /// </remarks>
     /// <param name="source">The size of the image as it will be displayed.</param>
     /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <returns>The size to produce, never smaller than one pixel in either direction.</returns>
+    /// <remarks>
+    /// Supplying both dimensions asks for a fit rather than a stretch, so the constraint that produces the
+    /// smaller scale factor binds and the other is derived from it.
+    /// </remarks>
     internal static SKSizeI ChooseTargetSize(SKSizeI source, float? desiredWidth, float? desiredHeight)
     {
         var width = desiredWidth is null ? 0 : Math.Max(1, (int)desiredWidth.Value);
@@ -146,16 +149,16 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
         origin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;
 
     /// <summary>Turns the decoded pixels the right way up.</summary>
-    /// <remarks>
-    /// Skia hands back the pixels exactly as they were stored and reports the orientation separately, so a
-    /// photograph taken side-on decodes side-on unless this is applied. Ownership of <paramref name="source"/>
-    /// passes to this method: it is either handed straight back or released once its pixels have been copied.
-    /// </remarks>
     /// <param name="source">The decoded bitmap, in the orientation it was encoded in.</param>
     /// <param name="origin">The orientation the source image recorded.</param>
     /// <param name="sampling">The sampling to draw with.</param>
     /// <param name="cancellationToken">Cancellation checked before drawing.</param>
     /// <returns>The upright bitmap.</returns>
+    /// <remarks>
+    /// Skia hands back the pixels exactly as they were stored and reports the orientation separately, so a
+    /// photograph taken side-on decodes side-on unless this is applied. Ownership of <paramref name="source"/>
+    /// passes to this method: it is either handed straight back or released once its pixels have been copied.
+    /// </remarks>
     internal static SKBitmap ApplyEncodedOrigin(SKBitmap source, SKEncodedOrigin origin, SKSamplingOptions sampling, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -179,14 +182,14 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Builds the transform that maps encoded pixel positions to upright ones.</summary>
-    /// <remarks>
-    /// The eight orientations are the four rotations and their mirror images, so each is a signed
-    /// permutation of the two axes with a translation that brings the result back into the first quadrant.
-    /// </remarks>
     /// <param name="origin">The orientation the source image recorded.</param>
     /// <param name="width">The encoded width.</param>
     /// <param name="height">The encoded height.</param>
     /// <returns>The transform to draw the encoded pixels through.</returns>
+    /// <remarks>
+    /// The eight orientations are the four rotations and their mirror images, so each is a signed
+    /// permutation of the two axes with a translation that brings the result back into the first quadrant.
+    /// </remarks>
     internal static SKMatrix CreateOriginMatrix(SKEncodedOrigin origin, int width, int height) => origin switch
     {
         SKEncodedOrigin.TopRight => new(-1, 0, width, 0, 1, 0, 0, 0, 1),
@@ -238,13 +241,13 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Creates a codec for encoded image data.</summary>
+    /// <param name="data">The encoded image.</param>
+    /// <param name="cancellationToken">Cancellation checked before opening the codec.</param>
+    /// <returns>The codec, or <see langword="null"/> when no codec recognised the data.</returns>
     /// <remarks>
     /// Skia annotates this as always succeeding, but it hands back nothing at all when no codec recognises
     /// the data, which is the ordinary answer for a stream that does not hold an image.
     /// </remarks>
-    /// <param name="data">The encoded image.</param>
-    /// <param name="cancellationToken">Cancellation checked before opening the codec.</param>
-    /// <returns>The codec, or <see langword="null"/> when no codec recognised the data.</returns>
     private static SKCodec? CreateCodec(SKData data, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -252,17 +255,17 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Decodes at the closest size at or above the target that the codec can produce directly.</summary>
-    /// <remarks>
-    /// Only some codecs - JPEG in practice - support a scaled decode; the rest report their full size and
-    /// are resized afterwards. Asking for a size the codec did not offer makes it refuse to decode at all,
-    /// so the size has to come from the codec rather than from the caller.
-    /// </remarks>
     /// <param name="codec">The codec to decode with.</param>
     /// <param name="encoded">The encoded pixel dimensions.</param>
     /// <param name="oriented">The encoded dimensions as they will be displayed.</param>
     /// <param name="target">The size wanted, in display orientation.</param>
     /// <param name="cancellationToken">Cancellation checked before decoding.</param>
     /// <returns>The decoded bitmap.</returns>
+    /// <remarks>
+    /// Only some codecs - JPEG in practice - support a scaled decode; the rest report their full size and
+    /// are resized afterwards. Asking for a size the codec did not offer makes it refuse to decode at all,
+    /// so the size has to come from the codec rather than from the caller.
+    /// </remarks>
     private static SKBitmap DecodeAtLeast(SKCodec codec, SKSizeI encoded, SKSizeI oriented, SKSizeI target, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -275,12 +278,12 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Resizes to the target size, when the bitmap is not already that size.</summary>
-    /// <remarks>Ownership of <paramref name="source"/> passes to this method.</remarks>
     /// <param name="source">The bitmap to resize.</param>
     /// <param name="target">The size wanted.</param>
     /// <param name="sampling">The sampling to resize with.</param>
     /// <param name="cancellationToken">Cancellation checked before resizing.</param>
     /// <returns>The bitmap at the target size.</returns>
+    /// <remarks>Ownership of <paramref name="source"/> passes to this method.</remarks>
     private static SKBitmap ResizeTo(SKBitmap source, SKSizeI target, SKSamplingOptions sampling, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -313,6 +316,7 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     /// <param name="numerator">The scaled size of the other dimension.</param>
     /// <param name="denominator">The original size of the other dimension.</param>
     /// <returns>The scaled dimension, never below one pixel.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static int ScaleDimension(int value, int numerator, int denominator) =>
         Math.Max(1, (int)Math.Round((double)value * numerator / denominator));
 }

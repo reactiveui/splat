@@ -25,7 +25,7 @@ public class WrappingFullLoggerFormatProviderTests
     /// <summary>Test that the Debug single-value format-provider overload forwards the formatted text at Debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task DebugWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, target) = CreateLogger();
 
@@ -34,15 +34,15 @@ public class WrappingFullLoggerFormatProviderTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(ExpectedText);
-            await Assert.That(entry.logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(entry.Message).IsEqualTo(ExpectedText);
+            await Assert.That(entry.LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Test that the Info single-value format-provider overload forwards the formatted text at Info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task InfoWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, target) = CreateLogger();
 
@@ -51,15 +51,15 @@ public class WrappingFullLoggerFormatProviderTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(ExpectedText);
-            await Assert.That(entry.logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(entry.Message).IsEqualTo(ExpectedText);
+            await Assert.That(entry.LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Test that the Warn single-value format-provider overload forwards the formatted text at Warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task WarnWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, target) = CreateLogger();
 
@@ -68,15 +68,15 @@ public class WrappingFullLoggerFormatProviderTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(ExpectedText);
-            await Assert.That(entry.logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(entry.Message).IsEqualTo(ExpectedText);
+            await Assert.That(entry.LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Test that the Error single-value format-provider overload forwards the formatted text at Error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task ErrorWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, target) = CreateLogger();
 
@@ -85,15 +85,15 @@ public class WrappingFullLoggerFormatProviderTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(ExpectedText);
-            await Assert.That(entry.logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(entry.Message).IsEqualTo(ExpectedText);
+            await Assert.That(entry.LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Test that the Fatal single-value format-provider overload forwards the formatted text at Fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_FormatProvider_Value_Forwards_Formatted_Text()
+    public async Task FatalWithFormatProviderValueForwardsFormattedText()
     {
         var (logger, target) = CreateLogger();
 
@@ -102,8 +102,8 @@ public class WrappingFullLoggerFormatProviderTests
         var entry = target.Logs.Last();
         using (Assert.Multiple())
         {
-            await Assert.That(entry.message).IsEqualTo(ExpectedText);
-            await Assert.That(entry.logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(entry.Message).IsEqualTo(ExpectedText);
+            await Assert.That(entry.LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 

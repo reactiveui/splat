@@ -14,10 +14,10 @@ public static class MutableDependencyResolverExtensions
     extension(IMutableDependencyResolver instance)
     {
         /// <summary>Initializes Exceptionless integration with Splat using the wrapping full logger pattern.</summary>
+        /// <param name="exceptionlessClient">The configured Exceptionless client instance.</param>
         /// <remarks>
         /// Configure Exceptionless client before calling this method.
         /// </remarks>
-        /// <param name="exceptionlessClient">The configured Exceptionless client instance.</param>
         /// <example>
         /// <c>AppLocator.CurrentMutable.UseExceptionlessWithWrappingFullLogger(exception);</c>
         /// </example>

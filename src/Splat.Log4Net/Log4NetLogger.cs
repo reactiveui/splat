@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace Splat.Log4Net;
 
@@ -177,5 +178,6 @@ public sealed class Log4NetLogger : ILogger, IDisposable
     /// <summary>Handles reconfiguration of the underlying Log4Net repository by recalculating the effective log level.</summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The event data associated with the configuration change.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void OnInnerLoggerReconfigured(object sender, EventArgs e) => SetLogLevel();
 }

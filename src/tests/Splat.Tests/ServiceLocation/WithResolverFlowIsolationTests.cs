@@ -39,7 +39,7 @@ public sealed class WithResolverFlowIsolationTests
     /// <summary>Verifies that two flows whose <c>WithResolver</c> scopes overlap in time each resolve from their own resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_WhenScopesOverlap_EachFlowResolvesFromItsOwnResolver()
+    public async Task WithResolverWhenScopesOverlapEachFlowResolvesFromItsOwnResolver()
     {
         using var firstResolver = new InstanceGenericFirstDependencyResolver();
         firstResolver.RegisterConstant<IFlowMarker>(new FlowMarker("first"));
@@ -92,7 +92,7 @@ public sealed class WithResolverFlowIsolationTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_WhenScopesOverlap_SuppressionDoesNotLeakIntoAnotherFlow()
+    public async Task WithResolverWhenScopesOverlapSuppressionDoesNotLeakIntoAnotherFlow()
     {
         using var suppressingResolver = new InstanceGenericFirstDependencyResolver();
         using var notifyingResolver = new InstanceGenericFirstDependencyResolver();
@@ -138,7 +138,7 @@ public sealed class WithResolverFlowIsolationTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_WhileScopeIsActive_UnrelatedFlowSeesTheProcessWideResolver()
+    public async Task WithResolverWhileScopeIsActiveUnrelatedFlowSeesTheProcessWideResolver()
     {
         var processWideResolver = AppLocator.GetLocator();
 
@@ -179,7 +179,7 @@ public sealed class WithResolverFlowIsolationTests
     /// <summary>Verifies that replacing the locator inside a scope only affects that flow and is discarded with the scope.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_InsideAScope_IsConfinedToTheFlow()
+    public async Task SetLocatorInsideAScopeIsConfinedToTheFlow()
     {
         var processWideResolver = AppLocator.GetLocator();
 

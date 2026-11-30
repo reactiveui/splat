@@ -21,10 +21,10 @@ public interface IAppBuilder
     IAppInstance Build();
 
     /// <summary>Configures the application to use the current Splat service locator for dependency resolution within the OWIN pipeline.</summary>
+    /// <returns>The <see cref="IAppBuilder"/> instance, enabling further configuration of the OWIN pipeline.</returns>
     /// <remarks>Call this method to ensure that components relying on Splat's service locator can resolve
     /// dependencies during OWIN middleware execution. This is typically used when integrating Splat-based services into
     /// an OWIN application.</remarks>
-    /// <returns>The <see cref="IAppBuilder"/> instance, enabling further configuration of the OWIN pipeline.</returns>
     IAppBuilder UseCurrentSplatLocator();
 
     /// <summary>
@@ -43,11 +43,11 @@ public interface IAppBuilder
     IAppBuilder WithCoreServices();
 
     /// <summary>Configures the dependency resolver with custom registrations using the specified action.</summary>
-    /// <remarks>Use this method to add or override service registrations in the application's dependency
-    /// resolver before the application is built. This is typically used to register custom services or replace default
-    /// implementations.</remarks>
     /// <param name="configureAction">An action that receives the mutable dependency resolver to which custom registrations can be added. Cannot be
     /// null.</param>
     /// <returns>The current <see cref="IAppBuilder"/> instance, enabling method chaining.</returns>
+    /// <remarks>Use this method to add or override service registrations in the application's dependency
+    /// resolver before the application is built. This is typically used to register custom services or replace default
+    /// implementations.</remarks>
     IAppBuilder WithCustomRegistration(Action<IMutableDependencyResolver> configureAction);
 }

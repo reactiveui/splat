@@ -5,6 +5,7 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 namespace Splat.NLog;
 
@@ -67,24 +68,31 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     public void Dispose() => _logger.LoggerReconfigured -= OnInnerLoggerReconfigured;
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(string message, LogLevel logLevel) => _logger.Log(ResolveLogLevel(logLevel), message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, LogLevel logLevel) => _logger.Log(ResolveLogLevel(logLevel), exception, message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(string message, Type type, LogLevel logLevel) => LogResolver.Resolve(type).Log(ResolveLogLevel(logLevel), message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, Type type, LogLevel logLevel) => LogResolver.Resolve(type).Log(ResolveLogLevel(logLevel), exception, message);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(T value) => _logger.Debug(value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(IFormatProvider formatProvider, T value) => _logger.Debug(formatProvider, value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(Exception exception, string? message) => _logger.Debug(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -127,21 +135,27 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(IFormatProvider formatProvider, string message, params object[] args) => _logger.Debug(formatProvider, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(string? message) => _logger.Debug(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(string? message) => LogResolver.Resolve(typeof(T)).Debug(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(string message, params object[] args) => _logger.Debug(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(string message, params object[] args) => LogResolver.Resolve(typeof(T)).Debug(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DebugException(string? message, Exception exception) => _logger.Debug(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -159,12 +173,15 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(T value) => LogResolver.Resolve(typeof(T)).Info(value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(IFormatProvider formatProvider, T value) => _logger.Info(formatProvider, value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(Exception exception, string? message) => _logger.Info(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -207,21 +224,27 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(IFormatProvider formatProvider, string message, params object[] args) => _logger.Info(formatProvider, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(string? message) => _logger.Info(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(string? message) => LogResolver.Resolve(typeof(T)).Info(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(string message, params object[] args) => _logger.Info(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(string message, params object[] args) => LogResolver.Resolve(typeof(T)).Info(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void InfoException(string? message, Exception exception) => _logger.Info(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -239,12 +262,15 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<T>(T value) => LogResolver.Resolve(typeof(T)).Warn(value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<T>(IFormatProvider formatProvider, T value) => _logger.Warn(formatProvider, value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn(Exception exception, string? message) => _logger.Warn(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -287,21 +313,27 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn(IFormatProvider formatProvider, string message, params object[] args) => _logger.Warn(formatProvider, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn(string? message) => _logger.Warn(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<T>(string? message) => LogResolver.Resolve(typeof(T)).Warn(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn(string message, params object[] args) => _logger.Warn(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<T>(string message, params object[] args) => LogResolver.Resolve(typeof(T)).Warn(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WarnException(string? message, Exception exception) => _logger.Warn(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -319,12 +351,15 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(T value) => LogResolver.Resolve(typeof(T)).Error(value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(IFormatProvider formatProvider, T value) => _logger.Error(formatProvider, value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(Exception exception, string? message) => _logger.Error(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -367,21 +402,27 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(IFormatProvider formatProvider, string message, params object[] args) => _logger.Error(formatProvider, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(string? message) => _logger.Error(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(string? message) => LogResolver.Resolve(typeof(T)).Error(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(string message, params object[] args) => _logger.Error(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(string message, params object[] args) => LogResolver.Resolve(typeof(T)).Error(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ErrorException(string? message, Exception exception) => _logger.Error(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -399,12 +440,15 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<T>(T value) => LogResolver.Resolve(typeof(T)).Fatal(value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<T>(IFormatProvider formatProvider, T value) => _logger.Fatal(formatProvider, value);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal(Exception exception, string? message) => _logger.Fatal(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -447,21 +491,27 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal(IFormatProvider formatProvider, string message, params object[] args) => _logger.Fatal(formatProvider, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal(string? message) => _logger.Fatal(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<T>(string? message) => LogResolver.Resolve(typeof(T)).Fatal(message ?? string.Empty);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal(string message, params object[] args) => _logger.Fatal(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<T>(string message, params object[] args) => LogResolver.Resolve(typeof(T)).Fatal(CultureInfo.InvariantCulture, message, args);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FatalException(string? message, Exception exception) => _logger.Fatal(exception, message ?? string.Empty);
 
     /// <inheritdoc />
@@ -497,6 +547,7 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     /// <summary>Maps a Splat <see cref="LogLevel"/> to the equivalent NLog log level.</summary>
     /// <param name="logLevel">The Splat log level to translate.</param>
     /// <returns>The corresponding <see cref="global::NLog.LogLevel"/>.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="logLevel"/> is not a known level.</exception>
     private static global::NLog.LogLevel ResolveLogLevel(LogLevel logLevel) => logLevel switch
     {
         LogLevel.Debug => global::NLog.LogLevel.Debug,
@@ -510,6 +561,7 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     /// <summary>Handles the inner NLog logger being reconfigured by recomputing the cached log level.</summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The event data.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void OnInnerLoggerReconfigured(object? sender, EventArgs e) => SetLogLevel();
 
     /// <summary>Determines the current effective log level based on NLog configuration.</summary>
@@ -518,13 +570,15 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
     /// </remarks>
     private void SetLogLevel()
     {
-        foreach (LogLevel logLevel in _allLogLevels)
+        foreach (var logLevel in _allLogLevels)
         {
-            if (_logger.IsEnabled(ResolveLogLevel(logLevel)))
+            if (!_logger.IsEnabled(ResolveLogLevel(logLevel)))
             {
-                Level = logLevel;
-                return;
+                continue;
             }
+
+            Level = logLevel;
+            return;
         }
 
         // Default to Fatal, it should always be enabled anyway.

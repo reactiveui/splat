@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using DryIoc;
 
 namespace Splat.DryIoc;
@@ -14,6 +15,7 @@ public static class SplatDryIocExtensions
     extension(IContainer container)
     {
         /// <summary>Initializes an instance of <see cref="DryIocDependencyResolver"/> that overrides the default <see cref="AppLocator"/>.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void UseDryIocDependencyResolver() =>
             AppLocator.SetLocator(new DryIocDependencyResolver(container));
     }

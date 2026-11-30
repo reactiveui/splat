@@ -17,156 +17,156 @@ public class WrappingPrefixLoggerTests
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Should_Write_Message()
+    public async Task WriteShouldWriteMessage()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Write(TestMessage, LogLevel.Debug);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Should_Write_Message_And_Type()
+    public async Task WriteShouldWriteMessageAndType()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Write(TestMessage, typeof(DummyObjectClass1), LogLevel.Debug);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task DebugWithGenericTypeShouldWriteMessageAndType()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Debug<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task DebugWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Debug<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task InfoWithGenericTypeShouldWriteMessageAndType()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Info<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task InfoWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Info<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task WarnWithGenericTypeShouldWriteMessageAndType()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Warn<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task WarnWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Warn<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task ErrorWithGenericTypeShouldWriteMessageAndType()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Error<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task ErrorWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Error<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task FatalWithGenericTypeShouldWriteMessageAndType()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Fatal<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task FatalWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var textLogger = new TextLogger();
         var logger = new WrappingFullLogger(new WrappingPrefixLogger(textLogger, typeof(DummyObjectClass1)));
 
         logger.Fatal<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 }

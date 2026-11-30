@@ -30,7 +30,7 @@ public sealed class SkiaBitmapLoaderTests
     [Arguments(SKEncodedImageFormat.Png)]
     [Arguments(SKEncodedImageFormat.Jpeg)]
     [Arguments(SKEncodedImageFormat.Webp)]
-    public async Task Load_WithoutADesiredSize_KeepsTheImageSize(SKEncodedImageFormat format)
+    public async Task LoadWithoutADesiredSizeKeepsTheImageSize(SKEncodedImageFormat format)
     {
         var loader = new SkiaBitmapLoader();
         await using var source = TestImages.OpenStream(SourceWidth, SourceHeight, format);
@@ -47,7 +47,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <summary>Verifies that decoding consumes a read-only source without taking ownership of it.</summary>
     /// <returns>The asynchronous test operation.</returns>
     [Test]
-    public async Task Load_FromAReadOnlyStream_LeavesTheSourceOpen()
+    public async Task LoadFromAReadOnlyStreamLeavesTheSourceOpen()
     {
         var loader = new SkiaBitmapLoader();
         await using var source = TestImages.OpenStream(SourceWidth, SourceHeight, SKEncodedImageFormat.Png);
@@ -71,7 +71,7 @@ public sealed class SkiaBitmapLoaderTests
     [Arguments(SKEncodedImageFormat.Png)]
     [Arguments(SKEncodedImageFormat.Jpeg)]
     [Arguments(SKEncodedImageFormat.Webp)]
-    public async Task LoadFromMemory_WithASlice_MatchesStreamInput(SKEncodedImageFormat format, CancellationToken cancellationToken)
+    public async Task LoadFromMemoryWithASliceMatchesStreamInput(SKEncodedImageFormat format, CancellationToken cancellationToken)
     {
         var loader = new SkiaBitmapLoader();
         var image = TestImages.Encode(SourceWidth, SourceHeight, format);
@@ -103,7 +103,7 @@ public sealed class SkiaBitmapLoaderTests
     [Arguments(6)]
     [Arguments(7)]
     [Arguments(8)]
-    public async Task LoadFromMemory_WithAnOrientation_MatchesStreamInput(int orientation)
+    public async Task LoadFromMemoryWithAnOrientationMatchesStreamInput(int orientation)
     {
         var loader = new SkiaBitmapLoader();
         var image = TestImages.EncodeWithOrientation(SourceWidth, SourceHeight, orientation);
@@ -126,10 +126,10 @@ public sealed class SkiaBitmapLoaderTests
     [Test]
     [Arguments(true)]
     [Arguments(false)]
-    public async Task LoadFromMemory_WithoutAnImage_ReturnsNothing(bool empty)
+    public async Task LoadFromMemoryWithoutAnImageReturnsNothing(bool empty)
     {
         var loader = new SkiaBitmapLoader();
-        ReadOnlyMemory<byte> source = empty ? ReadOnlyMemory<byte>.Empty : "invalid image"u8.ToArray();
+        var source = empty ? ReadOnlyMemory<byte>.Empty : "invalid image"u8.ToArray();
 
         using var bitmap = loader.LoadFromMemory(source, null, null);
 
@@ -139,7 +139,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <summary>Verifies that cancellation is observed before copying or decoding memory.</summary>
     /// <returns>The asynchronous test operation.</returns>
     [Test]
-    public async Task LoadFromMemory_WhenCancelled_Throws()
+    public async Task LoadFromMemoryWhenCancelledThrows()
     {
         var loader = new SkiaBitmapLoader();
         using var cancellation = new CancellationTokenSource();
@@ -150,16 +150,16 @@ public sealed class SkiaBitmapLoaderTests
     }
 
     /// <summary>Verifies that a requested size is honoured without distorting the image.</summary>
-    /// <remarks>
-    /// A PNG has to be decoded whole and resized, while a JPEG can be decoded straight to a smaller
-    /// size, so both encoders are exercised through the same expectations.
-    /// </remarks>
     /// <param name="format">The encoder the fixture is written with.</param>
     /// <param name="desiredWidth">The requested width, or a negative number for no constraint.</param>
     /// <param name="desiredHeight">The requested height, or a negative number for no constraint.</param>
     /// <param name="expectedWidth">The width the decode should produce.</param>
     /// <param name="expectedHeight">The height the decode should produce.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <remarks>
+    /// A PNG has to be decoded whole and resized, while a JPEG can be decoded straight to a smaller
+    /// size, so both encoders are exercised through the same expectations.
+    /// </remarks>
     [Test]
     [Arguments(SKEncodedImageFormat.Png, 100F, 100F, 100, 50)]
     [Arguments(SKEncodedImageFormat.Png, 100F, -1F, 100, 50)]
@@ -170,7 +170,7 @@ public sealed class SkiaBitmapLoaderTests
     [Arguments(SKEncodedImageFormat.Jpeg, 200F, -1F, 200, 100)]
     [Arguments(SKEncodedImageFormat.Jpeg, -1F, 25F, 50, 25)]
     [Arguments(SKEncodedImageFormat.Webp, 60F, 60F, 60, 30)]
-    public async Task Load_WithADesiredSize_KeepsTheAspectRatio(
+    public async Task LoadWithADesiredSizeKeepsTheAspectRatio(
         SKEncodedImageFormat format,
         float desiredWidth,
         float desiredHeight,
@@ -191,23 +191,23 @@ public sealed class SkiaBitmapLoaderTests
     }
 
     /// <summary>Verifies that an image stored on its side comes back the right way up.</summary>
-    /// <remarks>
-    /// A camera records the orientation rather than rotating the pixels, so the decoded size is the
-    /// encoded one with its axes exchanged, and a requested size describes the upright image.
-    /// </remarks>
     /// <param name="orientation">The orientation to record, numbered as the metadata standard numbers them.</param>
     /// <param name="expectedOrigin">The orientation the decoded bitmap should report.</param>
     /// <param name="desiredWidth">The requested width, or a negative number for no constraint.</param>
     /// <param name="expectedWidth">The width the decode should produce.</param>
     /// <param name="expectedHeight">The height the decode should produce.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <remarks>
+    /// A camera records the orientation rather than rotating the pixels, so the decoded size is the
+    /// encoded one with its axes exchanged, and a requested size describes the upright image.
+    /// </remarks>
     [Test]
     [Arguments(1, SKEncodedOrigin.TopLeft, -1F, 400, 200)]
     [Arguments(3, SKEncodedOrigin.BottomRight, -1F, 400, 200)]
     [Arguments(6, SKEncodedOrigin.RightTop, -1F, 200, 400)]
     [Arguments(6, SKEncodedOrigin.RightTop, 100F, 100, 200)]
     [Arguments(8, SKEncodedOrigin.LeftBottom, 50F, 50, 100)]
-    public async Task Load_WithARecordedOrientation_TurnsTheImageUpright(
+    public async Task LoadWithARecordedOrientationTurnsTheImageUpright(
         int orientation,
         SKEncodedOrigin expectedOrigin,
         float desiredWidth,
@@ -230,7 +230,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <summary>Verifies that a stream holding no image reports nothing rather than failing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Load_WithoutAnImage_ReturnsNothing()
+    public async Task LoadWithoutAnImageReturnsNothing()
     {
         var loader = new SkiaBitmapLoader();
         await using var source = new MemoryStream("this is not an image"u8.ToArray());
@@ -243,7 +243,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <summary>Verifies that the loader rejects a missing stream.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Load_WithoutAStream_Throws()
+    public async Task LoadWithoutAStreamThrows()
     {
         var loader = new SkiaBitmapLoader();
 
@@ -253,7 +253,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <summary>Verifies that the sampling the loader was built with is the one it reports.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Sampling_ReportsTheChosenResampler()
+    public async Task SamplingReportsTheChosenResampler()
     {
         var chosen = new SKSamplingOptions(SKFilterMode.Nearest);
         var fallback = new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
@@ -271,7 +271,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [Arguments(100F, 100)]
-    public async Task LoadFromResource_WithARelativePath_ResolvesAgainstTheApplicationDirectory(float desiredWidth, int expectedWidth)
+    public async Task LoadFromResourceWithARelativePathResolvesAgainstTheApplicationDirectory(float desiredWidth, int expectedWidth)
     {
         var name = $"{Guid.NewGuid():N}.png";
         var path = Path.Combine(AppContext.BaseDirectory, name);
@@ -298,7 +298,7 @@ public sealed class SkiaBitmapLoaderTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [Arguments(50F, 100, 50)]
-    public async Task LoadFromResource_WithAnAbsolutePath_ReadsThatFile(float desiredHeight, int expectedWidth, int expectedHeight)
+    public async Task LoadFromResourceWithAnAbsolutePathReadsThatFile(float desiredHeight, int expectedWidth, int expectedHeight)
     {
         var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.png");
         await File.WriteAllBytesAsync(path, TestImages.Encode(SourceWidth, SourceHeight, SKEncodedImageFormat.Png));
@@ -328,7 +328,7 @@ public sealed class SkiaBitmapLoaderTests
     [Arguments(null)]
     [Arguments("")]
     [Arguments("   ")]
-    public async Task LoadFromResource_WithoutAName_Throws(string? source)
+    public async Task LoadFromResourceWithoutANameThrows(string? source)
     {
         var loader = new SkiaBitmapLoader();
 
@@ -344,7 +344,7 @@ public sealed class SkiaBitmapLoaderTests
     [Test]
     [Arguments(64F, 32F, 64, 32)]
     [Arguments(0.5F, 0.5F, 1, 1)]
-    public async Task Create_ProducesACanvasOfTheRequestedSize(float width, float height, int expectedWidth, int expectedHeight)
+    public async Task CreateProducesACanvasOfTheRequestedSize(float width, float height, int expectedWidth, int expectedHeight)
     {
         var loader = new SkiaBitmapLoader();
 
@@ -366,7 +366,7 @@ public sealed class SkiaBitmapLoaderTests
     [Arguments(10F, 0F)]
     [Arguments(-1F, 10F)]
     [Arguments(10F, -1F)]
-    public async Task Create_WithoutAnArea_Throws(float width, float height)
+    public async Task CreateWithoutAnAreaThrows(float width, float height)
     {
         var loader = new SkiaBitmapLoader();
 
@@ -381,7 +381,7 @@ public sealed class SkiaBitmapLoaderTests
     [Test]
     [Arguments(40F, 40, 20)]
     [NotInParallel] // Mutates the global BitmapLoader.Current static state.
-    public async Task BitmapLoaderCurrent_OnceRegistered_DecodesThroughThisLoader(float desiredWidth, int expectedWidth, int expectedHeight)
+    public async Task BitmapLoaderCurrentOnceRegisteredDecodesThroughThisLoader(float desiredWidth, int expectedWidth, int expectedHeight)
     {
         BitmapLoader.Current = new SkiaBitmapLoader();
         await using var source = TestImages.OpenStream(SourceWidth, SourceHeight, SKEncodedImageFormat.Png);

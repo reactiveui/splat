@@ -66,13 +66,13 @@ public class ContractContainerTests
     /// <summary>Tests that has registrations when empty returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistrations_WhenEmpty_ReturnsFalse() =>
+    public async Task HasRegistrationsWhenEmptyReturnsFalse() =>
         await Assert.That(ContractContainer<string>.HasRegistrations(Contract1)).IsFalse(); // Act & Assert
 
     /// <summary>Tests that has registrations after adding returns true.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistrations_AfterAdding_ReturnsTrue()
+    public async Task HasRegistrationsAfterAddingReturnsTrue()
     {
         // Act
         ContractContainer<string>.Add("test", Contract1);
@@ -84,7 +84,7 @@ public class ContractContainerTests
     /// <summary>Tests that add with instance stores instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_WithInstance_StoresInstance()
+    public async Task AddWithInstanceStoresInstance()
     {
         // Arrange
         const string instance = "test value";
@@ -101,7 +101,7 @@ public class ContractContainerTests
     /// <summary>Tests that add with factory stores factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_WithFactory_StoresFactory()
+    public async Task AddWithFactoryStoresFactory()
     {
         // Arrange
         const int expectedValue = 42;
@@ -119,7 +119,7 @@ public class ContractContainerTests
     /// <summary>Tests that add with null contract uses empty string.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_WithNullContract_UsesEmptyString()
+    public async Task AddWithNullContractUsesEmptyString()
     {
         // Act
         ContractContainer<string>.Add("test", null);
@@ -133,7 +133,7 @@ public class ContractContainerTests
     /// <summary>Tests that add multiple to same contract returns latest.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_MultipleToSameContract_ReturnsLatest()
+    public async Task AddMultipleToSameContractReturnsLatest()
     {
         // Act
         ContractContainer<string>.Add(First, Contract1);
@@ -150,7 +150,7 @@ public class ContractContainerTests
     /// <summary>Tests that add to different contracts are isolated.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_ToDifferentContracts_AreIsolated()
+    public async Task AddToDifferentContractsAreIsolated()
     {
         // Act
         ContractContainer<string>.Add("contract1 value", Contract1);
@@ -169,7 +169,7 @@ public class ContractContainerTests
     /// <summary>Tests that try get when empty returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_WhenEmpty_ReturnsFalse()
+    public async Task TryGetWhenEmptyReturnsFalse()
     {
         // Act
         var success = ContractContainer<string>.TryGet(Contract1, out var result);
@@ -182,7 +182,7 @@ public class ContractContainerTests
     /// <summary>Tests that try get with wrong contract returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_WithWrongContract_ReturnsFalse()
+    public async Task TryGetWithWrongContractReturnsFalse()
     {
         // Arrange
         ContractContainer<string>.Add("test", Contract1);
@@ -198,7 +198,7 @@ public class ContractContainerTests
     /// <summary>Tests that try get with factory returning null returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_WithFactoryReturningNull_ReturnsFalse()
+    public async Task TryGetWithFactoryReturningNullReturnsFalse()
     {
         // Arrange
         ContractContainer<string?>.Add(static () => null, Contract1);
@@ -214,7 +214,7 @@ public class ContractContainerTests
     /// <summary>Tests that try get invokes factory each time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_InvokesFactoryEachTime()
+    public async Task TryGetInvokesFactoryEachTime()
     {
         // Arrange
         var invocationCount = 0;
@@ -239,7 +239,7 @@ public class ContractContainerTests
     /// <summary>Tests that get all when empty returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_WhenEmpty_ReturnsEmptyArray()
+    public async Task GetAllWhenEmptyReturnsEmptyArray()
     {
         // Act
         var result = ContractContainer<string>.GetAll(Contract1);
@@ -252,7 +252,7 @@ public class ContractContainerTests
     /// <summary>Tests that get all with multiple registrations returns all values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_WithMultipleRegistrations_ReturnsAllValues()
+    public async Task GetAllWithMultipleRegistrationsReturnsAllValues()
     {
         // Arrange
         ContractContainer<string>.Add(First, Contract1);
@@ -272,7 +272,7 @@ public class ContractContainerTests
     /// <summary>Tests that get all only returns matching contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_OnlyReturnsMatchingContract()
+    public async Task GetAllOnlyReturnsMatchingContract()
     {
         // Arrange
         ContractContainer<string>.Add("contract1-1", Contract1);
@@ -295,7 +295,7 @@ public class ContractContainerTests
     /// <summary>Tests that remove current when empty does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_WhenEmpty_DoesNotThrow()
+    public async Task RemoveCurrentWhenEmptyDoesNotThrow()
     {
         // Act & Assert - should not throw
         ContractContainer<string>.RemoveCurrent(Contract1);
@@ -305,7 +305,7 @@ public class ContractContainerTests
     /// <summary>Tests that remove current with single item clears contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_WithSingleItem_ClearsContract()
+    public async Task RemoveCurrentWithSingleItemClearsContract()
     {
         // Arrange
         ContractContainer<string>.Add("test", Contract1);
@@ -322,7 +322,7 @@ public class ContractContainerTests
     /// <summary>Tests that remove current with multiple items removes latest.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_WithMultipleItems_RemovesLatest()
+    public async Task RemoveCurrentWithMultipleItemsRemovesLatest()
     {
         // Arrange
         ContractContainer<string>.Add(First, Contract1);
@@ -341,7 +341,7 @@ public class ContractContainerTests
     /// <summary>Tests that remove current only affects specified contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveCurrent_OnlyAffectsSpecifiedContract()
+    public async Task RemoveCurrentOnlyAffectsSpecifiedContract()
     {
         // Arrange
         ContractContainer<string>.Add(Contract1Value, Contract1);
@@ -358,7 +358,7 @@ public class ContractContainerTests
     /// <summary>Tests that clear removes all registrations for contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Clear_RemovesAllRegistrationsForContract()
+    public async Task ClearRemovesAllRegistrationsForContract()
     {
         // Arrange
         ContractContainer<string>.Add(First, Contract1);
@@ -377,7 +377,7 @@ public class ContractContainerTests
     /// <summary>Tests that clear only affects specified contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Clear_OnlyAffectsSpecifiedContract()
+    public async Task ClearOnlyAffectsSpecifiedContract()
     {
         // Arrange
         ContractContainer<string>.Add(Contract1Value, Contract1);
@@ -394,7 +394,7 @@ public class ContractContainerTests
     /// <summary>Tests that clear all removes all contracts.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ClearAll_RemovesAllContracts()
+    public async Task ClearAllRemovesAllContracts()
     {
         // Arrange
         ContractContainer<string>.Add(Contract1Value, Contract1);
@@ -411,13 +411,13 @@ public class ContractContainerTests
     /// <summary>Tests that clear all when empty does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ClearAll_WhenEmpty_DoesNotThrow() =>
+    public async Task ClearAllWhenEmptyDoesNotThrow() =>
         ContractContainer<string>.ClearAll(); // Act & Assert - should not throw
 
     /// <summary>Tests that contract container different types are isolated.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContractContainer_DifferentTypes_AreIsolated()
+    public async Task ContractContainerDifferentTypesAreIsolated()
     {
         // Arrange & Act
         ContractContainer<string>.Add("string value", Contract1);
@@ -434,7 +434,7 @@ public class ContractContainerTests
     /// <summary>Tests that contract container thread safety concurrent adds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContractContainer_ThreadSafety_ConcurrentAdds()
+    public async Task ContractContainerThreadSafetyConcurrentAdds()
     {
         // Arrange
         var tasks = new List<Task>();
@@ -461,7 +461,7 @@ public class ContractContainerTests
     /// <summary>Tests that add with many contracts works correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Add_WithManyContracts_WorksCorrectly()
+    public async Task AddWithManyContractsWorksCorrectly()
     {
         // Arrange
         const int contractCount = 50;

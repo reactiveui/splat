@@ -28,10 +28,10 @@ public static class ModeDetector
     private static IModeDetector Current { get; set; }
 
     /// <summary>Overrides the current mode detector with the specified implementation.</summary>
+    /// <param name="modeDetector">The mode detector to use as the current implementation. Cannot be null.</param>
     /// <remarks>This method is typically used for testing or to customize mode detection behavior at runtime.
     /// Calling this method replaces the global mode detector instance and clears any cached detection
     /// results.</remarks>
-    /// <param name="modeDetector">The mode detector to use as the current implementation. Cannot be null.</param>
     public static void OverrideModeDetector(IModeDetector modeDetector)
     {
         Current = modeDetector;
@@ -39,10 +39,10 @@ public static class ModeDetector
     }
 
     /// <summary>Determines whether the current process is running within a unit test runner environment.</summary>
+    /// <returns>true if the current process is detected to be running under a unit test runner; otherwise, false.</returns>
     /// <remarks>This method attempts to detect common unit test runner environments, but may return false if
     /// detection is not possible on the current platform or with certain test frameworks. The result is cached for
     /// subsequent calls.</remarks>
-    /// <returns>true if the current process is detected to be running under a unit test runner; otherwise, false.</returns>
     public static bool InUnitTestRunner()
     {
         if (_cachedInUnitTestRunnerResult.HasValue)
@@ -66,16 +66,16 @@ public static class ModeDetector
     /// <returns>A tuple containing the current <see cref="IModeDetector"/> instance and a nullable Boolean value representing
     /// the cached result. The Boolean is <see langword="true"/> if running in a unit test runner, <see
     /// langword="false"/> if not, or <see langword="null"/> if the result is not cached.</returns>
-    internal static (IModeDetector detector, bool? cachedResult) GetState() =>
+    internal static (IModeDetector Detector, bool? CachedResult) GetState() =>
         (Current, _cachedInUnitTestRunnerResult);
 
     /// <summary>Restores the mode detector state and its cached result from the specified tuple.</summary>
     /// <param name="state">A tuple containing the mode detector to restore and an optional cached result value. The first item is the
     /// detector instance; the second item is the cached result, or null if no cached value is available.</param>
-    internal static void RestoreState((IModeDetector detector, bool? cachedResult) state)
+    internal static void RestoreState((IModeDetector Detector, bool? CachedResult) state)
     {
-        Current = state.detector;
-        _cachedInUnitTestRunnerResult = state.cachedResult;
+        Current = state.Detector;
+        _cachedInUnitTestRunnerResult = state.CachedResult;
     }
 
     /// <summary>Resets the internal state of the mode detector to its default configuration.</summary>

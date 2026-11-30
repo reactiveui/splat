@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Mindscape.Raygun4Net;
 
 using Splat.ApplicationPerformanceMonitoring;
@@ -13,6 +14,7 @@ namespace Splat;
 /// events to Raygun for monitoring and analytics. Each session is associated with a unique feature reference and can be
 /// used to create sub-feature tracking sessions. Instances of this class are intended to be short-lived and disposed of
 /// when tracking is complete.</remarks>
+[System.Diagnostics.DebuggerDisplay("RaygunFeatureUsageTrackingSession: {ParentReference}")]
 public sealed class RaygunFeatureUsageTrackingSession : IFeatureUsageTrackingSession<Guid>
 {
     /// <summary>The Raygun client used to send feature usage events.</summary>
@@ -80,6 +82,7 @@ public sealed class RaygunFeatureUsageTrackingSession : IFeatureUsageTrackingSes
     public string FeatureName { get; }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IFeatureUsageTrackingSession SubFeature(string description) =>
         new RaygunFeatureUsageTrackingSession(
             description,
@@ -88,6 +91,7 @@ public sealed class RaygunFeatureUsageTrackingSession : IFeatureUsageTrackingSes
             _raygunSettings);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OnException(Exception exception) => ObserveBackgroundSend(_raygunClient.SendInBackground(exception));
 
     /// <inheritdoc />
@@ -99,10 +103,11 @@ public sealed class RaygunFeatureUsageTrackingSession : IFeatureUsageTrackingSes
     /// Observes exceptions from a fire-and-forget background send task to prevent
     /// unobserved task exceptions from crashing the host process during cleanup.
     /// </summary>
+    /// <param name="sendTask">The background send task to observe.</param>
     /// <remarks>Uses a synchronous fault-only continuation so the exception is marked
     /// as observed immediately on the completing thread, without relying on thread pool
     /// work items that may not execute during process shutdown.</remarks>
-    /// <param name="sendTask">The background send task to observe.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void ObserveBackgroundSend(Task sendTask) =>
         sendTask.ContinueWith(
             static t => _ = t.Exception,

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 using Microsoft.Extensions.Logging;
 
@@ -48,9 +49,11 @@ public sealed class MicrosoftExtensionsLoggingLogger : ILogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(string message, LogLevel logLevel) => _logger.Log(MsLoggingHelpers.Splat2MsLogDictionary[logLevel], message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, LogLevel logLevel) => _logger.Log(MsLoggingHelpers.Splat2MsLogDictionary[logLevel], exception, message);
 
     /// <inheritdoc />

@@ -9,10 +9,10 @@ using Android.Graphics.Drawables;
 namespace Splat;
 
 /// <summary>Provides a bitmap implementation that wraps an existing Drawable object for rendering operations.</summary>
+/// <param name="inner">The Drawable instance to be wrapped and exposed as a bitmap. Cannot be null.</param>
 /// <remarks>This class is intended for internal use where a Drawable needs to be presented as an IBitmap. The
 /// wrapped Drawable is disposed when this object is disposed. Saving the bitmap is not supported and will throw a
 /// NotSupportedException.</remarks>
-/// <param name="inner">The Drawable instance to be wrapped and exposed as a bitmap. Cannot be null.</param>
 internal sealed class DrawableBitmap(Drawable inner) : IBitmap
 {
     /// <summary>The wrapped Android drawable; set to <see langword="null"/> once disposed.</summary>
@@ -36,6 +36,7 @@ internal sealed class DrawableBitmap(Drawable inner) : IBitmap
     /// <param name="quality">The compression quality to use when saving.</param>
     /// <param name="target">The stream to write the saved bitmap to.</param>
     /// <returns>A task representing the save operation. This method never completes normally and always throws.</returns>
+    /// <exception cref="NotSupportedException">Always thrown, because saving a wrapped drawable is not supported.</exception>
     public Task Save(CompressedBitmapFormat format, float quality, Stream target) => throw new NotSupportedException("You can't save resources");
 
     /// <summary>Disposes the wrapped <see cref="Drawable"/>, releasing its resources.</summary>

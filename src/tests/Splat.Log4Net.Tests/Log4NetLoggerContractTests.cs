@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Log4Net;
 
 using log4net;
@@ -47,7 +48,7 @@ public sealed class Log4NetLoggerContractTests
     /// <summary>Verifies the constructor rejects a logger whose repository has not been initialized.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithUninitializedRepository_Throws()
+    public async Task ConstructorWithUninitializedRepositoryThrows()
     {
         var inner = new NullRepositoryLog();
 
@@ -57,7 +58,7 @@ public sealed class Log4NetLoggerContractTests
     /// <summary>Verifies disposing the logger detaches its reconfiguration handler without throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_DetachesReconfigurationHandler()
+    public async Task DisposeDetachesReconfigurationHandler()
     {
         var log4netLogger = LogManager.GetLogger(GetType().Assembly, Guid.NewGuid().ToString());
         using var logger = new Log4NetLogger(log4netLogger);
@@ -68,7 +69,7 @@ public sealed class Log4NetLoggerContractTests
     /// <summary>Verifies an unmapped log level on the message overload falls back to a debug write.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Message_WithUnmappedLevel_FallsBackToDebug()
+    public async Task WriteMessageWithUnmappedLevelFallsBackToDebug()
     {
         var logger = CreateLoggerCapturingToRoot();
 
@@ -85,7 +86,7 @@ public sealed class Log4NetLoggerContractTests
     /// <summary>Verifies an unmapped log level on the exception overload falls back to a debug write.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Exception_WithUnmappedLevel_FallsBackToDebug()
+    public async Task WriteExceptionWithUnmappedLevelFallsBackToDebug()
     {
         var logger = CreateLoggerCapturingToRoot();
 
@@ -102,7 +103,7 @@ public sealed class Log4NetLoggerContractTests
     /// <summary>Verifies an unmapped log level on the typed message overload falls back to a debug write.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_MessageWithType_WithUnmappedLevel_FallsBackToDebug()
+    public async Task WriteMessageWithTypeWithUnmappedLevelFallsBackToDebug()
     {
         var logger = CreateLoggerCapturingToRoot();
 
@@ -119,7 +120,7 @@ public sealed class Log4NetLoggerContractTests
     /// <summary>Verifies an unmapped log level on the typed exception overload falls back to a debug write.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_ExceptionWithType_WithUnmappedLevel_FallsBackToDebug()
+    public async Task WriteExceptionWithTypeWithUnmappedLevelFallsBackToDebug()
     {
         var logger = CreateLoggerCapturingToRoot();
 
@@ -163,6 +164,7 @@ public sealed class Log4NetLoggerContractTests
         public ILoggerRepository Repository => null!;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsEnabledFor(Level? level) => false;
 
         /// <inheritdoc />

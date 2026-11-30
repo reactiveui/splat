@@ -49,7 +49,7 @@ public static class RaygunFeatureUsageTrackingSessionTests
         /// <summary>Verifies <see cref="RaygunFeatureUsageTrackingSession.OnException(Exception)"/> reports the exception without throwing.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task OnException_ReportsWithoutThrowing()
+        public async Task OnExceptionReportsWithoutThrowing()
         {
             var settings = new RaygunSettings { ApiKey = string.Empty };
             var client = new RaygunClient(settings);
@@ -61,7 +61,7 @@ public static class RaygunFeatureUsageTrackingSessionTests
         /// <summary>Verifies disposing the session does not throw.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Dispose_DoesNotThrow()
+        public async Task DisposeDoesNotThrow()
         {
             var settings = new RaygunSettings { ApiKey = string.Empty };
             var client = new RaygunClient(settings);
@@ -73,7 +73,7 @@ public static class RaygunFeatureUsageTrackingSessionTests
         /// <summary>Verifies a faulted background send is observed inline without propagating out of <see cref="RaygunFeatureUsageTrackingSession.OnException(Exception)"/>.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task OnException_WhenBackgroundSendFaults_ObservesFaultWithoutThrowing()
+        public async Task OnExceptionWhenBackgroundSendFaultsObservesFaultWithoutThrowing()
         {
             var settings = new RaygunSettings { ApiKey = string.Empty };
             var client = new FaultingRaygunClient(settings);

@@ -78,6 +78,7 @@ internal static partial class DispatchLogs
     }
 
     /// <summary>Captures the Exceptionless event before its transport sends it.</summary>
+    /// <exception cref="InvalidOperationException">Thrown when <c>resolver.GetService&lt;ILogManager&gt;()</c> is <see langword="null"/>.</exception>
     private static void CheckExceptionless()
     {
         const int LocalKeyBytes = 16;

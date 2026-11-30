@@ -30,7 +30,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_Should_Resolve_Views()
+    public async Task NinjectDependencyResolverShouldResolveViews()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -54,7 +54,7 @@ public class DependencyResolverTests
     /// <summary>Should return null when no binding exists.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_Should_Return_Null()
+    public async Task NinjectDependencyResolverShouldReturnNull()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -68,7 +68,7 @@ public class DependencyResolverTests
     /// <summary>GetServices should return an empty collection when no bindings exist.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_GetServices_Should_Return_Empty_Collection()
+    public async Task NinjectDependencyResolverGetServicesShouldReturnEmptyCollection()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -82,7 +82,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_Should_Resolve_Named_View()
+    public async Task NinjectDependencyResolverShouldResolveNamedView()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -98,7 +98,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve view models.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_Should_Resolve_View_Models()
+    public async Task NinjectDependencyResolverShouldResolveViewModels()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -119,7 +119,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_Should_Resolve_Screen()
+    public async Task NinjectDependencyResolverShouldResolveScreen()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -135,7 +135,7 @@ public class DependencyResolverTests
     /// <summary>Should throw an exception if UnregisterCurrent is called. (Pending verification).</summary>
     [Test]
     [Skip("Further testing required")]
-    public void NinjectDependencyResolver_Should_Throw_If_UnregisterCurrent_Called()
+    public void NinjectDependencyResolverShouldThrowIfUnregisterCurrentCalled()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -148,7 +148,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister all.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NinjectDependencyResolver_Should_UnregisterAll()
+    public async Task NinjectDependencyResolverShouldUnregisterAll()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
@@ -168,13 +168,13 @@ public class DependencyResolverTests
 
     /// <summary>Should throw an exception if service registration callback is called.</summary>
     [Test]
-    public void NinjectDependencyResolver_Should_Throw_If_ServiceRegistionCallback_Called()
+    public void NinjectDependencyResolverShouldThrowIfServiceRegistionCallbackCalled()
     {
         var container = new StandardKernel();
         _scope!.TrackKernel(container);
         container.UseNinjectDependencyResolver();
 
         _ = Assert.Throws<NotSupportedException>(static () =>
-            AppLocator.CurrentMutable.ServiceRegistrationCallback(typeof(IScreen), static _ => { }));
+            AppLocator.CurrentMutable.ServiceRegistrationCallback(TestType.Erase(typeof(IScreen)), static _ => { }));
     }
 }

@@ -59,7 +59,7 @@ public class ModeTests
     /// <summary>Tests that ModeDetector caches results properly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModeDetector_CachesResults()
+    public async Task ModeDetectorCachesResults()
     {
         // Arrange
         ModeDetector.OverrideModeDetector(Mode.Test);
@@ -81,7 +81,7 @@ public class ModeTests
     /// <summary>Tests that overriding mode detector clears cache.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModeDetector_OverrideClearsCache()
+    public async Task ModeDetectorOverrideClearsCache()
     {
         // Arrange
         ModeDetector.OverrideModeDetector(Mode.Test);
@@ -99,7 +99,7 @@ public class ModeTests
     /// <summary>Tests that ModeDetector handles null detector gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModeDetector_HandlesNullDetector()
+    public async Task ModeDetectorHandlesNullDetector()
     {
         // Arrange
         ModeDetector.OverrideModeDetector(null!);

@@ -16,13 +16,13 @@ public sealed class ExceptionlessSplatModuleCoverageTests
     /// <summary>Verifies the constructor throws when the Exceptionless client is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_Should_Throw_When_Client_Is_Null() =>
+    public async Task ConstructorShouldThrowWhenClientIsNull() =>
         await Assert.That(static () => new ExceptionlessSplatModule(null!)).Throws<ArgumentNullException>();
 
     /// <summary>Verifies <see cref="ExceptionlessSplatModule.Configure(IMutableDependencyResolver)"/> registers an <see cref="ILogManager"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_Should_Register_LogManager_On_Fresh_Resolver()
+    public async Task ConfigureShouldRegisterLogManagerOnFreshResolver()
     {
         var resolver = new ModernDependencyResolver();
         var client = CreateClient();

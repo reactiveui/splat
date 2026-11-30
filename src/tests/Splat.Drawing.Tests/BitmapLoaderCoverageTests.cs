@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 
 namespace Splat.Drawing.Tests;
 
@@ -13,7 +14,7 @@ public sealed class BitmapLoaderCoverageTests
     /// <summary>Verifies that setting the current loader and reading it back returns the same instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Current_SetThenGet_ReturnsSameInstance()
+    public async Task CurrentSetThenGetReturnsSameInstance()
     {
         var saved = BitmapLoader.GetState();
         try
@@ -32,7 +33,7 @@ public sealed class BitmapLoaderCoverageTests
     /// <summary>Verifies that getting the current loader while the state is null throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Current_WhenNull_Throws()
+    public async Task CurrentWhenNullThrows()
     {
         var saved = BitmapLoader.GetState();
         try
@@ -50,7 +51,7 @@ public sealed class BitmapLoaderCoverageTests
     /// <summary>Verifies that <see cref="BitmapLoader.GetState"/> reflects the value previously set.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetState_ReflectsCurrentValue()
+    public async Task GetStateReflectsCurrentValue()
     {
         var saved = BitmapLoader.GetState();
         try
@@ -69,7 +70,7 @@ public sealed class BitmapLoaderCoverageTests
     /// <summary>Verifies that <see cref="BitmapLoader.RestoreState"/> restores the supplied loader state.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RestoreState_RestoresProvidedValue()
+    public async Task RestoreStateRestoresProvidedValue()
     {
         var saved = BitmapLoader.GetState();
         try
@@ -88,7 +89,7 @@ public sealed class BitmapLoaderCoverageTests
     /// <summary>Verifies that <see cref="BitmapLoader.ResetState"/> re-resolves the loader from the current locator.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResetState_ResolvesLoaderFromLocator()
+    public async Task ResetStateResolvesLoaderFromLocator()
     {
         var saved = BitmapLoader.GetState();
         try
@@ -108,12 +109,15 @@ public sealed class BitmapLoaderCoverageTests
     private sealed class StubBitmapLoader : IBitmapLoader
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IBitmap? Create(float width, float height) => null;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight) => Task.FromResult<IBitmap?>(null);
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task<IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) => Task.FromResult<IBitmap?>(null);
     }
 }

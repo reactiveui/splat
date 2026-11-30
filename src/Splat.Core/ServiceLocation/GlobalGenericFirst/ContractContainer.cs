@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 namespace Splat;
 
 /// <summary>Global generic container for service registrations indexed by contract (named services).</summary>
+/// <typeparam name="T">The service type.</typeparam>
 /// <remarks>
 /// <para>
 /// Registrations are stored per contract key and exposed through a lazily rebuilt snapshot array per contract.
@@ -29,7 +30,6 @@ namespace Splat;
 /// </list>
 /// </para>
 /// </remarks>
-/// <typeparam name="T">The service type.</typeparam>
 internal static class ContractContainer<T>
 {
     /// <summary>Contract-to-entry map storing per-contract registrations.</summary>
@@ -110,22 +110,24 @@ internal static class ContractContainer<T>
     {
         var key = NormalizeContract(contract);
 
-        if (!Entries.TryGetValue(key, out var entry) || !entry.RemoveCurrent())
+        if (!ContractContainer<T>.Entries.TryGetValue(key, out var entry) || !entry.RemoveCurrent())
         {
             return;
         }
 
-        _ = Entries.TryRemove(key, out _);
+        _ = ContractContainer<T>.Entries.TryRemove(key, out _);
     }
 
     /// <summary>Removes all registrations for a specific contract.</summary>
     /// <param name="contract">
     /// The contract name. For compatibility, <see langword="null"/> is treated as the default contract.
     /// </param>
-    internal static void Clear(string contract) => Entries.TryRemove(NormalizeContract(contract), out _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void Clear(string contract) => ContractContainer<T>.Entries.TryRemove(NormalizeContract(contract), out _);
 
     /// <summary>Clears all registrations for all contracts.</summary>
-    internal static void ClearAll() => Entries.Clear();
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void ClearAll() => ContractContainer<T>.Entries.Clear();
 
     /// <summary>Returns whether a contract has any registrations.</summary>
     /// <param name="contract">
@@ -133,7 +135,7 @@ internal static class ContractContainer<T>
     /// </param>
     /// <returns><see langword="true"/> when the contract has at least one registration; otherwise <see langword="false"/>.</returns>
     internal static bool HasRegistrations(string contract) =>
-        Entries.TryGetValue(NormalizeContract(contract), out var entry) && entry.HasItems;
+        ContractContainer<T>.Entries.TryGetValue(NormalizeContract(contract), out var entry) && entry.HasItems;
 
     /// <summary>Normalizes a contract key for internal storage and lookup.</summary>
     /// <param name="contract">Contract string, possibly <see langword="null"/>.</param>

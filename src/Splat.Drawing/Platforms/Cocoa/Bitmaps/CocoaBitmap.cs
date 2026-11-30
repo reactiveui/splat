@@ -19,10 +19,10 @@ using UIImage = AppKit.NSImage;
 namespace Splat;
 
 /// <summary>Represents a bitmap image backed by a native Cocoa UIImage instance.</summary>
+/// <param name="inner">The native UIImage that provides the underlying image data for the bitmap. Cannot be null.</param>
 /// <remarks>This class provides a platform-specific implementation of the IBitmap interface for Cocoa-based
 /// environments. It manages the lifetime of the underlying UIImage and ensures proper disposal. Instances of this class
 /// are not thread-safe.</remarks>
-/// <param name="inner">The native UIImage that provides the underlying image data for the bitmap. Cannot be null.</param>
 internal sealed class CocoaBitmap(UIImage inner) : IBitmap
 {
     /// <summary>The native image backing this bitmap; set to <see langword="null"/> once the bitmap is disposed.</summary>

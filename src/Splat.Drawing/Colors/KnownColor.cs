@@ -545,5 +545,5 @@ public enum KnownColor
     MenuBar = 173,
 
     /// <summary>MenuHighlight (0xFF316AC5).</summary>
-    MenuHighlight = 174
+    MenuHighlight = 174,
 }

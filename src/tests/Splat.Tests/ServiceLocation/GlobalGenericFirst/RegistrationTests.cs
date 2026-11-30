@@ -13,7 +13,7 @@ public class RegistrationTests
     /// <summary>Tests that from instance creates instance registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromInstance_CreatesInstanceRegistration()
+    public async Task FromInstanceCreatesInstanceRegistration()
     {
         // Arrange
         const string instance = "test";
@@ -29,7 +29,7 @@ public class RegistrationTests
     /// <summary>Tests that from factory creates factory registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromFactory_CreatesFactoryRegistration()
+    public async Task FromFactoryCreatesFactoryRegistration()
     {
         // Arrange
         Func<string?> factory = static () => "test";
@@ -45,7 +45,7 @@ public class RegistrationTests
     /// <summary>Tests that get instance returns correct instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetInstance_ReturnsCorrectInstance()
+    public async Task GetInstanceReturnsCorrectInstance()
     {
         // Arrange
         const int instance = 42;
@@ -61,7 +61,7 @@ public class RegistrationTests
     /// <summary>Tests that get factory returns correct factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetFactory_ReturnsCorrectFactory()
+    public async Task GetFactoryReturnsCorrectFactory()
     {
         // Arrange
         const string expectedValue = "factory result";
@@ -80,7 +80,7 @@ public class RegistrationTests
     /// <summary>Tests that instance registration with null value stores null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InstanceRegistration_WithNullValue_StoresNull()
+    public async Task InstanceRegistrationWithNullValueStoresNull()
     {
         // Arrange & Act
         var registration = Registration<string?>.FromInstance(null);
@@ -93,7 +93,7 @@ public class RegistrationTests
     /// <summary>Tests that factory registration that returns null works correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FactoryRegistration_ThatReturnsNull_WorksCorrectly()
+    public async Task FactoryRegistrationThatReturnsNullWorksCorrectly()
     {
         // Arrange
         Func<string?> factory = static () => null;
@@ -115,7 +115,7 @@ public class RegistrationTests
     /// <summary>Tests that registration is value type can be compared.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Registration_IsValueType_CanBeCompared()
+    public async Task RegistrationIsValueTypeCanBeCompared()
     {
         // Arrange
         const string instance = "test";
@@ -129,7 +129,7 @@ public class RegistrationTests
     /// <summary>Tests that factory registration with different factories are not equal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FactoryRegistration_WithDifferentFactories_AreNotEqual()
+    public async Task FactoryRegistrationWithDifferentFactoriesAreNotEqual()
     {
         // Arrange
         Func<string?> factory1 = static () => "test1";
@@ -144,7 +144,7 @@ public class RegistrationTests
     /// <summary>Tests that registration with complex type works correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Registration_WithComplexType_WorksCorrectly()
+    public async Task RegistrationWithComplexTypeWorksCorrectly()
     {
         // Arrange
         const int expectedValue = 42;
@@ -164,7 +164,7 @@ public class RegistrationTests
     /// <summary>Tests that factory registration with complex type works correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FactoryRegistration_WithComplexType_WorksCorrectly()
+    public async Task FactoryRegistrationWithComplexTypeWorksCorrectly()
     {
         // Arrange
         const int expectedValue = 100;
@@ -185,7 +185,7 @@ public class RegistrationTests
     /// <summary>Tests that <see cref="Registration{T}.GetInstance"/> returns default when the registration is a factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetInstance_OnFactoryRegistration_ReturnsDefault()
+    public async Task GetInstanceOnFactoryRegistrationReturnsDefault()
     {
         // Arrange
         var registration = Registration<string?>.FromFactory(static () => SampleValue);
@@ -200,7 +200,7 @@ public class RegistrationTests
     /// <summary>Tests that <see cref="Registration{T}.GetFactory"/> returns null when the registration is an instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetFactory_OnInstanceRegistration_ReturnsNull()
+    public async Task GetFactoryOnInstanceRegistrationReturnsNull()
     {
         // Arrange
         var registration = Registration<string>.FromInstance(SampleValue);
@@ -215,7 +215,7 @@ public class RegistrationTests
     /// <summary>Tests that <see cref="Registration{T}.TryGetInstance"/> succeeds for an instance registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGetInstance_OnInstanceRegistration_ReturnsTrueWithInstance()
+    public async Task TryGetInstanceOnInstanceRegistrationReturnsTrueWithInstance()
     {
         // Arrange
         var registration = Registration<string>.FromInstance(SampleValue);
@@ -234,7 +234,7 @@ public class RegistrationTests
     /// <summary>Tests that <see cref="Registration{T}.TryGetInstance"/> fails for a factory registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGetInstance_OnFactoryRegistration_ReturnsFalse()
+    public async Task TryGetInstanceOnFactoryRegistrationReturnsFalse()
     {
         // Arrange
         var registration = Registration<string?>.FromFactory(static () => SampleValue);

@@ -88,6 +88,7 @@ public class PlatformBitmapLoader : IBitmapLoader
     /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <returns>The decoded image.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the stream could not be read or the data is not an image.</exception>
     private static UIImage DecodeData(NSData? data, float? desiredWidth, float? desiredHeight)
     {
         if (data is null)
@@ -110,14 +111,15 @@ public class PlatformBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Decodes a bundled image, shrinking it inside the decode when the bundle exposes it as a file.</summary>
-    /// <remarks>
-    /// An image the bundle only offers through its asset catalogue has no file to read a header from, so it is loaded
-    /// by name at its natural size; everything else goes through the scaling decoder.
-    /// </remarks>
     /// <param name="source">The resource to load, as a relative path or a resource name.</param>
     /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <returns>The decoded image.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the bundle has no image for the resource.</exception>
+    /// <remarks>
+    /// An image the bundle only offers through its asset catalogue has no file to read a header from, so it is loaded
+    /// by name at its natural size; everything else goes through the scaling decoder.
+    /// </remarks>
     private static UIImage DecodeResource(string source, float? desiredWidth, float? desiredHeight)
     {
         if (desiredWidth is not null || desiredHeight is not null)
@@ -150,15 +152,15 @@ public class PlatformBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Decodes an image down to the size the caller's request works out to.</summary>
+    /// <param name="imageSource">The opened image to decode.</param>
+    /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
+    /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
+    /// <returns>The decoded image.</returns>
     /// <remarks>
     /// The thumbnail decoder reads the header, then produces only the pixels that survive the requested bound, so the
     /// full-size image is never materialised. It keeps the proportions itself, which is why a single bound expresses
     /// the whole request.
     /// </remarks>
-    /// <param name="imageSource">The opened image to decode.</param>
-    /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
-    /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
-    /// <returns>The decoded image.</returns>
     private static UIImage DecodeAtSize(CGImageSource imageSource, float? desiredWidth, float? desiredHeight)
     {
         var (sourceWidth, sourceHeight) = ReadPixelSize(imageSource);
@@ -170,12 +172,12 @@ public class PlatformBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Builds the instruction that bounds a thumbnail decode.</summary>
+    /// <param name="maxPixelSize">The longest edge the decoder may produce, in pixels.</param>
+    /// <returns>The decoder options.</returns>
     /// <remarks>
     /// The decoder is told to build the thumbnail from the image itself rather than reuse one the container happens
     /// to embed, which would be whatever size its author chose, and to apply the recorded orientation.
     /// </remarks>
-    /// <param name="maxPixelSize">The longest edge the decoder may produce, in pixels.</param>
-    /// <returns>The decoder options.</returns>
     private static CGImageThumbnailOptions ThumbnailOptions(int maxPixelSize) =>
         new() { CreateThumbnailFromImageAlways = true, CreateThumbnailWithTransform = true, MaxPixelSize = maxPixelSize };
 
@@ -197,6 +199,7 @@ public class PlatformBitmapLoader : IBitmapLoader
     /// <summary>Wraps a decoded Core Graphics image in the platform's image type.</summary>
     /// <param name="image">The decoded image, or <see langword="null"/> when the decoder produced none.</param>
     /// <returns>The platform image.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the decoder produced no image.</exception>
     private static UIImage FromCoreGraphics(CGImage? image)
     {
         if (image is null)

@@ -10,10 +10,10 @@ namespace Splat.Builder;
 /// Provides a ReactiveUI module that configures Serilog as the logging implementation for Splat, optionally using a
 /// specified Serilog logger instance.
 /// </summary>
+/// <param name="actualLogger">The Serilog logger instance to use for logging. If null, a default logger will be configured.</param>
 /// <remarks>Use this module to integrate Serilog with Splat's logging infrastructure in ReactiveUI applications.
 /// If an explicit Serilog logger is provided, it will be used for all Splat logging; otherwise, the default Serilog
 /// logger configuration is applied.</remarks>
-/// <param name="actualLogger">The Serilog logger instance to use for logging. If null, a default logger will be configured.</param>
 public sealed class SerilogSplatModule(global::Serilog.ILogger? actualLogger) : IModule
 {
     /// <summary>Initializes a new instance of the <see cref="SerilogSplatModule"/> class.</summary>

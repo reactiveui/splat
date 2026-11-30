@@ -15,7 +15,7 @@ public sealed class PlatformBitmapLoaderTests
     /// <summary>Check to ensure an instance is returned.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ReturnsInstance()
+    public async Task ConstructorReturnsInstance()
     {
         var instance = new PlatformBitmapLoader();
         await Assert.That(instance).IsNotNull();
@@ -30,7 +30,7 @@ public sealed class PlatformBitmapLoaderTests
     /// Introduced because of Splat #330.
     /// </remarks>
     [Test]
-    public void GetTypesFromAssembly_ReturnsResultsOnDynamicAssembly()
+    public void GetTypesFromAssemblyReturnsResultsOnDynamicAssembly()
     {
         var name = new AssemblyName("SomeRandomDynamicAssembly");
         var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(
@@ -46,7 +46,7 @@ public sealed class PlatformBitmapLoaderTests
     /// Checks to ensure a list of drawable items is returned.
     /// </summary>
     [Test]
-    public void GetDrawableList_ReturnsResults()
+    public void GetDrawableListReturnsResults()
     {
         // can't test with a logger, as it invokes the splat init, which puts the test in a false state as it will init the platform bitmap loader
         var drawableList = Splat.PlatformBitmapLoader.GetDrawableList(null);

@@ -1,5 +1,6 @@
 namespace Splat
 {
+    [System.Diagnostics.DebuggerDisplay("ExceptionlessFeatureUsageTrackingSession: {ParentReference}")]
     public sealed class ExceptionlessFeatureUsageTrackingSession : Splat.ApplicationPerformanceMonitoring.IFeatureUsageTrackingSession<System.Guid>
     {
         public ExceptionlessFeatureUsageTrackingSession(string featureName) { }
@@ -8,8 +9,10 @@ namespace Splat
         public System.Guid ParentReference { get; }
         public void Dispose() { }
         public void OnException(System.Exception exception) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.ApplicationPerformanceMonitoring.IFeatureUsageTrackingSession SubFeature(string description) { }
     }
+    [System.Diagnostics.DebuggerDisplay("ExceptionlessViewTracking: {_exceptionlessClient}")]
     public sealed class ExceptionlessViewTracking : Splat.ApplicationPerformanceMonitoring.IViewTracking
     {
         public ExceptionlessViewTracking(Exceptionless.ExceptionlessClient exceptionlessClient) { }
@@ -18,9 +21,11 @@ namespace Splat
 }
 namespace Splat.Builder
 {
+    [System.Diagnostics.DebuggerDisplay("ExceptionlessSplatModule: {_container}")]
     public sealed class ExceptionlessSplatModule : Splat.Builder.IModule
     {
         public ExceptionlessSplatModule(Exceptionless.ExceptionlessClient exceptionlessClient) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Configure(Splat.IMutableDependencyResolver resolver) { }
     }
 }

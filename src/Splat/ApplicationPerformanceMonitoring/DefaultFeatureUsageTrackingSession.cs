@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.ApplicationPerformanceMonitoring;
 
 /// <summary>
@@ -12,6 +14,7 @@ namespace Splat.ApplicationPerformanceMonitoring;
 /// by allowing sub-feature sessions. It logs session start, exceptions, and session completion events for diagnostic
 /// purposes. Instances are intended to be disposed when tracking is complete to ensure proper logging of session
 /// end.</remarks>
+[System.Diagnostics.DebuggerDisplay("DefaultFeatureUsageTrackingSession: {ParentReference}")]
 public sealed class DefaultFeatureUsageTrackingSession : IFeatureUsageTrackingSession<Guid>, IEnableLogger
 {
     /// <summary>Initializes a new instance of the <see cref="DefaultFeatureUsageTrackingSession"/> class.</summary>
@@ -45,15 +48,18 @@ public sealed class DefaultFeatureUsageTrackingSession : IFeatureUsageTrackingSe
     public string FeatureName { get; }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IFeatureUsageTrackingSession SubFeature(string description) => new DefaultFeatureUsageTrackingSession(description, FeatureReference);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OnException(Exception exception) =>
         this.Log().Info(
             exception,
             static () => "Feature Usage Tracking Exception");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => this.Log().Info(() => $"Feature Finish: {FeatureReference}");
 
     /// <summary>Builds the log message written when a feature usage tracking session starts.</summary>

@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.Common.Test;
 
 /// <summary>
@@ -33,5 +35,6 @@ public sealed class AppLocatorScope : IDisposable
     }
 
     /// <summary>Restores the AppLocator to its previous state.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => AppLocator.SetLocator(_savedResolver);
 }

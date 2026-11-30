@@ -42,7 +42,7 @@ internal class InternalLocator : IDisposable
     private IDependencyResolver _processWide;
 
     /// <summary>Guards against running the dispose logic more than once.</summary>
-    private bool _disposedValue;
+    private int _disposedValue;
 
     /// <summary>Initializes a new instance of the <see cref="InternalLocator"/> class.</summary>
     internal InternalLocator()
@@ -93,9 +93,9 @@ internal class InternalLocator : IDisposable
     }
 
     /// <summary>Allows setting the dependency resolver.</summary>
+    /// <param name="dependencyResolver">The dependency resolver to set.</param>
     /// <remarks>When the calling flow is inside a <see cref="WithResolver"/> scope the new resolver replaces that
     /// scope's resolver and is discarded when the scope ends; otherwise it replaces the process-wide resolver.</remarks>
-    /// <param name="dependencyResolver">The dependency resolver to set.</param>
     internal void SetLocator(IDependencyResolver dependencyResolver)
     {
         ArgumentExceptionHelper.ThrowIfNull(dependencyResolver);
@@ -114,15 +114,15 @@ internal class InternalLocator : IDisposable
     }
 
     /// <summary>Installs <paramref name="resolver"/> for the calling async flow until the returned scope is disposed.</summary>
-    /// <remarks>The override travels with the async flow - across awaits and thread hops - and is invisible to every
-    /// other flow, so tests running concurrently can each hold their own resolver. Scopes nest, and disposing one
-    /// restores the resolver the flow was using beforehand.</remarks>
     /// <param name="resolver">The resolver the calling flow should resolve from. Must not be null.</param>
     /// <param name="suppressResolverCallback">
     /// <c>true</c> to keep resolver-changed notifications suppressed for this flow while the scope is open; otherwise
     /// <c>false</c>, which raises them as the scope is entered and again as it is left.
     /// </param>
     /// <returns>A scope which, when disposed, restores the flow's previous resolver.</returns>
+    /// <remarks>The override travels with the async flow - across awaits and thread hops - and is invisible to every
+    /// other flow, so tests running concurrently can each hold their own resolver. Scopes nest, and disposing one
+    /// restores the resolver the flow was using beforehand.</remarks>
     internal IDisposable WithResolver(IDependencyResolver resolver, bool suppressResolverCallback)
     {
         var previous = _flowOverride.Value;
@@ -174,9 +174,9 @@ internal class InternalLocator : IDisposable
     }
 
     /// <summary>This method will prevent resolver changed notifications from happening until the returned <see cref="IDisposable"/> is disposed.</summary>
-    /// <remarks>Suppression requested here applies process wide; use <see cref="WithResolver"/> to confine it to the calling flow.</remarks>
     /// <returns>A disposable which when disposed will indicate the change
     /// notification is no longer needed.</returns>
+    /// <remarks>Suppression requested here applies process wide; use <see cref="WithResolver"/> to confine it to the calling flow.</remarks>
     internal IDisposable SuppressResolverCallbackChangedNotifications()
     {
         _ = Interlocked.Increment(ref _resolverChangedNotificationSuspendCount);
@@ -190,24 +190,24 @@ internal class InternalLocator : IDisposable
         Volatile.Read(ref _resolverChangedNotificationSuspendCount) == 0 && FlowOverride?.NotificationsSuppressed != true;
 
     /// <summary>Releases the unmanaged resources used by the object and optionally releases the managed resources.</summary>
+    /// <param name="disposing">true to release both managed and unmanaged resources; false to release only unmanaged resources.</param>
     /// <remarks>This method is called by public Dispose methods and the finalizer. When disposing is true,
     /// this method releases all resources held by managed objects. When disposing is false, only unmanaged resources
     /// are released. Override this method to release additional resources in a derived class.</remarks>
-    /// <param name="disposing">true to release both managed and unmanaged resources; false to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (_disposedValue)
+        if (Interlocked.Exchange(ref _disposedValue, 1) != 0)
         {
             return;
         }
 
-        if (disposing)
+        if (!disposing)
         {
-            _processWide.Dispose();
-            _resolverChangedNotification.Dispose();
+            return;
         }
 
-        _disposedValue = true;
+        _processWide.Dispose();
+        _resolverChangedNotification.Dispose();
     }
 
     /// <summary>Runs the registered resolver-changed callbacks unless notifications are currently suppressed.</summary>

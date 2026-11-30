@@ -5,4 +5,8 @@
 namespace Splat.Tests.Mocks;
 
 /// <summary>A dummy interface used during Locator testing.</summary>
-public interface IDummyInterface;
+public interface IDummyInterface
+{
+    /// <summary>Gets the name of the implementation.</summary>
+    string Name { get; }
+}

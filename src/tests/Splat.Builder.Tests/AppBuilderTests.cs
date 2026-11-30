@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Common.Test;
 
 namespace Splat.Builder.Tests;
@@ -26,6 +27,7 @@ public class AppBuilderTests
     }
 
     /// <summary>Constructors the throws on null resolver.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public void ConstructorThrowsOnNullResolver() =>
         Assert.Throws<ArgumentNullException>(static () => _ = new AppBuilder(null!));
@@ -139,7 +141,7 @@ public class AppBuilderTests
     {
         var resolver = new InternalLocator();
         var builder = new AppBuilder(resolver.CurrentMutable);
-        bool called = false;
+        var called = false;
         _ = builder.WithCustomRegistration(_ => called = true);
         _ = builder.Build();
         await Assert.That(called).IsTrue();
@@ -154,7 +156,7 @@ public class AppBuilderTests
         var resolver = new InternalLocator();
         var builder = new AppBuilder(resolver.CurrentMutable);
         _ = builder.Build(); // sets HasBeenBuilt
-        bool called = false;
+        var called = false;
         _ = builder.WithCustomRegistration(_ => called = true);
         _ = builder.Build(); // should not call registration again
         await Assert.That(called).IsFalse();

@@ -17,16 +17,6 @@ namespace Splat.Tests.Logging;
 [NotInParallel]
 public class Log4NetLoggerTests : FullLoggerTestBase
 {
-    /// <summary>Mappings of Splat log levels to equivalent log4net levels.</summary>
-    private static readonly Dictionary<LogLevel, Level> _splat2log4net = new()
-    {
-        { LogLevel.Debug, Level.Debug },
-        { LogLevel.Info, Level.Info },
-        { LogLevel.Warn, Level.Warn },
-        { LogLevel.Error, Level.Error },
-        { LogLevel.Fatal, Level.Fatal },
-    };
-
     /// <summary>The log4net hierarchy repository used during the test.</summary>
     private Hierarchy? _hierarchy;
 
@@ -70,31 +60,62 @@ public class Log4NetLoggerTests : FullLoggerTestBase
     }
 
     /// <inheritdoc/>
-    protected override (IFullLogger logger, IMockLogTarget mockTarget) GetLogger(LogLevel minimumLogLevel)
+    protected override (IFullLogger Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel)
     {
         _hierarchy = (Hierarchy)LogManager.GetRepository(GetType().Assembly);
 
         // Configure the repository with appender
-        var memoryAppender = new log4net.Appender.MemoryAppender { Threshold = _splat2log4net[minimumLogLevel], Layout = new PatternLayout { ConversionPattern = "%m %exception", }, };
+        var memoryAppender = new log4net.Appender.MemoryAppender { Threshold = MapSplat2log4net(minimumLogLevel), Layout = new PatternLayout { ConversionPattern = "%m %exception", }, };
 
         memoryAppender.ActivateOptions();
         _currentAppender = memoryAppender;
 
         _hierarchy.Root.AddAppender(memoryAppender);
-        _hierarchy.Root.Level = _splat2log4net[minimumLogLevel];
+        _hierarchy.Root.Level = MapSplat2log4net(minimumLogLevel);
         _hierarchy.Configured = true;
 
         // Get a logger with a unique name
         var loggerName = Guid.NewGuid().ToString();
         var log4netLogger = LogManager.GetLogger(loggerName);
-
-        // Set the individual logger's level
-        var hierarchyLogger = (Logger)log4netLogger.Logger;
-        hierarchyLogger.Level = _splat2log4net[minimumLogLevel];
+        ((Logger)log4netLogger.Logger).Level = MapSplat2log4net(minimumLogLevel);
 
         var memoryWrapper = new MemoryTargetWrapper(memoryAppender);
 
         return (new WrappingFullLogger(new Log4NetLogger(log4netLogger)), memoryWrapper);
+    }
+
+    /// <summary>Mappings of Splat log levels to equivalent log4net levels.</summary>
+    /// <param name="key">The key to map.</param>
+    /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
+    private static Level MapSplat2log4net(LogLevel key)
+    {
+        if (key == LogLevel.Debug)
+        {
+            return Level.Debug;
+        }
+
+        if (key == LogLevel.Info)
+        {
+            return Level.Info;
+        }
+
+        if (key == LogLevel.Warn)
+        {
+            return Level.Warn;
+        }
+
+        if (key == LogLevel.Error)
+        {
+            return Level.Error;
+        }
+
+        if (key == LogLevel.Fatal)
+        {
+            return Level.Fatal;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(key));
     }
 
     /// <summary>Wraps a log4net memory appender and exposes captured events for assertions.</summary>
@@ -112,14 +133,14 @@ public class Log4NetLoggerTests : FullLoggerTestBase
         };
 
         /// <inheritdoc/>
-        public ICollection<(LogLevel logLevel, string message)> Logs => BuildLogs();
+        public ICollection<(LogLevel LogLevel, string Message)> Logs => BuildLogs();
 
         /// <summary>Gets the underlying log4net memory appender.</summary>
         private log4net.Appender.MemoryAppender MemoryTarget { get; } = memoryTarget;
 
         /// <summary>Flushes the appender and projects its captured events into Splat log entries.</summary>
         /// <returns>The captured log entries.</returns>
-        private List<(LogLevel logLevel, string message)> BuildLogs()
+        private List<(LogLevel LogLevel, string Message)> BuildLogs()
         {
             _ = MemoryTarget.Flush(0);
             return MemoryTarget.GetEvents().Select(static x =>

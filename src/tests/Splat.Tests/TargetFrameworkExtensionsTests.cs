@@ -2,6 +2,9 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Reflection;
+using System.Reflection.Emit;
+
 namespace Splat.Tests;
 
 /// <summary>Tests for <see cref="TargetFrameworkExtensions"/>.</summary>
@@ -14,11 +17,17 @@ public class TargetFrameworkExtensionsTests
         (".NETCoreApp,Version=v10.0", "net10.0"),
         (".NETCoreApp,Version=v9.0", "net9.0"),
         (".NETCoreApp,Version=v8.0", "net8.0"),
+        (".NETCoreApp,Version=v7.0", "net7.0"),
+        (".NETCoreApp,Version=v6.0", "net6.0"),
+        (".NETCoreApp,Version=v5.0", "net5.0"),
+        (".NETCoreApp,Version=v3.1", "netcoreapp3.1"),
+        (".NETCoreApp,Version=v3.0", "netcoreapp3.0"),
         (".NETCoreApp,Version=v2.2", "netcoreapp2.2"),
         (".NETCoreApp,Version=v2.1", "netcoreapp2.1"),
         (".NETCoreApp,Version=v2.0", "netcoreapp2.0"),
         (".NETCoreApp,Version=v1.1", "netcoreapp1.1"),
         (".NETCoreApp,Version=v1.0", "netcoreapp1.0"),
+        (".NETStandard,Version=v2.1", "netstandard2.1"),
         (".NETStandard,Version=v2.0", "netstandard2.0"),
         (".NETStandard,Version=v1.6", "netstandard1.6"),
         (".NETStandard,Version=v1.5", "netstandard1.5"),
@@ -27,6 +36,8 @@ public class TargetFrameworkExtensionsTests
         (".NETStandard,Version=v1.2", "netstandard1.2"),
         (".NETStandard,Version=v1.1", "netstandard1.1"),
         (".NETStandard,Version=v1.0", "netstandard1.0"),
+        (".NETFramework,Version=v4.8.1", "net481"),
+        (".NETFramework,Version=v4.8", "net48"),
         (".NETFramework,Version=v4.7.2", "net472"),
         (".NETFramework,Version=v4.7.1", "net471"),
         (".NETFramework,Version=v4.7", "net47"),
@@ -58,7 +69,7 @@ public class TargetFrameworkExtensionsTests
     /// <summary>Verifies that an unrecognized framework moniker maps to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetTargetFrameworkName_UnknownFramework_ReturnsNull()
+    public async Task GetTargetFrameworkNameUnknownFrameworkReturnsNull()
     {
         var actual = TargetFrameworkExtensions.GetTargetFrameworkName(".NETUnknown,Version=v99.0");
         await Assert.That(actual).IsNull();
@@ -67,16 +78,27 @@ public class TargetFrameworkExtensionsTests
     /// <summary>Verifies that a null framework moniker maps to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetTargetFrameworkName_NullFramework_ReturnsNull()
+    public async Task GetTargetFrameworkNameNullFrameworkReturnsNull()
     {
         var actual = TargetFrameworkExtensions.GetTargetFrameworkName((string?)null);
         await Assert.That(actual).IsNull();
     }
 
+    /// <summary>Verifies an assembly without a target framework attribute maps to null.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetTargetFrameworkNameForAssemblyWithoutAttributeReturnsNull()
+    {
+        AssemblyName name = new(nameof(GetTargetFrameworkNameForAssemblyWithoutAttributeReturnsNull));
+        var assembly = AssemblyBuilder.DefineDynamicAssembly(name, AssemblyBuilderAccess.Run);
+
+        await Assert.That(assembly.GetTargetFrameworkName()).IsNull();
+    }
+
     /// <summary>Verifies the assembly extension member resolves the running assembly's short target framework moniker.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetTargetFrameworkName_ForCurrentAssembly_ReturnsExpectedShortName()
+    public async Task GetTargetFrameworkNameForCurrentAssemblyReturnsExpectedShortName()
     {
 #if NET8_0
         const string expected = "net8.0";

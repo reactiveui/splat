@@ -16,14 +16,14 @@ public enum LogLevel
     Debug = 1,
 
     /// <summary>The log message is for information purposes.</summary>
-    Info,
+    Info = 2,
 
     /// <summary>The log message is for warning purposes.</summary>
-    Warn,
+    Warn = 3,
 
     /// <summary>The log message is for error purposes.</summary>
-    Error,
+    Error = 4,
 
     /// <summary>The log message is for fatal purposes.</summary>
-    Fatal,
+    Fatal = 5,
 }

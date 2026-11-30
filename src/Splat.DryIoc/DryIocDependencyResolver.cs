@@ -4,6 +4,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
+using System.Runtime.CompilerServices;
 
 using DryIoc;
 
@@ -14,10 +15,11 @@ namespace Splat.DryIoc;
 /// and registration.
 /// https://bitbucket.org/dadhi/dryioc/wiki/Home.
 /// </summary>
+/// <param name="container">The DryIoc container to use for service resolution and registration. If null, a new container instance is created.</param>
 /// <remarks>This resolver enables integration with DryIoc for managing service lifetimes and contracts. If no
 /// container is supplied, the resolver creates and manages its own internal container instance. Thread safety and
 /// disposal of the underlying container are managed by this class.</remarks>
-/// <param name="container">The DryIoc container to use for service resolution and registration. If null, a new container instance is created.</param>
+[System.Diagnostics.DebuggerDisplay("DryIocDependencyResolver: {_container}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -43,6 +45,7 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public object? GetService(Type? serviceType) =>
         GetService(serviceType, null);
 
@@ -84,6 +87,7 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<object> GetServices(Type? serviceType) =>
         GetServices(serviceType, null);
 
@@ -122,14 +126,17 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration(Type? serviceType) =>
         HasRegistration(serviceType, null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() =>
         HasRegistration(typeof(T), null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>(string? contract) =>
         HasRegistration(typeof(T), contract);
 
@@ -157,18 +164,22 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register(Func<object?> factory, Type? serviceType) =>
         Register(factory, serviceType, null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory) =>
         Register(() => factory(), typeof(T), null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory, string? contract) =>
         Register(() => factory(), typeof(T), contract);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void IMutableDependencyResolver.Register<TService, TImplementation>() =>
         _container.RegisterDelegate<TService>(
             static _ => new TImplementation(),
@@ -278,14 +289,17 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent(Type? serviceType) =>
         UnregisterCurrent(serviceType, null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>() =>
         UnregisterCurrent(typeof(T), null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>(string? contract) =>
         UnregisterCurrent(typeof(T), contract);
 
@@ -311,14 +325,17 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll(Type? serviceType) =>
         UnregisterAll(serviceType, null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>() =>
         UnregisterAll(typeof(T), null);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>(string? contract) =>
         UnregisterAll(typeof(T), contract);
 
@@ -327,14 +344,17 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
         throw new NotSupportedException("ServiceRegistrationCallback is not supported by the DryIocDependencyResolver.");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback(Type serviceType, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(serviceType, null, callback);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), null, callback);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(string? contract, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), contract, callback);
 
@@ -366,19 +386,20 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <summary>Disposes the supplied container.</summary>
-    /// <remarks>The null-conditional is a defensive guard: the container field is always assigned a non-null value at construction, so the null branch cannot be reached.</remarks>
     /// <param name="container">The container to dispose.</param>
+    /// <remarks>The null-conditional is a defensive guard: the container field is always assigned a non-null value at construction, so the null branch cannot be reached.</remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [ExcludeFromCodeCoverage]
     private static void DisposeContainer(IContainer? container) => container?.Dispose();
 
     /// <summary>Determines whether the supplied service key represents a contract-less (default) registration.</summary>
+    /// <param name="serviceKey">The optional service key of a registration.</param>
+    /// <returns><see langword="true"/> if the key is <see langword="null"/> or a DryIoc <c>DefaultKey</c>; otherwise <see langword="false"/>.</returns>
     /// <remarks>
     /// A registration made without an explicit contract has either a <see langword="null"/> service key (a single
     /// default registration) or a DryIoc auto-generated <c>DefaultKey</c> (when multiple default implementations are
     /// appended). Both cases must be treated as default registrations when resolving or unregistering without a contract.
     /// </remarks>
-    /// <param name="serviceKey">The optional service key of a registration.</param>
-    /// <returns><see langword="true"/> if the key is <see langword="null"/> or a DryIoc <c>DefaultKey</c>; otherwise <see langword="false"/>.</returns>
     private static bool IsDefaultKey(object? serviceKey) =>
         serviceKey is null || StartsWithDefaultKeyPrefix(serviceKey);
 
@@ -401,12 +422,12 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     }
 
     /// <summary>Determines whether a non-null service key's string form is a DryIoc auto-generated default key.</summary>
+    /// <param name="serviceKey">The non-null service key of a registration.</param>
+    /// <returns><see langword="true"/> if the key's string form starts with the default-key prefix; otherwise <see langword="false"/>.</returns>
     /// <remarks>
     /// The null-conditional on the rendered key is a defensive guard: DryIoc default keys and string contracts
     /// never render as <see langword="null"/>, so the null branch cannot be reached.
     /// </remarks>
-    /// <param name="serviceKey">The non-null service key of a registration.</param>
-    /// <returns><see langword="true"/> if the key's string form starts with the default-key prefix; otherwise <see langword="false"/>.</returns>
     [ExcludeFromCodeCoverage]
     private static bool StartsWithDefaultKeyPrefix(object serviceKey) =>
         serviceKey.ToString()?.StartsWith(DefaultKeyPrefix, StringComparison.Ordinal) == true;

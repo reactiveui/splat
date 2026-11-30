@@ -8,10 +8,10 @@ namespace Splat;
 public interface IModeDetector
 {
     /// <summary>Determines whether the current process is running within a recognized unit test runner environment.</summary>
+    /// <returns>true if the process is running under a supported unit test runner; false if it is not; or null if the detection
+    /// could not be performed.</returns>
     /// <remarks>This method can be used to alter behavior when running under test conditions, such as
     /// skipping certain operations or enabling test-specific logic. The result may be null if the environment cannot be
     /// reliably detected, so callers should account for this possibility.</remarks>
-    /// <returns>true if the process is running under a supported unit test runner; false if it is not; or null if the detection
-    /// could not be performed.</returns>
     bool? InUnitTestRunner();
 }

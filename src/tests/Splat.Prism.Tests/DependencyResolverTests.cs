@@ -12,7 +12,7 @@ public class DependencyResolverTests
 {
     /// <summary>Tracks CreateScope not being implemented in case it's changed in future.</summary>
     [Test]
-    public void CreateScope_Throws_NotSupportedException()
+    public void CreateScopeThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -21,7 +21,7 @@ public class DependencyResolverTests
 
     /// <summary>Tracks RegisterScoped not being implemented in case it's changed in future.</summary>
     [Test]
-    public void RegisterScoped_Throws_NotSupportedException()
+    public void RegisterScopedThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -32,7 +32,7 @@ public class DependencyResolverTests
 
     /// <summary>Tracks RegisterManySingleton not being implemented in case it's changed in future.</summary>
     [Test]
-    public void RegisterManySingleton_Throws_NotSupportedException()
+    public void RegisterManySingletonThrowsNotSupportedException()
     {
         using var container = new SplatContainerExtension();
 
@@ -43,7 +43,7 @@ public class DependencyResolverTests
 
     /// <summary>Test to ensure register many succeeds.</summary>
     [Test]
-    public void RegisterMany_Succeeds()
+    public void RegisterManySucceeds()
     {
         using var container = new SplatContainerExtension();
 
@@ -55,7 +55,7 @@ public class DependencyResolverTests
     /// <summary>Test to ensure a simple resolve succeeds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Resolve_Succeeds()
+    public async Task ResolveSucceeds()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IViewFor<ViewModelOne>), typeof(ViewOne));
@@ -68,7 +68,7 @@ public class DependencyResolverTests
     /// <summary>Test to ensure a resolve with name succeeds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Resolve_With_Name_Succeeds()
+    public async Task ResolveWithNameSucceeds()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IViewFor<ViewModelOne>), typeof(ViewOne), "name");
@@ -81,7 +81,7 @@ public class DependencyResolverTests
     /// <summary>Test to ensure a simple is registered check succeeds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsRegistered_Returns_True()
+    public async Task IsRegisteredReturnsTrue()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IViewFor<ViewModelOne>), typeof(ViewOne));
@@ -94,7 +94,7 @@ public class DependencyResolverTests
     /// <summary>Test to ensure a simple is registered check succeeds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsRegistered_With_Name_Returns_True()
+    public async Task IsRegisteredWithNameReturnsTrue()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IViewFor<ViewModelOne>), typeof(ViewOne), "name");
@@ -107,7 +107,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve the views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_Resolve_Views()
+    public async Task PrismDependencyResolverShouldResolveViews()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IViewFor<ViewModelOne>), typeof(ViewOne));
@@ -129,7 +129,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve the views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_Resolve_Named_View()
+    public async Task PrismDependencyResolverShouldResolveNamedView()
     {
         using var container = new SplatContainerExtension();
         _ = container.Register(typeof(IViewFor<ViewModelTwo>), typeof(ViewTwo), "Other");
@@ -143,7 +143,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve the view models.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_Resolve_View_Models()
+    public async Task PrismDependencyResolverShouldResolveViewModels()
     {
         using var container = new SplatContainerExtension();
 
@@ -163,7 +163,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_Resolve_Screen()
+    public async Task PrismDependencyResolverShouldResolveScreen()
     {
         using var builder = new SplatContainerExtension();
         _ = builder.RegisterSingleton(typeof(IScreen), typeof(MockScreen));
@@ -177,7 +177,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_UnregisterCurrent_Screen()
+    public async Task PrismDependencyResolverShouldUnregisterCurrentScreen()
     {
         using var builder = new SplatContainerExtension();
         _ = builder.RegisterSingleton(typeof(IScreen), typeof(MockScreen));
@@ -192,7 +192,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_UnregisterCurrent_Screen_With_Contract()
+    public async Task PrismDependencyResolverShouldUnregisterCurrentScreenWithContract()
     {
         using var builder = new SplatContainerExtension();
         _ = builder.RegisterSingleton(typeof(IScreen), typeof(MockScreen), nameof(MockScreen));
@@ -207,7 +207,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_UnregisterAll_Screen()
+    public async Task PrismDependencyResolverShouldUnregisterAllScreen()
     {
         using var builder = new SplatContainerExtension();
         _ = builder.RegisterSingleton(typeof(IScreen), typeof(MockScreen));
@@ -222,7 +222,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_UnregisterAll_Screen_With_Contract()
+    public async Task PrismDependencyResolverShouldUnregisterAllScreenWithContract()
     {
         using var builder = new SplatContainerExtension();
         _ = builder.RegisterSingleton(typeof(IScreen), typeof(MockScreen), nameof(MockScreen));
@@ -235,12 +235,12 @@ public class DependencyResolverTests
     }
 
     /// <summary>Check to ensure the correct logger is returned.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     /// <remarks>
     /// Introduced for Splat #331.
     /// </remarks>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_Should_ReturnRegisteredLogger()
+    public async Task PrismDependencyResolverShouldReturnRegisteredLogger()
     {
         using var c = new SplatContainerExtension();
         _ = c.Register(typeof(ILogger), typeof(ConsoleLogger));
@@ -253,12 +253,12 @@ public class DependencyResolverTests
     }
 
     /// <summary>Test that a pre-init logger isn't overridden.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     /// <remarks>
     /// Introduced for Splat #331.
     /// </remarks>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PrismDependencyResolver_PreInit_Should_ReturnRegisteredLogger()
+    public async Task PrismDependencyResolverPreInitShouldReturnRegisteredLogger()
     {
         using var c = new SplatContainerExtension();
         _ = c.RegisterInstance(
@@ -273,7 +273,7 @@ public class DependencyResolverTests
     /// <summary>Resolving a registered type with constructor parameters should build it from the supplied parameters.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Resolve_With_Parameters_Creates_Instance_From_Registered_Type()
+    public async Task ResolveWithParametersCreatesInstanceFromRegisteredType()
     {
         const string parameterValue = "payload";
         using var container = new SplatContainerExtension();
@@ -294,7 +294,7 @@ public class DependencyResolverTests
     /// <summary>Resolving a named registration with constructor parameters builds it from the supplied parameters.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Resolve_With_Name_And_Parameters_Creates_Instance_From_Named_Registration()
+    public async Task ResolveWithNameAndParametersCreatesInstanceFromNamedRegistration()
     {
         const string parameterValue = "payload";
         const string registrationName = "named";

@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 namespace Splat;
 
 /// <summary>Per-type static cache for instance-scoped containers keyed by <see cref="ResolverState"/>.</summary>
+/// <typeparam name="T">The service type.</typeparam>
 /// <remarks>
 /// <para>
 /// This cache is used by instance-scoped resolvers to store per-resolver registrations for <typeparamref name="T"/>.
@@ -19,7 +20,6 @@ namespace Splat;
 /// guards a mutable list with its own gate and publishes a snapshot array for lock-free reads.
 /// </para>
 /// </remarks>
-/// <typeparam name="T">The service type.</typeparam>
 internal static class ContainerCache<T>
 {
     /// <summary>Maps resolver state to the per-resolver container for <typeparamref name="T"/>.</summary>
@@ -98,6 +98,7 @@ internal static class ContainerCache<T>
 
         /// <summary>Registers a constant instance.</summary>
         /// <param name="service">The instance to register (may be <see langword="null"/>).</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal void Add(T service) => _entry.Add(Registration<T>.FromInstance(service));
 
         /// <summary>Registers a factory delegate.</summary>
@@ -110,12 +111,14 @@ internal static class ContainerCache<T>
         }
 
         /// <summary>Removes the most recent registration, if any.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal void RemoveCurrent() => _entry.RemoveCurrent();
 
         /// <summary>Removes all registrations from this container.</summary>
         /// <remarks>
         /// Publishes an empty snapshot to keep the read path fast after a clear.
         /// </remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal void Clear() => _entry.Clear();
 
         /// <summary>Resolves the most recent registration from <paramref name="registrations"/> (last registration wins).</summary>

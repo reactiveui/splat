@@ -20,7 +20,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Can_Register_And_Resolve_Null_Types()
+    public async Task CanRegisterAndResolveNullTypes()
     {
         var resolver = GetDependencyResolver();
 
@@ -72,7 +72,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_Generic_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
@@ -83,7 +83,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_Generic_WithExistingRegistration_InvokesImmediately()
+    public override Task ServiceRegistrationCallbackGenericWithExistingRegistrationInvokesImmediately()
     {
         var resolver = GetDependencyResolver();
 
@@ -97,7 +97,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_Generic_WithContract_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>("test", static _ => { }));
@@ -108,10 +108,10 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_NonGeneric_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackNonGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -119,10 +119,10 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_NonGeneric_WithContract_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackNonGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), "test", static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), "test", static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -130,7 +130,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_Disposal_StopsReceivingNotifications()
+    public override Task ServiceRegistrationCallbackDisposalStopsReceivingNotifications()
     {
         var resolver = GetDependencyResolver();
 
@@ -143,7 +143,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override async Task ServiceRegistrationCallback_NullCallback_Throws()
+    public override async Task ServiceRegistrationCallbackNullCallbackThrows()
     {
         var resolver = GetDependencyResolver();
 
@@ -159,7 +159,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override Task ServiceRegistrationCallback_Generic_InvokesForEachExistingRegistration()
+    public override Task ServiceRegistrationCallbackGenericInvokesForEachExistingRegistration()
     {
         var resolver = GetDependencyResolver();
 
@@ -174,7 +174,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override async Task Register_AfterDispose_DoesNotInvokeCallbacks()
+    public override async Task RegisterAfterDisposeDoesNotInvokeCallbacks()
     {
         var resolver = GetDependencyResolver();
         await resolver.DisposeAsync();
@@ -187,7 +187,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [ExcludeFromCodeCoverage]
-    public override async Task Dispose_SuppressesExceptionsFromCallbacks()
+    public override async Task DisposeSuppressesExceptionsFromCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -199,7 +199,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <summary>MS.DI doesn't invoke callbacks on disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_InvokesCallbacks()
+    public override async Task DisposeInvokesCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -212,7 +212,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <summary>MS.DI disposes the factory-created services it owns on disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_DisposesRegisteredServices()
+    public override async Task DisposeDisposesRegisteredServices()
     {
         var resolver = GetDependencyResolver();
         var disposableService = new DisposableTestService();
@@ -232,7 +232,7 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
     /// <summary>MS.DI does not create an unresolved lazy singleton just to dispose it.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_WithLazySingleton_DoesNotCreateIfNotAccessed()
+    public override async Task DisposeWithLazySingletonDoesNotCreateIfNotAccessed()
     {
         var resolver = GetDependencyResolver();
         var factoryCalled = false;

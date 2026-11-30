@@ -22,11 +22,13 @@ internal static class RegistryResults
         for (var i = 0; i < results.Length; i++)
         {
             var value = results[i] is NullServiceType nullServiceType ? nullServiceType.Factory() : results[i];
-            if (value is T typed)
+            if (value is not T typed)
             {
-                selected[count] = typed;
-                count++;
+                continue;
             }
+
+            selected[count] = typed;
+            count++;
         }
 
         if (count == selected.Length)

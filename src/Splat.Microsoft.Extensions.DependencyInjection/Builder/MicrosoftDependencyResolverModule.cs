@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 
 using Splat.Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,7 @@ namespace Splat.Builder;
 /// <remarks>This module enables integration of Microsoft.Extensions.DependencyInjection with dependency resolver
 /// frameworks that support modules. It is typically used to bridge third-party or legacy dependency resolution systems
 /// with the Microsoft DI container.</remarks>
+[System.Diagnostics.DebuggerDisplay("MicrosoftDependencyResolverModule: {_container}")]
 public sealed class MicrosoftDependencyResolverModule : IModule
 {
     /// <summary>The service collection that registrations are applied to when the module runs.</summary>
@@ -29,5 +31,6 @@ public sealed class MicrosoftDependencyResolverModule : IModule
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Configure(IMutableDependencyResolver resolver) => _container.UseMicrosoftDependencyResolver();
 }

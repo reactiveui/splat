@@ -216,11 +216,13 @@ internal static class ServiceTypeRegistry
         for (var i = 0; i < factories.Length; i++)
         {
             var value = factories[i]();
-            if (value is not null)
+            if (value is null)
             {
-                tmp[idx] = value;
-                idx++;
+                continue;
             }
+
+            tmp[idx] = value;
+            idx++;
         }
 
         if (idx == 0)

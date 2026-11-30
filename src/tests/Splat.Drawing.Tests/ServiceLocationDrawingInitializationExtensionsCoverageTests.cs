@@ -10,7 +10,7 @@ public sealed class ServiceLocationDrawingInitializationExtensionsCoverageTests
     /// <summary>Verifies that registering on a fresh resolver does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterPlatformBitmapLoader_OnFreshResolver_DoesNotThrow()
+    public async Task RegisterPlatformBitmapLoaderOnFreshResolverDoesNotThrow()
     {
         var resolver = new ModernDependencyResolver();
 
@@ -20,7 +20,7 @@ public sealed class ServiceLocationDrawingInitializationExtensionsCoverageTests
     /// <summary>Verifies that registering twice on the same resolver remains safe.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterPlatformBitmapLoader_CalledTwice_DoesNotThrow()
+    public async Task RegisterPlatformBitmapLoaderCalledTwiceDoesNotThrow()
     {
         var resolver = new ModernDependencyResolver();
 
@@ -32,7 +32,7 @@ public sealed class ServiceLocationDrawingInitializationExtensionsCoverageTests
     /// <summary>Verifies that registering on a null resolver throws an argument exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterPlatformBitmapLoader_NullResolver_Throws()
+    public async Task RegisterPlatformBitmapLoaderNullResolverThrows()
     {
         const IMutableDependencyResolver resolver = null!;
 

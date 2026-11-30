@@ -1,2 +1,4 @@
 <Project>
+  <!-- Inherit all repository-wide settings, including the standard analyzers, from the root src/Directory.Build.props. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 </Project>

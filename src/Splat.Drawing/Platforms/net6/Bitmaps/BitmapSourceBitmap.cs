@@ -8,10 +8,10 @@ using System.Windows.Media.Imaging;
 namespace Splat;
 
 /// <summary>Provides an implementation of the <see cref="IBitmap"/> interface that wraps a WPF <see cref="BitmapSource"/> object.</summary>
+/// <param name="bitmap">The <see cref="BitmapSource"/> instance to wrap. Cannot be null.</param>
 /// <remarks>This class enables interoperability between WPF imaging and APIs that consume the <see
 /// cref="IBitmap"/> abstraction. The wrapped <see cref="BitmapSource"/> can be accessed via the <see cref="Inner"/>
 /// property.</remarks>
-/// <param name="bitmap">The <see cref="BitmapSource"/> instance to wrap. Cannot be null.</param>
 internal sealed class BitmapSourceBitmap(BitmapSource bitmap) : IBitmap
 {
     /// <summary>The scale factor used to convert a normalized quality (0-1) into a percentage (0-100).</summary>

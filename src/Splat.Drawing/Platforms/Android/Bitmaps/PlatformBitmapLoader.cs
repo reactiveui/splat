@@ -4,6 +4,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace Splat;
@@ -16,6 +17,7 @@ namespace Splat;
 /// using RegisterDrawableResolver or a Resource.Drawable type using <see cref="RegisterDrawables{TDrawable}"/> before creating
 /// instances of this class. If neither is registered, the loader will fall back to reflection-based assembly scanning,
 /// which is not AOT-compatible. For full AOT compatibility, consider using <see cref="PlatformBitmapLoader"/> instead.</remarks>
+[System.Diagnostics.DebuggerDisplay("PlatformBitmapLoader: {_drawableList}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -94,6 +96,7 @@ public class PlatformBitmapLoader : IBitmapLoader, IEnableLogger
     public static void RegisterDrawables<TDrawable>() => _drawableType = typeof(TDrawable);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight) =>
         PlatformBitmapLoaderHelpers.LoadFromStream(sourceStream, desiredWidth, desiredHeight, this);
 
@@ -149,6 +152,7 @@ public class PlatformBitmapLoader : IBitmapLoader, IEnableLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IBitmap? Create(float width, float height) =>
         PlatformBitmapLoaderHelpers.CreateBitmap(width, height);
 

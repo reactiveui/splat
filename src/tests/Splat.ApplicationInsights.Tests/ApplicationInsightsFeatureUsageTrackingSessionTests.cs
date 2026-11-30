@@ -47,7 +47,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
         /// <summary>Verifies that constructing a session sends a "Feature Usage Start" event tagged with the feature metadata.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Constructor_Sends_FeatureUsageStart_Event()
+        public async Task ConstructorSendsFeatureUsageStartEvent()
         {
             var (client, channel) = CapturingTelemetryChannel.CreateClient();
             var featureName = Guid.NewGuid().ToString();
@@ -66,7 +66,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
         /// <summary>Verifies that disposing a session sends a "Feature Usage End" event.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Dispose_Sends_FeatureUsageEnd_Event()
+        public async Task DisposeSendsFeatureUsageEndEvent()
         {
             var (client, channel) = CapturingTelemetryChannel.CreateClient();
             var session = new ApplicationInsightsFeatureUsageTrackingSession(Guid.NewGuid().ToString(), client);
@@ -80,7 +80,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
         /// <summary>Verifies that <see cref="ApplicationInsightsFeatureUsageTrackingSession.OnException(Exception)"/> sends exception telemetry carrying the feature metadata.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task OnException_Sends_ExceptionTelemetry()
+        public async Task OnExceptionSendsExceptionTelemetry()
         {
             var (client, channel) = CapturingTelemetryChannel.CreateClient();
             var featureName = Guid.NewGuid().ToString();

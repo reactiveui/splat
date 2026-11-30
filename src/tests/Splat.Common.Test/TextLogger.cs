@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.Tests.Mocks;
 
 /// <summary>A <see cref="TextWriter"/> implementation of <see cref="ILogger"/> for testing.</summary>
@@ -12,18 +14,20 @@ public class TextLogger : ILogger, IMockLogTarget
     private readonly List<Type> _types = [];
 
     /// <summary>The log entries captured by this logger.</summary>
-    private readonly List<(LogLevel logLevel, string message)> _logs = [];
+    private readonly List<(LogLevel LogLevel, string Message)> _logs = [];
 
     /// <inheritdoc />
-    public ICollection<(LogLevel logLevel, string message)> Logs => _logs;
+    public ICollection<(LogLevel LogLevel, string Message)> Logs => _logs;
 
     /// <inheritdoc />
     public LogLevel Level { get; set; }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(string message, LogLevel logLevel) => _logs.Add((logLevel, message));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, LogLevel logLevel) => Write($"{message} {exception}", logLevel);
 
     /// <inheritdoc />
@@ -34,5 +38,6 @@ public class TextLogger : ILogger, IMockLogTarget
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, Type type, LogLevel logLevel) => Write($"{message} {exception}", type, logLevel);
 }

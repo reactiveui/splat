@@ -13,7 +13,7 @@ public class SplatLogManagerModuleCoverageTests
     /// <summary>Test that Configure registers an ILogManager on an empty resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_On_Empty_Resolver_Registers_LogManager()
+    public async Task ConfigureOnEmptyResolverRegistersLogManager()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register<ILogger>(static () => new TextLogger());
@@ -26,7 +26,7 @@ public class SplatLogManagerModuleCoverageTests
     /// <summary>Test that Configure registers a DefaultLogManager on an empty resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_On_Empty_Resolver_Registers_DefaultLogManager()
+    public async Task ConfigureOnEmptyResolverRegistersDefaultLogManager()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register<ILogger>(static () => new TextLogger());
@@ -39,7 +39,7 @@ public class SplatLogManagerModuleCoverageTests
     /// <summary>Test that Configure does not replace an already registered ILogManager.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_Does_Not_Replace_Existing_LogManager()
+    public async Task ConfigureDoesNotReplaceExistingLogManager()
     {
         var resolver = new ModernDependencyResolver();
         var existing = new FuncLogManager(static _ => new WrappingFullLogger(new TextLogger()));
@@ -53,7 +53,7 @@ public class SplatLogManagerModuleCoverageTests
     /// <summary>Test that Configure throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_With_Null_Resolver_Throws()
+    public async Task ConfigureWithNullResolverThrows()
     {
         var current = new ModernDependencyResolver();
 

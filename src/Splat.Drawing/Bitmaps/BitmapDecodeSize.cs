@@ -66,15 +66,15 @@ internal static class BitmapDecodeSize
     /// Works out the largest power-of-two subsampling factor a decoder can apply while still producing at least the
     /// requested dimensions.
     /// </summary>
-    /// <remarks>
-    /// Subsampling happens inside the decode, so the full-size pixels are never materialised. It only lands on powers
-    /// of two, which is why an exact size still needs a final scale of whatever this leaves behind.
-    /// </remarks>
     /// <param name="sourceWidth">The width of the source image, in pixels.</param>
     /// <param name="sourceHeight">The height of the source image, in pixels.</param>
     /// <param name="targetWidth">The width wanted from the decode, in pixels.</param>
     /// <param name="targetHeight">The height wanted from the decode, in pixels.</param>
     /// <returns>The subsampling factor, which is always at least one.</returns>
+    /// <remarks>
+    /// Subsampling happens inside the decode, so the full-size pixels are never materialised. It only lands on powers
+    /// of two, which is why an exact size still needs a final scale of whatever this leaves behind.
+    /// </remarks>
     internal static int ChooseSampleSize(int sourceWidth, int sourceHeight, int targetWidth, int targetHeight)
     {
         if (Math.Min(sourceWidth, sourceHeight) <= 0 || Math.Min(targetWidth, targetHeight) <= 0)
@@ -93,30 +93,30 @@ internal static class BitmapDecodeSize
     }
 
     /// <summary>Works out the longest edge a thumbnail decoder may produce so the image fits the requested box.</summary>
-    /// <remarks>
-    /// A thumbnail decoder is constrained by a single number bounding the longer edge, and it keeps the proportions
-    /// itself, so the fitted box collapses to whichever of its edges is longer.
-    /// </remarks>
     /// <param name="sourceWidth">The width of the source image, in pixels.</param>
     /// <param name="sourceHeight">The height of the source image, in pixels.</param>
     /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <returns>The longest permitted edge, or <see langword="null"/> when the image should be decoded at its source size.</returns>
+    /// <remarks>
+    /// A thumbnail decoder is constrained by a single number bounding the longer edge, and it keeps the proportions
+    /// itself, so the fitted box collapses to whichever of its edges is longer.
+    /// </remarks>
     internal static int? ChooseThumbnailPixelSize(int sourceWidth, int sourceHeight, float? desiredWidth, float? desiredHeight) =>
         ChooseFittedSize(sourceWidth, sourceHeight, desiredWidth, desiredHeight) is { } fitted
             ? Math.Max(fitted.Width, fitted.Height)
             : null;
 
     /// <summary>Reports the dimensions an image presents once the orientation recorded alongside its pixels is applied.</summary>
+    /// <param name="pixelWidth">The width of the stored pixels.</param>
+    /// <param name="pixelHeight">The height of the stored pixels.</param>
+    /// <param name="orientation">The orientation code recorded by the container.</param>
+    /// <returns>The dimensions the image presents once oriented.</returns>
     /// <remarks>
     /// A container may store a photograph rotated a quarter turn and record how to put it back. A decoder that applies
     /// that rotation hands back transposed dimensions, so the box has to be fitted against the transposed size rather
     /// than the stored one.
     /// </remarks>
-    /// <param name="pixelWidth">The width of the stored pixels.</param>
-    /// <param name="pixelHeight">The height of the stored pixels.</param>
-    /// <param name="orientation">The orientation code recorded by the container.</param>
-    /// <returns>The dimensions the image presents once oriented.</returns>
     internal static (int Width, int Height) OrientedPixelSize(int pixelWidth, int pixelHeight, int orientation) =>
         orientation is >= FirstTransposingOrientation and <= LastTransposingOrientation
             ? (pixelHeight, pixelWidth)

@@ -14,7 +14,7 @@ namespace Splat.Tests.Logging;
 internal sealed class ConsoleLoggerTests : FullLoggerTestBase
 {
     /// <inheritdoc/>
-    protected override (IFullLogger logger, IMockLogTarget mockTarget) GetLogger(LogLevel minimumLogLevel)
+    protected override (IFullLogger Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel)
     {
         var outputWriter = new ConsoleWriter();
         return (new WrappingFullLogger(new WrappingLogLevelLogger(new ConsoleLogger(outputWriter) { Level = minimumLogLevel, ExceptionMessageFormat = "{0} {1}" })), outputWriter);
@@ -24,13 +24,13 @@ internal sealed class ConsoleLoggerTests : FullLoggerTestBase
     private sealed class ConsoleWriter : TextWriter, IMockLogTarget
     {
         /// <summary>The captured log entries with their log level and message.</summary>
-        private readonly List<(LogLevel logLevel, string message)> _logs = [];
+        private readonly List<(LogLevel LogLevel, string Message)> _logs = [];
 
         /// <inheritdoc/>
         public override Encoding Encoding => Encoding.UTF8;
 
         /// <inheritdoc/>
-        public ICollection<(LogLevel logLevel, string message)> Logs => _logs;
+        public ICollection<(LogLevel LogLevel, string Message)> Logs => _logs;
 
         public override void WriteLine(string? value)
         {

@@ -4,6 +4,7 @@
 
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 using Serilog.Events;
 
@@ -13,6 +14,7 @@ namespace Splat;
 /// <remarks>This class adapts the IFullLogger interface to Serilog, enabling structured logging and support for
 /// multiple log levels, message formatting, and exception logging. All log methods delegate to the underlying
 /// Serilog.ILogger instance. Thread safety and configuration are determined by the provided Serilog logger.</remarks>
+[System.Diagnostics.DebuggerDisplay("SerilogFullLogger: {IsDebugEnabled}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -75,9 +77,11 @@ public partial class SerilogFullLogger : IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(T value) => _logger.Debug(value?.ToString() ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _logger.Debug(MessageTemplate, string.Format(formatProvider, _valueCompositeFormat, value));
@@ -86,22 +90,28 @@ public partial class SerilogFullLogger : IFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(IFormatProvider formatProvider, [Localizable(false)] string message, params object[] args) =>
         _logger.Debug(MessageTemplate, string.Format(formatProvider, message, args));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug([Localizable(false)] string? message) => _logger.Debug(message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>([Localizable(false)] string? message) => _logger.ForContext<T>().Debug(message ?? string.Empty);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug([Localizable(false)] string message, params object[] args) => _logger.Debug(message, args);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>([Localizable(false)] string message, params object[] args) => _logger.ForContext<T>().Debug(message, args);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(Exception exception, [Localizable(false)] string? message) => _logger.Debug(exception, message ?? exception?.Message ?? string.Empty);
 
     /// <inheritdoc />
@@ -144,6 +154,7 @@ public partial class SerilogFullLogger : IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DebugException([Localizable(false)] string? message, Exception exception) => _logger.Debug(exception, message ?? exception?.Message ?? string.Empty);
 
     /// <inheritdoc />
@@ -160,18 +171,22 @@ public partial class SerilogFullLogger : IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(string message, LogLevel logLevel) =>
         _logger.Write(SerilogHelper.MappingsDictionary[logLevel], message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, LogLevel logLevel) =>
         _logger.Write(SerilogHelper.MappingsDictionary[logLevel], exception, message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(string message, Type type, LogLevel logLevel) =>
         _logger.ForContext(type).Write(SerilogHelper.MappingsDictionary[logLevel], message);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Write(Exception exception, string message, Type type, LogLevel logLevel) =>
         _logger.ForContext(type).Write(SerilogHelper.MappingsDictionary[logLevel], exception, message);
 }

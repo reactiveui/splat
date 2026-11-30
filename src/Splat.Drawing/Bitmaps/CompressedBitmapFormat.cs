@@ -8,8 +8,8 @@ namespace Splat;
 public enum CompressedBitmapFormat
 {
     /// <summary>Store the bitmap as a PNG format.</summary>
-    Png,
+    Png = 0,
 
     /// <summary>Store the bitmap as a JPEG format.</summary>
-    Jpeg,
+    Jpeg = 1,
 }

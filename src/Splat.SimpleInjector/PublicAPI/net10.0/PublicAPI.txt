@@ -1,13 +1,16 @@
 namespace Splat.Builder
 {
+    [System.Diagnostics.DebuggerDisplay("SimpleInjectorSplatModule: {_container}")]
     public sealed class SimpleInjectorSplatModule : Splat.Builder.IModule
     {
         public SimpleInjectorSplatModule(SimpleInjector.Container container, Splat.SimpleInjector.SimpleInjectorInitializer initializer) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Configure(Splat.IMutableDependencyResolver resolver) { }
     }
 }
 namespace Splat.SimpleInjector
 {
+    [System.Diagnostics.DebuggerDisplay("SimpleInjectorDependencyResolver: {_container}")]
     public class SimpleInjectorDependencyResolver : Splat.IDependencyResolver
     {
         public SimpleInjectorDependencyResolver(SimpleInjector.Container container, Splat.SimpleInjector.SimpleInjectorInitializer initializer) { }
@@ -23,12 +26,14 @@ namespace Splat.SimpleInjector
         public System.Collections.Generic.IEnumerable<T> GetServices<T>(string? contract) { }
         public bool HasRegistration(System.Type? serviceType) { }
         public bool HasRegistration(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>() { }
         public bool HasRegistration<T>(string? contract) { }
         public void Register(System.Func<object?> factory, System.Type? serviceType) { }
         public void Register(System.Func<object?> factory, System.Type? serviceType, string? contract) { }
         public void Register<T>(System.Func<T?> factory) { }
         public void Register<T>(System.Func<T?> factory, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<TService, TImplementation>() where TService : class where TImplementation : class, TService, new() { }
         public void Register<TService, TImplementation>(string? contract) where TService : class where TImplementation : class, TService, new() { }
         public void RegisterConstant<T>(T? value) where T : class { }
@@ -37,17 +42,24 @@ namespace Splat.SimpleInjector
         public void RegisterLazySingleton<T>(System.Func<T?> valueFactory, string? contract) where T : class { }
         public System.IDisposable ServiceRegistrationCallback(System.Type serviceType, System.Action<System.IDisposable> callback) { }
         public System.IDisposable ServiceRegistrationCallback(System.Type serviceType, string? contract, System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(string? contract, System.Action<System.IDisposable> callback) { }
         public void UnregisterAll(System.Type? serviceType) { }
         public void UnregisterAll(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>(string? contract) { }
         public void UnregisterCurrent(System.Type? serviceType) { }
         public void UnregisterCurrent(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>(string? contract) { }
     }
+    [System.Diagnostics.DebuggerDisplay("SimpleInjectorInitializer: {RegisteredFactories}")]
     public class SimpleInjectorInitializer : Splat.IDependencyResolver
     {
         public SimpleInjectorInitializer() { }
@@ -93,6 +105,7 @@ namespace Splat.SimpleInjector
     {
         extension(SimpleInjector.Container container)
         {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
             public void UseSimpleInjectorDependencyResolver(Splat.SimpleInjector.SimpleInjectorInitializer initializer) { }
         }
     }

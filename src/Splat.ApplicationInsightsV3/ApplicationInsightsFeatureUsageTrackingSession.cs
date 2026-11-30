@@ -2,11 +2,13 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.ApplicationPerformanceMonitoring;
 
 namespace Splat.ApplicationInsightsV3;
 
 /// <summary>Tracks feature usage events and exceptions with the Application Insights v3 client.</summary>
+[System.Diagnostics.DebuggerDisplay("ApplicationInsightsFeatureUsageTrackingSession: {FeatureReference}")]
 public sealed class ApplicationInsightsFeatureUsageTrackingSession : IFeatureUsageTrackingSession<Guid>
 {
     /// <summary>The session state and telemetry sender.</summary>
@@ -36,12 +38,15 @@ public sealed class ApplicationInsightsFeatureUsageTrackingSession : IFeatureUsa
     public string FeatureName => _session.FeatureName;
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => _session.TrackEnd();
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IFeatureUsageTrackingSession SubFeature(string description) =>
         new ApplicationInsightsFeatureUsageTrackingSession(_session.CreateSubFeature(description));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OnException(Exception exception) => _session.TrackException(exception);
 }

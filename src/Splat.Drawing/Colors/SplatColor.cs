@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 
 namespace Splat;
@@ -15,6 +16,7 @@ namespace Splat;
 /// predefined color constants. It supports comparison, conversion to and from known colors, and exposes properties for
 /// individual color components. SplatColor is immutable and suitable for use in graphics, UI, and serialization
 /// scenarios. Thread safety is guaranteed for read operations, as the struct is immutable after creation.</remarks>
+[System.Diagnostics.DebuggerDisplay("SplatColor: {IsEmpty}")]
 [DataContract]
 public partial struct SplatColor : IEquatable<SplatColor>
 {
@@ -103,16 +105,16 @@ public partial struct SplatColor : IEquatable<SplatColor>
         Empty = 0,
 
         /// <summary>The color was created from a known color.</summary>
-        Known = 1,
+        Known = 1 << 0,
 
         /// <summary>The color was created from an explicit ARGB value.</summary>
-        ARGB = 2,
+        ARGB = 1 << 1,
 
         /// <summary>The color has a name.</summary>
-        Named = 4,
+        Named = 1 << 2,
 
         /// <summary>The color is a system color.</summary>
-        System = 8,
+        System = 1 << 3,
     }
 
     /// <summary>Gets an instance of SplatColor that represents an uninitialized or empty color value (transparent).</summary>
@@ -158,6 +160,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
     /// <param name="left">The first SplatColor to compare.</param>
     /// <param name="right">The second SplatColor to compare.</param>
     /// <returns>If they are equivalent to each other.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator ==(SplatColor left, SplatColor right) =>
         left.Equals(right);
 
@@ -173,6 +176,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
     /// <param name="green">The green channel of the color.</param>
     /// <param name="blue">The blue channel of the color.</param>
     /// <returns>A splat color from the specified channels.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static SplatColor FromArgb(int red, int green, int blue) => FromArgb(MaxChannelValue, red, green, blue);
 
     /// <summary>Creates a SplatColor from the RGB values.</summary>
@@ -194,12 +198,14 @@ public partial struct SplatColor : IEquatable<SplatColor>
     /// <param name="alpha">The new alpha component to set for the new <see cref="SplatColor"/>.</param>
     /// <param name="baseColor">The base color to use for the RGB values.</param>
     /// <returns>The new <see cref="SplatColor"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static SplatColor FromArgb(int alpha, SplatColor baseColor) =>
         FromArgb(alpha, baseColor.R, baseColor.G, baseColor.B);
 
     /// <summary>Creates a new <see cref="SplatColor"/> from the specified int based ARGB value.</summary>
     /// <param name="argb">The int containing the ARGB values.</param>
     /// <returns>The new <see cref="SplatColor"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static SplatColor FromArgb(uint argb) =>
         FromArgb(
             (int)((argb >> AlphaShift) & ChannelMask),
@@ -238,7 +244,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
 #if NET6_0_OR_GREATER
             var kc = Enum.Parse<KnownColor>(name, true);
 #else
-            KnownColor kc = (KnownColor)Enum.Parse(typeof(KnownColor), name, true);
+            var kc = (KnownColor)Enum.Parse(typeof(KnownColor), name, true);
 #endif
             return FromKnownColor(kc);
         }
@@ -284,6 +290,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
 
     /// <summary>Gets the integer value of the color.</summary>
     /// <returns>The integer value.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public readonly uint ToArgb() => Value;
 
     /// <summary>Gets the hue of the color.</summary>

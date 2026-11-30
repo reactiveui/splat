@@ -42,6 +42,7 @@ namespace Splat;
 /// </list>
 /// </para>
 /// </remarks>
+[System.Diagnostics.DebuggerDisplay("InstanceGenericFirstDependencyResolver: {_callbackGate}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -686,6 +687,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback<T>(null, callback);
 
@@ -711,6 +713,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback(Type serviceType, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(serviceType, null, callback);
 
@@ -815,11 +818,13 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         for (var i = 0; i < arr.Length; i++)
         {
             var v = UnwrapNullServiceType(arr[i]);
-            if (v is not null)
+            if (v is null)
             {
-                output[idx] = v;
-                idx++;
+                continue;
             }
+
+            output[idx] = v;
+            idx++;
         }
 
         return output;
@@ -885,6 +890,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
     /// <summary>Applies constructor-supplied bulk registrations against this fully-constructed instance.</summary>
     /// <param name="configure">Optional delegate that performs registrations against this resolver.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ApplyConfiguration(Action<IMutableDependencyResolver>? configure) => configure?.Invoke(this);
 
     /// <summary>Returns <see langword="true"/> if the resolver has never had a registration added.</summary>

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 using SimpleInjector;
 
@@ -35,6 +36,7 @@ namespace Splat.SimpleInjector;
 /// lifetime of the underlying container and disposes it when the resolver is disposed.
 /// </para>
 /// </remarks>
+[System.Diagnostics.DebuggerDisplay("SimpleInjectorDependencyResolver: {_container}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -184,6 +186,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             : _contractFactories.Contains(serviceType ?? NullServiceType.CachedType, contract);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() =>
         HasRegistration(typeof(T));
 
@@ -250,6 +253,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>()
         where TService : class
         where TImplementation : class, TService, new() =>
@@ -282,10 +286,12 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             + "SimpleInjector does not support removing individual registrations after they have been added.");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>() =>
         UnregisterCurrent(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>(string? contract) =>
         UnregisterCurrent(typeof(T), contract);
 
@@ -302,10 +308,12 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             + "SimpleInjector does not support removing registrations after they have been added.");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>() =>
         UnregisterAll(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>(string? contract) =>
         UnregisterAll(typeof(T), contract);
 
@@ -322,10 +330,12 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             + "SimpleInjector does not provide a mechanism for service registration callbacks.");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), callback);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(string? contract, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), contract, callback);
 

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Ninject;
 
 using Splat.Ninject;
@@ -12,6 +13,7 @@ namespace Splat.Builder;
 /// <remarks>This module enables integration between Ninject and Splat by registering Ninject as the dependency
 /// resolver. Use this module to allow Splat-based components to resolve dependencies from a Ninject
 /// container.</remarks>
+[System.Diagnostics.DebuggerDisplay("NinjectSplatModule: {_container}")]
 public sealed class NinjectSplatModule : IModule
 {
     /// <summary>The Ninject kernel that registrations are applied to when the module runs.</summary>
@@ -26,5 +28,6 @@ public sealed class NinjectSplatModule : IModule
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Configure(IMutableDependencyResolver resolver) => _container.UseNinjectDependencyResolver();
 }

@@ -19,7 +19,7 @@ public class ServiceTypeRegistryCacheTests
     /// <summary>Verifies that a freshly created registry reports no factories for disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAllFactoriesForDisposal_WhenEmpty_ReturnsEmpty()
+    public async Task GetAllFactoriesForDisposalWhenEmptyReturnsEmpty()
     {
         // Arrange
         var registry = CreateRegistry();
@@ -35,7 +35,7 @@ public class ServiceTypeRegistryCacheTests
     /// <summary>Verifies that every registered factory is returned for disposal enumeration without being invoked.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAllFactoriesForDisposal_WithRegistrations_ReturnsAllFactories()
+    public async Task GetAllFactoriesForDisposalWithRegistrationsReturnsAllFactories()
     {
         // Arrange
         var registry = CreateRegistry();
@@ -55,7 +55,7 @@ public class ServiceTypeRegistryCacheTests
     /// <summary>Verifies that resolving all services where every factory yields null returns an empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithAllNullFactories_ReturnsEmptyArray()
+    public async Task GetServicesWithAllNullFactoriesReturnsEmptyArray()
     {
         // Arrange
         var registry = CreateRegistry();
@@ -73,7 +73,7 @@ public class ServiceTypeRegistryCacheTests
     /// <summary>Verifies that resolving all services with a mix of null and non-null factories keeps only the non-null values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithMixedNullFactories_ReturnsOnlyNonNullValues()
+    public async Task GetServicesWithMixedNullFactoriesReturnsOnlyNonNullValues()
     {
         // Arrange - the middle factory yields null so the result buffer must shrink to the surviving values.
         var registry = CreateRegistry();

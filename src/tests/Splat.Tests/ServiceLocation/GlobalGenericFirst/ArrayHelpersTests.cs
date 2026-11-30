@@ -43,7 +43,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that append nullable with null array creates new array with single item.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AppendNullable_WithNullArray_CreatesNewArrayWithSingleItem()
+    public async Task AppendNullableWithNullArrayCreatesNewArrayWithSingleItem()
     {
         // Arrange
         var item = Registration<string>.FromInstance("test");
@@ -60,7 +60,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that append nullable with existing array appends item.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AppendNullable_WithExistingArray_AppendsItem()
+    public async Task AppendNullableWithExistingArrayAppendsItem()
     {
         // Arrange
         var item1 = Registration<string>.FromInstance(First);
@@ -79,14 +79,14 @@ public class ArrayHelpersTests
     /// <summary>Tests that append nullable with multiple items maintains order.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AppendNullable_WithMultipleItems_MaintainsOrder()
+    public async Task AppendNullableWithMultipleItemsMaintainsOrder()
     {
         // Arrange
         var items = new[]
         {
             Registration<int>.FromInstance(FirstValue),
             Registration<int>.FromInstance(SecondValue),
-            Registration<int>.FromInstance(ThirdValue)
+            Registration<int>.FromInstance(ThirdValue),
         };
 
         // Act
@@ -108,7 +108,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that remove last with null array returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveLast_WithNullArray_ReturnsEmptyArray()
+    public async Task RemoveLastWithNullArrayReturnsEmptyArray()
     {
         // Act
         var result = ArrayHelpers.RemoveLast<string>(null);
@@ -121,7 +121,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that remove last with empty array returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveLast_WithEmptyArray_ReturnsEmptyArray()
+    public async Task RemoveLastWithEmptyArrayReturnsEmptyArray()
     {
         // Arrange
         var empty = Array.Empty<string>();
@@ -137,7 +137,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that remove last with single item returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveLast_WithSingleItem_ReturnsEmptyArray()
+    public async Task RemoveLastWithSingleItemReturnsEmptyArray()
     {
         // Arrange
         var array = new[] { "single" };
@@ -153,7 +153,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that remove last with multiple items removes last item.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveLast_WithMultipleItems_RemovesLastItem()
+    public async Task RemoveLastWithMultipleItemsRemovesLastItem()
     {
         // Arrange
         var array = new[] { First, Second, Third };
@@ -170,7 +170,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that remove last does not modify original array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RemoveLast_DoesNotModifyOriginalArray()
+    public async Task RemoveLastDoesNotModifyOriginalArray()
     {
         // Arrange
         var array = new[] { FirstValue, SecondValue, ThirdValue };
@@ -188,7 +188,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations with empty array returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithEmptyArray_ReturnsEmptyArray()
+    public async Task MaterializeRegistrationsWithEmptyArrayReturnsEmptyArray()
     {
         // Arrange
         var registrations = Array.Empty<Registration<string>>();
@@ -204,14 +204,14 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations with instance registrations returns instances.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithInstanceRegistrations_ReturnsInstances()
+    public async Task MaterializeRegistrationsWithInstanceRegistrationsReturnsInstances()
     {
         // Arrange
         var registrations = new[]
         {
             Registration<string>.FromInstance("one"),
             Registration<string>.FromInstance("two"),
-            Registration<string>.FromInstance("three")
+            Registration<string>.FromInstance("three"),
         };
 
         // Act
@@ -227,7 +227,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations with factory registrations invokes factories.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithFactoryRegistrations_InvokesFactories()
+    public async Task MaterializeRegistrationsWithFactoryRegistrationsInvokesFactories()
     {
         // Arrange
         var invocationCount = 0;
@@ -250,7 +250,7 @@ public class ArrayHelpersTests
                 {
                     invocationCount++;
                     return ThirdValue;
-                })
+                }),
         };
 
         // Act
@@ -267,14 +267,14 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations with mixed registrations returns all values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithMixedRegistrations_ReturnsAllValues()
+    public async Task MaterializeRegistrationsWithMixedRegistrationsReturnsAllValues()
     {
         // Arrange
         var registrations = new[]
         {
             Registration<string>.FromInstance("instance"),
             Registration<string>.FromFactory(static () => "factory"),
-            Registration<string>.FromInstance("another instance")
+            Registration<string>.FromInstance("another instance"),
         };
 
         // Act
@@ -290,7 +290,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations with null values filters out nulls.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithNullValues_FiltersOutNulls()
+    public async Task MaterializeRegistrationsWithNullValuesFiltersOutNulls()
     {
         // Arrange
         var registrations = new[]
@@ -298,7 +298,7 @@ public class ArrayHelpersTests
             Registration<string?>.FromInstance("valid"),
             Registration<string?>.FromInstance(null),
             Registration<string?>.FromFactory(static () => null),
-            Registration<string?>.FromInstance("another valid")
+            Registration<string?>.FromInstance("another valid"),
         };
 
         // Act
@@ -313,13 +313,13 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations where every registration yields null returns an empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithAllNullValues_ReturnsEmptyArray()
+    public async Task MaterializeRegistrationsWithAllNullValuesReturnsEmptyArray()
     {
         // Arrange - both an instance-null and a factory-null so no value survives materialization.
         var registrations = new[]
         {
             Registration<string?>.FromInstance(null),
-            Registration<string?>.FromFactory(static () => null)
+            Registration<string?>.FromFactory(static () => null),
         };
 
         // Act
@@ -333,12 +333,12 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations with factory that throws propagates exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_WithFactoryThatThrows_PropagatesException()
+    public async Task MaterializeRegistrationsWithFactoryThatThrowsPropagatesException()
     {
         // Arrange
         var registrations = new[]
         {
-            Registration<string>.FromFactory(static () => throw new InvalidOperationException("Test exception"))
+            Registration<string>.FromFactory(static () => throw new InvalidOperationException("Test exception")),
         };
 
         // Act & Assert
@@ -349,7 +349,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that materialize registrations called multiple times invokes factories each time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MaterializeRegistrations_CalledMultipleTimes_InvokesFactoriesEachTime()
+    public async Task MaterializeRegistrationsCalledMultipleTimesInvokesFactoriesEachTime()
     {
         // Arrange
         var invocationCount = 0;
@@ -360,7 +360,7 @@ public class ArrayHelpersTests
                 {
                     invocationCount++;
                     return invocationCount;
-                })
+                }),
         };
 
         // Act
@@ -376,7 +376,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry add increments count and publishes items.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_Add_IncrementsCountAndPublishesItems()
+    public async Task EntryAddIncrementsCountAndPublishesItems()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -398,7 +398,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry has items is false when empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_HasItems_IsFalseWhenEmpty()
+    public async Task EntryHasItemsIsFalseWhenEmpty()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -412,7 +412,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry get snapshot returns cached instance when unchanged.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_GetSnapshot_ReturnsCachedInstanceWhenUnchanged()
+    public async Task EntryGetSnapshotReturnsCachedInstanceWhenUnchanged()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -429,7 +429,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry get snapshot rebuilds after mutation.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_GetSnapshot_RebuildsAfterMutation()
+    public async Task EntryGetSnapshotRebuildsAfterMutation()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -449,7 +449,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry remove current removes last item and reports not empty.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_RemoveCurrent_RemovesLastItemAndReportsNotEmpty()
+    public async Task EntryRemoveCurrentRemovesLastItemAndReportsNotEmpty()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -471,7 +471,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry remove current reports empty when last item removed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_RemoveCurrent_ReportsEmptyWhenLastItemRemoved()
+    public async Task EntryRemoveCurrentReportsEmptyWhenLastItemRemoved()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -489,7 +489,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry remove current on empty entry returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_RemoveCurrent_OnEmptyEntry_ReturnsFalse()
+    public async Task EntryRemoveCurrentOnEmptyEntryReturnsFalse()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -505,7 +505,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry remove of a present value removes it and reports success.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_Remove_PresentValue_RemovesItAndReportsTrue()
+    public async Task EntryRemovePresentValueRemovesItAndReportsTrue()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -524,7 +524,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry remove of an absent value reports failure and leaves the entry unchanged.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_Remove_AbsentValue_ReturnsFalse()
+    public async Task EntryRemoveAbsentValueReturnsFalse()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -541,7 +541,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry remove of the final value publishes an empty snapshot.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_Remove_LastValue_PublishesEmptySnapshot()
+    public async Task EntryRemoveLastValuePublishesEmptySnapshot()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -559,7 +559,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry clear removes all items.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_Clear_RemovesAllItems()
+    public async Task EntryClearRemovesAllItems()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();
@@ -579,7 +579,7 @@ public class ArrayHelpersTests
     /// <summary>Tests that entry copy items to appends all items.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Entry_CopyItemsTo_AppendsAllItems()
+    public async Task EntryCopyItemsToAppendsAllItems()
     {
         // Arrange
         var entry = new ArrayHelpers.Entry<int>();

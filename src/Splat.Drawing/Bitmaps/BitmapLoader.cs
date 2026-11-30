@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat;
 
 /// <summary>Provides access to the current bitmap loader used for loading bitmap images within the application.</summary>
@@ -24,21 +26,14 @@ public static class BitmapLoader
     /// resolver.</remarks>
     public static IBitmapLoader Current
     {
-        get
-        {
-            var ret = _current;
-            return ret switch
-            {
-                null => throw new BitmapLoaderException("Could not find a default bitmap loader. This should never happen, your dependency resolver is broken"),
-                _ => ret
-            };
-        }
+        get => RequireLoader();
         set => _current = value;
     }
 
     /// <summary>Gets the current bitmap loader state, if available. Used by test scopes.</summary>
     /// <returns>The current <see cref="IBitmapLoader"/> instance representing the loader state, or <see langword="null"/> if no
     /// state is set.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static IBitmapLoader? GetState() => _current;
 
     /// <summary>Restores the current bitmap loader state to the specified value. Used by test scopes.</summary>
@@ -49,4 +44,10 @@ public static class BitmapLoader
     /// <remarks>This method is intended for internal use to reinitialize the bitmap loader, typically after
     /// application service changes. It should not be called directly by application code.</remarks>
     internal static void ResetState() => _current = AppLocator.Current.GetService<IBitmapLoader>();
+
+    /// <summary>Gets the registered bitmap loader.</summary>
+    /// <returns>The registered <see cref="IBitmapLoader"/>.</returns>
+    /// <exception cref="BitmapLoaderException">Thrown when no bitmap loader is registered.</exception>
+    private static IBitmapLoader RequireLoader() =>
+        _current ?? throw new BitmapLoaderException("Could not find a default bitmap loader. This should never happen, your dependency resolver is broken");
 }

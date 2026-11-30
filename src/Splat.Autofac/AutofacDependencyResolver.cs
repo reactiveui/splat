@@ -4,6 +4,7 @@
 
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using Autofac;
 
 namespace Splat.Autofac;
@@ -19,6 +20,7 @@ namespace Splat.Autofac;
 /// by end-users after the container is built. To override default registrations, register your services after calling
 /// InitializeReactiveUI. Thread safety is ensured for all public operations. Disposing the resolver will release
 /// Autofac container resources.</remarks>
+[System.Diagnostics.DebuggerDisplay("AutofacDependencyResolver: {_lockObject}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -174,6 +176,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     ///     It should be set after Autofac application-wide container is built.
     /// </summary>
     /// <param name="lifetimeScope">Lifetime scope, which will be used to resolve ReactiveUI services.</param>
+    /// <exception cref="InvalidOperationException">Thrown when <c>_lifetimeScopeSet</c>.</exception>
     public void SetLifetimeScope(ILifetimeScope lifetimeScope)
     {
         lock (_lockObject)
@@ -200,8 +203,7 @@ public class AutofacDependencyResolver : IDependencyResolver
 
         lock (_lockObject)
         {
-            var lifeTimeScope = _lifetimeScope ?? _internalLifetimeScope;
-            return lifeTimeScope.IsRegistered(serviceType);
+            return (_lifetimeScope ?? _internalLifetimeScope).IsRegistered(serviceType);
         }
     }
 
@@ -220,9 +222,11 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() => HasRegistration(typeof(T));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>(string? contract) =>
         HasRegistration(typeof(T), contract);
 
@@ -236,6 +240,8 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// </summary>
     /// <param name="factory">The factory function which generates our object.</param>
     /// <param name="serviceType">The type which is used for the registration.</param>
+    /// <exception cref="InvalidOperationException">Thrown when <c>_lifetimeScopeSet</c>.</exception>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public virtual void Register(Func<object?> factory, Type? serviceType)
     {
@@ -271,6 +277,8 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <param name="factory">The factory function which generates our object.</param>
     /// <param name="serviceType">The type which is used for the registration.</param>
     /// <param name="contract">A contract value which indicates to only generate the value if this contract is specified.</param>
+    /// <exception cref="InvalidOperationException">Thrown when <c>_lifetimeScopeSet</c>.</exception>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public virtual void Register(Func<object?> factory, Type? serviceType, string? contract)
     {
@@ -294,16 +302,21 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void Register<T>(Func<T?> factory) =>
         Register(() => factory(), typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void Register<T>(Func<T?> factory, string? contract) =>
         Register(() => factory(), typeof(T), contract);
 
     /// <inheritdoc/>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void Register<TService, TImplementation>()
         where TService : class
@@ -328,6 +341,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void Register<TService, TImplementation>(string? contract)
         where TService : class
@@ -359,6 +373,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void RegisterConstant<T>(T? value)
         where T : class
@@ -380,6 +395,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void RegisterConstant<T>(T? value, string? contract)
         where T : class
@@ -409,6 +425,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void RegisterLazySingleton<
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
@@ -434,6 +451,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void RegisterLazySingleton<
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
@@ -477,6 +495,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <param name="serviceType">The service type to unregister.</param>
     /// <exception cref="NotSupportedException">This is not implemented by default.</exception>
     /// <inheritdoc />
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterCurrentObsoleteMessage)]
     public virtual void UnregisterCurrent(Type? serviceType) =>
         throw new NotSupportedException(UnregisterCurrentObsoleteMessage);
@@ -492,15 +511,20 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <param name="contract">The optional contract value, which will only remove the value associated with the contract.</param>
     /// <exception cref="NotSupportedException">This is not implemented by default.</exception>
     /// <inheritdoc />
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterCurrentObsoleteMessage)]
     public virtual void UnregisterCurrent(Type? serviceType, string? contract) =>
         throw new NotSupportedException(UnregisterCurrentObsoleteMessage);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterCurrentObsoleteMessage)]
     public void UnregisterCurrent<T>() => UnregisterCurrent(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterCurrentObsoleteMessage)]
     public void UnregisterCurrent<T>(string? contract) =>
         UnregisterCurrent(typeof(T), contract);
@@ -515,6 +539,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <param name="serviceType">The service type to unregister.</param>
     /// <exception cref="NotSupportedException">This is not implemented by default.</exception>
     /// <inheritdoc />
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterAllObsoleteMessage)]
     public virtual void UnregisterAll(Type? serviceType) =>
         throw new NotSupportedException(UnregisterAllObsoleteMessage);
@@ -530,15 +555,20 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <param name="contract">The optional contract value, which will only remove the value associated with the contract.</param>
     /// <exception cref="NotSupportedException">This is not implemented by default.</exception>
     /// <inheritdoc />
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterAllObsoleteMessage)]
     public virtual void UnregisterAll(Type? serviceType, string? contract) =>
         throw new NotSupportedException(UnregisterAllObsoleteMessage);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterAllObsoleteMessage)]
     public void UnregisterAll<T>() => UnregisterAll(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(UnregisterAllObsoleteMessage)]
     public void UnregisterAll<T>(string? contract) =>
         UnregisterAll(typeof(T), contract);
@@ -562,6 +592,7 @@ public class AutofacDependencyResolver : IDependencyResolver
             "ServiceRegistrationCallback without contract is not implemented in the Autofac dependency resolver.");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(string? contract, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), contract, callback);
 
@@ -661,9 +692,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <returns>The resolved service instance, or <see langword="null"/> if no registration exists.</returns>
     private object? Resolve(Type serviceType)
     {
-        var lifeTimeScope = _lifetimeScope ?? _internalLifetimeScope;
-
-        _ = lifeTimeScope.TryResolve(serviceType, out var serviceInstance);
+        _ = (_lifetimeScope ?? _internalLifetimeScope).TryResolve(serviceType, out var serviceInstance);
 
         return serviceInstance;
     }
@@ -696,6 +725,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     {
         /// <summary>Applies the stored registration to the supplied child scope builder.</summary>
         /// <param name="builder">The child scope builder to register against.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Configure(ContainerBuilder builder) =>
             RegisterFactory(builder, factory, serviceType, isNull, contract);
     }

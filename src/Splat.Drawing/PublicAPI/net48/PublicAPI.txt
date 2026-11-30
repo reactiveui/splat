@@ -31,6 +31,7 @@ public static class BitmapMixins
     }
     extension(System.Windows.Media.Imaging.BitmapSource value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.IBitmap FromNative() { }
     }
 }
@@ -38,11 +39,13 @@ public static class ColorExtensions
 {
     extension(System.Drawing.Color value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Windows.Media.Color ToNative() { }
         public System.Windows.Media.SolidColorBrush ToNativeBrush() { }
     }
     extension(System.Windows.Media.Color value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Drawing.Color FromNative() { }
     }
 }
@@ -253,8 +256,11 @@ public enum KnownColor
 public class PlatformBitmapLoader : Splat.IBitmapLoader
 {
     public PlatformBitmapLoader() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public Splat.IBitmap Create(float width, float height) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public System.Threading.Tasks.Task<Splat.IBitmap?> Load(System.IO.Stream sourceStream, float? desiredWidth, float? desiredHeight) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public System.Threading.Tasks.Task<Splat.IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) { }
 }
 public static class PlatformModeDetector
@@ -314,6 +320,7 @@ public static class SizeExtensions
         public System.Drawing.SizeF FromNative() { }
     }
 }
+[System.Diagnostics.DebuggerDisplay("SplatColor: {IsEmpty}")]
 [System.Runtime.Serialization.DataContract]
 public struct SplatColor : System.IEquatable<Splat.SplatColor>
 {
@@ -474,15 +481,20 @@ public struct SplatColor : System.IEquatable<Splat.SplatColor>
     public override readonly int GetHashCode() { }
     public readonly float GetHue() { }
     public readonly float GetSaturation() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public readonly uint ToArgb() { }
     public readonly Splat.KnownColor ToKnownColor() { }
     public override readonly string ToString() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(uint argb) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(int alpha, Splat.SplatColor baseColor) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(int red, int green, int blue) { }
     public static Splat.SplatColor FromArgb(int alpha, int red, int green, int blue) { }
     public static Splat.SplatColor FromKnownColor(Splat.KnownColor color) { }
     public static Splat.SplatColor FromName(string name) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static bool operator ==(Splat.SplatColor left, Splat.SplatColor right) { }
     public static bool operator !=(Splat.SplatColor left, Splat.SplatColor right) { }
 }
@@ -490,11 +502,13 @@ public static class SplatColorExtensions
 {
     extension(Splat.SplatColor value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Windows.Media.Color ToNative() { }
         public System.Windows.Media.SolidColorBrush ToNativeBrush() { }
     }
     extension(System.Windows.Media.Color value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.SplatColor FromNative() { }
     }
 }

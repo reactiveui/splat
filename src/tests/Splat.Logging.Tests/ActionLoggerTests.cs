@@ -14,7 +14,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Should_Emit_Message()
+    public async Task WriteShouldEmitMessage()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -43,7 +43,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Emit_Message_And_Type()
+    public async Task DebugWithGenericTypeShouldEmitMessageAndType()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -75,7 +75,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Emit_Message_And_Type_Provided()
+    public async Task DebugWithGenericTypeShouldEmitMessageAndTypeProvided()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -107,7 +107,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Emit_Message_And_Type()
+    public async Task InfoWithGenericTypeShouldEmitMessageAndType()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -139,7 +139,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Emit_Message_And_Type_Provided()
+    public async Task InfoWithGenericTypeShouldEmitMessageAndTypeProvided()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -171,7 +171,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Emit_Message_And_Type()
+    public async Task WarnWithGenericTypeShouldEmitMessageAndType()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -203,7 +203,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Emit_Message_And_Type_Provided()
+    public async Task WarnWithGenericTypeShouldEmitMessageAndTypeProvided()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -235,7 +235,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Emit_Message_And_Type()
+    public async Task ErrorWithGenericTypeShouldEmitMessageAndType()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -267,7 +267,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Emit_Message_And_Type_Provided()
+    public async Task ErrorWithGenericTypeShouldEmitMessageAndTypeProvided()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -299,7 +299,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Emit_Message_And_Type()
+    public async Task FatalWithGenericTypeShouldEmitMessageAndType()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;
@@ -331,7 +331,7 @@ public class ActionLoggerTests
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Emit_Message_And_Type_Provided()
+    public async Task FatalWithGenericTypeShouldEmitMessageAndTypeProvided()
     {
         string? passedMessage = null;
         LogLevel? passedLevel = null;

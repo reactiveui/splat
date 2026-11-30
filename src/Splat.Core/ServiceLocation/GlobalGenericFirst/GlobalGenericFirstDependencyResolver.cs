@@ -46,6 +46,7 @@ namespace Splat;
 /// <see cref="Clear()"/> clears global registrations and static containers for the entire process.
 /// </para>
 /// </remarks>
+[System.Diagnostics.DebuggerDisplay("GlobalGenericFirstDependencyResolver: {_callbackGate}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -635,6 +636,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback<T>(null, callback);
 
@@ -668,6 +670,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback(Type serviceType, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(serviceType, null, callback);
 
@@ -788,11 +791,13 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         for (var i = 0; i < arr.Length; i++)
         {
             var v = UnwrapNullServiceType(arr[i]);
-            if (v is not null)
+            if (v is null)
             {
-                output[idx] = v;
-                idx++;
+                continue;
             }
+
+            output[idx] = v;
+            idx++;
         }
 
         return output;
@@ -910,6 +915,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
 
     /// <summary>Applies constructor-supplied bulk registrations against this fully-constructed instance.</summary>
     /// <param name="configure">Optional delegate that performs registrations against this resolver.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ApplyConfiguration(Action<IMutableDependencyResolver>? configure) => configure?.Invoke(this);
 
     /// <summary>Notifies registered callbacks that the registration set changed.</summary>

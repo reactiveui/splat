@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.ApplicationInsights;
 using Microsoft.ApplicationInsights.DataContracts;
 
@@ -17,6 +18,7 @@ namespace Splat.ApplicationInsights;
 /// that occur during the session. Feature usage events are sent to Application Insights when the session is created and
 /// disposed. Sub-features can be tracked by creating nested sessions. This class is not thread-safe; each instance
 /// should be used on a single thread.</remarks>
+[System.Diagnostics.DebuggerDisplay("ApplicationInsightsFeatureUsageTrackingSession: {FeatureReference}")]
 public sealed class ApplicationInsightsFeatureUsageTrackingSession : IFeatureUsageTrackingSession<Guid>
 {
     /// <summary>The Application Insights client that feature-usage telemetry is sent to.</summary>
@@ -59,9 +61,11 @@ public sealed class ApplicationInsightsFeatureUsageTrackingSession : IFeatureUsa
     public string FeatureName { get; }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => TrackEvent("Feature Usage End");
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IFeatureUsageTrackingSession SubFeature(string description) =>
         new ApplicationInsightsFeatureUsageTrackingSession(
             description,

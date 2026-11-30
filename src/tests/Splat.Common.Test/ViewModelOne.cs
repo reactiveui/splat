@@ -8,4 +8,8 @@ namespace Splat.Common.Test;
 
 /// <summary>View Model One.</summary>
 [ExcludeFromCodeCoverage]
-public class ViewModelOne : IViewModelOne;
+public class ViewModelOne : IViewModelOne
+{
+    /// <inheritdoc />
+    public string Name => nameof(ViewModelOne);
+}

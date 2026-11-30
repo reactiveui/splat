@@ -3,16 +3,17 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 using Android.Graphics;
 
 namespace Splat;
 
 /// <summary>Wraps a android native bitmap into the splat <see cref="IBitmap"/>.</summary>
+/// <param name="inner">The bitmap we are wrapping.</param>
 /// <remarks>
 /// Initializes a new instance of the <see cref="AndroidBitmap"/> class.
 /// </remarks>
-/// <param name="inner">The bitmap we are wrapping.</param>
 internal sealed class AndroidBitmap(Bitmap inner) : IBitmap
 {
     /// <summary>The scale factor used to convert a normalized quality (0-1) into a percentage (0-100).</summary>
@@ -48,5 +49,6 @@ internal sealed class AndroidBitmap(Bitmap inner) : IBitmap
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => Interlocked.Exchange(ref _inner, null)?.Dispose();
 }

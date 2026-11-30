@@ -8,14 +8,14 @@ namespace Splat;
 public enum RectEdge
 {
     /// <summary>The left of the rectangle.</summary>
-    Left,
+    Left = 0,
 
     /// <summary>The top of the rectangle.</summary>
-    Top,
+    Top = 1,
 
     /// <summary>The right of the rectangle.</summary>
-    Right,
+    Right = 2,
 
     /// <summary>The bottom of the rectangle.</summary>
-    Bottom,
+    Bottom = 3,
 }

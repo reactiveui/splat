@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Serilog.Events;
 
 using Splat.Tests.Mocks;
@@ -20,8 +21,9 @@ public class SerilogFullLoggerParameterArrayTests
 {
     /// <summary>Verifies the Debug <c>params object[]</c> overloads forward their rendered message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Debug_ParameterArray_Overloads_Forward_Message() =>
+    public Task DebugParameterArrayOverloadsForwardMessage() =>
         AssertParameterArrayAsync(
             static logger => logger.Debug,
             static logger => logger.Debug<DummyObjectClass1>,
@@ -29,8 +31,9 @@ public class SerilogFullLoggerParameterArrayTests
 
     /// <summary>Verifies the Info <c>params object[]</c> overloads forward their rendered message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Info_ParameterArray_Overloads_Forward_Message() =>
+    public Task InfoParameterArrayOverloadsForwardMessage() =>
         AssertParameterArrayAsync(
             static logger => logger.Info,
             static logger => logger.Info<DummyObjectClass1>,
@@ -38,8 +41,9 @@ public class SerilogFullLoggerParameterArrayTests
 
     /// <summary>Verifies the Warn <c>params object[]</c> overloads forward their rendered message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Warn_ParameterArray_Overloads_Forward_Message() =>
+    public Task WarnParameterArrayOverloadsForwardMessage() =>
         AssertParameterArrayAsync(
             static logger => logger.Warn,
             static logger => logger.Warn<DummyObjectClass1>,
@@ -47,8 +51,9 @@ public class SerilogFullLoggerParameterArrayTests
 
     /// <summary>Verifies the Error <c>params object[]</c> overloads forward their rendered message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Error_ParameterArray_Overloads_Forward_Message() =>
+    public Task ErrorParameterArrayOverloadsForwardMessage() =>
         AssertParameterArrayAsync(
             static logger => logger.Error,
             static logger => logger.Error<DummyObjectClass1>,
@@ -56,8 +61,9 @@ public class SerilogFullLoggerParameterArrayTests
 
     /// <summary>Verifies the Fatal <c>params object[]</c> overloads forward their rendered message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
-    public Task Fatal_ParameterArray_Overloads_Forward_Message() =>
+    public Task FatalParameterArrayOverloadsForwardMessage() =>
         AssertParameterArrayAsync(
             static logger => logger.Fatal,
             static logger => logger.Fatal<DummyObjectClass1>,

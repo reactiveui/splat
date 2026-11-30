@@ -15,7 +15,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the debug emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Disabled_Should_Not_Emit()
+    public async Task DebugDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -37,7 +37,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the debug emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Enabled_Should_Emit()
+    public async Task DebugEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -51,7 +51,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -59,7 +59,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Info emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Disabled_Should_Not_Emit()
+    public async Task InfoDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -81,7 +81,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Info emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Enabled_Should_Emit()
+    public async Task InfoEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -95,7 +95,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -103,7 +103,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Warn emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Disabled_Should_Not_Emit()
+    public async Task WarnDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -125,7 +125,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Warn emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Enabled_Should_Emit()
+    public async Task WarnEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -139,7 +139,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -147,7 +147,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Error emits nothing when not enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Disabled_Should_Not_Emit()
+    public async Task ErrorDisabledShouldNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -169,7 +169,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Error emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Enabled_Should_Emit()
+    public async Task ErrorEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -183,7 +183,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -191,7 +191,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the Fatal emits something when enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Enabled_Should_Emit()
+    public async Task FatalEnabledShouldEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -205,7 +205,7 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+            await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
             await Assert.That(invoked).IsTrue();
         }
     }
@@ -213,132 +213,132 @@ public abstract class WrappingFullLoggerTestBase : AllocationFreeLoggerBaseTestB
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task DebugWithGenericTypeShouldWriteMessageAndType()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Should_Write_Message_And_Type()
+    public async Task WriteShouldWriteMessageAndType()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Write(TestMessage, LogLevel.Debug);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task DebugWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Debug<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task InfoWithGenericTypeShouldWriteMessageAndType()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Info<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task InfoWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Info<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task WarnWithGenericTypeShouldWriteMessageAndType()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Warn<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task WarnWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Warn<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task ErrorWithGenericTypeShouldWriteMessageAndType()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Error<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task ErrorWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Error<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Write_Message_And_Type()
+    public async Task FatalWithGenericTypeShouldWriteMessageAndType()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Fatal<DummyObjectClass1>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass1)}: This is a test.");
     }
 
     /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+    public async Task FatalWithGenericTypeShouldWriteMessageAndTypeProvided()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Fatal<DummyObjectClass2>(TestMessage);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"{nameof(DummyObjectClass2)}: This is a test.");
     }
 }

@@ -42,7 +42,7 @@ public static class ApplicationInsightsViewTrackingTests
         /// <summary>Verifies that navigating by name is accepted by the v3 SDK.</summary>
         /// <returns>A task representing the asynchronous test.</returns>
         [Test]
-        public async Task OnViewNavigation_WithName_DoesNotThrow()
+        public async Task OnViewNavigationWithNameDoesNotThrow()
         {
             var client = CreateClient();
             var viewTracking = new ApplicationInsightsViewTracking(client);

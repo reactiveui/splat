@@ -1,5 +1,7 @@
+// Copyright (c) 2019-2026 ReactiveUI Association Incorporated. All rights reserved.
+// ReactiveUI Association Incorporated licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for full license information.
 using System;
-using System.Collections.Generic;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 
@@ -17,38 +19,42 @@ namespace Splat.Benchmarks;
 [MarkdownExporterAttribute.GitHub]
 public class EmptyRetrievalBenchmarks
 {
+    /// <summary>The resolver under test.</summary>
     private IDependencyResolver _resolver = null!;
 
+    /// <summary>Gets or sets the resolver used by the benchmark.</summary>
     [ParamsAllValues]
     public ResolverType Resolver { get; set; }
 
+    /// <summary>Gets or sets the iterations used by the benchmark.</summary>
     [Params(BenchmarkConstants.SmallIterations, BenchmarkConstants.MediumIterations, BenchmarkConstants.LargeIterations)]
     public int Iterations { get; set; }
 
+    /// <summary>Creates the resolver and registers the services before the benchmark runs.</summary>
+    /// <exception cref="InvalidOperationException">Thrown when the resolver type is unknown.</exception>
     [IterationSetup]
-    public void Setup()
-    {
-        _resolver = Resolver switch
+    public void Setup() => _resolver = Resolver switch
         {
             ResolverType.Global => new GlobalGenericFirstDependencyResolver(),
             ResolverType.Instance => new InstanceGenericFirstDependencyResolver(),
+
             // ModernDependencyResolver needs to be instantiated.
             ResolverType.Modern => new ModernDependencyResolver(),
             _ => throw new InvalidOperationException($"Unknown resolver type: {Resolver}"),
         };
-    }
 
+    /// <summary>Disposes the resolver after the benchmark runs.</summary>
     [IterationCleanup]
     public void Cleanup()
     {
         _resolver?.Dispose();
         GlobalGenericFirstDependencyResolver.Clear();
-        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
     }
 
+    /// <summary>Measures the get service empty miss scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("Empty", "Miss")]
-    public void GetService_Empty_Miss()
+    public void GetServiceEmptyMiss()
     {
         // Because the container is empty, this hits the fast path (e.g. HasAnyRegistrations check)
         for (var i = 0; i < Iterations; i++)

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Common.Test;
 
 namespace Splat.Tests.ServiceLocation;
@@ -26,7 +27,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test ServiceRegistrationCallback with null service type throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_NullServiceType_Throws()
+    public async Task ServiceRegistrationCallbackNullServiceTypeThrows()
     {
         var resolver = new ModernDependencyResolver();
 
@@ -40,7 +41,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_Generic_OnlyFiresForMatchingServiceType()
+    public async Task ServiceRegistrationCallbackGenericOnlyFiresForMatchingServiceType()
     {
         var resolver = new ModernDependencyResolver();
         var totalInvocations = 0;
@@ -66,7 +67,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Tests that registration callbacks do not fire on unregistration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_Generic_DoesNotFireOnUnregister()
+    public async Task ServiceRegistrationCallbackGenericDoesNotFireOnUnregister()
     {
         var resolver = new ModernDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -88,7 +89,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_Generic_WhenMissingDuringNestedResolution_ResolvesAfterLaterRegistration()
+    public async Task GetServiceGenericWhenMissingDuringNestedResolutionResolvesAfterLaterRegistration()
     {
         var resolver = new ModernDependencyResolver();
         resolver.RegisterLazySingleton(() => new NestedResolutionProbe<ViewModelOne>(resolver));
@@ -111,7 +112,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test ServiceRegistrationCallback invoked once per existing registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_InvokedOncePerExistingRegistration()
+    public async Task ServiceRegistrationCallbackInvokedOncePerExistingRegistration()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -128,7 +129,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test ServiceRegistrationCallback after resolver disposal returns empty disposable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_AfterDisposal_ReturnsEmptyDisposable()
+    public async Task ServiceRegistrationCallbackAfterDisposalReturnsEmptyDisposable()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Dispose();
@@ -148,7 +149,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test Dispose method disposes resolver properly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_DisposesResolver()
+    public async Task DisposeDisposesResolver()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -163,7 +164,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test Duplicate method creates a copy with same registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Duplicate_CreatesResolverWithSameRegistrations()
+    public async Task DuplicateCreatesResolverWithSameRegistrations()
     {
         var resolver = new ModernDependencyResolver();
         var instance = new ViewModelOne();
@@ -182,7 +183,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test Duplicate of disposed resolver returns empty resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Duplicate_OfDisposedResolver_ReturnsEmptyResolver()
+    public async Task DuplicateOfDisposedResolverReturnsEmptyResolver()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -196,7 +197,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test Duplicate creates independent resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Duplicate_CreatesIndependentResolver()
+    public async Task DuplicateCreatesIndependentResolver()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -215,7 +216,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test GetService throws ObjectDisposedException after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_GetService_ThrowsObjectDisposedException()
+    public async Task AfterDisposeGetServiceThrowsObjectDisposedException()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -228,7 +229,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test HasRegistration returns false after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_HasRegistration_ReturnsFalse()
+    public async Task AfterDisposeHasRegistrationReturnsFalse()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -242,45 +243,45 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test HasRegistration with a runtime type returns false after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_HasRegistration_NonGeneric_ReturnsFalse()
+    public async Task AfterDisposeHasRegistrationNonGenericReturnsFalse()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
         resolver.Dispose();
 
-        await Assert.That(resolver.HasRegistration(typeof(ViewModelOne))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsFalse();
     }
 
     /// <summary>Test GetService with a runtime type throws after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_GetService_NonGeneric_ThrowsObjectDisposedException()
+    public async Task AfterDisposeGetServiceNonGenericThrowsObjectDisposedException()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
         resolver.Dispose();
 
-        await Assert.That(() => resolver.GetService(typeof(ViewModelOne)))
+        await Assert.That(() => resolver.GetService(TestType.Erase(typeof(ViewModelOne))))
             .Throws<ObjectDisposedException>();
     }
 
     /// <summary>Test GetServices with a runtime type throws after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_GetServices_NonGeneric_ThrowsObjectDisposedException()
+    public async Task AfterDisposeGetServicesNonGenericThrowsObjectDisposedException()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
         resolver.Dispose();
 
-        await Assert.That(() => resolver.GetServices(typeof(ViewModelOne)))
+        await Assert.That(() => resolver.GetServices(TestType.Erase(typeof(ViewModelOne))))
             .Throws<ObjectDisposedException>();
     }
 
     /// <summary>Test generic GetServices throws after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_GetServices_Generic_ThrowsObjectDisposedException()
+    public async Task AfterDisposeGetServicesGenericThrowsObjectDisposedException()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -293,7 +294,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test ServiceRegistrationCallback with a runtime type after disposal returns an empty disposable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_ServiceRegistrationCallback_NonGeneric_ReturnsEmptyDisposable()
+    public async Task AfterDisposeServiceRegistrationCallbackNonGenericReturnsEmptyDisposable()
     {
         var resolver = new ModernDependencyResolver();
         resolver.Dispose();
@@ -302,7 +303,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
 
         await Assert.That(() =>
         {
-            var subscription = resolver.ServiceRegistrationCallback(typeof(ViewModelOne), _ => callbackInvoked = true);
+            var subscription = resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), _ => callbackInvoked = true);
             subscription.Dispose();
             return Task.CompletedTask;
         }).ThrowsNothing();
@@ -313,19 +314,19 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test non-generic GetService returns null when the last registration has been removed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_NonGeneric_AfterUnregisterAll_ReturnsNull()
+    public async Task GetServiceNonGenericAfterUnregisterAllReturnsNull()
     {
         using var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
-        resolver.UnregisterAll(typeof(ViewModelOne));
+        resolver.UnregisterAll(TestType.Erase(typeof(ViewModelOne)));
 
-        await Assert.That(resolver.GetService(typeof(ViewModelOne))).IsNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)))).IsNull();
     }
 
     /// <summary>Test generic GetService returns default when the last registration has been removed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_Generic_AfterUnregisterAll_ReturnsDefault()
+    public async Task GetServiceGenericAfterUnregisterAllReturnsDefault()
     {
         using var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -337,14 +338,14 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test non-generic ServiceRegistrationCallback fires once for each existing registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_NonGeneric_WithExistingRegistrations_InvokesImmediately()
+    public async Task ServiceRegistrationCallbackNonGenericWithExistingRegistrationsInvokesImmediately()
     {
         using var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
         var callbackCount = 0;
-        using var subscription = resolver.ServiceRegistrationCallback(typeof(ViewModelOne), _ => callbackCount++);
+        using var subscription = resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), _ => callbackCount++);
 
         await Assert.That(callbackCount).IsEqualTo(NonGenericExistingCount);
     }
@@ -352,7 +353,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test generic ServiceRegistrationCallback fires once for each existing registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_Generic_WithExistingRegistrations_InvokesImmediately()
+    public async Task ServiceRegistrationCallbackGenericWithExistingRegistrationsInvokesImmediately()
     {
         using var resolver = new ModernDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -367,7 +368,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test Dispose(false) from a finalizer-style path leaves the resolver usable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_WhenNotDisposingManagedResources_LeavesResolverUsable()
+    public async Task DisposeWhenNotDisposingManagedResourcesLeavesResolverUsable()
     {
         using var resolver = new FinalizerDisposableResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -382,7 +383,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test that a lazy singleton whose factory disposes the resolver disposes the value and throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WhenLazyFactoryDisposesResolver_DisposesValueAndThrows()
+    public async Task GetServiceWhenLazyFactoryDisposesResolverDisposesValueAndThrows()
     {
         var resolver = new ModernDependencyResolver();
         var service = new DisposableTestService();
@@ -402,7 +403,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     /// <summary>Test that a callback which disposes its token is removed after firing during a registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WhenCallbackDisposesToken_RemovesCallbackAfterFiring()
+    public async Task RegisterWhenCallbackDisposesTokenRemovesCallbackAfterFiring()
     {
         using var resolver = new ModernDependencyResolver();
         var invocations = 0;
@@ -427,6 +428,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     private sealed class FinalizerDisposableResolver : ModernDependencyResolver
     {
         /// <summary>Invokes <see cref="ModernDependencyResolver.Dispose(bool)"/> with <see langword="false"/>, as a finalizer would.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void InvokeNonManagedDispose() => Dispose(false);
     }
 }

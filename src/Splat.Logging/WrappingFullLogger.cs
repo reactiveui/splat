@@ -2,7 +2,9 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -15,6 +17,7 @@ namespace Splat;
 /// convenience overloads and formatting capabilities as defined by <see cref="IFullLogger"/>. It enables
 /// allocation-free logging patterns and supports structured and formatted messages. Thread safety and performance
 /// characteristics depend on the underlying <see cref="ILogger"/> implementation.</remarks>
+[System.Diagnostics.DebuggerDisplay("WrappingFullLogger: {_inner}")]
 public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
 {
     /// <summary>Text substituted for a <see langword="null"/> argument when formatting a message.</summary>
@@ -49,6 +52,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _inner.Write(string.Format(formatProvider, _singleValueFormat, value), LogLevel.Debug);
@@ -57,6 +61,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(Exception exception, string? message) => _inner.Write(exception, message ?? NullText, LogLevel.Debug);
 
     /// <inheritdoc />
@@ -68,9 +73,11 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug(string? message) => _inner.Write(message ?? NullText, LogLevel.Debug);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Debug<T>(string? message) => _inner.Write(message ?? NullText, typeof(T), LogLevel.Debug);
 
     /// <inheritdoc />
@@ -127,6 +134,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DebugException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Debug);
 
     /// <inheritdoc />
@@ -154,6 +162,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _inner.Write(string.Format(formatProvider, _singleValueFormat, value), LogLevel.Info);
@@ -162,6 +171,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(Exception exception, string? message) => _inner.Write(exception, message ?? NullText, LogLevel.Info);
 
     /// <inheritdoc />
@@ -172,9 +182,11 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info(string? message) => _inner.Write(message ?? NullText, LogLevel.Info);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<T>(string? message) => _inner.Write(message ?? NullText, typeof(T), LogLevel.Info);
 
     /// <inheritdoc />
@@ -231,6 +243,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void InfoException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Info);
 
     /// <inheritdoc />
@@ -258,6 +271,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _inner.Write(string.Format(formatProvider, _singleValueFormat, value), LogLevel.Warn);
@@ -266,6 +280,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn(Exception exception, string? message) => _inner.Write(exception, message ?? NullText, LogLevel.Warn);
 
     /// <inheritdoc />
@@ -276,9 +291,11 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn(string? message) => _inner.Write(message ?? NullText, LogLevel.Warn);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<T>(string? message) => _inner.Write(message ?? NullText, typeof(T), LogLevel.Warn);
 
     /// <inheritdoc />
@@ -335,6 +352,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WarnException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Warn);
 
     /// <inheritdoc />
@@ -362,6 +380,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _inner.Write(string.Format(formatProvider, _singleValueFormat, value), LogLevel.Error);
@@ -370,6 +389,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(Exception exception, string? message) => _inner.Write(exception, message ?? NullText, LogLevel.Error);
 
     /// <inheritdoc />
@@ -380,9 +400,11 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error(string? message) => _inner.Write(message ?? NullText, LogLevel.Error);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<T>(string? message) => _inner.Write(message ?? NullText, typeof(T), LogLevel.Error);
 
     /// <inheritdoc />
@@ -439,6 +461,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ErrorException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Error);
 
     /// <inheritdoc />
@@ -466,6 +489,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<T>(IFormatProvider formatProvider, T value) =>
 #if NET8_0_OR_GREATER
         _inner.Write(string.Format(formatProvider, _singleValueFormat, value), LogLevel.Fatal);
@@ -474,6 +498,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
 #endif
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal(Exception exception, string? message) => _inner.Write(exception, message ?? NullText, LogLevel.Fatal);
 
     /// <inheritdoc />
@@ -484,9 +509,11 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal(string? message) => _inner.Write(message ?? NullText, LogLevel.Fatal);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<T>(string? message) => _inner.Write(message ?? NullText, typeof(T), LogLevel.Fatal);
 
     /// <inheritdoc />
@@ -543,6 +570,7 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FatalException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Fatal);
 
     /// <inheritdoc />
@@ -563,5 +591,6 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     /// <param name="message">The composite format string.</param>
     /// <param name="args">The arguments to substitute into the format string.</param>
     /// <returns>The formatted message.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static string InvokeStringFormat(IFormatProvider formatProvider, string message, object[] args) => string.Format(formatProvider, message, args);
 }
