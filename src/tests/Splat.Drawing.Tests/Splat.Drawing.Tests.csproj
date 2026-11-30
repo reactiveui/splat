@@ -22,6 +22,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
     <ProjectReference Include="..\..\Splat.Drawing\Splat.Drawing.csproj" />
     <ProjectReference Include="..\Splat.Tests\Splat.Tests.csproj" />
   </ItemGroup>
