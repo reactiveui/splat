@@ -20,6 +20,23 @@ public sealed class SerilogFullLoggerTests
     /// <summary>The BCL template used as the independent formatting model.</summary>
     private static readonly CompositeFormat ParsedValueFormat = CompositeFormat.Parse(ValueFormat);
 
+    /// <summary>Checks that the adapter emits an empty Debug message for null values and strings.</summary>
+    /// <returns>A task that completes after verifying each overload.</returns>
+    [Test]
+    public async Task NullDebugInputsEmitEmptyMessages()
+    {
+        const int writeCount = 3;
+        var (logger, sink) = RecordingSerilogSink.Create();
+        logger.Debug((object?)null);
+        await Assert.That(sink.LastMessage).IsEqualTo(string.Empty);
+        logger.Debug((string?)null);
+        await Assert.That(sink.LastMessage).IsEqualTo(string.Empty);
+        logger.Debug<SerilogFullLoggerTests>((string?)null);
+        await Assert.That(sink.LastMessage).IsEqualTo(string.Empty);
+        await Assert.That(sink.Count).IsEqualTo(writeCount);
+        await Assert.That(sink.LastLevel).IsEqualTo(LogEventLevel.Debug);
+    }
+
     /// <summary>Checks every adapter level against a simulated minimum level.</summary>
     /// <returns>A task that completes after sampling log messages and thresholds.</returns>
     [Test]
@@ -64,5 +81,8 @@ public sealed class SerilogFullLoggerTests
             await Assert.That(sink.LastMessage).IsEqualTo(string.Format(culture, ParsedValueFormat, number, text));
             logger.Debug(ValueFormat, number, text);
             await Assert.That(sink.LastMessage).IsEqualTo(string.Format(CultureInfo.InvariantCulture, ParsedValueFormat, number, text));
+
+            logger.Debug(number);
+            await Assert.That(sink.LastMessage).IsEqualTo(number.ToString(CultureInfo.CurrentCulture));
         });
 }

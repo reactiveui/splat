@@ -16,25 +16,34 @@ public sealed class KnownColorsTests
     [NotInParallel]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task UpdatingOneAliasDoesNotHideAnother() =>
-        Gen.UInt[0x01000000, 0x02ffffff].SampleAsync(
-        static async argb =>
+        Gen.Select(Gen.UInt[0x01000000, 0x02ffffff], Gen.Bool).SampleAsync(
+        static async sample =>
         {
-            var aqua = KnownColors.GetArgb(KnownColor.Aqua);
-            var red = KnownColors.GetArgb(KnownColor.Red);
+            var (argb, blueFirst) = sample;
+            KnownColor[] aliases = blueFirst ? [KnownColor.Blue, KnownColor.Red, KnownColor.Aqua] : [KnownColor.Red, KnownColor.Blue, KnownColor.Aqua];
+            var original = aliases.Select(KnownColors.GetArgb).ToArray();
+            var packed = SplatColor.FromArgb(argb);
             try
             {
-                KnownColors.Update((int)KnownColor.Red, (int)argb);
-                KnownColors.Update((int)KnownColor.Aqua, (int)argb);
-                await Assert.That(KnownColors.FindColorMatch(SplatColor.FromArgb(argb)).ToKnownColor()).IsEqualTo(KnownColor.Aqua);
-                await Assert.That(KnownColors.FindColorMatch(SplatColor.FromArgb(aqua)).ToKnownColor()).IsEqualTo(KnownColor.Cyan);
+                foreach (var alias in aliases)
+                {
+                    KnownColors.Update((int)alias, (int)argb);
+                    await Assert.That(KnownColors.FindColorMatch(packed).ToKnownColor()).IsEqualTo(alias);
+                }
 
-                KnownColors.Update((int)KnownColor.Aqua, (int)aqua);
-                await Assert.That(KnownColors.FindColorMatch(SplatColor.FromArgb(argb)).ToKnownColor()).IsEqualTo(KnownColor.Red);
+                await Assert.That(KnownColors.FindColorMatch(SplatColor.FromArgb(original[^1])).ToKnownColor()).IsEqualTo(KnownColor.Cyan);
+                for (var index = aliases.Length - 1; index > 0; index--)
+                {
+                    KnownColors.Update((int)aliases[index], (int)original[index]);
+                    await Assert.That(KnownColors.FindColorMatch(packed).ToKnownColor()).IsEqualTo(aliases[index - 1]);
+                }
             }
             finally
             {
-                KnownColors.Update((int)KnownColor.Aqua, (int)aqua);
-                KnownColors.Update((int)KnownColor.Red, (int)red);
+                for (var index = 0; index < aliases.Length; index++)
+                {
+                    KnownColors.Update((int)aliases[index], (int)original[index]);
+                }
             }
         },
         threads: 1);

@@ -13,6 +13,21 @@ namespace Splat.Tests.Logging;
 [NotInParallel]
 internal sealed class ConsoleLoggerTests : FullLoggerTestBase
 {
+    /// <summary>Checks that both default constructors use the current console writer.</summary>
+    /// <param name="passNull">Whether to pass an explicit null writer.</param>
+    /// <returns>A task that completes after checking the captured output.</returns>
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    internal async Task NoWriterUsesConsoleOut(bool passNull)
+    {
+        var logger = passNull ? new ConsoleLogger(null) : new ConsoleLogger();
+        var marker = Guid.NewGuid().ToString();
+        logger.Write(marker, LogLevel.Info);
+
+        await Assert.That(TestContext.Current?.GetStandardOutput()).Contains(marker);
+    }
+
     /// <inheritdoc/>
     protected override (IFullLogger Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel)
     {

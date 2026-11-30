@@ -197,6 +197,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register(static () => (object?)NonCastableValue, typeof(ViewModelOne));
 
+        await Assert.That(resolver.GetService<ViewModelOne>()).IsNull();
         await Assert.That(resolver.GetServices<ViewModelOne>()).IsEmpty();
     }
 

@@ -61,6 +61,7 @@ public partial class SplatContainerExtensionTests
                 await Assert.That(container.IsRegistered(typeof(ResolvedValue), contract)).IsEqualTo(found);
                 if (!found)
                 {
+                    await Assert.That(() => container.Resolve(typeof(ResolvedValue), contract)).Throws<InvalidOperationException>();
                     continue;
                 }
 
@@ -87,10 +88,29 @@ public partial class SplatContainerExtensionTests
             var arguments = values.Select(static value => (typeof(int), (object)value)).ToArray();
             var resolved = (OrderedArguments)container.Resolve(typeof(OrderedArguments), arguments);
             await Assert.That(resolved.Values.Cast<int>().SequenceEqual(values)).IsTrue();
+            await Assert.That(() => container.Resolve(typeof(IDisposable))).Throws<InvalidOperationException>();
+            await Assert.That(() => container.Resolve(typeof(IDisposable), arguments)).Throws<InvalidOperationException>();
             await Assert.That(() => container.Resolve(typeof(OrderedArguments), "missing", arguments)).Throws<InvalidOperationException>();
             await Assert.That(() => container.Resolve(typeof(ResolvedValue), arguments)).Throws<InvalidOperationException>();
         },
         threads: 1);
+
+    /// <summary>Checks that a second disposal does not replace the already reset locator.</summary>
+    /// <returns>A task that completes after checking locator identity.</returns>
+    [Test]
+    public async Task DisposeResetsTheLocatorOnlyOnce()
+    {
+        using var locator = new AppLocatorScope();
+        var container = new SplatContainerExtension();
+        await Assert.That(AppLocator.Current).IsSameReferenceAs(container.Instance);
+
+        container.Dispose();
+        var reset = AppLocator.Current;
+        container.Dispose();
+
+        await Assert.That(reset).IsNotSameReferenceAs(container.Instance);
+        await Assert.That(AppLocator.Current).IsSameReferenceAs(reset);
+    }
 
     /// <summary>Carries the registration index so the resolved value can be matched to the model.</summary>
     /// <param name="value">The registration index.</param>

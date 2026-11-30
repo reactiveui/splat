@@ -263,6 +263,24 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
         await Assert.That(() => resolver.GetService(TestType.Erase(typeof(DisposableTestService)))).Throws<ObjectDisposedException>();
     }
 
+    /// <summary>Checks that removing an inferred binding by name leaves the typed binding alone.</summary>
+    /// <returns>A task that completes after checking both bindings.</returns>
+    [Test]
+    public async Task UnregisterCurrentWithoutAServiceTypeLeavesTypedServicesInTheSameContract()
+    {
+        const string contract = "inferred";
+        using var resolver = GetDependencyResolver();
+        var typed = new ViewModelOne();
+        resolver.Register(static () => new ViewModelOne(), null, contract);
+        resolver.RegisterConstant(typed, contract);
+
+        await Assert.That(resolver.HasRegistration(null, contract)).IsTrue();
+        resolver.UnregisterCurrent(null, contract);
+
+        await Assert.That(resolver.HasRegistration(null, contract)).IsFalse();
+        await Assert.That(resolver.GetService<ViewModelOne>(contract)).IsSameReferenceAs(typed);
+    }
+
     /// <inheritdoc />
     protected override NinjectDependencyResolver GetDependencyResolver() => new(new StandardKernel());
 }

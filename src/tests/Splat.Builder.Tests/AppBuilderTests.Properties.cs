@@ -11,6 +11,23 @@ namespace Splat.Builder.Tests;
 /// <summary>Checks the application order and target of mixed builder registrations.</summary>
 public partial class AppBuilderTests
 {
+    /// <summary>Checks that applying a module registers immediately with the active locator.</summary>
+    /// <returns>A task that completes after sampling registration values.</returns>
+    [Test]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public Task ApplyRegistersImmediatelyWithTheCurrentLocator() =>
+        Gen.String.SampleAsync(
+            static async value =>
+            {
+                using var locator = new AppLocatorScope();
+                var module = new RegistrationAction(resolver => resolver.RegisterConstant(value));
+
+                module.Apply();
+
+                await Assert.That(AppLocator.Current.GetService<string>()).IsEqualTo(value);
+            },
+            threads: 1);
+
     /// <summary>Checks registration insertion order, target selection and one-time build behavior.</summary>
     /// <returns>A task that completes after sampling builder operations.</returns>
     [Test]
