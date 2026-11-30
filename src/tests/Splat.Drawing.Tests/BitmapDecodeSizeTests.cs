@@ -19,7 +19,7 @@ namespace Splat.Tests;
     "StyleSharp",
     "SST1436:Add members to the type or remove it; an empty type is rarely intentional",
     Justification = "The loader under test only exists where the platform ships a codec, so the members compile away on the shared targets.")]
-public sealed class BitmapDecodeSizeTests
+public sealed partial class BitmapDecodeSizeTests
 {
 #if !IS_SHARED_NET
     /// <summary>The width, in pixels, of the landscape source image the tests decode from.</summary>

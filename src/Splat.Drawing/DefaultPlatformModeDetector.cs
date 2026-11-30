@@ -48,6 +48,9 @@ public class DefaultPlatformModeDetector : IPlatformModeDetector
     /// <summary>Executable names of known design-time host processes used as a fallback design-mode signal.</summary>
     private static readonly string[] _designEnvironments = ["BLEND.EXE", "XDESPROC.EXE"];
 
+    /// <summary>Directory separators accepted by the current platform.</summary>
+    private static readonly char[] _directorySeparators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
+
     /// <summary>Memoizes the design-mode detection result; <see langword="null"/> until first computed.</summary>
     private static bool? _cachedInDesignModeResult;
 
@@ -76,16 +79,14 @@ public class DefaultPlatformModeDetector : IPlatformModeDetector
             return false;
         }
 
-        var executableName = new FileInfo(entry).Name;
-
-        if (executableName.Length == 0)
-        {
-            return false;
-        }
+        // Root parsing can consume the filename when a malformed path looks like a UNC share.
+        const int DrivePrefixLength = 2;
+        var lastSeparator = entry!.LastIndexOfAny(_directorySeparators);
+        var nameStart = lastSeparator == -1 && entry.Length >= DrivePrefixLength && entry[1] == Path.VolumeSeparatorChar ? DrivePrefixLength : lastSeparator + 1;
 
         foreach (var knownHost in _designEnvironments)
         {
-            if (string.Equals(knownHost, executableName, StringComparison.OrdinalIgnoreCase))
+            if (entry.Length - nameStart == knownHost.Length && string.Compare(entry, nameStart, knownHost, 0, knownHost.Length, StringComparison.OrdinalIgnoreCase) == 0)
             {
                 return true;
             }

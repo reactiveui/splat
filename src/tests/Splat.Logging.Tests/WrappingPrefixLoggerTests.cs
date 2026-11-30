@@ -9,7 +9,7 @@ using static Splat.Tests.Logging.LoggerTestConstants;
 namespace Splat.Tests.Logging;
 
 /// <summary>Unit tests for the <see cref="WrappingPrefixLogger"/> class.</summary>
-public class WrappingPrefixLoggerTests
+public partial class WrappingPrefixLoggerTests
 {
     /// <summary>Gets the new line characters for the current environment.</summary>
     private static char[] NewLine => Environment.NewLine.ToCharArray();

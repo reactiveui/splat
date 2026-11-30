@@ -9,7 +9,7 @@ using SkiaSharp;
 namespace Splat.SkiaSharp.Tests;
 
 /// <summary>Unit tests for <see cref="SkiaBitmapLoader"/>.</summary>
-public sealed class SkiaBitmapLoaderTests
+public sealed partial class SkiaBitmapLoaderTests
 {
     /// <summary>The width of the images the tests decode.</summary>
     private const int SourceWidth = 400;
@@ -134,6 +134,24 @@ public sealed class SkiaBitmapLoaderTests
         using var bitmap = loader.LoadFromMemory(source, null, null);
 
         await Assert.That(bitmap).IsNull();
+    }
+
+    /// <summary>Verifies that both decode paths reject a JPEG signature without image data.</summary>
+    /// <param name="cancellationToken">Cancellation for the memory decode.</param>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task LoadWithOnlyAJpegSignatureReturnsNothing(CancellationToken cancellationToken)
+    {
+        const int JpegSignatureLength = 3;
+        var loader = new SkiaBitmapLoader();
+        var image = TestImages.Encode(SourceWidth, SourceHeight, SKEncodedImageFormat.Jpeg);
+        await using var stream = new MemoryStream(image, 0, JpegSignatureLength, writable: false);
+
+        using var fromMemory = loader.LoadFromMemory(image.AsMemory(0, JpegSignatureLength), null, null, cancellationToken);
+        using var fromStream = await loader.Load(stream, null, null);
+
+        await Assert.That(fromMemory).IsNull();
+        await Assert.That(fromStream).IsNull();
     }
 
     /// <summary>Verifies that cancellation is observed before copying or decoding memory.</summary>

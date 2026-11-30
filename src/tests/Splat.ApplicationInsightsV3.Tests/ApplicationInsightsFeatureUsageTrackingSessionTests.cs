@@ -10,7 +10,7 @@ using Splat.ApplicationInsightsV3;
 namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
 /// <summary>Tests the Application Insights v3 feature usage adapter.</summary>
-public static class ApplicationInsightsFeatureUsageTrackingSessionTests
+public static partial class ApplicationInsightsFeatureUsageTrackingSessionTests
 {
     /// <inheritdoc />
     [InheritsTests]
@@ -41,7 +41,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
     }
 
     /// <summary>Verifies the v3 feature usage call paths.</summary>
-    public sealed class TelemetryEmissionTests
+    public sealed partial class TelemetryEmissionTests
     {
         /// <summary>Verifies that constructing a session is accepted by the v3 SDK.</summary>
         /// <returns>A task representing the asynchronous test.</returns>

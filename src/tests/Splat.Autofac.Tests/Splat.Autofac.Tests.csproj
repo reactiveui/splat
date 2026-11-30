@@ -10,8 +10,10 @@
 
   <ItemGroup>
     <Compile Include="..\Splat.Tests\ServiceLocation\BaseDependencyResolverTests.cs" Link="BaseDependencyResolverTests.cs" />
+    <Compile Include="..\Splat.Tests\ServiceLocation\BaseDependencyResolverPropertyTests.cs" Link="BaseDependencyResolverPropertyTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
     <ProjectReference Include="..\..\Splat.Autofac\Splat.Autofac.csproj"/>
     <ProjectReference Include="..\Splat.Common.Test\Splat.Common.Test.csproj"/>
   </ItemGroup>

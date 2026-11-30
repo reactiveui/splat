@@ -6,6 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\Splat.Core\Splat.Core.csproj" />
     <ProjectReference Include="..\..\Splat.Logging\Splat.Logging.csproj" />
     <ProjectReference Include="..\Splat.Common.Test\Splat.Common.Test.csproj" />

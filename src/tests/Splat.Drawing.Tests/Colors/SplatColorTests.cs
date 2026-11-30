@@ -5,7 +5,7 @@
 namespace Splat.Tests.Colors;
 
 /// <summary>Unit Tests for the Splat Color logic.</summary>
-public class SplatColorTests
+public partial class SplatColorTests
 {
     /// <summary>Gets every <see cref="KnownColor"/> value as a strongly-typed TUnit data source.</summary>
     public static IEnumerable<KnownColor> KnownColorValues => Enum.GetValues<KnownColor>();

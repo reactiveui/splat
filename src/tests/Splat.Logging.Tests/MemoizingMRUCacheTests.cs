@@ -7,7 +7,7 @@ using Splat.Tests.Mocks;
 namespace Splat.Tests.Logging;
 
 /// <summary>Tests for the <see cref="MemoizingMRUCache{TParam, TVal}"/> class.</summary>
-public class MemoizingMRUCacheTests
+public partial class MemoizingMRUCacheTests
 {
     /// <summary>A sample cache key used by the tests.</summary>
     private const string SampleKey = "Test1";

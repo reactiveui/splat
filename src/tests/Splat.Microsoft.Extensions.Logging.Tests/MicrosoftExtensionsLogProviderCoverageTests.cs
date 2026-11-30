@@ -14,7 +14,7 @@ namespace Splat.Tests.Logging;
 
 /// <summary>Tests that verify the <see cref="MicrosoftExtensionsLogProvider"/> class.</summary>
 [NotInParallel]
-public class MicrosoftExtensionsLogProviderCoverageTests
+public partial class MicrosoftExtensionsLogProviderCoverageTests
 {
     /// <summary>The category name used when creating the logger under test.</summary>
     private const string Category = "MyCategory";

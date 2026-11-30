@@ -5,7 +5,7 @@
 namespace Splat.Tests.ModeDetection;
 
 /// <summary>Tests for the <see cref="DefaultModeDetector"/>.</summary>
-public class DefaultModeDetectorTests
+public partial class DefaultModeDetectorTests
 {
     /// <summary>The environment variable / AppContext key used to flag a test run.</summary>
     private const string DotnetRunningInTest = "DOTNET_RUNNING_IN_TEST";

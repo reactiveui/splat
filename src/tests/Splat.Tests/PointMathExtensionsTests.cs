@@ -7,7 +7,7 @@ using System.Drawing;
 namespace Splat.Tests;
 
 /// <summary>Tests for the point math extension methods.</summary>
-public class PointMathExtensionsTests
+public partial class PointMathExtensionsTests
 {
     /// <summary>The epsilon tolerance used for floating-point comparisons.</summary>
     private const float Eps = 1e-5F;

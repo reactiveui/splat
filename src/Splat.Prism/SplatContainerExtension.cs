@@ -227,7 +227,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1316:Tuple element names should use correct casing", Justification = "Existing API")]
     public object Resolve(Type type, params (Type Type, object Instance)[] parameters) =>
         (_types.TryGetValue((type, null), out var resolvedType)
-            ? Activator.CreateInstance(resolvedType, ToActivationArguments(parameters)) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage)
+            ? Activate(resolvedType, ToActivationArguments(parameters))
             : null) ?? throw new InvalidOperationException(MustBeValidValueMessage);
 
     /// <inheritdoc/>
@@ -238,7 +238,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1316:Tuple element names should use correct casing", Justification = "Existing API")]
     public object Resolve(Type type, string name, params (Type Type, object Instance)[] parameters) =>
         (_types.TryGetValue((type, name), out var resolvedType)
-            ? Activator.CreateInstance(resolvedType, ToActivationArguments(parameters)) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage)
+            ? Activate(resolvedType, ToActivationArguments(parameters))
             : null) ?? throw new InvalidOperationException(MustBeValidValueMessage);
 
     /// <summary>Disposes data associated with the extension.</summary>
@@ -252,6 +252,24 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
 
         Interlocked.Exchange(ref _disposeAction, null)?.Invoke();
         _types.Clear();
+    }
+
+    /// <summary>Creates the registered implementation with the supplied constructor arguments.</summary>
+    /// <param name="type">The registered implementation.</param>
+    /// <param name="arguments">The constructor arguments.</param>
+    /// <returns>The activated instance.</returns>
+    /// <exception cref="InvalidOperationException">No compatible constructor can create an instance.</exception>
+    private static object Activate(Type type, object[] arguments)
+    {
+        try
+        {
+            return Activator.CreateInstance(type, arguments) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage);
+        }
+        catch (MissingMethodException exception)
+        {
+            // A registration without a compatible constructor cannot satisfy this resolve request.
+            throw new InvalidOperationException(CouldNotCreateTypeMessage, exception);
+        }
     }
 
     /// <summary>Packs the supplied instances into the single activation argument the constructor receives.</summary>

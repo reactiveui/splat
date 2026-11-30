@@ -234,28 +234,14 @@ public partial struct SplatColor : IEquatable<SplatColor>
         return new(KnownColors.GetArgb((KnownColor)n), state, n, null);
     }
 
-    /// <summary>Gets a SplatColor from a name.</summary>
-    /// <param name="name">The name of the color to generate.</param>
-    /// <returns>The generated SplatValue.</returns>
-    public static SplatColor FromName(string name)
-    {
-        try
-        {
-#if NET6_0_OR_GREATER
-            var kc = Enum.Parse<KnownColor>(name, true);
-#else
-            var kc = (KnownColor)Enum.Parse(typeof(KnownColor), name, true);
-#endif
-            return FromKnownColor(kc);
-        }
-        catch (Exception ex)
-        {
-            LogHost.Default.Debug(ex, "Unable to parse the known colour name.");
-
-            // This is what it returns: an empty, named color carrying the requested name.
-            return new(0, (short)ColorTypes.Named, 0, name);
-        }
-    }
+    /// <summary>Resolves a known color name without regard to case.</summary>
+    /// <param name="name">The color name, if any.</param>
+    /// <returns>The known color, or a named color with zero ARGB for an unrecognized name.</returns>
+    public static SplatColor FromName(string name) =>
+        // An unknown name is a normal input and does not require a configured logger.
+        Enum.TryParse<KnownColor>(name, true, out var knownColor)
+            ? FromKnownColor(knownColor)
+            : new(0, (short)ColorTypes.Named, 0, name);
 
     /// <summary>Gets the brightness of the color.</summary>
     /// <returns>The brightness of the value between 0 and 1.</returns>
@@ -294,7 +280,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
     public readonly uint ToArgb() => Value;
 
     /// <summary>Gets the hue of the color.</summary>
-    /// <returns>The hue component of the color.</returns>
+    /// <returns>The hue in degrees, from zero inclusive to 360 exclusive.</returns>
     public readonly float GetHue()
     {
         int r = R;
@@ -329,7 +315,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
             hue = DegreesPerSextant * (BlueHueOffset + gnorm - rnorm);
         }
 
-        if (hue > DegreesPerCircle)
+        if (hue >= DegreesPerCircle)
         {
             hue -= DegreesPerCircle;
         }
@@ -353,19 +339,9 @@ public partial struct SplatColor : IEquatable<SplatColor>
         A == other.A && R == other.R && G == other.G && B == other.B;
 
     /// <inheritdoc />
-    public override readonly int GetHashCode()
-    {
-        // Value is a 32-bit uint, so the whole colour already fits in the hash; the
-        // historic "Value >> 32" fold came from a 64-bit source value and would be a
-        // no-op shift (undefined for a 32-bit operand), so it is omitted here.
-        var hc = (int)(Value ^ (uint)_state ^ ((uint)_knownColor >> RedShift));
-        if (IsNamedColor)
-        {
-            hc ^= StringComparer.OrdinalIgnoreCase.GetHashCode(Name);
-        }
-
-        return hc;
-    }
+    public override readonly int GetHashCode() =>
+        // Equality compares only the packed channels, not the color's name or source.
+        unchecked((int)Value);
 
     /// <inheritdoc />
     public override readonly string ToString()

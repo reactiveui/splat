@@ -138,13 +138,15 @@ public class MicrosoftDependencyResolverLifecycleTests
     /// <summary>Verifies that a keyed lookup against a provider that is not keyed returns the default value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServiceGenericWithContractNonKeyedProviderReturnsDefault()
+    public async Task KeyedLookupsOnNonKeyedProviderReturnNoRegistration()
     {
         await using var resolver = new MicrosoftDependencyResolver(new NonKeyedServiceProvider());
 
         var result = resolver.GetService<ViewModelOne>(Contract);
 
         await Assert.That(result).IsNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)), Contract)).IsNull();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>(Contract)).IsFalse();
     }
 
     /// <summary>Verifies that a keyed enumeration against a provider that is not keyed returns an empty sequence.</summary>
@@ -201,13 +203,32 @@ public class MicrosoftDependencyResolverLifecycleTests
     {
         var services = new ServiceCollection();
         _ = services.AddTransient<ViewModelOne>();
+        _ = services.AddKeyedTransient<ViewModelOne>(Contract);
         await using var resolver = new MicrosoftDependencyResolver(services.BuildServiceProvider());
 
         using (Assert.Multiple())
         {
             await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsTrue();
             await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelTwo)))).IsFalse();
+            await Assert.That(resolver.HasRegistration<ViewModelOne>(Contract)).IsTrue();
+            await Assert.That(resolver.HasRegistration<ViewModelTwo>(Contract)).IsFalse();
         }
+    }
+
+    /// <summary>Checks that removing a named registration with no service type does not remove a typed one.</summary>
+    /// <returns>A task that completes after checking both registrations.</returns>
+    [Test]
+    public async Task UnregisterCurrentWithoutAServiceTypeLeavesTypedServicesInTheSameContract()
+    {
+        await using var resolver = new MicrosoftDependencyResolver();
+        resolver.Register(static () => new ViewModelOne(), null, Contract);
+        resolver.Register(static () => new ViewModelOne(), Contract);
+
+        await Assert.That(resolver.HasRegistration(null, Contract)).IsTrue();
+        resolver.UnregisterCurrent(null, Contract);
+
+        await Assert.That(resolver.HasRegistration(null, Contract)).IsFalse();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>(Contract)).IsTrue();
     }
 
     /// <summary>Verifies that the finalizer disposal path (<c>Dispose(false)</c>) leaves managed resources intact, while <c>Dispose(true)</c> releases them.</summary>

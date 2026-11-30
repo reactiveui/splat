@@ -7,7 +7,7 @@ using Splat.Common.Test;
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="ContractContainerCache{T}"/> per-resolver contract containers.</summary>
-public class ContractContainerCacheTests
+public partial class ContractContainerCacheTests
 {
     /// <summary>The first contract key used in these tests.</summary>
     private const string FirstContract = "first";

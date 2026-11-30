@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for ResolverState.</summary>
-public class ResolverStateTests
+public partial class ResolverStateTests
 {
     /// <summary>Verifies that each ResolverState instance has a unique identifier.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

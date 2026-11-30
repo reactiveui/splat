@@ -94,6 +94,20 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
         GlobalGenericFirstDependencyResolver.Clear();
     }
 
+    /// <summary>Verifies that a named factory without an explicit service type only appears under that name.</summary>
+    /// <returns>A task that completes after checking the non-generic lookup paths.</returns>
+    [Test]
+    public async Task NamedNullTypeRegistrationIsIsolatedFromTheDefaultContract()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => WrappedValue, null, Contract);
+
+        await Assert.That(resolver.HasRegistration(null, Contract)).IsTrue();
+        await Assert.That(resolver.GetService(null, Contract)).IsEqualTo(WrappedValue);
+        await Assert.That(resolver.GetServices(null, Contract).Single()).IsEqualTo(WrappedValue);
+        await Assert.That(resolver.HasRegistration((Type?)null)).IsFalse();
+    }
+
     /// <summary>Verifies the service/implementation registration is resolvable through both the generic and non-generic APIs.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
@@ -262,6 +276,7 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
         using var resolver = new GlobalGenericFirstDependencyResolver();
         resolver.Register(static () => (object?)NonCastableValue, typeof(ViewModelOne));
 
+        await Assert.That(resolver.GetService<ViewModelOne>()).IsNull();
         await Assert.That(resolver.GetServices<ViewModelOne>()).IsEmpty();
         GlobalGenericFirstDependencyResolver.Clear();
     }

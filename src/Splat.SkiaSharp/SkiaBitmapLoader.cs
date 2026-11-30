@@ -226,9 +226,19 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
         try
         {
             decoded = DecodeAtLeast(codec, encoded, oriented, target, cancellationToken);
+            if (decoded is null)
+            {
+                // A recognized header does not guarantee that Skia can decode the pixel data.
+                return null;
+            }
+
             decoded = ApplyEncodedOrigin(decoded, origin, sampling, cancellationToken);
             decoded = ResizeTo(decoded, target, sampling, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
+            if (decoded is null)
+            {
+                return null;
+            }
 
             var result = new SkiaBitmap(decoded, origin);
             decoded = null;
@@ -260,13 +270,13 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     /// <param name="oriented">The encoded dimensions as they will be displayed.</param>
     /// <param name="target">The size wanted, in display orientation.</param>
     /// <param name="cancellationToken">Cancellation checked before decoding.</param>
-    /// <returns>The decoded bitmap.</returns>
+    /// <returns>The decoded bitmap, or null when the pixels cannot be decoded.</returns>
     /// <remarks>
     /// Only some codecs - JPEG in practice - support a scaled decode; the rest report their full size and
     /// are resized afterwards. Asking for a size the codec did not offer makes it refuse to decode at all,
     /// so the size has to come from the codec rather than from the caller.
     /// </remarks>
-    private static SKBitmap DecodeAtLeast(SKCodec codec, SKSizeI encoded, SKSizeI oriented, SKSizeI target, CancellationToken cancellationToken)
+    private static SKBitmap? DecodeAtLeast(SKCodec codec, SKSizeI encoded, SKSizeI oriented, SKSizeI target, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -282,9 +292,9 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     /// <param name="target">The size wanted.</param>
     /// <param name="sampling">The sampling to resize with.</param>
     /// <param name="cancellationToken">Cancellation checked before resizing.</param>
-    /// <returns>The bitmap at the target size.</returns>
+    /// <returns>The bitmap at the target size, or null when Skia cannot resize it.</returns>
     /// <remarks>Ownership of <paramref name="source"/> passes to this method.</remarks>
-    private static SKBitmap ResizeTo(SKBitmap source, SKSizeI target, SKSamplingOptions sampling, CancellationToken cancellationToken)
+    private static SKBitmap? ResizeTo(SKBitmap source, SKSizeI target, SKSamplingOptions sampling, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (source.Width == target.Width && source.Height == target.Height)

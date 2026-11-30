@@ -225,6 +225,12 @@ internal static class KnownColors
     /// <summary>Fast ARGB → <see cref="KnownColor"/> reverse index. Keeps the first occurrence for duplicates (for example, Aqua/Cyan).</summary>
     private static readonly Dictionary<uint, KnownColor> ArgbToKnown = BuildReverseIndex();
 
+    /// <summary>The order of each override, with zero for entries that retain their original precedence.</summary>
+    private static readonly long[] UpdateOrder = new long[ArgbValues.Length];
+
+    /// <summary>The order assigned to the most recent override.</summary>
+    private static long _lastUpdate;
+
     /// <summary>Gets the number of ARGB entries in the known-color table.</summary>
     internal static int ArgbValueCount => ArgbValues.Length;
 
@@ -291,20 +297,44 @@ internal static class KnownColors
     /// </remarks>
     internal static void Update(int knownColor, int color)
     {
-        var index = knownColor;
-        var kc = (KnownColor)index;
+        var kc = (KnownColor)knownColor;
+        var oldArgb = ArgbValues[knownColor];
+        var newArgb = (uint)color;
+        ArgbValues[knownColor] = newArgb;
+        UpdateOrder[knownColor] = ++_lastUpdate;
 
-        // remove old mapping if it pointed to this known color
-        var oldArgb = ArgbValues[index];
-        if (ArgbToKnown.TryGetValue(oldArgb, out var mapped) && mapped.Equals(kc))
+        if (oldArgb != newArgb && ArgbToKnown.TryGetValue(oldArgb, out var mapped) && mapped == kc)
         {
-            _ = ArgbToKnown.Remove(oldArgb);
+            // Moving the current match exposes the most recent remaining alias, or the first original one.
+            var replacement = FindPreferredAlias(oldArgb);
+            if (replacement < 0)
+            {
+                _ = ArgbToKnown.Remove(oldArgb);
+            }
+            else
+            {
+                ArgbToKnown[oldArgb] = (KnownColor)replacement;
+            }
         }
 
-        // set new value and refresh reverse index
-        var newArgb = (uint)color;
-        ArgbValues[index] = newArgb;
         ArgbToKnown[newArgb] = kc;
+    }
+
+    /// <summary>Finds the highest-precedence entry for a packed color.</summary>
+    /// <param name="argb">The packed ARGB value to locate.</param>
+    /// <returns>The preferred index, or -1 if no entry has that value.</returns>
+    private static int FindPreferredAlias(uint argb)
+    {
+        var preferred = -1;
+        for (var index = 0; index < ArgbValues.Length; index++)
+        {
+            if (ArgbValues[index] == argb && (preferred < 0 || UpdateOrder[index] > UpdateOrder[preferred]))
+            {
+                preferred = index;
+            }
+        }
+
+        return preferred;
     }
 
     /// <summary>Builds the ARGB → <see cref="KnownColor"/> reverse lookup, preferring the earliest defined color for duplicate ARGB values.</summary>

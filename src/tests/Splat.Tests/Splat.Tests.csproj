@@ -13,6 +13,9 @@
     <ProjectReference Include="..\Splat.Common.Test\Splat.Common.Test.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
+  </ItemGroup>
+  <ItemGroup>
     <None Update="splatlogo.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -9,7 +9,7 @@ namespace Splat.Builder.Tests;
 
 /// <summary>Unit tests for the <see cref="AppBuilder"/> class.</summary>
 [NotInParallel]
-public class AppBuilderTests
+public partial class AppBuilderTests
 {
     /// <summary>The scope that isolates the <see cref="AppBuilder"/> state for each test.</summary>
     private AppBuilderScope? _appBuilderScope;

@@ -12,7 +12,7 @@ namespace Splat.Prism.Tests;
 /// and factory overloads, the unsupported-operation guards, the parameterized-resolution paths, and disposal.
 /// </summary>
 [NotInParallel]
-public class SplatContainerExtensionTests
+public partial class SplatContainerExtensionTests
 {
     /// <summary>The contract name reused across the named-registration tests.</summary>
     private const string Name = "name";

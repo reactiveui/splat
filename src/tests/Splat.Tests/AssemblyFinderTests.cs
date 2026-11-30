@@ -5,7 +5,7 @@
 namespace Splat.Tests;
 
 /// <summary>Tests for the assembly finder helpers.</summary>
-public class AssemblyFinderTests
+public partial class AssemblyFinderTests
 {
     /// <summary>Test that AttemptToLoadType returns default for non-existent type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

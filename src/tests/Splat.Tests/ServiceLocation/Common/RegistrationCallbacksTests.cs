@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="RegistrationCallbacks"/>.</summary>
-public class RegistrationCallbacksTests
+public partial class RegistrationCallbacksTests
 {
     /// <summary>The number of registrations that already exist in the replay test.</summary>
     private const int ExistingRegistrations = 3;

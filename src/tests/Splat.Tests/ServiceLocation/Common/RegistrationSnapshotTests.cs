@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="RegistrationSnapshot"/>.</summary>
-public class RegistrationSnapshotTests
+public partial class RegistrationSnapshotTests
 {
     /// <summary>The value registered first.</summary>
     private const string Earlier = "earlier";

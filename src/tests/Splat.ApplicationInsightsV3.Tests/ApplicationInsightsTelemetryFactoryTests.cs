@@ -7,7 +7,7 @@ using Splat.ApplicationInsightsV3;
 namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
 /// <summary>Tests the shared Application Insights v3 telemetry factory.</summary>
-public sealed class ApplicationInsightsTelemetryFactoryTests
+public sealed partial class ApplicationInsightsTelemetryFactoryTests
 {
     /// <summary>The common property name for view and feature names.</summary>
     private const string NamePropertyName = "Name";

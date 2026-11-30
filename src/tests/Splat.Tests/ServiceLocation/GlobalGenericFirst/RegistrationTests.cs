@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the Registration&lt;T&gt; struct.</summary>
-public class RegistrationTests
+public partial class RegistrationTests
 {
     /// <summary>A sample value used across the mode-conversion tests.</summary>
     private const string SampleValue = "value";
