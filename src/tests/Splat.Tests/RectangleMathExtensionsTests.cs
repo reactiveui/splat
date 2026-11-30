@@ -7,7 +7,7 @@ using System.Drawing;
 namespace Splat.Tests;
 
 /// <summary>Tests for the rectangle math extension methods.</summary>
-public class RectangleMathExtensionsTests
+public partial class RectangleMathExtensionsTests
 {
     /// <summary>The X coordinate of the sample test rectangle.</summary>
     private const float RectX = 10.0F;

@@ -7,7 +7,7 @@ using System.Drawing;
 namespace Splat.Tests;
 
 /// <summary>Tests for the size math extension methods.</summary>
-public class SizeMathExtensionsTests
+public partial class SizeMathExtensionsTests
 {
     /// <summary>Test that WithinEpsilonOf returns true when sizes are within epsilon.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

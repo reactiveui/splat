@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Autofac" Version="9.3.4" />
+    <PackageVersion Include="CsCheck" Version="5.0.2" />
     <PackageVersion Include="DryIoc.Dll" Version="6.0.0" />
     <PackageVersion Include="Exceptionless" Version="6.2.0" />
     <PackageVersion Include="log4net" Version="3.6.0" />
