@@ -65,7 +65,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies an unconstrained request decodes at the source size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NeitherDimensionRequested_DecodesAtSourceSize()
+    public async Task NeitherDimensionRequestedDecodesAtSourceSize()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize((LandscapeWidth, LandscapeHeight), null, null);
 
@@ -75,7 +75,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a width-only request leaves the height to be derived.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WidthOnly_LeavesHeightDerived()
+    public async Task WidthOnlyLeavesHeightDerived()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize((LandscapeWidth, LandscapeHeight), BoxEdge, null);
 
@@ -85,7 +85,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a height-only request leaves the width to be derived.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HeightOnly_LeavesWidthDerived()
+    public async Task HeightOnlyLeavesWidthDerived()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize((LandscapeWidth, LandscapeHeight), null, BoxEdge);
 
@@ -95,7 +95,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies that a source wider than the requested box is constrained by its width.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SourceWiderThanRequestedBox_IsConstrainedByWidth()
+    public async Task SourceWiderThanRequestedBoxIsConstrainedByWidth()
     {
         // 4000x2000 into a 200x200 box: width scales by 0.05 and height by 0.1, so width binds and the
         // derived height lands on 100, inside the box.
@@ -107,7 +107,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies that a source taller than the requested box is constrained by its height.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SourceTallerThanRequestedBox_IsConstrainedByHeight()
+    public async Task SourceTallerThanRequestedBoxIsConstrainedByHeight()
     {
         // The portrait source is the landscape one rotated, so now the height binds instead.
         var size = PlatformBitmapLoader.ChooseDecodeSize((LandscapeHeight, LandscapeWidth), BoxEdge, BoxEdge);
@@ -118,7 +118,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a request matching the source aspect ratio never sets both dimensions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RequestMatchingSourceAspectRatio_SetsOnlyOneDimension()
+    public async Task RequestMatchingSourceAspectRatioSetsOnlyOneDimension()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize((LandscapeWidth, LandscapeHeight), AspectMatchingWidth, BoxEdge);
 
@@ -128,7 +128,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies that an unreadable source falls back to the requested width rather than stretching.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnknownSourceSize_FallsBackToWidth()
+    public async Task UnknownSourceSizeFallsBackToWidth()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize(null, BoxEdge, HalfBoxEdge);
 
@@ -138,7 +138,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a degenerate source size falls back to the requested width rather than dividing by zero.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DegenerateSourceSize_FallsBackToWidth()
+    public async Task DegenerateSourceSizeFallsBackToWidth()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize((0, 0), BoxEdge, HalfBoxEdge);
 
@@ -148,7 +148,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a sub-pixel request still decodes at least one pixel.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubPixelRequest_DecodesAtLeastOnePixel()
+    public async Task SubPixelRequestDecodesAtLeastOnePixel()
     {
         var size = PlatformBitmapLoader.ChooseDecodeSize((LandscapeWidth, LandscapeHeight), SubPixelWidth, null);
 
@@ -156,13 +156,13 @@ public sealed class BitmapDecodeSizeTests
     }
 
     /// <summary>Verifies decoding into a box the source cannot fill keeps the source proportions.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     /// <remarks>
     /// This is the end-to-end counterpart to the arithmetic above: it decodes a real image through the platform
     /// codec, so it fails if the requested dimensions are applied in a way that stretches the result.
     /// </remarks>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingIntoAMismatchedBox_PreservesSourceProportions()
+    public async Task DecodingIntoAMismatchedBoxPreservesSourceProportions()
     {
         var loader = new PlatformBitmapLoader();
 
@@ -181,7 +181,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a height-only request derives the width from the source, and reaches the image.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingWithOnlyAHeightRequested_DerivesTheWidth()
+    public async Task DecodingWithOnlyAHeightRequestedDerivesTheWidth()
     {
         var loader = new PlatformBitmapLoader();
 
@@ -198,7 +198,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies an unconstrained request decodes the image at its natural size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingWithNoSizeRequested_UsesTheSourceSize()
+    public async Task DecodingWithNoSizeRequestedUsesTheSourceSize()
     {
         var loader = new PlatformBitmapLoader();
 
@@ -212,7 +212,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies the source dimensions are read from a stream and its position restored.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringASeekableStream_ReadsTheSourceSizeAndRewinds()
+    public async Task MeasuringASeekableStreamReadsTheSourceSizeAndRewinds()
     {
         await using var stream = CreateSourceImage();
 
@@ -225,7 +225,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a stream that cannot be repositioned reports no size rather than consuming it.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringAForwardOnlyStream_ReportsNoSize()
+    public async Task MeasuringAForwardOnlyStreamReportsNoSize()
     {
         await using var seekable = CreateSourceImage();
         await using var stream = new ForwardOnlyStream(seekable);
@@ -236,7 +236,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies content the codec cannot read reports no size rather than throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringContentThatIsNotAnImage_ReportsNoSize()
+    public async Task MeasuringContentThatIsNotAnImageReportsNoSize()
     {
         await using var stream = new MemoryStream([0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07]);
 
@@ -246,7 +246,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a resource that is not there reports no size rather than throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringAResourceThatDoesNotExist_ReportsNoSize()
+    public async Task MeasuringAResourceThatDoesNotExistReportsNoSize()
     {
         var missing = new Uri(Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.png"));
 
@@ -256,26 +256,26 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a resource that is not a file is left unmeasured rather than fetched.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringAResourceThatIsNotAFile_ReportsNoSize() =>
+    public async Task MeasuringAResourceThatIsNotAFileReportsNoSize() =>
         await Assert.That(PlatformBitmapLoader.ReadPixelSize(new Uri("http://example.invalid/image.png"))).IsNull();
 
     /// <summary>Verifies a resource identifier with no root is left unmeasured.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringARelativeResource_ReportsNoSize() =>
+    public async Task MeasuringARelativeResourceReportsNoSize() =>
         await Assert.That(PlatformBitmapLoader.ReadPixelSize(new Uri("image.png", UriKind.Relative))).IsNull();
 
     /// <summary>Verifies a resource naming something that cannot be opened as a file reports no size.</summary>
-    /// <remarks>A directory is addressable as a file resource but cannot be opened as one.</remarks>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <remarks>A directory is addressable as a file resource but cannot be opened as one.</remarks>
     [Test]
-    public async Task MeasuringAResourceThatCannotBeOpened_ReportsNoSize() =>
+    public async Task MeasuringAResourceThatCannotBeOpenedReportsNoSize() =>
         await Assert.That(PlatformBitmapLoader.ReadPixelSize(new Uri(Path.GetTempPath()))).IsNull();
 
     /// <summary>Verifies an image whose header is cut short reports no size rather than throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task MeasuringATruncatedImage_ReportsNoSize()
+    public async Task MeasuringATruncatedImageReportsNoSize()
     {
         await using var whole = CreateSourceImage();
         await using var truncated = new MemoryStream(whole.ToArray()[..TruncatedImageLength]);
@@ -286,7 +286,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies that content the codec cannot read is reported by the decode rather than swallowed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingContentThatIsNotAnImage_ReportsTheFailure()
+    public async Task DecodingContentThatIsNotAnImageReportsTheFailure()
     {
         var loader = new PlatformBitmapLoader();
 
@@ -298,7 +298,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a resource is decoded into the requested box without distorting it.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingAResourceIntoAMismatchedBox_PreservesSourceProportions()
+    public async Task DecodingAResourceIntoAMismatchedBoxPreservesSourceProportions()
     {
         var loader = new PlatformBitmapLoader();
         var path = await WriteSourceImageToDisk();
@@ -322,7 +322,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a resource that is not an image is reported by the decode rather than swallowed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingAResourceThatIsNotAnImage_ReportsTheFailure()
+    public async Task DecodingAResourceThatIsNotAnImageReportsTheFailure()
     {
         var loader = new PlatformBitmapLoader();
         var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.png");
@@ -342,7 +342,7 @@ public sealed class BitmapDecodeSizeTests
     /// <summary>Verifies a resource that is not there is reported by the decode rather than swallowed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DecodingAResourceThatDoesNotExist_ReportsTheFailure()
+    public async Task DecodingAResourceThatDoesNotExistReportsTheFailure()
     {
         var loader = new PlatformBitmapLoader();
         var missing = new Uri(Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.png")).AbsoluteUri;
@@ -351,11 +351,11 @@ public sealed class BitmapDecodeSizeTests
     }
 
     /// <summary>Removes a temporary file, tolerating a decode that failed while still holding it.</summary>
+    /// <param name="path">The file to remove.</param>
     /// <remarks>
     /// A decode that throws part way through leaves the source open on some runtimes, and nothing the loader exposes
     /// can close it. The successful cases delete strictly, so a regression in releasing the file is still caught.
     /// </remarks>
-    /// <param name="path">The file to remove.</param>
     private static void DeleteIfReleased(string path)
     {
         try

@@ -22,6 +22,7 @@ public static class BitmapMixins
     {
         /// <summary>Converts <see cref="IBitmap"/> to a native type.</summary>
         /// <returns>A <see cref="UIImage"/> bitmap.</returns>
+        /// <exception cref="InvalidCastException">Thrown when the bitmap is not a Cocoa bitmap.</exception>
         public UIImage ToNative()
         {
             ArgumentExceptionHelper.ThrowIfNull(value);

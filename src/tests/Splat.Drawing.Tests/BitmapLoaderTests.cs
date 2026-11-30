@@ -16,10 +16,10 @@ public sealed class BitmapLoaderTests
     private const int LoadHeight = 480;
 
     /// <summary>Test to ensure the bitmap loader initializes properly.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     /// <remarks>
     /// Looks crude and pointless, but was produced to track an issue on Android between VS2017 and VS2019.
     /// </remarks>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ReturnsInstance()
     {
@@ -30,7 +30,7 @@ public sealed class BitmapLoaderTests
     /// <summary>Test to ensure creating a default bitmap succeeds on all platforms.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Create_Succeeds()
+    public async Task CreateSucceeds()
     {
         var instance = new PlatformBitmapLoader();
 
@@ -48,7 +48,7 @@ public sealed class BitmapLoaderTests
     [Arguments("splatlogo.jpg")]
     [Arguments("splatlogo.png")]
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2025:Do not pass 'IDisposable' instances into unawaited tasks", Justification = "Test so lack of dispose ok")]
-    public async Task Load_Succeeds(string imageName)
+    public async Task LoadSucceeds(string imageName)
     {
         var instance = new PlatformBitmapLoader();
 
