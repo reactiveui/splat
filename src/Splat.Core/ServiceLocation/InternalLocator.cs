@@ -2,6 +2,7 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using ReactiveUI.Primitives.Disposables;
 
 namespace Splat;
@@ -78,12 +79,12 @@ internal class InternalLocator : IDisposable
     /// </value>
     internal IDependencyResolver Internal
     {
-        get => Volatile.Read(ref _flowOverrideCount) == 0 ? _processWide : _flowOverride.Value?.Resolver ?? _processWide;
+        get => FlowOverride?.Resolver ?? _processWide;
         set => _processWide = value;
     }
 
     /// <summary>Gets the resolver override installed by the calling async flow, or <c>null</c> when the flow uses the process-wide resolver.</summary>
-    private ResolverOverride? FlowOverride => Volatile.Read(ref _flowOverrideCount) == 0 ? null : _flowOverride.Value;
+    private ResolverOverride? FlowOverride => Volatile.Read(ref _flowOverrideCount) == 0 ? null : FirstLiveOverride(_flowOverride.Value);
 
     /// <summary>Releases unmanaged and - optionally - managed resources.</summary>
     public void Dispose()
@@ -125,18 +126,16 @@ internal class InternalLocator : IDisposable
     /// restores the resolver the flow was using beforehand.</remarks>
     internal IDisposable WithResolver(IDependencyResolver resolver, bool suppressResolverCallback)
     {
-        var previous = _flowOverride.Value;
-        var notificationsSuppressed = suppressResolverCallback || previous?.NotificationsSuppressed == true;
-
+        var scope = new ResolverOverride(resolver, FlowOverride, suppressResolverCallback);
         _ = Interlocked.Increment(ref _flowOverrideCount);
-        _flowOverride.Value = new(resolver, notificationsSuppressed);
+        _flowOverride.Value = scope;
 
         if (!suppressResolverCallback)
         {
             NotifyResolverChanged();
         }
 
-        return new ResolverOverrideScope(this, previous, suppressResolverCallback);
+        return new ResolverOverrideScope(this, scope);
     }
 
     /// <summary>
@@ -186,8 +185,23 @@ internal class InternalLocator : IDisposable
 
     /// <summary>Indicates if the we are notifying external classes of updates to the resolver being changed.</summary>
     /// <returns>A value indicating whether the notifications are happening.</returns>
-    internal bool AreResolverCallbackChangedNotificationsEnabled() =>
-        Volatile.Read(ref _resolverChangedNotificationSuspendCount) == 0 && FlowOverride?.NotificationsSuppressed != true;
+    internal bool AreResolverCallbackChangedNotificationsEnabled()
+    {
+        if (Volatile.Read(ref _resolverChangedNotificationSuspendCount) != 0)
+        {
+            return false;
+        }
+
+        for (var scope = FlowOverride; scope is not null; scope = FirstLiveOverride(scope.Previous))
+        {
+            if (scope.NotificationsSuppressed)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     /// <summary>Releases the unmanaged resources used by the object and optionally releases the managed resources.</summary>
     /// <param name="disposing">true to release both managed and unmanaged resources; false to release only unmanaged resources.</param>
@@ -208,6 +222,19 @@ internal class InternalLocator : IDisposable
 
         _processWide.Dispose();
         _resolverChangedNotification.Dispose();
+    }
+
+    /// <summary>Finds the first override whose scope is still open.</summary>
+    /// <param name="scope">The most recent override to check.</param>
+    /// <returns>The active override, or null when there is none.</returns>
+    private static ResolverOverride? FirstLiveOverride(ResolverOverride? scope)
+    {
+        while (scope is { IsDisposed: true })
+        {
+            scope = scope.Previous;
+        }
+
+        return scope;
     }
 
     /// <summary>Runs the registered resolver-changed callbacks unless notifications are currently suppressed.</summary>
@@ -234,37 +261,54 @@ internal class InternalLocator : IDisposable
 
     /// <summary>The resolver, and the notification state, that one async flow is using.</summary>
     /// <param name="resolver">The resolver the flow resolves from.</param>
+    /// <param name="previous">The enclosing override, if any.</param>
     /// <param name="notificationsSuppressed">Whether resolver-changed notifications are suppressed for the flow.</param>
-    private sealed class ResolverOverride(IDependencyResolver resolver, bool notificationsSuppressed)
+    private sealed class ResolverOverride(IDependencyResolver resolver, ResolverOverride? previous, bool notificationsSuppressed)
     {
+        /// <summary>Nonzero after the scope ends.</summary>
+        private int _disposed;
+
         /// <summary>Gets or sets the resolver the flow resolves from.</summary>
         public IDependencyResolver Resolver { get; set; } = resolver;
 
-        /// <summary>Gets a value indicating whether resolver-changed notifications are suppressed for the flow.</summary>
+        /// <summary>Gets the enclosing override, if any.</summary>
+        public ResolverOverride? Previous { get; } = previous;
+
+        /// <summary>Gets a value indicating whether this scope suppresses notifications.</summary>
         public bool NotificationsSuppressed { get; } = notificationsSuppressed;
+
+        /// <summary>Gets a value indicating whether the scope has ended.</summary>
+        public bool IsDisposed => Volatile.Read(ref _disposed) != 0;
+
+        /// <summary>Closes this override once.</summary>
+        /// <returns>True on the first call.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public bool TryClose() => Interlocked.Exchange(ref _disposed, 1) == 0;
     }
 
     /// <summary>Restores the flow's previous resolver when disposed.</summary>
     /// <param name="locator">The locator holding the override.</param>
-    /// <param name="previous">The override the flow had before this scope was entered, if any.</param>
-    /// <param name="suppressResolverCallback">Whether the scope was entered with resolver-changed notifications suppressed.</param>
-    private sealed class ResolverOverrideScope(InternalLocator locator, ResolverOverride? previous, bool suppressResolverCallback) : IDisposable
+    /// <param name="scope">The override to close.</param>
+    private sealed class ResolverOverrideScope(InternalLocator locator, ResolverOverride scope) : IDisposable
     {
-        /// <summary>Non-zero once the scope has been disposed, so a second dispose is a no-op.</summary>
-        private int _disposed;
-
         /// <summary>Restores the flow's previous resolver.</summary>
         public void Dispose()
         {
-            if (Interlocked.Exchange(ref _disposed, 1) != 0)
+            var wasCurrent = ReferenceEquals(locator.FlowOverride, scope);
+            if (!scope.TryClose())
             {
                 return;
             }
 
-            locator._flowOverride.Value = previous;
+            // Closing an outer scope must not replace the inner scope that is still active.
+            if (wasCurrent)
+            {
+                locator._flowOverride.Value = FirstLiveOverride(scope.Previous);
+            }
+
             _ = Interlocked.Decrement(ref locator._flowOverrideCount);
 
-            if (suppressResolverCallback)
+            if (!wasCurrent || scope.NotificationsSuppressed)
             {
                 return;
             }

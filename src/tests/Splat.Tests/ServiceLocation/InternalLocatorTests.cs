@@ -9,7 +9,7 @@ namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for the <see cref="InternalLocator"/> class.</summary>
 [NotInParallel]
-public sealed class InternalLocatorTests
+public sealed partial class InternalLocatorTests
 {
     /// <summary>The internal locator scope created for the duration of each test.</summary>
     private InternalLocatorScope? _scope;
