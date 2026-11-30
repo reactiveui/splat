@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 
 using Splat.Common.Test;
@@ -24,7 +25,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     /// <summary>Verifies the provider creates a non-null logger.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task CreateLogger_ReturnsLogger()
+    public async Task CreateLoggerReturnsLogger()
     {
         using var provider = new MicrosoftExtensionsLogProvider();
 
@@ -36,7 +37,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     /// <summary>Verifies disposing the provider does not throw.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Dispose_DoesNotThrow()
+    public async Task DisposeDoesNotThrow()
     {
         var provider = new MicrosoftExtensionsLogProvider();
 
@@ -53,7 +54,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     [Arguments(MsLogLevel.Warning)]
     [Arguments(MsLogLevel.Error)]
     [Arguments(MsLogLevel.Critical)]
-    public async Task IsEnabled_TrueForAllExceptNone(MsLogLevel logLevel)
+    public async Task IsEnabledTrueForAllExceptNone(MsLogLevel logLevel)
     {
         using var provider = new MicrosoftExtensionsLogProvider();
         var logger = provider.CreateLogger(Category);
@@ -64,7 +65,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     /// <summary>Verifies the adapter logger is disabled for the None level.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task IsEnabled_FalseForNone()
+    public async Task IsEnabledFalseForNone()
     {
         using var provider = new MicrosoftExtensionsLogProvider();
         var logger = provider.CreateLogger(Category);
@@ -75,7 +76,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     /// <summary>Verifies the adapter logger returns a non-null disposable scope.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task BeginScope_DoesNotThrow()
+    public async Task BeginScopeDoesNotThrow()
     {
         using var provider = new MicrosoftExtensionsLogProvider();
         var logger = provider.CreateLogger(Category);
@@ -86,7 +87,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     /// <summary>Verifies a None-level write is skipped and does not forward to Splat.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Log_NoneLevel_DoesNotForward()
+    public async Task LogNoneLevelDoesNotForward()
     {
         using var scope = new AppLocatorScope();
         var capture = RegisterCapturingLogManager();
@@ -109,7 +110,7 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     [Arguments(MsLogLevel.Warning, LogLevel.Warn)]
     [Arguments(MsLogLevel.Error, LogLevel.Error)]
     [Arguments(MsLogLevel.Critical, LogLevel.Fatal)]
-    public async Task Log_EnabledLevel_ForwardsToSplat(MsLogLevel microsoftLevel, LogLevel expectedSplatLevel)
+    public async Task LogEnabledLevelForwardsToSplat(MsLogLevel microsoftLevel, LogLevel expectedSplatLevel)
     {
         using var scope = new AppLocatorScope();
         var capture = RegisterCapturingLogManager();
@@ -120,13 +121,13 @@ public class MicrosoftExtensionsLogProviderCoverageTests
         logger.Log(microsoftLevel, new(0), "hello", null, static (state, _) => state);
 
         await Assert.That(capture.Logs.Count).IsEqualTo(1);
-        await Assert.That(capture.Logs[0].logLevel).IsEqualTo(expectedSplatLevel);
+        await Assert.That(capture.Logs[0].LogLevel).IsEqualTo(expectedSplatLevel);
     }
 
     /// <summary>Verifies a null formatter throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Log_NullFormatter_Throws()
+    public async Task LogNullFormatterThrows()
     {
         using var scope = new AppLocatorScope();
         _ = RegisterCapturingLogManager();
@@ -150,21 +151,25 @@ public class MicrosoftExtensionsLogProviderCoverageTests
     private sealed class CapturingLogger : ILogger
     {
         /// <summary>Gets the captured log entries.</summary>
-        public List<(LogLevel logLevel, string message)> Logs { get; } = [];
+        public List<(LogLevel LogLevel, string Message)> Logs { get; } = [];
 
         /// <inheritdoc/>
         public LogLevel Level => LogLevel.Debug;
 
         /// <inheritdoc/>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Write(string message, LogLevel logLevel) => Logs.Add((logLevel, message));
 
         /// <inheritdoc/>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Write(Exception exception, string message, LogLevel logLevel) => Logs.Add((logLevel, message));
 
         /// <inheritdoc/>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Write(string message, Type type, LogLevel logLevel) => Logs.Add((logLevel, message));
 
         /// <inheritdoc/>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Write(Exception exception, string message, Type type, LogLevel logLevel) => Logs.Add((logLevel, message));
     }
 }

@@ -2,6 +2,10 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for the <see cref="FuncDependencyResolver"/> class.</summary>
@@ -37,12 +41,15 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     private const int MixedServiceCount = 2;
 
     /// <summary>Marker interface used by the tests.</summary>
-    private interface ITestInterface;
+    private interface ITestInterface
+    {
+        string Name { get; }
+    }
 
     /// <summary>Verifies that the constructor accepts only the minimal required parameters.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ShouldAcceptMinimalParameters()
+    public async Task ConstructorShouldAcceptMinimalParameters()
     {
         // Arrange & Act
         var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -54,7 +61,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the constructor accepts all optional delegates and the disposable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ShouldAcceptAllParameters()
+    public async Task ConstructorShouldAcceptAllParameters()
     {
         // Arrange
         var disposable = new TestDisposable();
@@ -78,7 +85,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService returns the last service when multiple are registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_ShouldReturnLastService_WhenMultipleRegistered()
+    public async Task GetServiceShouldReturnLastServiceWhenMultipleRegistered()
     {
         // Arrange
         var services = new List<object> { First, Second, Third };
@@ -94,7 +101,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService returns null when no services are registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_ShouldReturnNull_WhenNoServicesRegistered()
+    public async Task GetServiceShouldReturnNullWhenNoServicesRegistered()
     {
         // Arrange
         using var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -109,7 +116,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService with a contract returns the last matching service.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WithContract_ShouldReturnLastService()
+    public async Task GetServiceWithContractShouldReturnLastService()
     {
         // Arrange
         var services = new List<object> { First, Second };
@@ -126,7 +133,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetServices returns an empty list when the delegate returns null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_ShouldReturnEmptyList_WhenGetAllServicesReturnsNull()
+    public async Task GetServicesShouldReturnEmptyListWhenGetAllServicesReturnsNull()
     {
         // Arrange
         using var resolver = new FuncDependencyResolver(static (_, _) => null!);
@@ -141,7 +148,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetServices returns all registered services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_ShouldReturnAllServices()
+    public async Task GetServicesShouldReturnAllServices()
     {
         // Arrange
         var services = new List<object> { First, Second, Third };
@@ -160,7 +167,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetServices passes the contract through to the delegate.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithContract_ShouldPassContractToGetAllServices()
+    public async Task GetServicesWithContractShouldPassContractToGetAllServices()
     {
         // Arrange
         string? capturedContract = null;
@@ -180,7 +187,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetServices substitutes the null service type when none is supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithNullServiceType_ShouldUseNullServiceType()
+    public async Task GetServicesWithNullServiceTypeShouldUseNullServiceType()
     {
         // Arrange
         Type? capturedType = null;
@@ -200,7 +207,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that HasRegistration returns true when the delegate returns a non-null result.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_ShouldReturnTrue_WhenGetAllServicesReturnsNonNull()
+    public async Task HasRegistrationShouldReturnTrueWhenGetAllServicesReturnsNonNull()
     {
         // Arrange
         using var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -215,7 +222,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that HasRegistration returns false when the delegate returns null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_ShouldReturnFalse_WhenGetAllServicesReturnsNull()
+    public async Task HasRegistrationShouldReturnFalseWhenGetAllServicesReturnsNull()
     {
         // Arrange
         using var resolver = new FuncDependencyResolver(static (_, _) => null!);
@@ -230,7 +237,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that HasRegistration passes the contract through to the delegate.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WithContract_ShouldPassContractToGetAllServices()
+    public async Task HasRegistrationWithContractShouldPassContractToGetAllServices()
     {
         // Arrange
         string? capturedContract = null;
@@ -250,7 +257,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Register throws NotSupportedException when no register delegate is provided.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_ShouldThrowNotSupportedException_WhenRegisterDelegateIsNull()
+    public async Task RegisterShouldThrowNotSupportedExceptionWhenRegisterDelegateIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -264,7 +271,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Register invokes the register delegate with the expected arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_ShouldCallRegisterDelegate_WhenProvided()
+    public async Task RegisterShouldCallRegisterDelegateWhenProvided()
     {
         // Arrange
         Func<object?>? capturedFactory = null;
@@ -292,7 +299,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Register passes the contract through to the register delegate.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithContract_ShouldPassContractToDelegate()
+    public async Task RegisterWithContractShouldPassContractToDelegate()
     {
         // Arrange
         string? capturedContract = null;
@@ -311,7 +318,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Register wraps a null service type in the null service type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithNullServiceType_ShouldWrapInNullServiceType()
+    public async Task RegisterWithNullServiceTypeShouldWrapInNullServiceType()
     {
         // Arrange
         object? capturedValue = null;
@@ -331,7 +338,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the generic Register throws when the factory is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_Generic_ShouldThrowArgumentNullException_WhenFactoryIsNull()
+    public async Task RegisterGenericShouldThrowArgumentNullExceptionWhenFactoryIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(
@@ -346,7 +353,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that RegisterConstant registers the supplied value.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstant_ShouldRegisterValue()
+    public async Task RegisterConstantShouldRegisterValue()
     {
         // Arrange
         object? capturedValue = null;
@@ -367,7 +374,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that RegisterLazySingleton throws when the factory is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_ShouldThrowArgumentNullException_WhenFactoryIsNull()
+    public async Task RegisterLazySingletonShouldThrowArgumentNullExceptionWhenFactoryIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(
@@ -382,7 +389,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that RegisterLazySingleton registers a factory that produces a single instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_ShouldRegisterLazyValue()
+    public async Task RegisterLazySingletonShouldRegisterLazyValue()
     {
         // Arrange
         var callCount = 0;
@@ -414,7 +421,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterCurrent throws NotSupportedException when no delegate is provided.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_ShouldThrowNotSupportedException_WhenDelegateIsNull()
+    public async Task UnregisterCurrentShouldThrowNotSupportedExceptionWhenDelegateIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -428,7 +435,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterCurrent invokes the delegate with the expected arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_ShouldCallDelegate_WhenProvided()
+    public async Task UnregisterCurrentShouldCallDelegateWhenProvided()
     {
         // Arrange
         Type? capturedType = null;
@@ -453,7 +460,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterCurrent passes the contract through to the delegate.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WithContract_ShouldPassContractToDelegate()
+    public async Task UnregisterCurrentWithContractShouldPassContractToDelegate()
     {
         // Arrange
         string? capturedContract = null;
@@ -472,7 +479,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterAll throws NotSupportedException when no delegate is provided.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_ShouldThrowNotSupportedException_WhenDelegateIsNull()
+    public async Task UnregisterAllShouldThrowNotSupportedExceptionWhenDelegateIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -485,7 +492,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterAll invokes the delegate with the expected arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_ShouldCallDelegate_WhenProvided()
+    public async Task UnregisterAllShouldCallDelegateWhenProvided()
     {
         // Arrange
         Type? capturedType = null;
@@ -510,7 +517,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterAll passes the contract through to the delegate.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_WithContract_ShouldPassContractToDelegate()
+    public async Task UnregisterAllWithContractShouldPassContractToDelegate()
     {
         // Arrange
         string? capturedContract = null;
@@ -529,7 +536,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that ServiceRegistrationCallback registers a callback invoked on registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_ShouldRegisterCallback()
+    public async Task ServiceRegistrationCallbackShouldRegisterCallback()
     {
         // Arrange
         var callbackInvoked = false;
@@ -551,7 +558,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that ServiceRegistrationCallback throws when the callback is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_ShouldThrowArgumentNullException_WhenCallbackIsNull()
+    public async Task ServiceRegistrationCallbackShouldThrowArgumentNullExceptionWhenCallbackIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -564,7 +571,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that disposing the subscription removes the registration callback.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_Dispose_ShouldRemoveCallback()
+    public async Task ServiceRegistrationCallbackDisposeShouldRemoveCallback()
     {
         // Arrange
         var callbackInvoked = false;
@@ -585,7 +592,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that ServiceRegistrationCallback registers a callback for the given contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_WithContract_ShouldRegisterCallback()
+    public async Task ServiceRegistrationCallbackWithContractShouldRegisterCallback()
     {
         // Arrange
         var callbackInvoked = false;
@@ -604,7 +611,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the registration callback is not invoked for a different contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_ShouldNotInvokeCallback_ForDifferentContract()
+    public async Task ServiceRegistrationCallbackShouldNotInvokeCallbackForDifferentContract()
     {
         // Arrange
         var callbackInvoked = false;
@@ -623,7 +630,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the registration callback is removed after it disposes itself.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_ShouldRemoveCallbackAfterDisposal()
+    public async Task ServiceRegistrationCallbackShouldRemoveCallbackAfterDisposal()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(
@@ -654,7 +661,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Dispose disposes the inner disposable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_ShouldDisposeInnerDisposable()
+    public async Task DisposeShouldDisposeInnerDisposable()
     {
         // Arrange
         var disposable = new TestDisposable();
@@ -672,7 +679,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Dispose only disposes the inner disposable once.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_ShouldBeIdempotent()
+    public async Task DisposeShouldBeIdempotent()
     {
         // Arrange
         var disposeCount = 0;
@@ -693,7 +700,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that Dispose does not throw when there is no inner disposable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_ShouldNotThrow_WhenInnerDisposableIsNull()
+    public async Task DisposeShouldNotThrowWhenInnerDisposableIsNull()
     {
         // Arrange
         var resolver = new FuncDependencyResolver(static (_, _) => []);
@@ -708,7 +715,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_DisposesRegisteredServices()
+    public override async Task DisposeDisposesRegisteredServices()
     {
         // FuncDependencyResolver does not track created instances, so disposing it must not
         // dispose services registered through it; disposal stays the responsibility of the
@@ -725,7 +732,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the two-type-parameter Register creates a new instance each time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_TwoTypeParameters_ShouldCreateNewInstance()
+    public async Task RegisterTwoTypeParametersShouldCreateNewInstance()
     {
         // Arrange
         Func<object?>? capturedFactory = null;
@@ -749,7 +756,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the two-type-parameter Register passes the contract through.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_TwoTypeParametersWithContract_ShouldPassContract()
+    public async Task RegisterTwoTypeParametersWithContractShouldPassContract()
     {
         // Arrange
         string? capturedContract = null;
@@ -771,7 +778,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithNullServiceTypeOverNonCollection_UnwrapsMarkers()
+    public async Task GetServicesWithNullServiceTypeOverNonCollectionUnwrapsMarkers()
     {
         // Arrange - the sequence is an iterator, so it is not an ICollection and takes the materializing unwrap path.
         using var resolver = new FuncDependencyResolver(static (_, _) => WrappedThenPlainServices());
@@ -791,7 +798,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that an exception thrown while disposing a created lazy singleton is suppressed on <see cref="FuncDependencyResolver.Dispose()"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_WhenLazySingletonDisposalThrows_DoesNotPropagate()
+    public async Task DisposeWhenLazySingletonDisposalThrowsDoesNotPropagate()
     {
         // Arrange
         var resolver = GetDependencyResolver();
@@ -812,7 +819,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that an exception thrown by a registered service during resolver disposal is suppressed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_WhenRegisteredServiceDisposalThrows_DoesNotPropagate()
+    public async Task DisposeWhenRegisteredServiceDisposalThrowsDoesNotPropagate()
     {
         // Arrange - the backing store surfaces a disposable that records the attempt, then throws.
         var throwing = new TestDisposable(static () => throw new InvalidOperationException("disposal failure"));
@@ -831,29 +838,29 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that the contract overload of UnregisterCurrent throws when no delegate is provided.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WithContract_ShouldThrowNotSupportedException_WhenDelegateIsNull()
+    public async Task UnregisterCurrentWithContractShouldThrowNotSupportedExceptionWhenDelegateIsNull()
     {
         var resolver = new FuncDependencyResolver(static (_, _) => []);
 
-        await Assert.That(() => resolver.UnregisterCurrent(typeof(string), MyContract))
+        await Assert.That(() => resolver.UnregisterCurrent(TestType.Erase(typeof(string)), MyContract))
             .Throws<NotSupportedException>();
     }
 
     /// <summary>Verifies that the contract overload of UnregisterAll throws when no delegate is provided.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_WithContract_ShouldThrowNotSupportedException_WhenDelegateIsNull()
+    public async Task UnregisterAllWithContractShouldThrowNotSupportedExceptionWhenDelegateIsNull()
     {
         var resolver = new FuncDependencyResolver(static (_, _) => []);
 
-        await Assert.That(() => resolver.UnregisterAll(typeof(string), MyContract))
+        await Assert.That(() => resolver.UnregisterAll(TestType.Erase(typeof(string)), MyContract))
             .Throws<NotSupportedException>();
     }
 
     /// <summary>Verifies that UnregisterCurrent substitutes the null service type when none is supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WithNullServiceType_UsesNullServiceType()
+    public async Task UnregisterCurrentWithNullServiceTypeUsesNullServiceType()
     {
         Type? capturedType = null;
         using var resolver = new FuncDependencyResolver(
@@ -868,7 +875,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that UnregisterAll substitutes the null service type when none is supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_WithNullServiceType_UsesNullServiceType()
+    public async Task UnregisterAllWithNullServiceTypeUsesNullServiceType()
     {
         Type? capturedType = null;
         using var resolver = new FuncDependencyResolver(
@@ -883,7 +890,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that HasRegistration substitutes the null service type when none is supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WithNullServiceType_UsesNullServiceType()
+    public async Task HasRegistrationWithNullServiceTypeUsesNullServiceType()
     {
         Type? capturedType = null;
         using var resolver = new FuncDependencyResolver((type, _) =>
@@ -900,7 +907,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService returns the last element of an <see cref="IReadOnlyList{T}"/> that is not an <see cref="IList{T}"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_OverReadOnlyList_ReturnsLastElement()
+    public async Task GetServiceOverReadOnlyListReturnsLastElement()
     {
         var services = new ReadOnlyServiceList([First, Second]);
         using var resolver = new FuncDependencyResolver((_, _) => services);
@@ -913,7 +920,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService returns null over an empty <see cref="IReadOnlyList{T}"/> that is not an <see cref="IList{T}"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_OverEmptyReadOnlyList_ReturnsNull()
+    public async Task GetServiceOverEmptyReadOnlyListReturnsNull()
     {
         var services = new ReadOnlyServiceList([]);
         using var resolver = new FuncDependencyResolver((_, _) => services);
@@ -926,7 +933,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService returns the last element of a lazily-evaluated sequence.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_OverEnumerable_ReturnsLastElement()
+    public async Task GetServiceOverEnumerableReturnsLastElement()
     {
         using var resolver = new FuncDependencyResolver(static (_, _) => Sequence(First, Second));
 
@@ -938,7 +945,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that GetService returns null over an empty lazily-evaluated sequence.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_OverEmptyEnumerable_ReturnsNull()
+    public async Task GetServiceOverEmptyEnumerableReturnsNull()
     {
         using var resolver = new FuncDependencyResolver(static (_, _) => Sequence());
 
@@ -950,7 +957,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that resolving a null service type over a materialized collection unwraps <see cref="NullServiceType"/> markers.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithNullServiceTypeOverCollection_UnwrapsMarkers()
+    public async Task GetServicesWithNullServiceTypeOverCollectionUnwrapsMarkers()
     {
         var services = new List<object> { new NullServiceType(static () => UnwrappedValue), PlainValue };
         using var resolver = new FuncDependencyResolver((_, _) => services);
@@ -968,7 +975,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that a lazy singleton whose factory disposes the resolver disposes the value and throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WhenLazySingletonAccessedAfterDispose_DisposesValueAndThrows()
+    public async Task GetServiceWhenLazySingletonAccessedAfterDisposeDisposesValueAndThrows()
     {
         var resolver = GetDependencyResolver();
         resolver.RegisterLazySingleton(static () => new DisposableTestService());
@@ -983,7 +990,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Verifies that disposing a resolver constructed without a services delegate does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_WithNullGetAllServices_DoesNotThrow()
+    public async Task DisposeWithNullGetAllServicesDoesNotThrow()
     {
         var resolver = new FuncDependencyResolver(getAllServices: null!);
 
@@ -997,7 +1004,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <inheritdoc/>
     protected override FuncDependencyResolver GetDependencyResolver()
     {
-        var services = new Dictionary<(Type? type, string contract), List<Func<object?>>>();
+        var services = new Dictionary<(Type? Type, string Contract), List<Func<object?>>>();
 
         return new(
             getAllServices: (type, contract) => GetAllServices(services, type, contract),
@@ -1019,7 +1026,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <param name="contract">The registration contract.</param>
     /// <returns>The registered service instances, or <see langword="null"/> when none are registered.</returns>
     private static IEnumerable<object> GetAllServices(
-        Dictionary<(Type? type, string contract), List<Func<object?>>> services,
+        Dictionary<(Type? Type, string Contract), List<Func<object?>>> services,
         Type? type,
         string? contract)
     {
@@ -1033,7 +1040,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <param name="type">The service type.</param>
     /// <param name="contract">The registration contract.</param>
     private static void RegisterService(
-        Dictionary<(Type? type, string contract), List<Func<object?>>> services,
+        Dictionary<(Type? Type, string Contract), List<Func<object?>>> services,
         Func<object?> factory,
         Type? type,
         string? contract)
@@ -1058,7 +1065,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <param name="type">The service type.</param>
     /// <param name="contract">The registration contract.</param>
     private static void UnregisterCurrentService(
-        Dictionary<(Type? type, string contract), List<Func<object?>>> services,
+        Dictionary<(Type? Type, string Contract), List<Func<object?>>> services,
         Type? type,
         string? contract)
     {
@@ -1081,8 +1088,9 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <param name="services">The backing service store.</param>
     /// <param name="type">The service type.</param>
     /// <param name="contract">The registration contract.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void UnregisterAllServices(
-        Dictionary<(Type? type, string contract), List<Func<object?>>> services,
+        Dictionary<(Type? Type, string Contract), List<Func<object?>>> services,
         Type? type,
         string? contract) =>
         services.Remove(NormalizeKey(type, contract));
@@ -1110,7 +1118,10 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     }
 
     /// <summary>Concrete implementation used as a test service.</summary>
-    private sealed class TestClass : ITestInterface;
+    private sealed class TestClass : ITestInterface
+    {
+        public string Name => nameof(TestClass);
+    }
 
     /// <summary>A read-only list wrapper that deliberately does not implement <see cref="IList{T}"/>.</summary>
     /// <param name="items">The backing items.</param>
@@ -1123,9 +1134,11 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         public object this[int index] => items[index];
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerator<object> GetEnumerator() => items.GetEnumerator();
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     }
 

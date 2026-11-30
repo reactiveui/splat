@@ -46,7 +46,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
         /// <summary>Verifies that constructing a session is accepted by the v3 SDK.</summary>
         /// <returns>A task representing the asynchronous test.</returns>
         [Test]
-        public async Task Constructor_WithFeatureName_DoesNotThrow()
+        public async Task ConstructorWithFeatureNameDoesNotThrow()
         {
             var client = CreateClient();
             var featureName = Guid.NewGuid().ToString();
@@ -57,7 +57,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
         /// <summary>Verifies that disposing a session is accepted by the v3 SDK.</summary>
         /// <returns>A task representing the asynchronous test.</returns>
         [Test]
-        public async Task Dispose_WithStartedSession_DoesNotThrow()
+        public async Task DisposeWithStartedSessionDoesNotThrow()
         {
             var client = CreateClient();
             var session = new ApplicationInsightsFeatureUsageTrackingSession(Guid.NewGuid().ToString(), client);
@@ -68,7 +68,7 @@ public static class ApplicationInsightsFeatureUsageTrackingSessionTests
         /// <summary>Verifies that exception tracking is accepted by the v3 SDK.</summary>
         /// <returns>A task representing the asynchronous test.</returns>
         [Test]
-        public async Task OnException_WithException_DoesNotThrow()
+        public async Task OnExceptionWithExceptionDoesNotThrow()
         {
             var client = CreateClient();
             var featureName = Guid.NewGuid().ToString();

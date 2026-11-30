@@ -14,7 +14,10 @@ public sealed class AppLocatorTests
     private AppLocatorScope? _scope;
 
     /// <summary>Marker service interface used by the tests.</summary>
-    private interface ITestService;
+    private interface ITestService
+    {
+        string Name { get; }
+    }
 
     /// <summary>Creates a fresh locator scope before each test.</summary>
     [Before(Test)]
@@ -31,7 +34,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that Current returns a non-null read-only resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Current_ShouldReturnReadonlyResolver()
+    public async Task CurrentShouldReturnReadonlyResolver()
     {
         var resolver = AppLocator.Current;
 
@@ -42,7 +45,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that CurrentMutable returns a non-null mutable resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CurrentMutable_ShouldReturnMutableResolver()
+    public async Task CurrentMutableShouldReturnMutableResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -53,7 +56,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that GetLocator returns the current resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetLocator_ShouldReturnResolver()
+    public async Task GetLocatorShouldReturnResolver()
     {
         var resolver = AppLocator.GetLocator();
 
@@ -64,12 +67,12 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that SetLocator throws when given a null resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_WithNullResolver_ShouldThrow() => await Assert.That(static () => AppLocator.SetLocator(null!)).ThrowsExactly<ArgumentNullException>();
+    public async Task SetLocatorWithNullResolverShouldThrow() => await Assert.That(static () => AppLocator.SetLocator(null!)).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that SetLocator updates the active resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_ShouldUpdateResolver()
+    public async Task SetLocatorShouldUpdateResolver()
     {
         var newResolver = new FuncDependencyResolver(
             static (_, _) => null!,
@@ -85,7 +88,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that Register registers a service factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_ShouldRegisterService()
+    public async Task RegisterShouldRegisterService()
     {
         var service = new TestService();
         AppLocator.Register(() => (ITestService)service);
@@ -98,7 +101,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that Register with a contract registers a service factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithContract_ShouldRegisterService()
+    public async Task RegisterWithContractShouldRegisterService()
     {
         var service = new TestService();
         AppLocator.Register(() => (ITestService)service, "test");
@@ -111,7 +114,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that RegisterConstant registers a constant instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstant_ShouldRegisterInstance()
+    public async Task RegisterConstantShouldRegisterInstance()
     {
         var service = new TestService();
         AppLocator.RegisterConstant<ITestService>(service);
@@ -124,7 +127,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that RegisterConstant with a contract registers a constant instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstant_WithContract_ShouldRegisterInstance()
+    public async Task RegisterConstantWithContractShouldRegisterInstance()
     {
         var service = new TestService();
         AppLocator.RegisterConstant<ITestService>(service, "test");
@@ -137,7 +140,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that RegisterLazySingleton defers creation until first resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_ShouldRegisterLazily()
+    public async Task RegisterLazySingletonShouldRegisterLazily()
     {
         var callCount = 0;
         AppLocator.RegisterLazySingleton(() =>
@@ -159,7 +162,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that RegisterLazySingleton with a contract defers creation until first resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingleton_WithContract_ShouldRegisterLazily()
+    public async Task RegisterLazySingletonWithContractShouldRegisterLazily()
     {
         var callCount = 0;
         AppLocator.RegisterLazySingleton(
@@ -179,7 +182,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that GetService returns the registered service.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_ShouldReturnRegisteredService()
+    public async Task GetServiceShouldReturnRegisteredService()
     {
         var service = new TestService();
 
@@ -194,7 +197,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that GetService with a contract returns the registered service.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WithContract_ShouldReturnRegisteredService()
+    public async Task GetServiceWithContractShouldReturnRegisteredService()
     {
         var service = new TestService();
 
@@ -209,7 +212,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that GetService returns null when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WithNoRegistration_ShouldReturnNull()
+    public async Task GetServiceWithNoRegistrationShouldReturnNull()
     {
         var resolved = AppLocator.GetService<ITestService>();
 
@@ -219,7 +222,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that GetServices returns all registered services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_ShouldReturnAllRegisteredServices()
+    public async Task GetServicesShouldReturnAllRegisteredServices()
     {
         var service1 = new TestService();
         var service2 = new TestService();
@@ -238,7 +241,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that GetServices with a contract returns the registered services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithContract_ShouldReturnRegisteredServices()
+    public async Task GetServicesWithContractShouldReturnRegisteredServices()
     {
         var service = new TestService();
         AppLocator.RegisterConstant<ITestService>(service, "test");
@@ -253,7 +256,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that HasRegistration returns true when a service is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WithRegisteredService_ShouldReturnTrue()
+    public async Task HasRegistrationWithRegisteredServiceShouldReturnTrue()
     {
         AppLocator.RegisterConstant<ITestService>(new TestService());
 
@@ -265,7 +268,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that HasRegistration returns false when nothing is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WithNoRegistration_ShouldReturnFalse()
+    public async Task HasRegistrationWithNoRegistrationShouldReturnFalse()
     {
         var hasRegistration = AppLocator.HasRegistration<ITestService>();
 
@@ -275,7 +278,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that HasRegistration with a contract returns true when registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WithContract_ShouldReturnTrue()
+    public async Task HasRegistrationWithContractShouldReturnTrue()
     {
         AppLocator.RegisterConstant<ITestService>(new TestService(), "test");
 
@@ -287,7 +290,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that UnregisterCurrent removes the most recent registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_ShouldRemoveLastRegistration()
+    public async Task UnregisterCurrentShouldRemoveLastRegistration()
     {
         var service1 = new TestService();
         var service2 = new TestService();
@@ -303,7 +306,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that UnregisterCurrent with a contract removes the most recent registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WithContract_ShouldRemoveLastRegistration()
+    public async Task UnregisterCurrentWithContractShouldRemoveLastRegistration()
     {
         AppLocator.RegisterConstant<ITestService>(new TestService(), "test");
         AppLocator.RegisterConstant<ITestService>(new TestService(), "test");
@@ -317,7 +320,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that UnregisterAll removes every registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_ShouldRemoveAllRegistrations()
+    public async Task UnregisterAllShouldRemoveAllRegistrations()
     {
         AppLocator.RegisterConstant<ITestService>(new TestService());
         AppLocator.RegisterConstant<ITestService>(new TestService());
@@ -331,7 +334,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that UnregisterAll with a contract removes every registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_WithContract_ShouldRemoveAllRegistrations()
+    public async Task UnregisterAllWithContractShouldRemoveAllRegistrations()
     {
         AppLocator.RegisterConstant<ITestService>(new TestService(), "test");
         AppLocator.RegisterConstant<ITestService>(new TestService(), "test");
@@ -345,14 +348,14 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that RegisterResolverCallbackChanged throws when the callback is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterResolverCallbackChanged_WithNullCallback_ShouldThrow() =>
+    public async Task RegisterResolverCallbackChangedWithNullCallbackShouldThrow() =>
         await Assert.That(static () =>
             AppLocator.RegisterResolverCallbackChanged(null!)).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that RegisterResolverCallbackChanged invokes the callback immediately.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterResolverCallbackChanged_ShouldInvokeImmediately()
+    public async Task RegisterResolverCallbackChangedShouldInvokeImmediately()
     {
         var callbackInvoked = false;
 
@@ -364,7 +367,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that SuppressResolverCallbackChangedNotifications suppresses callbacks within the scope.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SuppressResolverCallbackChangedNotifications_ShouldSuppressCallbacks()
+    public async Task SuppressResolverCallbackChangedNotificationsShouldSuppressCallbacks()
     {
         await Assert.That(AppLocator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
 
@@ -379,7 +382,7 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that resolver callback notifications are enabled by default.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AreResolverCallbackChangedNotificationsEnabled_ByDefault_ShouldBeTrue()
+    public async Task AreResolverCallbackChangedNotificationsEnabledByDefaultShouldBeTrue()
     {
         var enabled = AppLocator.AreResolverCallbackChangedNotificationsEnabled();
 
@@ -387,5 +390,8 @@ public sealed class AppLocatorTests
     }
 
     /// <summary>Concrete test service implementation.</summary>
-    private sealed class TestService : ITestService;
+    private sealed class TestService : ITestService
+    {
+        public string Name => nameof(TestService);
+    }
 }

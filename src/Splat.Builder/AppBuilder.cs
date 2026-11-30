@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.Builder;
 
 /// <summary>
@@ -13,6 +15,7 @@ namespace Splat.Builder;
 /// ensures that core services are registered before building the application instance. AppBuilder is typically used
 /// during application startup to configure dependency injection and service location. Thread safety is not guaranteed;
 /// configuration should be completed before the application is accessed from multiple threads.</remarks>
+[System.Diagnostics.DebuggerDisplay("AppBuilder: {Current}")]
 public class AppBuilder : IAppBuilder, IAppInstance
 {
     /// <summary>The registration actions applied to the resolver when the application is built.</summary>
@@ -69,10 +72,10 @@ public class AppBuilder : IAppBuilder, IAppInstance
     public IMutableDependencyResolver CurrentMutable { get; }
 
     /// <summary>Creates a new instance of the application builder using the current mutable and immutable service locators.</summary>
+    /// <returns>An <see cref="AppBuilder"/> initialized with the current service locator configuration.</returns>
     /// <remarks>Use this method to configure dependency injection and service registration for the
     /// application using the Splat framework. The returned builder is preconfigured with the application's current
     /// service locators.</remarks>
-    /// <returns>An <see cref="AppBuilder"/> initialized with the current service locator configuration.</returns>
     public static AppBuilder CreateSplatBuilder() => new(AppLocator.CurrentMutable, AppLocator.Current);
 
     /// <summary>Resets the internal builder state to its initial values for use in unit tests.</summary>
@@ -87,12 +90,12 @@ public class AppBuilder : IAppBuilder, IAppInstance
     /// <summary>
     /// Configures the application to use the current Splat service locator (AppLocator.CurrentMutable) for dependency resolution.
     /// </summary>
+    /// <returns>The current <see cref="IAppBuilder"/> instance. This enables method chaining.</returns>
     /// <remarks>This method sets the resolver and service provider delegates to use the current Splat <see
     /// cref="AppLocator"/>. Use this method when you want the application to resolve dependencies using the global
     /// Splat locator, which may be shared across different parts of the application.
     /// This is useful when configuring an external container (e.g., Autofac, DryIoc, Microsoft.Extensions.DependencyInjection)
     /// as the Splat dependency resolver prior to applying Splat registrations.</remarks>
-    /// <returns>The current <see cref="IAppBuilder"/> instance. This enables method chaining.</returns>
     public IAppBuilder UseCurrentSplatLocator()
     {
         _resolverProvider = static () => AppLocator.CurrentMutable;
@@ -113,11 +116,11 @@ public class AppBuilder : IAppBuilder, IAppInstance
     }
 
     /// <summary>Adds a custom dependency registration action to the application builder.</summary>
-    /// <remarks>Use this method to register additional services or override default registrations in the
-    /// application's dependency resolver before the application is built.</remarks>
     /// <param name="configureAction">An action that receives an <see cref="IMutableDependencyResolver"/> and performs custom service registrations.
     /// Cannot be null.</param>
     /// <returns>The current <see cref="IAppBuilder"/> instance, enabling method chaining.</returns>
+    /// <remarks>Use this method to register additional services or override default registrations in the
+    /// application's dependency resolver before the application is built.</remarks>
     public IAppBuilder WithCustomRegistration(Action<IMutableDependencyResolver> configureAction)
     {
         ArgumentExceptionHelper.ThrowIfNull(configureAction);
@@ -127,15 +130,15 @@ public class AppBuilder : IAppBuilder, IAppInstance
     }
 
     /// <summary>Adds the core framework services to the application builder.</summary>
+    /// <returns>The current <see cref="IAppBuilder"/> instance with core services registered.</returns>
     /// <remarks>This method is typically called during application startup to ensure that essential services
     /// required by the framework are available. It can be used in a fluent configuration chain.</remarks>
-    /// <returns>The current <see cref="IAppBuilder"/> instance with core services registered.</returns>
     public virtual IAppBuilder WithCoreServices() => this;
 
     /// <summary>Finalizes the configuration and builds the application instance, making it ready for use.</summary>
+    /// <returns>The current application instance with all configured services and registrations applied.</returns>
     /// <remarks>Subsequent calls to this method after the initial build have no effect and return the same
     /// instance. After building, further modifications to the builder's configuration are not applied.</remarks>
-    /// <returns>The current application instance with all configured services and registrations applied.</returns>
     public IAppInstance Build()
     {
         // If the builder has already been built, do nothing.
@@ -165,7 +168,7 @@ public class AppBuilder : IAppBuilder, IAppInstance
     /// <returns>A tuple containing two Boolean values: <see langword="true"/> if the object has been built; otherwise, <see
     /// langword="false"/>. The second value is <see langword="true"/> if the builder is currently being used;
     /// otherwise, <see langword="false"/>.</returns>
-    internal static (bool hasBeenBuilt, bool usingBuilder) GetState() =>
+    internal static (bool HasBeenBuilt, bool UsingBuilder) GetState() =>
         (HasBeenBuilt, UsingBuilder);
 
     /// <summary>Restores the internal build state from the specified tuple. Use for test isolation. Used by test scopes.</summary>
@@ -180,5 +183,6 @@ public class AppBuilder : IAppBuilder, IAppInstance
     /// <summary>Resets the state to default for test isolation. Used by test scopes.</summary>
     /// <remarks>This method is intended for internal use to reinitialize static state. It should not be
     /// called from external code.</remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static void ResetState() => RestoreState(false, false);
 }

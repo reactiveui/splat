@@ -31,7 +31,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache isolates registrations per resolver state.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_IsolatePerResolverState()
+    public async Task ContainerCacheShouldIsolatePerResolverState()
     {
         // Arrange
         var state1 = new ResolverState();
@@ -57,7 +57,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache reuses the same container for the same resolver state.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_ReuseContainerForSameState()
+    public async Task ContainerCacheShouldReuseContainerForSameState()
     {
         // Arrange
         var state = new ResolverState();
@@ -73,7 +73,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache returns an empty container for a new resolver state.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_ReturnEmptyForNewState()
+    public async Task ContainerCacheShouldReturnEmptyForNewState()
     {
         // Arrange
         var state = new ResolverState();
@@ -91,7 +91,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache handles factory-based registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_HandleFactoryRegistrations()
+    public async Task ContainerCacheShouldHandleFactoryRegistrations()
     {
         // Arrange
         var state = new ResolverState();
@@ -116,7 +116,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache returns the most recently added registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_ReturnMostRecentRegistration()
+    public async Task ContainerCacheShouldReturnMostRecentRegistration()
     {
         // Arrange
         var state = new ResolverState();
@@ -137,7 +137,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache removes the current registration, exposing the previous one.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_RemoveCurrent()
+    public async Task ContainerCacheShouldRemoveCurrent()
     {
         // Arrange
         var state = new ResolverState();
@@ -157,7 +157,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache clears all registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_Should_ClearAllRegistrations()
+    public async Task ContainerCacheShouldClearAllRegistrations()
     {
         // Arrange
         var state = new ResolverState();
@@ -178,7 +178,7 @@ public class ContainerCacheTests
     /// <summary>Verifies that ContainerCache GetAll returns all registrations in order.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ContainerCache_GetAll_Should_ReturnAllRegistrations()
+    public async Task ContainerCacheGetAllShouldReturnAllRegistrations()
     {
         // Arrange
         var state = new ResolverState();

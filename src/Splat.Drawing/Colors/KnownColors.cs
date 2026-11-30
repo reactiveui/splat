@@ -270,11 +270,13 @@ internal static class KnownColors
     /// <summary>Gets the ARGB value (<c>0xAARRGGBB</c>) for a known color.</summary>
     /// <param name="kc">The known color.</param>
     /// <returns>The packed ARGB value for the known color.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static uint GetArgb(KnownColor kc) => ArgbValues[(int)kc];
 
     /// <summary>Finds the index of the supplied packed ARGB value in the known-color table.</summary>
     /// <param name="argb">The packed ARGB value (<c>0xAARRGGBB</c>) to locate.</param>
     /// <returns>The zero-based index of the value, or <c>-1</c> when it is not present.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static int IndexOfArgb(uint argb) => Array.IndexOf(ArgbValues, argb);
 
     /// <summary>

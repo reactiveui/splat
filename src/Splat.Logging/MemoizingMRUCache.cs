@@ -4,15 +4,17 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
+using System.Runtime.CompilerServices;
 
 #if NET8_0_OR_GREATER
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 #endif
 
 namespace Splat;
 
 /// <summary>Represents a memoizing Most-Recently-Used (MRU) cache.</summary>
+/// <typeparam name="TParam">The key type.</typeparam>
+/// <typeparam name="TVal">The cached value type.</typeparam>
 /// <remarks>
 /// <para>
 /// This cache memoizes a calculation function: given the same key, it returns the cached value without recomputing.
@@ -24,8 +26,7 @@ namespace Splat;
 /// The cache intentionally does not attempt to be lock-free because dictionary and MRU list updates must be coordinated.
 /// </para>
 /// </remarks>
-/// <typeparam name="TParam">The key type.</typeparam>
-/// <typeparam name="TVal">The cached value type.</typeparam>
+[System.Diagnostics.DebuggerDisplay("MemoizingMRUCache: {_gate}")]
 public sealed class MemoizingMRUCache<TParam, TVal>
     where TParam : notnull
 {
@@ -48,7 +49,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
     private LinkedList<TParam> _mruList;
 
     /// <summary>Dictionary from key to its MRU node and cached value.</summary>
-    private Dictionary<TParam, (LinkedListNode<TParam> node, TVal value)> _entries;
+    private Dictionary<TParam, (LinkedListNode<TParam> Node, TVal Value)> _entries;
 
     /// <summary>Initializes a new instance of the <see cref="MemoizingMRUCache{TParam, TVal}"/> class.</summary>
     /// <param name="calculationFunc">The calculation function used to produce values for missing keys.</param>
@@ -112,6 +113,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
     /// <param name="key">The cache key.</param>
     /// <returns>The cached or computed value.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="key"/> is <see langword="null"/>.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public TVal Get(TParam key) => Get(key, context: null);
 
     /// <summary>Gets the cached value for <paramref name="key"/>, computing and caching it if necessary.</summary>
@@ -128,8 +130,8 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         {
             if (_entries.TryGetValue(key, out var found))
             {
-                Refresh_NoThrow(found.node);
-                return found.value;
+                Refresh_NoThrow(found.Node);
+                return found.Value;
             }
         }
 
@@ -145,8 +147,8 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         {
             if (_entries.TryGetValue(key, out var found))
             {
-                Refresh_NoThrow(found.node);
-                return found.value;
+                Refresh_NoThrow(found.Node);
+                return found.Value;
             }
 
             var node = new LinkedListNode<TParam>(key);
@@ -189,8 +191,8 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         {
             if (_entries.TryGetValue(key, out var found))
             {
-                Refresh_NoThrow(found.node);
-                result = found.value;
+                Refresh_NoThrow(found.Node);
+                result = found.Value;
                 return true;
             }
         }
@@ -216,12 +218,12 @@ public sealed class MemoizingMRUCache<TParam, TVal>
                 return;
             }
 
-            _mruList.Remove(found.node);
+            _mruList.Remove(found.Node);
             _ = _entries.Remove(key);
 
             if (_releaseFunction is not null)
             {
-                toRelease = found.value;
+                toRelease = found.Value;
                 hasRelease = true;
             }
         }
@@ -236,6 +238,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
     }
 
     /// <summary>Invalidates all items in the cache.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void InvalidateAll() => InvalidateAll(aggregateReleaseExceptions: false);
 
     /// <summary>Invalidates all items in the cache.</summary>
@@ -243,9 +246,10 @@ public sealed class MemoizingMRUCache<TParam, TVal>
     /// When <see langword="true"/>, release exceptions are collected and rethrown as an <see cref="AggregateException"/>
     /// after all entries have been processed.
     /// </param>
+    /// <exception cref="AggregateException">Thrown when <paramref name="aggregateReleaseExceptions"/> is <see langword="true"/> and a release callback failed.</exception>
     public void InvalidateAll(bool aggregateReleaseExceptions)
     {
-        Dictionary<TParam, (LinkedListNode<TParam> node, TVal value)> oldEntries;
+        Dictionary<TParam, (LinkedListNode<TParam> Node, TVal Value)> oldEntries;
 
         lock (_gate)
         {
@@ -269,7 +273,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         {
             foreach (var item in oldEntries)
             {
-                _releaseFunction(item.Value.value);
+                _releaseFunction(item.Value.Value);
             }
 
             return;
@@ -281,7 +285,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         {
             try
             {
-                _releaseFunction(item.Value.value);
+                _releaseFunction(item.Value.Value);
             }
             catch (Exception e)
             {
@@ -313,7 +317,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
 
             foreach (var entry in _entries)
             {
-                result[i] = entry.Value.value;
+                result[i] = entry.Value.Value;
                 i++;
             }
 
@@ -417,10 +421,10 @@ public sealed class MemoizingMRUCache<TParam, TVal>
             ref var entry = ref CollectionsMarshal.GetValueRefOrNullRef(_entries, key);
             if (!Unsafe.IsNullRef(ref entry))
             {
-                RecordEvictedValueNoThrow(entry.value, ref singleEvicted, ref hasSingleEvicted, ref batchEvicted);
+                RecordEvictedValueNoThrow(entry.Value, ref singleEvicted, ref hasSingleEvicted, ref batchEvicted);
             }
 #else
-            RecordEvictedValueNoThrow(_entries[key].value, ref singleEvicted, ref hasSingleEvicted, ref batchEvicted);
+            RecordEvictedValueNoThrow(_entries[key].Value, ref singleEvicted, ref hasSingleEvicted, ref batchEvicted);
 #endif
 
             _ = _entries.Remove(key);

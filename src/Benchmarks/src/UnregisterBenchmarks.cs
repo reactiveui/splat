@@ -1,6 +1,5 @@
-// Copyright (c) 2025 ReactiveUI. All rights reserved.
-// Licensed to ReactiveUI under one or more agreements.
-// ReactiveUI licenses this file to you under the MIT license.
+// Copyright (c) 2019-2026 ReactiveUI Association Incorporated. All rights reserved.
+// ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
 using System;
@@ -9,27 +8,28 @@ using BenchmarkDotNet.Jobs;
 
 namespace Splat.Benchmarks;
 
-/// <summary>
-/// Benchmarks for unregister operations.
-/// Pre-populates resolvers to measure only unregistration cost.
-/// </summary>
+/// <summary>Benchmarks for unregister operations. Pre-populates resolvers to measure only unregistration cost.</summary>
 [SimpleJob(RuntimeMoniker.Net462)]
 [SimpleJob(RuntimeMoniker.Net80)]
 [SimpleJob(RuntimeMoniker.Net10_0)]
 [SimpleJob(RuntimeMoniker.NativeAot10_0, id: nameof(RuntimeMoniker.NativeAot10_0))]
 [MemoryDiagnoser]
 [MarkdownExporterAttribute.GitHub]
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Naming", "CA1707:Identifiers should not contain underscores", Justification = "Benchmarks its fine")]
 public class UnregisterBenchmarks
 {
+    /// <summary>The resolver under test.</summary>
     private IMutableDependencyResolver _resolver = null!;
 
+    /// <summary>Gets or sets the resolver used by the benchmark.</summary>
     [ParamsAllValues]
     public ResolverType Resolver { get; set; }
 
+    /// <summary>Gets or sets the registration count used by the benchmark.</summary>
     [Params(BenchmarkConstants.SmallMutationCount, BenchmarkConstants.MediumMutationCount, BenchmarkConstants.LargeMutationCount)]
     public int RegistrationCount { get; set; }
 
+    /// <summary>Creates the resolver and registers the services before the benchmark runs.</summary>
+    /// <exception cref="InvalidOperationException">Thrown when the resolver type is unknown.</exception>
     [IterationSetup]
     public void Setup()
     {
@@ -43,18 +43,19 @@ public class UnregisterBenchmarks
 
         for (var i = 0; i < RegistrationCount; i++)
         {
-            _resolver.Register(() => new ViewModel());
+            _resolver.Register(static () => new ViewModel());
         }
     }
 
+    /// <summary>Disposes the resolver after the benchmark runs.</summary>
     [IterationCleanup]
     public void Cleanup()
     {
         (_resolver as IDisposable)?.Dispose();
         GlobalGenericFirstDependencyResolver.Clear();
-        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
     }
 
+    /// <summary>Measures the unregister current scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("Unregister", "Current")]
     public void UnregisterCurrent()
@@ -65,13 +66,14 @@ public class UnregisterBenchmarks
         }
     }
 
+    /// <summary>Measures the unregister all scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("Unregister", "All")]
     public void UnregisterAll()
     {
         for (var i = 0; i < RegistrationCount; i++)
         {
-            _resolver.Register(() => new ViewModel());
+            _resolver.Register(static () => new ViewModel());
             _resolver.UnregisterAll<ViewModel>();
         }
     }

@@ -4,6 +4,7 @@
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Splat.Tests")]
 namespace Splat.Builder;
 
+[System.Diagnostics.DebuggerDisplay("AppBuilder: {Current}")]
 public class AppBuilder : Splat.Builder.IAppBuilder, Splat.Builder.IAppInstance
 {
     public AppBuilder(Splat.IMutableDependencyResolver resolver) { }

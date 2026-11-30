@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.Common.Test;
 
 /// <summary>
@@ -31,5 +33,6 @@ public sealed class BitmapLoaderScope : IDisposable
     }
 
     /// <summary>Restores the BitmapLoader to its previous state.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => BitmapLoader.RestoreState(_savedState);
 }

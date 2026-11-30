@@ -15,7 +15,7 @@ public sealed class ExceptionlessFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies the constructor throws when the feature name is null or whitespace.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_Should_Throw_When_FeatureName_Is_Whitespace()
+    public async Task ConstructorShouldThrowWhenFeatureNameIsWhitespace()
     {
         ConfigureDefaultClient();
         await Assert.That(static () => new ExceptionlessFeatureUsageTrackingSession(" ")).Throws<ArgumentException>();
@@ -24,7 +24,7 @@ public sealed class ExceptionlessFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies <see cref="ExceptionlessFeatureUsageTrackingSession.SubFeature(string)"/> creates a child session referencing its parent.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubFeature_Should_Create_Child_Session()
+    public async Task SubFeatureShouldCreateChildSession()
     {
         ConfigureDefaultClient();
         var session = new ExceptionlessFeatureUsageTrackingSession("parent");
@@ -38,7 +38,7 @@ public sealed class ExceptionlessFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies <see cref="ExceptionlessFeatureUsageTrackingSession.OnException(Exception)"/> does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task OnException_Should_Not_Throw()
+    public async Task OnExceptionShouldNotThrow()
     {
         ConfigureDefaultClient();
         var session = new ExceptionlessFeatureUsageTrackingSession("feature");
@@ -49,7 +49,7 @@ public sealed class ExceptionlessFeatureUsageTrackingSessionCoverageTests
     /// <summary>Verifies <see cref="ExceptionlessFeatureUsageTrackingSession.Dispose"/> does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_Should_Not_Throw()
+    public async Task DisposeShouldNotThrow()
     {
         ConfigureDefaultClient();
         var session = new ExceptionlessFeatureUsageTrackingSession("feature");

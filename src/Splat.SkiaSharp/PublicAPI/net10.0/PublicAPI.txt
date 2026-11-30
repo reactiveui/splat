@@ -14,6 +14,7 @@ namespace Splat.SkiaSharp
     {
         extension(SkiaSharp.SKBitmap value)
         {
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
             public Splat.IBitmap FromNative() { }
         }
         extension(Splat.IBitmap value)
@@ -29,6 +30,7 @@ namespace Splat.SkiaSharp
             public void UseSkiaSharpBitmapLoader(SkiaSharp.SKSamplingOptions sampling) { }
         }
     }
+    [System.Diagnostics.DebuggerDisplay("SkiaBitmap: {Width}")]
     public sealed class SkiaBitmap : Splat.IBitmap
     {
         public SkiaBitmap(SkiaSharp.SKBitmap bitmap) { }
@@ -39,8 +41,10 @@ namespace Splat.SkiaSharp
         public float Width { get; }
         public void Dispose() { }
         public System.Threading.Tasks.Task Save(SkiaSharp.SKEncodedImageFormat format, float quality, System.IO.Stream target) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Threading.Tasks.Task Save(Splat.CompressedBitmapFormat format, float quality, System.IO.Stream target) { }
     }
+    [System.Diagnostics.DebuggerDisplay("SkiaBitmapLoader: {Sampling}")]
     public sealed class SkiaBitmapLoader : Splat.IBitmapLoader
     {
         public SkiaBitmapLoader() { }
@@ -48,6 +52,7 @@ namespace Splat.SkiaSharp
         public SkiaSharp.SKSamplingOptions Sampling { get; }
         public Splat.IBitmap Create(float width, float height) { }
         public System.Threading.Tasks.Task<Splat.IBitmap?> Load(System.IO.Stream sourceStream, float? desiredWidth, float? desiredHeight) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.IBitmap? LoadFromMemory(System.ReadOnlyMemory<byte> source, float? desiredWidth, float? desiredHeight) { }
         public Splat.IBitmap? LoadFromMemory(System.ReadOnlyMemory<byte> source, float? desiredWidth, float? desiredHeight, System.Threading.CancellationToken cancellationToken) { }
         public System.Threading.Tasks.Task<Splat.IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) { }

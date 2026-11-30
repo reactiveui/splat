@@ -28,10 +28,10 @@ public static class ResolverMixins
         /// Registers the specified service type with the dependency resolver using its parameterless constructor, and
         /// returns the resolver for chaining.
         /// </summary>
-        /// <remarks>This method is useful for registering simple services that can be constructed using a
-        /// parameterless constructor. It enables fluent registration of multiple services in a single statement.</remarks>
         /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
         /// <returns>The same dependency resolver instance, to allow for method chaining.</returns>
+        /// <remarks>This method is useful for registering simple services that can be constructed using a
+        /// parameterless constructor. It enables fluent registration of multiple services in a single statement.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService>()
             where TService : new()
         {
@@ -45,13 +45,13 @@ public static class ResolverMixins
         /// Registers a service of type TService with the specified contract using its default constructor, and returns the
         /// resolver for chaining.
         /// </summary>
-        /// <remarks>This method is useful for fluent registration of services that can be constructed using a
-        /// parameterless constructor. If a service with the same type and contract is already registered, this registration
-        /// may override the previous one depending on the resolver's implementation.</remarks>
         /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
         /// <param name="contract">An optional contract string that distinguishes this registration from others of the same service type. Can be
         /// null or empty for the default contract.</param>
         /// <returns>The same IMutableDependencyResolver instance, to allow for method chaining.</returns>
+        /// <remarks>This method is useful for fluent registration of services that can be constructed using a
+        /// parameterless constructor. If a service with the same type and contract is already registered, this registration
+        /// may override the previous one depending on the resolver's implementation.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService>(string contract)
             where TService : new()
         {
@@ -65,11 +65,11 @@ public static class ResolverMixins
         /// Registers a factory method for the specified service type and returns the dependency resolver to enable fluent
         /// chaining.
         /// </summary>
-        /// <remarks>This method is intended for use in fluent configuration scenarios, allowing multiple service
-        /// registrations to be chained together.</remarks>
         /// <typeparam name="TService">The type of service to register with the dependency resolver.</typeparam>
         /// <param name="factory">A delegate that creates instances of the service type. Cannot be null.</param>
         /// <returns>The same dependency resolver instance, to allow for method chaining.</returns>
+        /// <remarks>This method is intended for use in fluent configuration scenarios, allowing multiple service
+        /// registrations to be chained together.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService>(Func<TService> factory)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -83,14 +83,14 @@ public static class ResolverMixins
         /// Registers a factory method for the specified service type and contract, and returns the dependency resolver to
         /// enable fluent configuration.
         /// </summary>
-        /// <remarks>This method enables fluent registration of services by returning the original resolver
-        /// instance. If a contract is specified, the service is registered under that contract; otherwise, it is registered
-        /// as the default implementation.</remarks>
         /// <typeparam name="TService">The type of service to register with the dependency resolver.</typeparam>
         /// <param name="factory">A function that creates instances of the service type. Cannot be null.</param>
         /// <param name="contract">An optional contract string that distinguishes this registration from others of the same service type. May be
         /// null or empty to indicate the default contract.</param>
         /// <returns>The same dependency resolver instance, to allow for method chaining.</returns>
+        /// <remarks>This method enables fluent registration of services by returning the original resolver
+        /// instance. If a contract is specified, the service is registered under that contract; otherwise, it is registered
+        /// as the default implementation.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService>(Func<TService> factory, string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -101,12 +101,12 @@ public static class ResolverMixins
         }
 
         /// <summary>Registers a service implementation with the dependency resolver and returns the resolver for chaining.</summary>
-        /// <remarks>This method registers <typeparamref name="TImplementation"/> as the implementation for
-        /// <typeparamref name="TService"/> using a parameterless constructor. Subsequent calls to resolve <typeparamref
-        /// name="TService"/> will create new instances of <typeparamref name="TImplementation"/>.</remarks>
         /// <typeparam name="TService">The type of the service to register.</typeparam>
         /// <typeparam name="TImplementation">The concrete type that implements <typeparamref name="TService"/>. Must have a parameterless constructor.</typeparam>
         /// <returns>The same <see cref="IMutableDependencyResolver"/> instance, to allow for method chaining.</returns>
+        /// <remarks>This method registers <typeparamref name="TImplementation"/> as the implementation for
+        /// <typeparamref name="TService"/> using a parameterless constructor. Subsequent calls to resolve <typeparamref
+        /// name="TService"/> will create new instances of <typeparamref name="TImplementation"/>.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService, TImplementation>()
             where TImplementation : TService, new()
         {
@@ -120,13 +120,13 @@ public static class ResolverMixins
         /// Registers a service implementation with the specified contract and returns the dependency resolver to enable
         /// fluent configuration.
         /// </summary>
-        /// <remarks>This method registers <typeparamref name="TImplementation"/> as an implementation of
-        /// <typeparamref name="TService"/> using a parameterless constructor. It is intended for use in fluent registration
-        /// scenarios.</remarks>
         /// <typeparam name="TService">The type of the service to register.</typeparam>
         /// <typeparam name="TImplementation">The concrete type that implements <typeparamref name="TService"/>. Must have a parameterless constructor.</typeparam>
         /// <param name="contract">The contract name used to distinguish this registration. May be null or empty to indicate the default contract.</param>
         /// <returns>The same dependency resolver instance, to allow for method chaining.</returns>
+        /// <remarks>This method registers <typeparamref name="TImplementation"/> as an implementation of
+        /// <typeparamref name="TService"/> using a parameterless constructor. It is intended for use in fluent registration
+        /// scenarios.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService, TImplementation>(string contract)
             where TImplementation : TService, new()
         {
@@ -140,12 +140,12 @@ public static class ResolverMixins
         /// Registers a factory method for creating instances of the specified implementation type as the given service
         /// type, and returns the dependency resolver to enable fluent configuration.
         /// </summary>
-        /// <remarks>This method is intended for fluent registration of services and implementations. The factory
-        /// method is invoked each time an instance of the service is requested.</remarks>
         /// <typeparam name="TService">The type of the service to register.</typeparam>
         /// <typeparam name="TImplementation">The concrete type that implements or derives from <typeparamref name="TService"/>.</typeparam>
         /// <param name="factory">A factory method that creates instances of <typeparamref name="TImplementation"/>. Cannot be null.</param>
         /// <returns>The same <see cref="IMutableDependencyResolver"/> instance, to allow for method chaining.</returns>
+        /// <remarks>This method is intended for fluent registration of services and implementations. The factory
+        /// method is invoked each time an instance of the service is requested.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService, TImplementation>(Func<TImplementation> factory)
             where TImplementation : TService
         {
@@ -160,14 +160,14 @@ public static class ResolverMixins
         /// Registers a factory method for a service implementation with the specified contract and returns the dependency
         /// resolver for chaining.
         /// </summary>
-        /// <remarks>This method is intended for fluent registration of services. The implementation type must be
-        /// assignable to the service type.</remarks>
         /// <typeparam name="TService">The type of the service to register.</typeparam>
         /// <typeparam name="TImplementation">The concrete type that implements the service.</typeparam>
         /// <param name="factory">A factory method that creates instances of the implementation type. Cannot be null.</param>
         /// <param name="contract">An optional contract string used to distinguish between multiple registrations of the same service type. May be
         /// null or empty.</param>
         /// <returns>The same dependency resolver instance, to support method chaining.</returns>
+        /// <remarks>This method is intended for fluent registration of services. The implementation type must be
+        /// assignable to the service type.</remarks>
         public IMutableDependencyResolver RegisterAnd<TService, TImplementation>(Func<TImplementation> factory, string contract)
             where TImplementation : TService
         {
@@ -182,14 +182,14 @@ public static class ResolverMixins
         /// Registers a constant instance for the specified service type in the dependency resolver and returns the resolver
         /// for chaining.
         /// </summary>
-        /// <remarks>This method is useful for registering singleton or pre-constructed instances with the
-        /// dependency resolver. Subsequent resolutions of the specified service type will return the provided constant
-        /// instance.</remarks>
         /// <param name="value">The constant instance to associate with the specified service type. May be null if the service type allows null
         /// values.</param>
         /// <param name="serviceType">The type of service to associate with the constant instance. This type will be used to resolve the registered
         /// value.</param>
         /// <returns>The same dependency resolver instance, enabling method chaining.</returns>
+        /// <remarks>This method is useful for registering singleton or pre-constructed instances with the
+        /// dependency resolver. Subsequent resolutions of the specified service type will return the provided constant
+        /// instance.</remarks>
         public IMutableDependencyResolver RegisterConstantAnd(object value, Type serviceType)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -202,15 +202,15 @@ public static class ResolverMixins
         /// Registers a constant value for the specified service type and contract in the dependency resolver, and returns
         /// the resolver to enable method chaining.
         /// </summary>
-        /// <remarks>This method is intended for use with dependency injection scenarios where a specific instance
-        /// should always be returned for a given service type and contract. The registered value will be returned for all
-        /// subsequent resolutions of the specified service type and contract.</remarks>
         /// <param name="value">The constant value to register for the specified service type and contract. May be null if the service type
         /// allows null values.</param>
         /// <param name="serviceType">The type of service to associate with the registered value. Cannot be null.</param>
         /// <param name="contract">An optional contract name to distinguish between multiple registrations of the same service type. May be null or
         /// empty.</param>
         /// <returns>The same <see cref="IMutableDependencyResolver"/> instance, enabling method chaining.</returns>
+        /// <remarks>This method is intended for use with dependency injection scenarios where a specific instance
+        /// should always be returned for a given service type and contract. The registered value will be returned for all
+        /// subsequent resolutions of the specified service type and contract.</remarks>
         public IMutableDependencyResolver RegisterConstantAnd(object value, Type serviceType, string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -223,11 +223,11 @@ public static class ResolverMixins
         /// Registers a single, shared instance of the specified service type in the dependency resolver and returns the
         /// resolver for chaining.
         /// </summary>
+        /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
+        /// <returns>The same dependency resolver instance, to support method chaining.</returns>
         /// <remarks>This method creates a single instance of the service type and registers it as a constant,
         /// ensuring that all resolutions of the service return the same object. This is useful for registering stateless or
         /// singleton services.</remarks>
-        /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
-        /// <returns>The same dependency resolver instance, to support method chaining.</returns>
         public IMutableDependencyResolver RegisterConstantAnd<TService>()
             where TService : new()
         {
@@ -238,13 +238,13 @@ public static class ResolverMixins
         }
 
         /// <summary>Registers a singleton instance of the specified service type and returns the resolver to enable method chaining.</summary>
-        /// <remarks>This method creates a single instance of the specified service type using its parameterless
-        /// constructor and registers it as a constant for the given contract. Subsequent resolutions of the service will
-        /// return the same instance.</remarks>
         /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
         /// <param name="contract">An optional contract string used to distinguish between multiple registrations of the same service type. May be
         /// null or empty.</param>
         /// <returns>The same dependency resolver instance, to allow for fluent registration of additional services.</returns>
+        /// <remarks>This method creates a single instance of the specified service type using its parameterless
+        /// constructor and registers it as a constant for the given contract. Subsequent resolutions of the service will
+        /// return the same instance.</remarks>
         public IMutableDependencyResolver RegisterConstantAnd<TService>(string contract)
             where TService : new()
         {
@@ -255,12 +255,12 @@ public static class ResolverMixins
         }
 
         /// <summary>Registers a constant instance of the specified service type and returns the resolver for chaining.</summary>
-        /// <remarks>This method is typically used to register singleton or pre-constructed service instances. The
-        /// registered value will be returned for all requests for the specified service type.</remarks>
         /// <typeparam name="TService">The type of the service to register.</typeparam>
         /// <param name="value">The constant instance of the service to register. This instance will always be returned for the specified
         /// service type.</param>
         /// <returns>The same dependency resolver instance, to support method chaining.</returns>
+        /// <remarks>This method is typically used to register singleton or pre-constructed service instances. The
+        /// registered value will be returned for all requests for the specified service type.</remarks>
         public IMutableDependencyResolver RegisterConstantAnd<TService>(TService value)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -272,14 +272,14 @@ public static class ResolverMixins
         /// Registers a constant instance of the specified service type with the dependency resolver and returns the
         /// resolver for chaining.
         /// </summary>
-        /// <remarks>Use this method to register a singleton or constant value for a service type, ensuring that
-        /// the same instance is returned for all requests matching the specified contract.</remarks>
         /// <typeparam name="TService">The type of the service to register.</typeparam>
         /// <param name="value">The constant instance of the service to register. This instance will always be returned for the specified
         /// contract and service type.</param>
         /// <param name="contract">An optional contract string used to distinguish between multiple registrations of the same service type. Can be
         /// null or empty.</param>
         /// <returns>The same dependency resolver instance, enabling method chaining.</returns>
+        /// <remarks>Use this method to register a singleton or constant value for a service type, ensuring that
+        /// the same instance is returned for all requests matching the specified contract.</remarks>
         public IMutableDependencyResolver RegisterConstantAnd<TService>(TService value, string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -288,13 +288,13 @@ public static class ResolverMixins
         }
 
         /// <summary>Registers a singleton service with lazy initialization and returns the dependency resolver for chaining.</summary>
-        /// <remarks>The service instance is created on the first request using the specified factory and is
-        /// shared for all subsequent requests. This method is useful for registering expensive or stateful services that
-        /// should be instantiated only once.</remarks>
         /// <param name="valueFactory">A delegate that provides the instance of the service when first requested. The factory is invoked only once, and
         /// the same instance is returned for subsequent requests.</param>
         /// <param name="serviceType">The type of the service to register as a singleton. Cannot be null.</param>
         /// <returns>The same dependency resolver instance, enabling method chaining.</returns>
+        /// <remarks>The service instance is created on the first request using the specified factory and is
+        /// shared for all subsequent requests. This method is useful for registering expensive or stateful services that
+        /// should be instantiated only once.</remarks>
         public IMutableDependencyResolver RegisterLazySingletonAnd(Func<object> valueFactory, Type serviceType)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -308,15 +308,15 @@ public static class ResolverMixins
         /// Registers a singleton service in the dependency resolver using a factory method that is lazily evaluated, and
         /// returns the resolver to allow for method chaining.
         /// </summary>
-        /// <remarks>The service instance is created the first time it is requested, and the same instance is
-        /// returned for all subsequent requests. This method is thread-safe and ensures that the factory is invoked only
-        /// once, even in multithreaded scenarios.</remarks>
         /// <param name="valueFactory">A delegate that provides the instance of the service when first requested. The factory is invoked only once, and
         /// the same instance is returned for subsequent requests.</param>
         /// <param name="serviceType">The type of the service to register. This specifies the contract type that consumers will request.</param>
         /// <param name="contract">An optional contract name used to distinguish between multiple registrations of the same service type. May be
         /// null or empty for the default contract.</param>
         /// <returns>The same dependency resolver instance, enabling method chaining.</returns>
+        /// <remarks>The service instance is created the first time it is requested, and the same instance is
+        /// returned for all subsequent requests. This method is thread-safe and ensures that the factory is invoked only
+        /// once, even in multithreaded scenarios.</remarks>
         public IMutableDependencyResolver RegisterLazySingletonAnd(Func<object> valueFactory, Type serviceType, string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
@@ -330,11 +330,11 @@ public static class ResolverMixins
         /// Registers a lazily instantiated singleton of type TService with the specified dependency resolver and returns
         /// the resolver for chaining.
         /// </summary>
+        /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
+        /// <returns>The same dependency resolver instance, to support method chaining.</returns>
         /// <remarks>The singleton instance of TService is created on first request and reused for subsequent
         /// resolutions. This method is useful for registering services that are expensive to create or should be
         /// instantiated only once per resolver.</remarks>
-        /// <typeparam name="TService">The type of service to register. Must have a public parameterless constructor.</typeparam>
-        /// <returns>The same dependency resolver instance, to support method chaining.</returns>
         public IMutableDependencyResolver RegisterLazySingletonAnd<TService>()
             where TService : new()
         {
@@ -349,12 +349,12 @@ public static class ResolverMixins
         /// Registers a singleton service of type TService using lazy initialization and returns the dependency resolver for
         /// chaining.
         /// </summary>
-        /// <remarks>The service instance is created on first request and shared for all subsequent requests. This
-        /// method is useful for registering services that are expensive to create or should only be instantiated once per
-        /// resolver.</remarks>
         /// <typeparam name="TService">The type of the service to register. Must have a public parameterless constructor.</typeparam>
         /// <param name="contract">An optional contract string used to distinguish between multiple registrations of the same service type.</param>
         /// <returns>The same dependency resolver instance, enabling method chaining.</returns>
+        /// <remarks>The service instance is created on first request and shared for all subsequent requests. This
+        /// method is useful for registering services that are expensive to create or should only be instantiated once per
+        /// resolver.</remarks>
         public IMutableDependencyResolver RegisterLazySingletonAnd<TService>(string contract)
             where TService : new()
         {
@@ -369,12 +369,12 @@ public static class ResolverMixins
         /// Registers a singleton service of type TService with the resolver using a factory method, and returns the
         /// resolver to enable method chaining.
         /// </summary>
-        /// <remarks>The singleton instance of TService is created lazily and only once, upon the first request.
-        /// Subsequent requests will return the same instance. This method is intended for use in fluent registration
-        /// scenarios.</remarks>
         /// <typeparam name="TService">The type of the service to register. Must have a public parameterless constructor.</typeparam>
         /// <param name="valueFactory">A factory method used to create the singleton instance of TService. Cannot be null.</param>
         /// <returns>The same IMutableDependencyResolver instance, to allow for fluent configuration.</returns>
+        /// <remarks>The singleton instance of TService is created lazily and only once, upon the first request.
+        /// Subsequent requests will return the same instance. This method is intended for use in fluent registration
+        /// scenarios.</remarks>
         public IMutableDependencyResolver RegisterLazySingletonAnd<
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] TService>(
                 Func<TService> valueFactory)
@@ -387,14 +387,14 @@ public static class ResolverMixins
         }
 
         /// <summary>Registers a singleton service of type TService using a lazy value factory and returns the resolver for chaining.</summary>
-        /// <remarks>The service instance is created lazily and only once, upon the first request. Subsequent
-        /// requests return the same instance. This method is useful for registering expensive or stateful services that
-        /// should be instantiated only when needed.</remarks>
         /// <typeparam name="TService">The type of the service to register. Must have a public parameterless constructor.</typeparam>
         /// <param name="valueFactory">A function that creates an instance of TService when first requested. Cannot be null.</param>
         /// <param name="contract">An optional contract string used to distinguish between multiple registrations of the same service type. May be
         /// null.</param>
         /// <returns>The same IMutableDependencyResolver instance, enabling method chaining.</returns>
+        /// <remarks>The service instance is created lazily and only once, upon the first request. Subsequent
+        /// requests return the same instance. This method is useful for registering expensive or stateful services that
+        /// should be instantiated only when needed.</remarks>
         public IMutableDependencyResolver RegisterLazySingletonAnd<
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] TService>(
                 Func<TService> valueFactory,

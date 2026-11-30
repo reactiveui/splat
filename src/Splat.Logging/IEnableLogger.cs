@@ -21,6 +21,10 @@ namespace Splat;
 [ComVisible(false)]
 [SuppressMessage(
     "Design",
+    "CA1040:Avoid empty interfaces",
+    Justification = "Marker interface for logger enablement; removing it would change the shipped public API.")]
+[SuppressMessage(
+    "Design",
     "SST1437:Avoid empty interfaces",
     Justification = "Marker interface for logger enablement; the Log() mixin keys off it.")]
 public interface IEnableLogger;

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 
 namespace Splat.Microsoft.Extensions.Logging;
@@ -22,6 +23,7 @@ public sealed class MicrosoftExtensionsLogProvider : ILoggerProvider
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public global::Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) => new SplatLoggingAdapter();
 
     /// <summary>Adapts a Splat logger so it can be consumed through the Microsoft.Extensions.Logging abstraction.</summary>

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Drawing;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -42,10 +43,10 @@ public static class PointMathExtensions
         public bool WithinEpsilonOf(PointF other, float epsilon) => value.DistanceTo(other) < epsilon;
 
         /// <summary>Calculates the dot product of two 2D points represented by <see cref="PointF"/> instances.</summary>
-        /// <remarks>The dot product is calculated as (value.X * other.X) + (value.Y * other.Y). This operation is
-        /// commonly used in vector mathematics to determine the angle or projection between two vectors.</remarks>
         /// <param name="other">The second point to use in the dot product calculation.</param>
         /// <returns>A single-precision floating-point value representing the dot product of the two points.</returns>
+        /// <remarks>The dot product is calculated as (value.X * other.X) + (value.Y * other.Y). This operation is
+        /// commonly used in vector mathematics to determine the angle or projection between two vectors.</remarks>
         public float DotProduct(PointF other) => (value.X * other.X) + (value.Y * other.Y);
 
         /// <summary>Returns a new PointF whose coordinates are scaled by the specified factor.</summary>
@@ -56,13 +57,14 @@ public static class PointMathExtensions
         /// <summary>Calculates the distance from the origin to the specified point.</summary>
         /// <returns>The distance from the origin (0,0) to the specified point, measured in the same units as the point's
         /// coordinates.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public float Length() => PointF.Empty.DistanceTo(value);
 
         /// <summary>Returns a new PointF representing the normalized (unit length) vector of the specified point.</summary>
-        /// <remarks>If the input point has a length of zero, the original point is returned unchanged to avoid
-        /// division by zero.</remarks>
         /// <returns>A PointF with the same direction as the input but with a length of 1.0, or the original point if its length is
         /// zero.</returns>
+        /// <remarks>If the input point has a length of zero, the original point is returned unchanged to avoid
+        /// division by zero.</remarks>
         public PointF Normalize() => value.Length() switch
         {
             0.0F => value,
@@ -70,22 +72,22 @@ public static class PointMathExtensions
         };
 
         /// <summary>Calculates the angle, in degrees, between the positive X-axis and the vector represented by the specified point.</summary>
-        /// <remarks>A positive result indicates a counterclockwise angle from the X-axis, while a negative result
-        /// indicates a clockwise angle. If this point is (0, 0), the result is 0.</remarks>
         /// <returns>The angle, in degrees, between the positive X-axis and the vector from the origin to this point.
         /// The result is in the range -180 to 180 degrees.</returns>
+        /// <remarks>A positive result indicates a counterclockwise angle from the X-axis, while a negative result
+        /// indicates a clockwise angle. If this point is (0, 0), the result is 0.</remarks>
         public float AngleInDegrees() => (float)(Math.Atan2(value.Y, value.X) * DegreesPerHalfTurn / Math.PI);
 
         /// <summary>
         /// Projects the specified point onto the given direction vector, returning the component of the point that lies
         /// along that direction.
         /// </summary>
-        /// <remarks>If <paramref name="direction"/> is the zero vector, the result will be a zero vector. The
-        /// returned vector has the same direction as <paramref name="direction"/> and a magnitude equal to the component of
-        /// this point along that direction.</remarks>
         /// <param name="direction">The direction vector along which to project the point. Does not need to be normalized.</param>
         /// <returns>A new <see cref="PointF"/> representing the projection of this point onto <paramref
         /// name="direction"/>.</returns>
+        /// <remarks>If <paramref name="direction"/> is the zero vector, the result will be a zero vector. The
+        /// returned vector has the same direction as <paramref name="direction"/> and a magnitude equal to the component of
+        /// this point along that direction.</remarks>
         public PointF ProjectAlong(PointF direction)
         {
             var normalDirection = direction.Normalize();

@@ -58,16 +58,16 @@ public static class PlatformModeDetector
     /// <returns>A tuple containing the current detector, the cached result, and the default detector's own cached result.</returns>
     /// <remarks><see cref="DefaultPlatformModeDetector"/> memoizes separately, so its cache has to travel with this
     /// state; otherwise a test that leaves a design-mode value behind there leaks into every later test.</remarks>
-    internal static (IPlatformModeDetector detector, bool? cachedResult, bool? defaultDetectorCachedResult) GetState() =>
+    internal static (IPlatformModeDetector Detector, bool? CachedResult, bool? DefaultDetectorCachedResult) GetState() =>
         (Current, _cachedInDesignModeResult, DefaultPlatformModeDetector.GetState());
 
     /// <summary>Restores the state for test isolation. Used by test scopes.</summary>
     /// <param name="state">The state to restore.</param>
-    internal static void RestoreState((IPlatformModeDetector detector, bool? cachedResult, bool? defaultDetectorCachedResult) state)
+    internal static void RestoreState((IPlatformModeDetector Detector, bool? CachedResult, bool? DefaultDetectorCachedResult) state)
     {
-        Current = state.detector;
-        _cachedInDesignModeResult = state.cachedResult;
-        DefaultPlatformModeDetector.RestoreState(state.defaultDetectorCachedResult);
+        Current = state.Detector;
+        _cachedInDesignModeResult = state.CachedResult;
+        DefaultPlatformModeDetector.RestoreState(state.DefaultDetectorCachedResult);
     }
 
     /// <summary>Resets the state to default for test isolation. Used by test scopes.</summary>

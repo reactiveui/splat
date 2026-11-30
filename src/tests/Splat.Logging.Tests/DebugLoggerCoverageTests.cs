@@ -17,7 +17,7 @@ public class DebugLoggerCoverageTests
     /// <summary>Test that the Level property is settable and reads back the value that was set.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_Is_Settable()
+    public async Task LevelIsSettable()
     {
         var logger = new DebugLogger { Level = LogLevel.Warn };
 
@@ -27,7 +27,7 @@ public class DebugLoggerCoverageTests
     /// <summary>Test that messages at or above the configured Level do not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_At_Or_Above_Level_Should_Not_Throw()
+    public async Task WriteAtOrAboveLevelShouldNotThrow()
     {
         var logger = new DebugLogger { Level = LogLevel.Info };
 
@@ -44,7 +44,7 @@ public class DebugLoggerCoverageTests
     /// <summary>Test that messages below the configured Level are gated out without throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Below_Level_Should_Be_Gated_Without_Throwing()
+    public async Task WriteBelowLevelShouldBeGatedWithoutThrowing()
     {
         var logger = new DebugLogger { Level = LogLevel.Fatal };
 
@@ -60,7 +60,7 @@ public class DebugLoggerCoverageTests
     /// <summary>Test that each Write overload can be invoked across every log level without throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_All_Overloads_Across_All_Levels_Should_Not_Throw()
+    public async Task WriteAllOverloadsAcrossAllLevelsShouldNotThrow()
     {
         var logger = new DebugLogger { Level = LogLevel.Debug };
 

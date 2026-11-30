@@ -15,7 +15,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies the resolver extension registers an <see cref="ILogManager"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLogger_RegistersLogManager()
+    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLoggerRegistersLogManager()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -27,7 +27,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies the registered <see cref="ILogManager"/> resolves a usable <see cref="IFullLogger"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLogger_ResolvesFullLogger()
+    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLoggerResolvesFullLogger()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -43,7 +43,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies a null resolver throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLogger_NullResolverThrows()
+    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLoggerNullResolverThrows()
     {
         const IMutableDependencyResolver resolver = null!;
 
@@ -53,7 +53,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies the logging builder extension registers a Splat logger provider.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplat_OnLoggingBuilder_RegistersProvider()
+    public async Task AddSplatOnLoggingBuilderRegistersProvider()
     {
         var registeredSplatProvider = false;
         using var loggerFactory = LoggerFactory.Create(builder =>
@@ -70,7 +70,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies the logging builder extension returns the same builder for chaining.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplat_OnLoggingBuilder_ReturnsSameBuilder()
+    public async Task AddSplatOnLoggingBuilderReturnsSameBuilder()
     {
         ILoggingBuilder? captured = null;
         using var loggerFactory = LoggerFactory.Create(builder => captured = builder.AddSplat());
@@ -81,7 +81,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies a null logging builder throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplat_OnLoggingBuilder_NullThrows()
+    public async Task AddSplatOnLoggingBuilderNullThrows()
     {
         const ILoggingBuilder builder = null!;
 
@@ -91,7 +91,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies the logger factory extension returns the same factory for chaining.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplat_OnLoggerFactory_ReturnsSameFactory()
+    public async Task AddSplatOnLoggerFactoryReturnsSameFactory()
     {
         using var loggerFactory = new LoggerFactory();
 
@@ -103,7 +103,7 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies a null logger factory throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplat_OnLoggerFactory_NullThrows()
+    public async Task AddSplatOnLoggerFactoryNullThrows()
     {
         const ILoggerFactory loggerFactory = null!;
 

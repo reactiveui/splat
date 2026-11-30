@@ -5,6 +5,7 @@ namespace Splat.Builder
     public sealed class Log4NetSplatModule : Splat.Builder.IModule
     {
         public Log4NetSplatModule() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Configure(Splat.IMutableDependencyResolver resolver) { }
     }
 }

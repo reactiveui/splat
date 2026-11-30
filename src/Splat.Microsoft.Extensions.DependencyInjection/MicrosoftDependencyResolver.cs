@@ -19,6 +19,7 @@ namespace Splat.Microsoft.Extensions.DependencyInjection;
 /// resolution operations. Contract-based (keyed) registrations are supported if the underlying service provider
 /// implements IKeyedServiceProvider. This resolver is suitable for scenarios requiring dynamic service registration and
 /// resolution, as well as integration with existing Microsoft.Extensions.DependencyInjection infrastructure.</remarks>
+[System.Diagnostics.DebuggerDisplay("MicrosoftDependencyResolver: {ServiceProvider}")]
 [SuppressMessage(
     "StyleSharp",
     "SST2307:A generic method's type parameter appears in no parameter, so no caller can infer it",
@@ -74,6 +75,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
     /// <summary>Updates this instance with a collection of configured services.</summary>
     /// <param name="services">An instance of <see cref="IServiceCollection"/>.</param>
+    /// <exception cref="InvalidOperationException">Thrown when <c>_isImmutable</c>.</exception>
     public void UpdateContainer(IServiceCollection services)
     {
         ArgumentExceptionHelper.ThrowIfNull(services);
@@ -274,10 +276,12 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory) =>
         Register(() => factory(), typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory, string? contract) =>
         Register(() => factory(), typeof(T), contract);
 
@@ -382,9 +386,11 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>() => UnregisterCurrent(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterCurrent<T>(string? contract) =>
         UnregisterCurrent(typeof(T), contract);
 
@@ -420,6 +426,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// </summary>
     /// <param name="serviceType">The service type to unregister.</param>
     /// <param name="contract">A value which will remove only objects registered with the same contract.</param>
+    /// <exception cref="InvalidOperationException">Thrown when <c>_isImmutable</c>.</exception>
     public virtual void UnregisterAll(Type? serviceType, string? contract)
     {
         if (contract is null)
@@ -451,9 +458,11 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>() => UnregisterAll(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UnregisterAll<T>(string? contract) =>
         UnregisterAll(typeof(T), contract);
 
@@ -466,10 +475,12 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
         throw new NotSupportedException("ServiceRegistrationCallback is not implemented in the Microsoft dependency resolver.");
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), callback);
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable ServiceRegistrationCallback<T>(string? contract, Action<IDisposable> callback) =>
         ServiceRegistrationCallback(typeof(T), contract, callback);
 
@@ -505,9 +516,11 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>() => HasRegistration(typeof(T));
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HasRegistration<T>(string? contract) =>
         HasRegistration(typeof(T), contract);
 
@@ -606,11 +619,13 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// <inheritdoc/>
     public async ValueTask DisposeAsync()
     {
-        if (_serviceProvider is IAsyncDisposable d)
+        if (_serviceProvider is not IAsyncDisposable d)
         {
-            await d.DisposeAsync();
-            GC.SuppressFinalize(this);
+            return;
         }
+
+        await d.DisposeAsync();
+        GC.SuppressFinalize(this);
     }
 
     /// <inheritdoc />

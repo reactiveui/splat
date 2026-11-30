@@ -14,7 +14,7 @@ public class MicrosoftExtensionsLoggingSplatModuleCoverageTests
     /// <summary>Verifies Configure registers an <see cref="ILogManager"/> on a fresh resolver.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Configure_RegistersLogManager()
+    public async Task ConfigureRegistersLogManager()
     {
         var resolver = new ModernDependencyResolver();
         var module = new MicrosoftExtensionsLoggingSplatModule(NullLoggerFactory.Instance);
@@ -27,7 +27,7 @@ public class MicrosoftExtensionsLoggingSplatModuleCoverageTests
     /// <summary>Verifies the registered <see cref="ILogManager"/> resolves and produces a logger.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Configure_RegistersResolvableLogManager()
+    public async Task ConfigureRegistersResolvableLogManager()
     {
         var resolver = new ModernDependencyResolver();
         var module = new MicrosoftExtensionsLoggingSplatModule(NullLoggerFactory.Instance);
@@ -42,7 +42,7 @@ public class MicrosoftExtensionsLoggingSplatModuleCoverageTests
     /// <summary>Verifies Configure can be invoked repeatedly without throwing.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Configure_IsIdempotent()
+    public async Task ConfigureIsIdempotent()
     {
         var resolver = new ModernDependencyResolver();
         var module = new MicrosoftExtensionsLoggingSplatModule(NullLoggerFactory.Instance);
@@ -56,7 +56,7 @@ public class MicrosoftExtensionsLoggingSplatModuleCoverageTests
     /// <summary>Verifies a null resolver throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task Configure_NullResolverThrows()
+    public async Task ConfigureNullResolverThrows()
     {
         var module = new MicrosoftExtensionsLoggingSplatModule(NullLoggerFactory.Instance);
 

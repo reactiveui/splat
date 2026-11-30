@@ -32,6 +32,8 @@ internal static class PlatformBitmapLoaderHelpers
     /// <param name="desiredHeight">The desired height of the bitmap, or <see langword="null"/> to use the source height.</param>
     /// <param name="logger">The logger used to report any stream correction warnings, or <see langword="null"/> to suppress logging.</param>
     /// <returns>A task that resolves to the loaded <see cref="IBitmap"/>.</returns>
+    /// <exception cref="ArgumentException">Thrown when <c>sourceStream.Length &lt; MinimumImageStreamLength</c>.</exception>
+    /// <exception cref="IOException">Thrown when the stream cannot be decoded into a bitmap.</exception>
     internal static async Task<IBitmap?> LoadFromStream(Stream sourceStream, float? desiredWidth, float? desiredHeight, IEnableLogger? logger)
     {
         ArgumentExceptionHelper.ThrowIfNull(sourceStream);
@@ -59,6 +61,7 @@ internal static class PlatformBitmapLoaderHelpers
     /// <summary>Loads a bitmap from a drawable resource ID.</summary>
     /// <param name="resourceId">The integer resource ID of the drawable to load.</param>
     /// <returns>The loaded <see cref="IBitmap"/>, or <see langword="null"/> if the drawable could not be resolved.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when <c>res is null</c>.</exception>
     internal static IBitmap? LoadFromDrawableId(int resourceId)
     {
         var res = Application.Context.Resources;
@@ -76,6 +79,7 @@ internal static class PlatformBitmapLoaderHelpers
     /// <param name="width">The width of the bitmap to create, in pixels.</param>
     /// <param name="height">The height of the bitmap to create, in pixels.</param>
     /// <returns>The newly created <see cref="IBitmap"/>.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when <c>Bitmap.Config.Argb8888</c> is <see langword="null"/>.</exception>
     internal static IBitmap? CreateBitmap(float width, float height)
     {
         var config = Bitmap.Config.Argb8888 ?? throw new InvalidOperationException("The ARGB8888 bitmap format is unavailable");
@@ -121,15 +125,15 @@ internal static class PlatformBitmapLoaderHelpers
     }
 
     /// <summary>Decodes the stream, shrinking the image inside the decode when a size was asked for.</summary>
+    /// <param name="sourceStream">The stream to decode the bitmap from.</param>
+    /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
+    /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
+    /// <returns>The decoded bitmap, or <see langword="null"/> when the stream does not hold an image the decoder accepts.</returns>
     /// <remarks>
     /// The source dimensions are read from the header first so the decode can subsample: that keeps the full-size
     /// pixels from ever being allocated, which is several times cheaper than decoding everything and scaling after.
     /// Subsampling only lands on powers of two, so a final scale settles the image on the exact fitted size.
     /// </remarks>
-    /// <param name="sourceStream">The stream to decode the bitmap from.</param>
-    /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
-    /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
-    /// <returns>The decoded bitmap, or <see langword="null"/> when the stream does not hold an image the decoder accepts.</returns>
     private static Bitmap? Decode(Stream sourceStream, float? desiredWidth, float? desiredHeight)
     {
         var (sourceWidth, sourceHeight) = ReadPixelSize(sourceStream);

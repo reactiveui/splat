@@ -10,7 +10,7 @@ public class ResolverStateTests
     /// <summary>Verifies that each ResolverState instance has a unique identifier.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolverState_Should_HaveUniqueIds()
+    public async Task ResolverStateShouldHaveUniqueIds()
     {
         // Arrange & Act
         var state1 = new ResolverState();
@@ -26,7 +26,7 @@ public class ResolverStateTests
     /// <summary>Verifies that ResolverState identifiers increase monotonically across instances.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ResolverState_Should_HaveMonotonicallyIncreasingIds()
+    public async Task ResolverStateShouldHaveMonotonicallyIncreasingIds()
     {
         // Arrange & Act
         var state1 = new ResolverState();

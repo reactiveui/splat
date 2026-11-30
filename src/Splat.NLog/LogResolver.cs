@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.NLog;
 
 /// <summary>Provides methods for resolving NLog logger instances associated with specific types.</summary>
@@ -20,5 +22,6 @@ internal static class LogResolver
     /// <summary>Resolves the NLog logger associated with the specified type, using an internal cache.</summary>
     /// <param name="type">The type for which to resolve a logger. The type's full name is used as the logger name.</param>
     /// <returns>The cached or newly created <see cref="global::NLog.Logger"/> for the specified type.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static global::NLog.Logger Resolve(Type type) => _loggerCache.Get(type, null);
 }

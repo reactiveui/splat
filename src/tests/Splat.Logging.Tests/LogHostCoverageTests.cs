@@ -14,20 +14,18 @@ public class LogHostCoverageTests : IEnableLogger
     /// <summary>Test that LogHost.Default returns a static full logger when an ILogManager is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Default_Returns_Static_Full_Logger()
+    public async Task DefaultReturnsStaticFullLogger()
     {
         using var scope = new AppLocatorScope();
         AppLocator.CurrentMutable.Register<ILogManager>(static () => new FuncLogManager(static _ => new WrappingFullLogger(new TextLogger())));
 
-        var logger = LogHost.Default;
-
-        await Assert.That(logger).IsNotNull();
+        await Assert.That(LogHost.Default).IsNotNull();
     }
 
     /// <summary>Test that LogHost.Default can write without throwing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Default_Can_Write_Without_Throwing()
+    public async Task DefaultCanWriteWithoutThrowing()
     {
         using var scope = new AppLocatorScope();
         var textLogger = new TextLogger();
@@ -39,7 +37,7 @@ public class LogHostCoverageTests : IEnableLogger
     /// <summary>Test that LogHost.Default throws a LoggingException when no ILogManager is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Default_Without_LogManager_Throws_LoggingException()
+    public async Task DefaultWithoutLogManagerThrowsLoggingException()
     {
         using var scope = new AppLocatorScope();
         AppLocator.CurrentMutable.UnregisterAll<ILogManager>();
@@ -50,7 +48,7 @@ public class LogHostCoverageTests : IEnableLogger
     /// <summary>Test that the this.Log() extension returns a full logger when an ILogManager is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Log_Extension_Returns_Full_Logger()
+    public async Task LogExtensionReturnsFullLogger()
     {
         using var scope = new AppLocatorScope();
         AppLocator.CurrentMutable.Register<ILogManager>(static () => new FuncLogManager(static _ => new WrappingFullLogger(new TextLogger())));
@@ -63,7 +61,7 @@ public class LogHostCoverageTests : IEnableLogger
     /// <summary>Test that the this.Log() extension throws when no ILogManager is registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Log_Extension_Without_LogManager_Throws_InvalidOperationException()
+    public async Task LogExtensionWithoutLogManagerThrowsInvalidOperationException()
     {
         using var scope = new AppLocatorScope();
         AppLocator.CurrentMutable.UnregisterAll<ILogManager>();

@@ -12,6 +12,7 @@ namespace Splat.Common.Test;
 public sealed class ViewThatShouldNotLoad : IViewFor<ViewModelOne>
 {
     /// <summary>Initializes a new instance of the <see cref="ViewThatShouldNotLoad"/> class.</summary>
+    /// <exception cref="InvalidOperationException">Always thrown, because the view must not be created.</exception>
     public ViewThatShouldNotLoad() => throw new InvalidOperationException("This view should not be created.");
 
     /// <inheritdoc />

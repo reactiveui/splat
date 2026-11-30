@@ -45,7 +45,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that constructor throws ArgumentException for invalid max size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ThrowsArgumentException_ForInvalidMaxSize()
+    public async Task ConstructorThrowsArgumentExceptionForInvalidMaxSize()
     {
         using (Assert.Multiple())
         {
@@ -60,14 +60,14 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that constructor throws ArgumentNullException for null calculation function.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_ThrowsArgumentNullException_ForNullCalculationFunction() =>
+    public async Task ConstructorThrowsArgumentNullExceptionForNullCalculationFunction() =>
         await Assert.That(static () => new MemoizingMRUCache<string, DummyObjectClass1>(null!, MaxCacheSize))
             .Throws<ArgumentNullException>();
 
     /// <summary>Test that TryGet throws ArgumentNullException for null key.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_ThrowsArgumentNullException_ForNullKey()
+    public async Task TryGetThrowsArgumentNullExceptionForNullKey()
     {
         var instance = GetTestInstance();
         await Assert.That(() => instance.TryGet(null!, out _)).Throws<ArgumentNullException>();
@@ -76,7 +76,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that Invalidate throws ArgumentNullException for null key.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Invalidate_ThrowsArgumentNullException_ForNullKey()
+    public async Task InvalidateThrowsArgumentNullExceptionForNullKey()
     {
         var instance = GetTestInstance();
         await Assert.That(() => instance.Invalidate(null!)).Throws<ArgumentNullException>();
@@ -85,7 +85,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that cache evicts old items when max size is reached.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Cache_EvictsOldItems_WhenMaxSizeReached()
+    public async Task CacheEvictsOldItemsWhenMaxSizeReached()
     {
         var releaseCount = 0;
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
@@ -109,7 +109,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that cache eviction releases default values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Cache_EvictsDefaultValues_WhenMaxSizeReached()
+    public async Task CacheEvictsDefaultValuesWhenMaxSizeReached()
     {
         List<int> released = [];
         var instance = new MemoizingMRUCache<string, int>(
@@ -130,7 +130,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that InvalidateAll with aggregateReleaseExceptions handles exceptions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvalidateAll_WithAggregateExceptions_HandlesExceptions()
+    public async Task InvalidateAllWithAggregateExceptionsHandlesExceptions()
     {
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
             static (_, _) => new(),
@@ -148,7 +148,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that InvalidateAll without aggregating exceptions throws on first error.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvalidateAll_WithoutAggregateExceptions_ThrowsOnFirstError()
+    public async Task InvalidateAllWithoutAggregateExceptionsThrowsOnFirstError()
     {
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
             static (_, _) => new(),
@@ -163,7 +163,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that CachedValues returns current cache contents.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CachedValues_ReturnsCurrentCacheContents()
+    public async Task CachedValuesReturnsCurrentCacheContents()
     {
         var instance = GetTestInstance();
         var value1 = instance.Get("key1");
@@ -182,7 +182,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test with custom comparer.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithCustomComparer_UsesComparer()
+    public async Task ConstructorWithCustomComparerUsesComparer()
     {
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
             static (_, _) => new(),
@@ -198,7 +198,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test with custom comparer and release function.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithCustomComparerAndReleaseFunction_Works()
+    public async Task ConstructorWithCustomComparerAndReleaseFunctionWorks()
     {
         var releaseCount = 0;
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
@@ -216,7 +216,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that Get with context parameter works.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Get_WithContext_PassesContextToFactory()
+    public async Task GetWithContextPassesContextToFactory()
     {
         object? receivedContext = null;
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
@@ -237,7 +237,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that Invalidate removes non-existent key gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Invalidate_NonExistentKey_DoesNotThrow()
+    public async Task InvalidateNonExistentKeyDoesNotThrow()
     {
         var instance = GetTestInstance();
         await Assert.That(() => instance.Invalidate("nonexistent")).ThrowsNothing();
@@ -246,7 +246,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that InvalidateAll with empty cache works.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvalidateAll_EmptyCache_DoesNotThrow()
+    public async Task InvalidateAllEmptyCacheDoesNotThrow()
     {
         var instance = GetTestInstance();
         await Assert.That(() => instance.InvalidateAll()).ThrowsNothing();
@@ -255,7 +255,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that InvalidateAll releases every cached item through a non-throwing release function.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvalidateAll_WithReleaseFunction_ReleasesEveryItem()
+    public async Task InvalidateAllWithReleaseFunctionReleasesEveryItem()
     {
         var releaseCount = 0;
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
@@ -281,7 +281,7 @@ public class MemoizingMRUCacheTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvalidateAll_WithAggregateExceptions_ReleasesEveryItem_WhenReleaseSucceeds()
+    public async Task InvalidateAllWithAggregateExceptionsReleasesEveryItemWhenReleaseSucceeds()
     {
         var releaseCount = 0;
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(
@@ -303,7 +303,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that InvalidateAll with null release function works.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvalidateAll_NullReleaseFunction_Works()
+    public async Task InvalidateAllNullReleaseFunctionWorks()
     {
         var instance = new MemoizingMRUCache<string, DummyObjectClass1>(static (_, _) => new(), MaxCacheSize);
         _ = instance.Get("key1");
@@ -314,7 +314,7 @@ public class MemoizingMRUCacheTests
     /// <summary>Test that TryGet returns false for non-existent key.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TryGet_NonExistentKey_ReturnsFalse()
+    public async Task TryGetNonExistentKeyReturnsFalse()
     {
         var instance = GetTestInstance();
 

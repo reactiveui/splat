@@ -3,12 +3,14 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Splat;
 
 /// <summary>The typed-argument overloads, kept apart from the rest of the type because the set is
 /// dictated by the logging contract: one overload per argument count, each forwarding the arguments
 /// on without boxing them.</summary>
+[SuppressMessage("Design", "SST1472:Too many parameters", Justification = "The typed-argument overloads are one per argument count; grouping the parameters would change the shipped public API.")]
 public partial interface IAllocationFreeLogger
 {
     /// <summary>Emits a message using formatting to the debug log.</summary>
@@ -870,149 +872,4 @@ public partial interface IAllocationFreeLogger
         TArgument3 argument3,
         TArgument4 argument4,
         TArgument5 argument5);
-
-    /// <summary>Emits a message using formatting to the fatal log.</summary>
-    /// <typeparam name="TArgument1">The type of the first argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument2">The type of the second argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument3">The type of the third argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument4">The type of the fourth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument5">The type of the fifth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument6">The type of the sixth argument which is used in the formatting.</typeparam>
-    /// <param name="messageFormat">The message format used to emit a message with the type arguments.</param>
-    /// <param name="argument1">The first argument for formatting purposes.</param>
-    /// <param name="argument2">The second argument for formatting purposes.</param>
-    /// <param name="argument3">The third argument for formatting purposes.</param>
-    /// <param name="argument4">The fourth argument for formatting purposes.</param>
-    /// <param name="argument5">The fifth argument for formatting purposes.</param>
-    /// <param name="argument6">The sixth argument for formatting purposes.</param>
-    void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6>(
-        [Localizable(false)] string messageFormat,
-        TArgument1 argument1,
-        TArgument2 argument2,
-        TArgument3 argument3,
-        TArgument4 argument4,
-        TArgument5 argument5,
-        TArgument6 argument6);
-
-    /// <summary>Emits a message using formatting to the fatal log.</summary>
-    /// <typeparam name="TArgument1">The type of the first argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument2">The type of the second argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument3">The type of the third argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument4">The type of the fourth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument5">The type of the fifth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument6">The type of the sixth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument7">The type of the seventh argument which is used in the formatting.</typeparam>
-    /// <param name="messageFormat">The message format used to emit a message with the type arguments.</param>
-    /// <param name="argument1">The first argument for formatting purposes.</param>
-    /// <param name="argument2">The second argument for formatting purposes.</param>
-    /// <param name="argument3">The third argument for formatting purposes.</param>
-    /// <param name="argument4">The fourth argument for formatting purposes.</param>
-    /// <param name="argument5">The fifth argument for formatting purposes.</param>
-    /// <param name="argument6">The sixth argument for formatting purposes.</param>
-    /// <param name="argument7">The seventh argument for formatting purposes.</param>
-    void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7>(
-        [Localizable(false)] string messageFormat,
-        TArgument1 argument1,
-        TArgument2 argument2,
-        TArgument3 argument3,
-        TArgument4 argument4,
-        TArgument5 argument5,
-        TArgument6 argument6,
-        TArgument7 argument7);
-
-    /// <summary>Emits a message using formatting to the fatal log.</summary>
-    /// <typeparam name="TArgument1">The type of the first argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument2">The type of the second argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument3">The type of the third argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument4">The type of the fourth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument5">The type of the fifth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument6">The type of the sixth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument7">The type of the seventh argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument8">The type of the eighth argument which is used in the formatting.</typeparam>
-    /// <param name="messageFormat">The message format used to emit a message with the type arguments.</param>
-    /// <param name="argument1">The first argument for formatting purposes.</param>
-    /// <param name="argument2">The second argument for formatting purposes.</param>
-    /// <param name="argument3">The third argument for formatting purposes.</param>
-    /// <param name="argument4">The fourth argument for formatting purposes.</param>
-    /// <param name="argument5">The fifth argument for formatting purposes.</param>
-    /// <param name="argument6">The sixth argument for formatting purposes.</param>
-    /// <param name="argument7">The seventh argument for formatting purposes.</param>
-    /// <param name="argument8">The eighth argument for formatting purposes.</param>
-    void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8>(
-        [Localizable(false)] string messageFormat,
-        TArgument1 argument1,
-        TArgument2 argument2,
-        TArgument3 argument3,
-        TArgument4 argument4,
-        TArgument5 argument5,
-        TArgument6 argument6,
-        TArgument7 argument7,
-        TArgument8 argument8);
-
-    /// <summary>Emits a message using formatting to the fatal log.</summary>
-    /// <typeparam name="TArgument1">The type of the first argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument2">The type of the second argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument3">The type of the third argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument4">The type of the fourth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument5">The type of the fifth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument6">The type of the sixth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument7">The type of the seventh argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument8">The type of the eighth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument9">The type of the ninth argument which is used in the formatting.</typeparam>
-    /// <param name="messageFormat">The message format used to emit a message with the type arguments.</param>
-    /// <param name="argument1">The first argument for formatting purposes.</param>
-    /// <param name="argument2">The second argument for formatting purposes.</param>
-    /// <param name="argument3">The third argument for formatting purposes.</param>
-    /// <param name="argument4">The fourth argument for formatting purposes.</param>
-    /// <param name="argument5">The fifth argument for formatting purposes.</param>
-    /// <param name="argument6">The sixth argument for formatting purposes.</param>
-    /// <param name="argument7">The seventh argument for formatting purposes.</param>
-    /// <param name="argument8">The eighth argument for formatting purposes.</param>
-    /// <param name="argument9">The ninth argument for formatting purposes.</param>
-    void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9>(
-        [Localizable(false)] string messageFormat,
-        TArgument1 argument1,
-        TArgument2 argument2,
-        TArgument3 argument3,
-        TArgument4 argument4,
-        TArgument5 argument5,
-        TArgument6 argument6,
-        TArgument7 argument7,
-        TArgument8 argument8,
-        TArgument9 argument9);
-
-    /// <summary>Emits a message using formatting to the fatal log.</summary>
-    /// <typeparam name="TArgument1">The type of the first argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument2">The type of the second argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument3">The type of the third argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument4">The type of the fourth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument5">The type of the fifth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument6">The type of the sixth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument7">The type of the seventh argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument8">The type of the eighth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument9">The type of the ninth argument which is used in the formatting.</typeparam>
-    /// <typeparam name="TArgument10">The type of the tenth argument which is used in the formatting.</typeparam>
-    /// <param name="messageFormat">The message format used to emit a message with the type arguments.</param>
-    /// <param name="argument1">The first argument for formatting purposes.</param>
-    /// <param name="argument2">The second argument for formatting purposes.</param>
-    /// <param name="argument3">The third argument for formatting purposes.</param>
-    /// <param name="argument4">The fourth argument for formatting purposes.</param>
-    /// <param name="argument5">The fifth argument for formatting purposes.</param>
-    /// <param name="argument6">The sixth argument for formatting purposes.</param>
-    /// <param name="argument7">The seventh argument for formatting purposes.</param>
-    /// <param name="argument8">The eighth argument for formatting purposes.</param>
-    /// <param name="argument9">The ninth argument for formatting purposes.</param>
-    /// <param name="argument10">The tenth argument for formatting purposes.</param>
-    void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9, TArgument10>(
-        [Localizable(false)] string messageFormat,
-        TArgument1 argument1,
-        TArgument2 argument2,
-        TArgument3 argument3,
-        TArgument4 argument4,
-        TArgument5 argument5,
-        TArgument6 argument6,
-        TArgument7 argument7,
-        TArgument8 argument8,
-        TArgument9 argument9,
-        TArgument10 argument10);
 }

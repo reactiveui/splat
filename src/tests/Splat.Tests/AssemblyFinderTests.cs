@@ -10,7 +10,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType returns default for non-existent type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_ReturnsDefault_ForNonExistentType()
+    public async Task AttemptToLoadTypeReturnsDefaultForNonExistentType()
     {
         // Act
         var result = AssemblyFinder.AttemptToLoadType<string>("NonExistent.Type");
@@ -22,7 +22,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType returns default for invalid type name.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_ReturnsDefault_ForInvalidTypeName()
+    public async Task AttemptToLoadTypeReturnsDefaultForInvalidTypeName()
     {
         // Act
         var result = AssemblyFinder.AttemptToLoadType<object>("Invalid..Type..Name");
@@ -34,7 +34,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType works with well-known types.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_Works_WithWellKnownTypes()
+    public async Task AttemptToLoadTypeWorksWithWellKnownTypes()
     {
         // Act - Try to load a well-known system type
         var result = AssemblyFinder.AttemptToLoadType<object>("System.String");
@@ -46,7 +46,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType returns default for value types when type doesn't exist.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_ReturnsDefault_ForValueTypes()
+    public async Task AttemptToLoadTypeReturnsDefaultForValueTypes()
     {
         // Act
         var result = AssemblyFinder.AttemptToLoadType<int>("NonExistent.ValueType");
@@ -58,7 +58,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType handles empty string gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_HandlesEmptyString()
+    public async Task AttemptToLoadTypeHandlesEmptyString()
     {
         // Act
         var result = AssemblyFinder.AttemptToLoadType<string>(string.Empty);
@@ -70,7 +70,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType handles null string gracefully.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_HandlesNull()
+    public async Task AttemptToLoadTypeHandlesNull()
     {
         // Act
         var result = AssemblyFinder.AttemptToLoadType<string>(null!);
@@ -82,7 +82,7 @@ public class AssemblyFinderTests
     /// <summary>Test that AttemptToLoadType instantiates a type that exists in the same assembly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AttemptToLoadType_InstantiatesExistingType()
+    public async Task AttemptToLoadTypeInstantiatesExistingType()
     {
         // Act - DefaultModeDetector lives in the same assembly as AssemblyFinder and has a public parameterless constructor.
         var result = AssemblyFinder.AttemptToLoadType<DefaultModeDetector>("Splat.DefaultModeDetector");

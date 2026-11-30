@@ -9,6 +9,7 @@ using Splat.ApplicationPerformanceMonitoring;
 namespace Splat;
 
 /// <summary>Provides view tracking functionality by recording view navigation events using an Exceptionless client.</summary>
+[System.Diagnostics.DebuggerDisplay("ExceptionlessViewTracking: {_exceptionlessClient}")]
 public sealed class ExceptionlessViewTracking : IViewTracking
 {
     /// <summary>The Exceptionless client that view navigation events are submitted to.</summary>

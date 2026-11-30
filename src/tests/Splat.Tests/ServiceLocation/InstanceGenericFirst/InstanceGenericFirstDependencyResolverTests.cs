@@ -38,7 +38,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies a contract-scoped generic resolve returns default for a fresh resolver with no registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_GenericWithContract_WhenNoRegistrations_ReturnsDefault()
+    public async Task GetServiceGenericWithContractWhenNoRegistrationsReturnsDefault()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -48,50 +48,50 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies a non-generic multi-resolve returns empty for a fresh resolver with no registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_NonGeneric_WhenNoRegistrations_ReturnsEmpty()
+    public async Task GetServicesNonGenericWhenNoRegistrationsReturnsEmpty()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
-        await Assert.That(resolver.GetServices(typeof(IViewModelOne))).IsEmpty();
+        await Assert.That(resolver.GetServices(TestType.Erase(typeof(IViewModelOne)))).IsEmpty();
     }
 
     /// <summary>Verifies the service/implementation registration is resolvable through the non-generic API.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_ServiceAndImplementation_ResolvableViaNonGeneric()
+    public async Task RegisterServiceAndImplementationResolvableViaNonGeneric()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register<IViewModelOne, ViewModelOne>();
 
-        await Assert.That(resolver.GetService(typeof(IViewModelOne))).IsNotNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)))).IsNotNull();
     }
 
     /// <summary>Verifies the contract-scoped service/implementation registration is resolvable through the non-generic API.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_ServiceAndImplementationWithContract_ResolvableViaNonGeneric()
+    public async Task RegisterServiceAndImplementationWithContractResolvableViaNonGeneric()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register<IViewModelOne, ViewModelOne>(Contract);
 
-        await Assert.That(resolver.GetService(typeof(IViewModelOne), Contract)).IsNotNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(IViewModelOne)), Contract)).IsNotNull();
     }
 
     /// <summary>Verifies a contract-scoped constant registration is resolvable through the non-generic API.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantWithContract_ResolvableViaNonGeneric()
+    public async Task RegisterConstantWithContractResolvableViaNonGeneric()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne(), Contract);
 
-        await Assert.That(resolver.GetService(typeof(ViewModelOne), Contract)).IsNotNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)), Contract)).IsNotNull();
     }
 
     /// <summary>Verifies a non-generic resolve of a lazy singleton whose factory disposes the resolver disposes the value and throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_NonGeneric_WhenLazyFactoryDisposesResolver_DisposesValueAndThrows()
+    public async Task GetServiceNonGenericWhenLazyFactoryDisposesResolverDisposesValueAndThrows()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         var service = new DisposableTestService();
@@ -102,7 +102,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
             return service;
         });
 
-        await Assert.That(() => resolver.GetService(typeof(DisposableTestService)))
+        await Assert.That(() => resolver.GetService(TestType.Erase(typeof(DisposableTestService))))
             .Throws<ObjectDisposedException>();
         await Assert.That(service.IsDisposed).IsTrue();
     }
@@ -110,7 +110,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies a contract-scoped generic resolve of a lazy singleton whose factory disposes the resolver disposes the value and throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_GenericWithContract_WhenLazyFactoryDisposesResolver_DisposesValueAndThrows()
+    public async Task GetServiceGenericWithContractWhenLazyFactoryDisposesResolverDisposesValueAndThrows()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         var service = new DisposableTestService();
@@ -131,7 +131,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies a contract-scoped non-generic resolve of a lazy singleton whose factory disposes the resolver disposes the value and throws.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_NonGenericWithContract_WhenLazyFactoryDisposesResolver_DisposesValueAndThrows()
+    public async Task GetServiceNonGenericWithContractWhenLazyFactoryDisposesResolverDisposesValueAndThrows()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         var service = new DisposableTestService();
@@ -144,7 +144,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
             },
             Contract);
 
-        await Assert.That(() => resolver.GetService(typeof(DisposableTestService), Contract))
+        await Assert.That(() => resolver.GetService(TestType.Erase(typeof(DisposableTestService)), Contract))
             .Throws<ObjectDisposedException>();
         await Assert.That(service.IsDisposed).IsTrue();
     }
@@ -152,14 +152,14 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies non-generic ServiceRegistrationCallback fires once for each existing registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_NonGeneric_WithExistingRegistrations_InvokesImmediately()
+    public async Task ServiceRegistrationCallbackNonGenericWithExistingRegistrationsInvokesImmediately()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
         var callbackCount = 0;
-        using var subscription = resolver.ServiceRegistrationCallback(typeof(ViewModelOne), _ => callbackCount++);
+        using var subscription = resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), _ => callbackCount++);
 
         await Assert.That(callbackCount).IsEqualTo(NonGenericExistingCount);
     }
@@ -167,18 +167,18 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies a non-generic multi-resolve unwraps a null-yielding marker to an empty result.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_NonGeneric_WhenMarkerUnwrapsToNull_ReturnsEmpty()
+    public async Task GetServicesNonGenericWhenMarkerUnwrapsToNullReturnsEmpty()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
-        resolver.Register(static () => (object?)new NullServiceType(static () => null), typeof(object));
+        resolver.Register(static () => (object?)new NullServiceType(static () => null), TestType.Erase(typeof(object)));
 
-        await Assert.That(resolver.GetServices(typeof(object))).IsEmpty();
+        await Assert.That(resolver.GetServices(TestType.Erase(typeof(object)))).IsEmpty();
     }
 
     /// <summary>Verifies a generic multi-resolve returns empty when the only fallback registration yields null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_Generic_WhenFallbackYieldsNull_ReturnsEmpty()
+    public async Task GetServicesGenericWhenFallbackYieldsNullReturnsEmpty()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register(static () => (object?)null, typeof(ViewModelOne));
@@ -189,7 +189,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies a generic multi-resolve ignores fallback registrations that are not assignable to the service type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_Generic_IgnoresNonCastableFallbackRegistrations()
+    public async Task GetServicesGenericIgnoresNonCastableFallbackRegistrations()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register(static () => (object?)NonCastableValue, typeof(ViewModelOne));
@@ -200,7 +200,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies that disposing a callback subscription after the resolver has been disposed does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CallbackSubscription_DisposedAfterResolverDisposed_DoesNotThrow()
+    public async Task CallbackSubscriptionDisposedAfterResolverDisposedDoesNotThrow()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         var subscription = resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { });
@@ -217,13 +217,13 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies that resolving all non-generic services unwraps <see cref="NullServiceType"/> markers in the registry results.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_NonGeneric_UnwrapsNullServiceTypeMarkers()
+    public async Task GetServicesNonGenericUnwrapsNullServiceTypeMarkers()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
-        resolver.Register(static () => (object?)new NullServiceType(static () => WrappedValue), typeof(object));
-        resolver.Register(static () => (object?)PlainValue, typeof(object));
+        resolver.Register(static () => (object?)new NullServiceType(static () => WrappedValue), TestType.Erase(typeof(object)));
+        resolver.Register(static () => (object?)PlainValue, TestType.Erase(typeof(object)));
 
-        var services = resolver.GetServices(typeof(object)).ToList();
+        var services = resolver.GetServices(TestType.Erase(typeof(object))).ToList();
 
         using (Assert.Multiple())
         {
@@ -236,7 +236,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies that an exception thrown by a registration-change callback during registration is suppressed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WhenRegistrationCallbackThrows_DoesNotPropagate()
+    public async Task RegisterWhenRegistrationCallbackThrowsDoesNotPropagate()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
 
@@ -266,7 +266,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Verifies that an exception thrown while disposing a created lazy singleton is suppressed on disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_WhenLazySingletonDisposalThrows_DoesNotPropagate()
+    public async Task DisposeWhenLazySingletonDisposalThrowsDoesNotPropagate()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterLazySingleton(static () => new ThrowingDisposableService());
@@ -288,7 +288,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_Generic_OnlyFiresForMatchingServiceType()
+    public async Task ServiceRegistrationCallbackGenericOnlyFiresForMatchingServiceType()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         var totalInvocations = 0;
@@ -316,7 +316,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Tests that registration callbacks do not fire on unregistration, matching ModernDependencyResolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ServiceRegistrationCallback_Generic_DoesNotFireOnUnregister()
+    public async Task ServiceRegistrationCallbackGenericDoesNotFireOnUnregister()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant(new ViewModelOne());
@@ -339,7 +339,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_Generic_WhenMissingDuringNestedResolution_ResolvesAfterLaterRegistration()
+    public async Task GetServiceGenericWhenMissingDuringNestedResolutionResolvesAfterLaterRegistration()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterLazySingleton(() => new NestedResolutionProbe<ViewModelOne>(resolver));
@@ -362,7 +362,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Test constructor with configure parameter registers services.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithConfigure_RegistersServices()
+    public async Task ConstructorWithConfigureRegistersServices()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver(static r =>
         {
@@ -380,7 +380,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Test constructor with null configure parameter does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithNullConfigure_DoesNotThrow() =>
+    public async Task ConstructorWithNullConfigureDoesNotThrow() =>
         await Assert.That(static () =>
         {
             _ = new InstanceGenericFirstDependencyResolver(null);
@@ -390,7 +390,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Test Dispose method disposes resolver properly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_DisposesResolver()
+    public async Task DisposeDisposesResolver()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Register(static () => new ViewModelOne());
@@ -407,7 +407,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>Test operations after disposal throw ObjectDisposedException.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AfterDispose_Operations_ThrowObjectDisposedException()
+    public async Task AfterDisposeOperationsThrowObjectDisposedException()
     {
         var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.Dispose();

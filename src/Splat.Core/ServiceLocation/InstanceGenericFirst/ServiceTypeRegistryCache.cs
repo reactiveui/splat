@@ -122,10 +122,10 @@ internal static class ServiceTypeRegistryCache
         /// <param name="serviceType">Service type to resolve.</param>
         /// <param name="contract">Optional contract key.</param>
         /// <returns>An array of resolved services (excluding nulls). Returns an empty array when none exist.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="serviceType"/> is <see langword="null"/>.</exception>
         /// <remarks>
         /// Factories are invoked during materialization; exceptions propagate to the caller.
         /// </remarks>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="serviceType"/> is <see langword="null"/>.</exception>
         internal object[] GetServices(Type serviceType, string? contract = null)
         {
             ArgumentExceptionHelper.ThrowIfNull(serviceType);
@@ -254,11 +254,13 @@ internal static class ServiceTypeRegistryCache
             for (var i = 0; i < factories.Length; i++)
             {
                 var value = factories[i].Invoke();
-                if (value is not null)
+                if (value is null)
                 {
-                    tmp[idx] = value;
-                    idx++;
+                    continue;
                 }
+
+                tmp[idx] = value;
+                idx++;
             }
 
             if (idx == 0)

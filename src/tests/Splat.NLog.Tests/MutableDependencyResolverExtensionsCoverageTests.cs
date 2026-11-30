@@ -12,7 +12,7 @@ public class MutableDependencyResolverExtensionsCoverageTests
     /// <summary>Verifies that calling the extension registers an <see cref="ILogManager"/> on the resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseNLogWithWrappingFullLogger_Registers_ILogManager()
+    public async Task UseNLogWithWrappingFullLoggerRegistersILogManager()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -26,7 +26,7 @@ public class MutableDependencyResolverExtensionsCoverageTests
     /// <summary>Verifies that the registered <see cref="ILogManager"/> yields a working logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseNLogWithWrappingFullLogger_Resolves_Working_Logger()
+    public async Task UseNLogWithWrappingFullLoggerResolvesWorkingLogger()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -42,7 +42,7 @@ public class MutableDependencyResolverExtensionsCoverageTests
     /// <summary>Verifies that the extension throws when invoked on a null resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseNLogWithWrappingFullLogger_Null_Resolver_Throws()
+    public async Task UseNLogWithWrappingFullLoggerNullResolverThrows()
     {
         const IMutableDependencyResolver resolver = null!;
 

@@ -4,6 +4,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 using Splat.Tests.Mocks;
 
@@ -20,7 +21,7 @@ public sealed class StaticLoggerTests
     /// <summary>Test that constructor throws ArgumentNullException when passed null logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_WithNullLogger_ThrowsArgumentNullException() =>
+    public async Task ConstructorWithNullLoggerThrowsArgumentNullException() =>
         await Assert.That(static () => new StaticFullLogger(null!)).Throws<ArgumentNullException>();
 
     /// <summary>Base tests for the static logger.</summary>
@@ -38,57 +39,61 @@ public sealed class StaticLoggerTests
         /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Method_With_Generic_Type_Should_Write_Message_And_Type()
+        public async Task MethodWithGenericTypeShouldWriteMessageAndType()
         {
             var textLogger = new TextLogger { Level = GetLogLevel() };
             var logger = GetLogger(textLogger);
 
             GetMethodWithGenericTypeShouldWriteMessageAndType<DummyObjectClass1>()(logger, "This is a test.");
 
-            await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"This is a test. ({nameof(GetMethodWithGenericTypeShouldWriteMessageAndType)})");
+            await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"This is a test. ({nameof(GetMethodWithGenericTypeShouldWriteMessageAndType)})");
         }
 
         /// <summary>Test to make sure the generic type parameter is passed to the logger.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Method_With_Generic_Type_Should_Write_Message_And_Type_Provided()
+        public async Task MethodWithGenericTypeShouldWriteMessageAndTypeProvided()
         {
             var textLogger = new TextLogger { Level = GetLogLevel() };
             var logger = GetLogger(textLogger);
 
             GetMethodWithGenericTypeShouldWriteMessageAndType<DummyObjectClass2>()(logger, "This is a test.");
 
-            await Assert.That(textLogger.Logs.Last().message.Trim(NewLine).Trim()).IsEqualTo($"This is a test. ({nameof(GetMethodWithGenericTypeShouldWriteMessageAndType)})");
+            await Assert.That(textLogger.Logs.Last().Message.Trim(NewLine).Trim()).IsEqualTo($"This is a test. ({nameof(GetMethodWithGenericTypeShouldWriteMessageAndType)})");
         }
 
         /// <summary>Test to ensure debug writes.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         [Test]
-        public Task Method_Writes_Message() =>
+        public Task MethodWritesMessage() =>
             Test_Write_Message(logger => GetMethodToWriteMessage()(logger, TestMessage));
 
         /// <summary>Test to ensure invariant culture formatted string writes.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         [Test]
-        public Task Method_Writes_Message_InvariantCulture() =>
+        public Task MethodWritesMessageInvariantCulture() =>
             Test_Write_Message(logger => GetMethodToWriteMessageWithInvariantCulture()(logger, CultureInfo.InvariantCulture, "{0}", TestMessage));
 
         /// <summary>Test to ensure invariant culture formatted string writes.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         [Test]
-        public Task Method_Writes_Message_InvariantCulture_With_Generic_Two_Args() =>
+        public Task MethodWritesMessageInvariantCultureWithGenericTwoArgs() =>
             Test_Write_Message(logger => GetMethodToWriteMessageWithInvariantCultureWithTwoGenericArgs()(logger, CultureInfo.InvariantCulture, "{0}", TestMessage, 1));
 
         /// <summary>Test to ensure invariant culture formatted string writes.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         [Test]
-        public Task Method_Writes_Message_InvariantCulture_With_Generic_Three_Args() =>
+        public Task MethodWritesMessageInvariantCultureWithGenericThreeArgs() =>
             Test_Write_Message(logger => GetMethodToWriteMessageWithInvariantCultureWithThreeGenericArgs()(logger, CultureInfo.InvariantCulture, "{0}", TestMessage, 1, ThirdArgumentFloatValue));
 
         /// <summary>Test to ensure debug writes.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Method_Writes_Exception_And_Message()
+        public async Task MethodWritesExceptionAndMessage()
         {
             var staticLogger = GetLogger(GetLogLevel());
             GetMethodToWriteExceptionAndMessage()(staticLogger, new ArgumentException("TEST"), TestMessage);
@@ -98,7 +103,7 @@ public sealed class StaticLoggerTests
         /// <summary>Test to ensure writes method works.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Direct_Write_At_Level_Message()
+        public async Task DirectWriteAtLevelMessage()
         {
             var staticLogger = GetLogger(GetLogLevel());
             staticLogger.Write(TestMessage, GetLogLevel());
@@ -108,7 +113,7 @@ public sealed class StaticLoggerTests
         /// <summary>Test to ensure writes method works.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Direct_Write_At_Level_Message_And_Type()
+        public async Task DirectWriteAtLevelMessageAndType()
         {
             var staticLogger = GetLogger(GetLogLevel());
             staticLogger.Write(TestMessage, typeof(DummyObjectClass1), GetLogLevel());
@@ -118,7 +123,7 @@ public sealed class StaticLoggerTests
         /// <summary>Test to ensure writes method works.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Direct_Write_At_Level_Message_And_Exception()
+        public async Task DirectWriteAtLevelMessageAndException()
         {
             var staticLogger = GetLogger(GetLogLevel());
             var exception = new InvalidOperationException("bleh");
@@ -129,7 +134,7 @@ public sealed class StaticLoggerTests
         /// <summary>Test to ensure writes method works.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Direct_Write_At_Level_Message_Exception_And_Type()
+        public async Task DirectWriteAtLevelMessageExceptionAndType()
         {
             var staticLogger = GetLogger(GetLogLevel());
             var exception = new InvalidOperationException("bleh");
@@ -140,7 +145,7 @@ public sealed class StaticLoggerTests
         /// <summary>Test to make sure the message writes.</summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         [Test]
-        public async Task Logger_Level_AtBoundary_Should_Be_correct()
+        public async Task LoggerLevelAtBoundaryShouldBeCorrect()
         {
             var level = GetLogLevel();
             var logger = GetLogger(level);
@@ -215,13 +220,13 @@ public sealed class StaticLoggerTests
                 var line = textLogger.Logs.First();
 
 #if NET8_0_OR_GREATER
-                var startOfCallerMemberSuffix = line.message.IndexOf('(', StringComparison.Ordinal);
+                var startOfCallerMemberSuffix = line.Message.IndexOf('(', StringComparison.Ordinal);
 #else
                 var startOfCallerMemberSuffix = line.message.IndexOf('(');
 #endif
                 await Assert.That(startOfCallerMemberSuffix).IsGreaterThan(0);
 
-                var endOfCallerMemberSuffix = line.message.IndexOf(")", startOfCallerMemberSuffix, StringComparison.Ordinal);
+                var endOfCallerMemberSuffix = line.Message.IndexOf(")", startOfCallerMemberSuffix, StringComparison.Ordinal);
                 await Assert.That(endOfCallerMemberSuffix).IsGreaterThan(startOfCallerMemberSuffix + 1);
             }
         }

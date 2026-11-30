@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Splat.Microsoft.Extensions.DependencyInjection.Tests;
@@ -22,5 +23,6 @@ internal sealed class ContainerWrapper
     internal IServiceProvider ServiceProvider => _serviceProvider ??= ServiceCollection.BuildServiceProvider();
 
     /// <summary>Builds the service provider and registers it as the Microsoft dependency resolver.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void BuildAndUse() => ServiceProvider.UseMicrosoftDependencyResolver();
 }

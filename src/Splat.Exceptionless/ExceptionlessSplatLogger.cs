@@ -4,6 +4,7 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 using Exceptionless;
 
@@ -109,12 +110,14 @@ public sealed class ExceptionlessSplatLogger : ILogger
     /// <summary>Submits a log entry for the logger's source type.</summary>
     /// <param name="message">The log message to submit.</param>
     /// <param name="level">The Exceptionless log level to submit the message at.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void CreateLog(string message, global::Exceptionless.Logging.LogLevel level) => CreateLog(_sourceType, message, level);
 
     /// <summary>Submits a log entry for the specified source type.</summary>
     /// <param name="type">The source type name to associate with the log entry.</param>
     /// <param name="message">The log message to submit.</param>
     /// <param name="level">The Exceptionless log level to submit the message at.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void CreateLog(string type, string message, global::Exceptionless.Logging.LogLevel level) =>
         _exceptionlessClient.SubmitLog(type, message, level);
 
@@ -122,6 +125,7 @@ public sealed class ExceptionlessSplatLogger : ILogger
     /// <param name="exception">The exception to attach to the log entry.</param>
     /// <param name="message">The log message to submit.</param>
     /// <param name="level">The Exceptionless log level to submit the message at.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void CreateLog(Exception exception, string message, global::Exceptionless.Logging.LogLevel level) => CreateLog(exception, _sourceType, message, level);
 
     /// <summary>Submits a log entry with an associated exception for the specified source type.</summary>
@@ -129,6 +133,7 @@ public sealed class ExceptionlessSplatLogger : ILogger
     /// <param name="type">The source type name to associate with the log entry.</param>
     /// <param name="message">The log message to submit.</param>
     /// <param name="level">The Exceptionless log level to submit the message at.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void CreateLog(Exception exception, string type, string message, global::Exceptionless.Logging.LogLevel level) =>
         _exceptionlessClient.CreateLog(
             type,
@@ -148,11 +153,13 @@ public sealed class ExceptionlessSplatLogger : ILogger
             var l = global::Exceptionless.Logging.LogLevel.FromString(logLevel);
             foreach (var mapping in _mappingsDictionary)
             {
-                if (mapping.Value == l)
+                if (mapping.Value != l)
                 {
-                    Level = mapping.Key;
-                    break;
+                    continue;
                 }
+
+                Level = mapping.Key;
+                break;
             }
         }
         else
@@ -165,5 +172,6 @@ public sealed class ExceptionlessSplatLogger : ILogger
     /// <summary>Handles the Exceptionless configuration changed event by recalculating the effective log level.</summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The event data.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void OnInnerLoggerReconfigured(object? sender, EventArgs e) => SetLogLevel();
 }

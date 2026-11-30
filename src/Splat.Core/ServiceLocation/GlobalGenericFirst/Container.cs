@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 namespace Splat;
 
 /// <summary>Global generic container for service registrations without contracts.</summary>
+/// <typeparam name="T">The service type.</typeparam>
 /// <remarks>
 /// <para>
 /// This container stores registrations for <typeparamref name="T"/> as <see cref="Registration{T}"/> values.
@@ -22,7 +23,6 @@ namespace Splat;
 /// </list>
 /// </para>
 /// </remarks>
-/// <typeparam name="T">The service type.</typeparam>
 internal static class Container<T>
 {
     /// <summary>Mutable registration list and snapshot/version metadata for <typeparamref name="T"/>.</summary>
@@ -38,27 +38,28 @@ internal static class Container<T>
     internal static bool HasRegistrations
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Entries.HasItems;
+        get => Container<T>.Entries.HasItems;
     }
 
     /// <summary>Gets the number of registrations without invoking any factories.</summary>
     /// <returns>The number of registrations currently stored.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static int GetCount() => Entries.Count;
+    internal static int GetCount() => Container<T>.Entries.Count;
 
     /// <summary>Adds a constant instance registration.</summary>
     /// <param name="service">The instance to register (may be <see langword="null"/>).</param>
     /// <remarks>
     /// This is an O(1) operation. Snapshot rebuild is deferred until a read occurs.
     /// </remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static void Add(T service) => Entries.Add(Registration<T>.FromInstance(service));
 
     /// <summary>Adds a factory registration.</summary>
     /// <param name="factory">Factory delegate used to produce instances.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="factory"/> is <see langword="null"/>.</exception>
     /// <remarks>
     /// This is an O(1) operation. Snapshot rebuild is deferred until a read occurs.
     /// </remarks>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="factory"/> is <see langword="null"/>.</exception>
     internal static void Add(Func<T?> factory)
     {
         ArgumentExceptionHelper.ThrowIfNull(factory);
@@ -107,14 +108,16 @@ internal static class Container<T>
     /// <remarks>
     /// Snapshot rebuild is deferred until a read occurs.
     /// </remarks>
-    internal static void RemoveCurrent() => Entries.RemoveCurrent();
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void RemoveCurrent() => Container<T>.Entries.RemoveCurrent();
 
     /// <summary>Clears all registrations from this container.</summary>
     /// <remarks>
     /// Publishes an empty snapshot corresponding to the new version so that subsequent reads can fast-exit.
     /// Readers will observe either the complete old snapshot or the new empty snapshot.
     /// </remarks>
-    internal static void Clear() => Entries.Clear();
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static void Clear() => Container<T>.Entries.Clear();
 
     /// <summary>Resolves the most recent registration from <paramref name="registrations"/> (last registration wins).</summary>
     /// <param name="registrations">The immutable snapshot to resolve from.</param>

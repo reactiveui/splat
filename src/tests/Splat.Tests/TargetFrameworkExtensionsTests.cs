@@ -58,7 +58,7 @@ public class TargetFrameworkExtensionsTests
     /// <summary>Verifies that an unrecognized framework moniker maps to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetTargetFrameworkName_UnknownFramework_ReturnsNull()
+    public async Task GetTargetFrameworkNameUnknownFrameworkReturnsNull()
     {
         var actual = TargetFrameworkExtensions.GetTargetFrameworkName(".NETUnknown,Version=v99.0");
         await Assert.That(actual).IsNull();
@@ -67,7 +67,7 @@ public class TargetFrameworkExtensionsTests
     /// <summary>Verifies that a null framework moniker maps to null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetTargetFrameworkName_NullFramework_ReturnsNull()
+    public async Task GetTargetFrameworkNameNullFrameworkReturnsNull()
     {
         var actual = TargetFrameworkExtensions.GetTargetFrameworkName((string?)null);
         await Assert.That(actual).IsNull();
@@ -76,7 +76,7 @@ public class TargetFrameworkExtensionsTests
     /// <summary>Verifies the assembly extension member resolves the running assembly's short target framework moniker.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetTargetFrameworkName_ForCurrentAssembly_ReturnsExpectedShortName()
+    public async Task GetTargetFrameworkNameForCurrentAssemblyReturnsExpectedShortName()
     {
 #if NET8_0
         const string expected = "net8.0";

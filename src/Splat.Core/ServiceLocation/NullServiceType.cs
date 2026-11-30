@@ -9,6 +9,7 @@ namespace Splat;
 /// injection scenarios where a service is intentionally absent.
 /// </summary>
 /// <param name="factory">A delegate that produces the service instance. The delegate should return null to indicate the absence of a service.</param>
+[System.Diagnostics.DebuggerDisplay("NullServiceType: {Factory}")]
 public class NullServiceType(Func<object?> factory)
 {
     /// <summary>Gets the cached <see cref="Type"/> instance representing the <see cref="NullServiceType"/> type.</summary>

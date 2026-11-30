@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 
 using SkiaSharp;
 
@@ -35,10 +36,10 @@ internal static class TestImages
     ];
 
     /// <summary>Creates a white bitmap with a single red pixel in its top left corner.</summary>
-    /// <remarks>The marked corner is what makes a rotation or a mirroring visible in an assertion.</remarks>
     /// <param name="width">The width to create.</param>
     /// <param name="height">The height to create.</param>
     /// <returns>The bitmap.</returns>
+    /// <remarks>The marked corner is what makes a rotation or a mirroring visible in an assertion.</remarks>
     internal static SKBitmap CreateCornerMarked(int width, int height)
     {
         var bitmap = new SKBitmap(width, height);
@@ -66,14 +67,14 @@ internal static class TestImages
     }
 
     /// <summary>Encodes a corner-marked JPEG that records the given orientation.</summary>
-    /// <remarks>
-    /// No encoder writes this metadata, so it is spliced in: the segment goes immediately after the
-    /// start-of-image marker, which is where a decoder looks for it.
-    /// </remarks>
     /// <param name="width">The width to create.</param>
     /// <param name="height">The height to create.</param>
     /// <param name="orientation">The orientation to record, numbered as the metadata standard numbers them.</param>
     /// <returns>The encoded image.</returns>
+    /// <remarks>
+    /// No encoder writes this metadata, so it is spliced in: the segment goes immediately after the
+    /// start-of-image marker, which is where a decoder looks for it.
+    /// </remarks>
     internal static byte[] EncodeWithOrientation(int width, int height, int orientation)
     {
         var jpeg = Encode(width, height, SKEncodedImageFormat.Jpeg);
@@ -93,6 +94,7 @@ internal static class TestImages
     /// <param name="height">The height to create.</param>
     /// <param name="format">The encoder to use.</param>
     /// <returns>The stream.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Stream OpenStream(int width, int height, SKEncodedImageFormat format) =>
 #if NET11_0_OR_GREATER
         new ReadOnlyMemoryStream(Encode(width, height, format));

@@ -1,5 +1,6 @@
 namespace Splat.Autofac
 {
+    [System.Diagnostics.DebuggerDisplay("AutofacDependencyResolver: {_lockObject}")]
     public class AutofacDependencyResolver : Splat.IDependencyResolver
     {
         public AutofacDependencyResolver(Autofac.ContainerBuilder builder) { }
@@ -15,15 +16,19 @@ namespace Splat.Autofac
         public System.Collections.Generic.IEnumerable<T> GetServices<T>(string? contract) { }
         public bool HasRegistration(System.Type? serviceType) { }
         public bool HasRegistration(System.Type? serviceType, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public bool HasRegistration<T>(string? contract) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, this method should not be used by the end-user.")]
         public virtual void Register(System.Func<object?> factory, System.Type? serviceType) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, this method should not be used by the end-user.")]
         public virtual void Register(System.Func<object?> factory, System.Type? serviceType, string? contract) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, this method should not be used by the end-user.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<T>(System.Func<T?> factory) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, this method should not be used by the end-user.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<T>(System.Func<T?> factory, string? contract) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, this method should not be used by the end-user.")]
         public void Register<TService, TImplementation>() where TService : class where TImplementation : class, TService, new() { }
@@ -40,6 +45,7 @@ namespace Splat.Autofac
         public virtual System.IDisposable ServiceRegistrationCallback(System.Type serviceType, System.Action<System.IDisposable> callback) { }
         public virtual System.IDisposable ServiceRegistrationCallback(System.Type serviceType, string? contract, System.Action<System.IDisposable> callback) { }
         public System.IDisposable ServiceRegistrationCallback<T>(System.Action<System.IDisposable> callback) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.IDisposable ServiceRegistrationCallback<T>(string? contract, System.Action<System.IDisposable> callback) { }
         public void SetLifetimeScope(Autofac.ILifetimeScope lifetimeScope) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterAll method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
@@ -47,16 +53,20 @@ namespace Splat.Autofac
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterAll method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
         public virtual void UnregisterAll(System.Type? serviceType, string? contract) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterAll method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>() { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterAll method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterAll<T>(string? contract) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterCurrent method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
         public virtual void UnregisterCurrent(System.Type? serviceType) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterCurrent method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
         public virtual void UnregisterCurrent(System.Type? serviceType, string? contract) { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterCurrent method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>() { }
         [System.Obsolete("Because Autofac 5+ containers are immutable, UnregisterCurrent method is not available anymore. Instead, simply register your service after InitializeReactiveUI to override it https://autofaccn.readthedocs.io/en/latest/register/registration.html#default-registrations.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void UnregisterCurrent<T>(string? contract) { }
     }
     public static class SplatAutofacExtensions
@@ -69,6 +79,7 @@ namespace Splat.Autofac
 }
 namespace Splat.Builder
 {
+    [System.Diagnostics.DebuggerDisplay("AutofacSplatModule: {_builder}")]
     public sealed class AutofacSplatModule : Splat.Builder.IModule
     {
         public AutofacSplatModule(Autofac.ContainerBuilder builder) { }

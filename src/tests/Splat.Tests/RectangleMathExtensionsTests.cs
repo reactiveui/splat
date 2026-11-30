@@ -48,7 +48,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test that Center method calculates correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Center_CalculatesCorrectly()
+    public async Task CenterCalculatesCorrectly()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -67,7 +67,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Divide method from left edge.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Divide_FromLeftEdge_WorksCorrectly()
+    public async Task DivideFromLeftEdgeWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(OriginX, OriginY, WideWidth, WideHeight);
@@ -88,7 +88,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Divide method from right edge.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Divide_FromRightEdge_WorksCorrectly()
+    public async Task DivideFromRightEdgeWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(OriginX, OriginY, WideWidth, WideHeight);
@@ -109,7 +109,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Divide method from top edge.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Divide_FromTopEdge_WorksCorrectly()
+    public async Task DivideFromTopEdgeWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(OriginX, OriginY, WideWidth, WideHeight);
@@ -130,7 +130,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Divide method from bottom edge.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Divide_FromBottomEdge_WorksCorrectly()
+    public async Task DivideFromBottomEdgeWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(OriginX, OriginY, WideWidth, WideHeight);
@@ -151,7 +151,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test DivideWithPadding method.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DivideWithPadding_WorksCorrectly()
+    public async Task DivideWithPaddingWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(OriginX, OriginY, WideWidth, WideHeight);
@@ -172,7 +172,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test InvertWithin method.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InvertWithin_WorksCorrectly()
+    public async Task InvertWithinWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -196,7 +196,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Copy method with all parameters.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Copy_WithAllParameters_WorksCorrectly()
+    public async Task CopyWithAllParametersWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -221,7 +221,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Copy method with partial parameters.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Copy_WithPartialParameters_WorksCorrectly()
+    public async Task CopyWithPartialParametersWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -244,7 +244,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Copy method with top parameter.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Copy_WithTopParameter_WorksCorrectly()
+    public async Task CopyWithTopParameterWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -266,7 +266,7 @@ public class RectangleMathExtensionsTests
     /// <summary>Test Copy method with bottom parameter.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Copy_WithBottomParameter_WorksCorrectly()
+    public async Task CopyWithBottomParameterWorksCorrectly()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -287,7 +287,7 @@ public class RectangleMathExtensionsTests
 
     /// <summary>Test Copy method throws when Y and Top are both specified.</summary>
     [Test]
-    public void Copy_WithYAndTop_ThrowsArgumentException()
+    public void CopyWithYAndTopThrowsArgumentException()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -300,7 +300,7 @@ public class RectangleMathExtensionsTests
 
     /// <summary>Test Copy method throws when Height and Bottom are both specified.</summary>
     [Test]
-    public void Copy_WithHeightAndBottom_ThrowsArgumentException()
+    public void CopyWithHeightAndBottomThrowsArgumentException()
     {
         // Arrange
         var rect = new RectangleF(RectX, RectY, RectWidth, RectHeight);
@@ -313,7 +313,7 @@ public class RectangleMathExtensionsTests
 
     /// <summary>Test Divide with invalid edge throws ArgumentException.</summary>
     [Test]
-    public void Divide_WithInvalidEdge_ThrowsArgumentException()
+    public void DivideWithInvalidEdgeThrowsArgumentException()
     {
         // Arrange
         var rect = new RectangleF(OriginX, OriginY, WideWidth, WideHeight);

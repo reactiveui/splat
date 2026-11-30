@@ -4,15 +4,21 @@
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Splat.Tests")]
 namespace Splat
 {
+    [System.Diagnostics.DebuggerDisplay("ActionLogger: {Level}")]
     public class ActionLogger : Splat.ILogger
     {
         public ActionLogger(System.Action<string, Splat.LogLevel> writeNoType, System.Action<string, System.Type, Splat.LogLevel> writeWithType, System.Action<System.Exception, string, Splat.LogLevel> writeNoTypeWithException, System.Action<System.Exception, string, System.Type, Splat.LogLevel> writeWithTypeAndException) { }
         public Splat.LogLevel Level { get; set; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }
     }
+    [System.Diagnostics.DebuggerDisplay("AllocationFreeLoggerBase: {Level}")]
     public abstract class AllocationFreeLoggerBase : Splat.IAllocationFreeLogger
     {
         protected AllocationFreeLoggerBase(Splat.ILogger inner) { }
@@ -122,11 +128,16 @@ namespace Splat
         public void Warn<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9>(System.Exception exception, string messageFormat, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, TArgument4 argument4, TArgument5 argument5, TArgument6 argument6, TArgument7 argument7, TArgument8 argument8, TArgument9 argument9) { }
         public virtual void Warn<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9, TArgument10>(string messageFormat, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, TArgument4 argument4, TArgument5 argument5, TArgument6 argument6, TArgument7 argument7, TArgument8 argument8, TArgument9 argument9, TArgument10 argument10) { }
         public void Warn<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9, TArgument10>(System.Exception exception, string messageFormat, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, TArgument4 argument4, TArgument5 argument5, TArgument6 argument6, TArgument7 argument7, TArgument8 argument8, TArgument9 argument9, TArgument10 argument10) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }
     }
+    [System.Diagnostics.DebuggerDisplay("ConsoleLogger: {ExceptionMessageFormat}")]
     public class ConsoleLogger : Splat.ILogger
     {
         public ConsoleLogger() { }
@@ -138,6 +149,7 @@ namespace Splat
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }
     }
+    [System.Diagnostics.DebuggerDisplay("DebugLogger: {Level}")]
     public class DebugLogger : Splat.ILogger
     {
         public DebugLogger() { }
@@ -147,6 +159,7 @@ namespace Splat
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }
     }
+    [System.Diagnostics.DebuggerDisplay("DefaultLogManager: {_loggerCache}")]
     public sealed class DefaultLogManager : Splat.ILogManager
     {
         public DefaultLogManager(Splat.IReadonlyDependencyResolver dependencyResolver) { }
@@ -155,6 +168,7 @@ namespace Splat
     public class FuncLogManager : Splat.ILogManager
     {
         public FuncLogManager(System.Func<System.Type, Splat.IFullLogger> getLoggerFunc) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.IFullLogger GetLogger(System.Type type) { }
     }
     public interface IAllocationFreeErrorLogger : Splat.ILogger
@@ -448,6 +462,7 @@ namespace Splat
         public LoggingException(string message) { }
         public LoggingException(string message, System.Exception innerException) { }
     }
+    [System.Diagnostics.DebuggerDisplay("MemoizingMRUCache: {_gate}")]
     public sealed class MemoizingMRUCache<TParam, TVal> where TParam : notnull
     {
         public MemoizingMRUCache(System.Func<TParam, object?, TVal> calculationFunc, int maxSize) { }
@@ -455,13 +470,16 @@ namespace Splat
         public MemoizingMRUCache(System.Func<TParam, object?, TVal> calculationFunc, int maxSize, System.Collections.Generic.IEqualityComparer<TParam> paramComparer) { }
         public MemoizingMRUCache(System.Func<TParam, object?, TVal> calculationFunc, int maxSize, System.Action<TVal>? onRelease, System.Collections.Generic.IEqualityComparer<TParam> paramComparer) { }
         public System.Collections.Generic.IEnumerable<TVal> CachedValues() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public TVal Get(TParam key) { }
         public TVal Get(TParam key, object? context) { }
         public void Invalidate(TParam key) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void InvalidateAll() { }
         public void InvalidateAll(bool aggregateReleaseExceptions) { }
         public bool TryGet(TParam key, out TVal result) { }
     }
+    [System.Diagnostics.DebuggerDisplay("NullLogger: {Level}")]
     public class NullLogger : Splat.ILogger
     {
         public NullLogger() { }
@@ -471,143 +489,227 @@ namespace Splat
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }
     }
+    [System.Diagnostics.DebuggerDisplay("StaticFullLogger: {Level}")]
     public sealed class StaticFullLogger : Splat.IStaticFullLogger
     {
         public StaticFullLogger(Splat.IFullLogger fullLogger) { }
         public Splat.LogLevel Level { get; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug(System.Exception exception, string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<T>(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error(System.Exception exception, string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<T>(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal(System.Exception exception, string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<T>(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info(System.Exception exception, string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<T>(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn(System.Exception exception, string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<T>(string? message, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string? message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string? message, Splat.LogLevel logLevel, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string? message, Splat.LogLevel logLevel, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string? message, System.Type type, Splat.LogLevel logLevel, string? callerMemberName = null) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string? message, System.Type type, Splat.LogLevel logLevel, string? callerMemberName = null) { }
     }
+    [System.Diagnostics.DebuggerDisplay("WrappingFullLogger: {_inner}")]
     public class WrappingFullLogger : Splat.AllocationFreeLoggerBase, Splat.IFullLogger
     {
         public WrappingFullLogger(Splat.ILogger inner) { }
         public void Debug(System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug(string? message) { }
         public void Debug(System.Exception exception, System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug(System.Exception exception, string? message) { }
         public void Debug(string message, params object[] args) { }
         public void Debug(System.IFormatProvider formatProvider, string message, params object[] args) { }
         public void Debug<T>(System.Func<string> function) { }
         public void Debug<T>(T value) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<T>(string? message) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<T>(System.IFormatProvider formatProvider, T value) { }
         public void Debug<T>(string message, params object[] args) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Debug<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3) { }
         public void DebugException(System.Func<string> function, System.Exception exception) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void DebugException(string? message, System.Exception exception) { }
         public void Error(System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error(string? message) { }
         public void Error(System.Exception exception, System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error(System.Exception exception, string? message) { }
         public void Error(string message, params object[] args) { }
         public void Error(System.IFormatProvider formatProvider, string message, params object[] args) { }
         public void Error<T>(System.Func<string> function) { }
         public void Error<T>(T value) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<T>(string? message) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<T>(System.IFormatProvider formatProvider, T value) { }
         public void Error<T>(string message, params object[] args) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Error<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3) { }
         public void ErrorException(System.Func<string> function, System.Exception exception) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void ErrorException(string? message, System.Exception exception) { }
         public void Fatal(System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal(string? message) { }
         public void Fatal(System.Exception exception, System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal(System.Exception exception, string? message) { }
         public void Fatal(string message, params object[] args) { }
         public void Fatal(System.IFormatProvider formatProvider, string message, params object[] args) { }
         public void Fatal<T>(System.Func<string> function) { }
         public void Fatal<T>(T value) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<T>(string? message) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<T>(System.IFormatProvider formatProvider, T value) { }
         public void Fatal<T>(string message, params object[] args) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Fatal<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3) { }
         public void FatalException(System.Func<string> function, System.Exception exception) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void FatalException(string? message, System.Exception exception) { }
         public void Info(System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info(string? message) { }
         public void Info(System.Exception exception, System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info(System.Exception exception, string? message) { }
         public void Info(string message, params object[] args) { }
         public void Info(System.IFormatProvider formatProvider, string message, params object[] args) { }
         public void Info<T>(System.Func<string> function) { }
         public void Info<T>(T value) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<T>(string? message) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<T>(System.IFormatProvider formatProvider, T value) { }
         public void Info<T>(string message, params object[] args) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Info<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3) { }
         public void InfoException(System.Func<string> function, System.Exception exception) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void InfoException(string? message, System.Exception exception) { }
         public void Warn(System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn(string? message) { }
         public void Warn(System.Exception exception, System.Func<string> function) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn(System.Exception exception, string? message) { }
         public void Warn(string message, params object[] args) { }
         public void Warn(System.IFormatProvider formatProvider, string message, params object[] args) { }
         public void Warn<T>(System.Func<string> function) { }
         public void Warn<T>(T value) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<T>(string? message) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<T>(System.IFormatProvider formatProvider, T value) { }
         public void Warn<T>(string message, params object[] args) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<TArgument>(System.IFormatProvider formatProvider, string message, TArgument argument) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<TArgument1, TArgument2>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Warn<TArgument1, TArgument2, TArgument3>(System.IFormatProvider formatProvider, string message, TArgument1 argument1, TArgument2 argument2, TArgument3 argument3) { }
         public void WarnException(System.Func<string> function, System.Exception exception) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void WarnException(string? message, System.Exception exception) { }
     }
+    [System.Diagnostics.DebuggerDisplay("WrappingLogLevelLogger: {Level}")]
     public class WrappingLogLevelLogger : Splat.ILogger
     {
         public WrappingLogLevelLogger(Splat.ILogger inner) { }
         public Splat.LogLevel Level { get; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }
     }
+    [System.Diagnostics.DebuggerDisplay("WrappingPrefixLogger: {Level}")]
     public class WrappingPrefixLogger : Splat.ILogger
     {
         public WrappingPrefixLogger(Splat.ILogger inner, System.Type callingType) { }
         public Splat.LogLevel Level { get; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, Splat.LogLevel logLevel) { }
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }

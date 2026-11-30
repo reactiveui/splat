@@ -48,12 +48,12 @@ public static class MicrosoftExtensionsLoggingExtensions
     extension(IMutableDependencyResolver instance)
     {
         /// <summary>Initializes Microsoft.Extensions.Logging integration with Splat using the wrapping full logger pattern.</summary>
-        /// <remarks>
-        /// Configure the logger factory providers before calling this method.
-        /// </remarks>
         /// <param name="loggerFactory">
         /// The configured Microsoft.Extensions.Logging logger factory.
         /// </param>
+        /// <remarks>
+        /// Configure the logger factory providers before calling this method.
+        /// </remarks>
         /// <example>
         /// <c>AppLocator.CurrentMutable.UseMicrosoftExtensionsLoggingWithWrappingFullLogger();</c>
         /// </example>

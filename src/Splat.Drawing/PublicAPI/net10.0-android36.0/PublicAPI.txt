@@ -33,6 +33,7 @@ public static class BitmapMixins
     }
     extension(Android.Graphics.Drawables.Drawable value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.IBitmap FromNative() { }
     }
     extension(Splat.IBitmap value)
@@ -44,6 +45,7 @@ public static class ColorExtensions
 {
     extension(Android.Graphics.Color other)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Drawing.Color FromNative() { }
     }
     extension(System.Drawing.Color other)
@@ -255,21 +257,27 @@ public enum KnownColor
     MenuBar = 173,
     MenuHighlight = 174,
 }
+[System.Diagnostics.DebuggerDisplay("PlatformBitmapLoader: {_drawableList}")]
 public class PlatformBitmapLoader : Splat.IBitmapLoader, Splat.IEnableLogger
 {
     [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Constructor may use reflection for drawable discovery if RegisterDrawableResolver() or RegisterDrawables<T>() are not called first. For full AOT compatibility, use PlatformBitmapLoader<T> instead.")]
     public PlatformBitmapLoader() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public Splat.IBitmap? Create(float width, float height) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public System.Threading.Tasks.Task<Splat.IBitmap?> Load(System.IO.Stream sourceStream, float? desiredWidth, float? desiredHeight) { }
     public System.Threading.Tasks.Task<Splat.IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) { }
     public static void RegisterDrawableResolver(System.Func<string, int> resolver) { }
     public static void RegisterDrawables<TDrawable>() { }
 }
+[System.Diagnostics.DebuggerDisplay("PlatformBitmapLoader: {DrawableType}")]
 public class PlatformBitmapLoader<TDrawable> : Splat.IBitmapLoader, Splat.IEnableLogger
 {
     public PlatformBitmapLoader(System.Func<string, int> drawableResolver) { }
     public System.Type DrawableType { get; }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public Splat.IBitmap? Create(float width, float height) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public System.Threading.Tasks.Task<Splat.IBitmap?> Load(System.IO.Stream sourceStream, float? desiredWidth, float? desiredHeight) { }
     public System.Threading.Tasks.Task<Splat.IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) { }
 }
@@ -328,6 +336,7 @@ public static class ServiceLocationDrawingInitializationExtensions
         public void RegisterPlatformBitmapLoader() { }
     }
 }
+[System.Diagnostics.DebuggerDisplay("SplatColor: {IsEmpty}")]
 [System.Runtime.Serialization.DataContract]
 public struct SplatColor : System.IEquatable<Splat.SplatColor>
 {
@@ -488,15 +497,20 @@ public struct SplatColor : System.IEquatable<Splat.SplatColor>
     public override readonly int GetHashCode() { }
     public readonly float GetHue() { }
     public readonly float GetSaturation() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public readonly uint ToArgb() { }
     public readonly Splat.KnownColor ToKnownColor() { }
     public override readonly string ToString() { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(uint argb) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(int alpha, Splat.SplatColor baseColor) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static Splat.SplatColor FromArgb(int red, int green, int blue) { }
     public static Splat.SplatColor FromArgb(int alpha, int red, int green, int blue) { }
     public static Splat.SplatColor FromKnownColor(Splat.KnownColor color) { }
     public static Splat.SplatColor FromName(string name) { }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     public static bool operator ==(Splat.SplatColor left, Splat.SplatColor right) { }
     public static bool operator !=(Splat.SplatColor left, Splat.SplatColor right) { }
 }
@@ -504,6 +518,7 @@ public static class SplatColorExtensions
 {
     extension(Android.Graphics.Color value)
     {
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.SplatColor FromNative() { }
     }
     extension(Splat.SplatColor value)

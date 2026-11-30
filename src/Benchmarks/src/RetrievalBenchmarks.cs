@@ -1,6 +1,5 @@
-// Copyright (c) 2025 ReactiveUI. All rights reserved.
-// Licensed to ReactiveUI under one or more agreements.
-// ReactiveUI licenses this file to you under the MIT license.
+// Copyright (c) 2019-2026 ReactiveUI Association Incorporated. All rights reserved.
+// ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
 using System;
@@ -20,57 +19,59 @@ namespace Splat.Benchmarks;
 [SimpleJob(RuntimeMoniker.NativeAot10_0, id: nameof(RuntimeMoniker.NativeAot10_0))]
 [MemoryDiagnoser]
 [MarkdownExporterAttribute.GitHub]
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Naming", "CA1707:Identifiers should not contain underscores", Justification = "Benchmarks its fine")]
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2263:Prefer generic overload when type is known", Justification = "Benchmarking generic vs non-generic")]
 public class RetrievalBenchmarks
 {
+    /// <summary>The resolver under test.</summary>
     private IDependencyResolver _resolver = null!;
 
+    /// <summary>Gets or sets the resolver used by the benchmark.</summary>
     [ParamsAllValues]
     public ResolverType Resolver { get; set; }
 
+    /// <summary>Gets or sets the iterations used by the benchmark.</summary>
     [Params(BenchmarkConstants.SmallIterations, BenchmarkConstants.MediumIterations, BenchmarkConstants.LargeIterations)]
     public int Iterations { get; set; }
 
+    /// <summary>Creates the resolver and registers the services before the benchmark runs.</summary>
+    /// <exception cref="InvalidOperationException">Thrown when the resolver type is unknown.</exception>
     [IterationSetup]
-    public void Setup()
-    {
-        _resolver = Resolver switch
+    public void Setup() => _resolver = Resolver switch
         {
-            ResolverType.Global => new GlobalGenericFirstDependencyResolver(r =>
+            ResolverType.Global => new GlobalGenericFirstDependencyResolver(static r =>
             {
                 for (var i = 0; i < BenchmarkConstants.DataSetSize; i++)
                 {
-                    r.Register(() => new ViewModel());
+                    r.Register(static () => new ViewModel());
                 }
 
-                r.Register(() => new ViewModel(), BenchmarkConstants.Contract1);
+                r.Register(static () => new ViewModel(), BenchmarkConstants.Contract1);
             }),
-            ResolverType.Instance => new InstanceGenericFirstDependencyResolver(r =>
+            ResolverType.Instance => new InstanceGenericFirstDependencyResolver(static r =>
             {
                 for (var i = 0; i < BenchmarkConstants.DataSetSize; i++)
                 {
-                    r.Register(() => new ViewModel());
+                    r.Register(static () => new ViewModel());
                 }
 
-                r.Register(() => new ViewModel(), BenchmarkConstants.Contract1);
+                r.Register(static () => new ViewModel(), BenchmarkConstants.Contract1);
             }),
             ResolverType.Modern => CreateModernResolver(),
             _ => throw new InvalidOperationException($"Unknown resolver type: {Resolver}"),
         };
-    }
 
+    /// <summary>Disposes the resolver after the benchmark runs.</summary>
     [IterationCleanup]
     public void Cleanup()
     {
         _resolver?.Dispose();
         GlobalGenericFirstDependencyResolver.Clear();
-        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, true, true);
     }
 
+    /// <summary>Measures the get service generic hit scenario.</summary>
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("GetService", "Generic", "Hit")]
-    public void GetService_Generic_Hit()
+    public void GetServiceGenericHit()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -78,9 +79,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get service generic miss scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetService", "Generic", "Miss")]
-    public void GetService_Generic_Miss()
+    public void GetServiceGenericMiss()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -88,9 +90,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get service type hit scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetService", "Type", "Hit")]
-    public void GetService_Type_Hit()
+    public void GetServiceTypeHit()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -98,9 +101,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get service contract hit scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetService", "Contract", "Hit")]
-    public void GetService_Contract_Hit()
+    public void GetServiceContractHit()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -108,9 +112,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get service contract miss scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetService", "Contract", "Miss")]
-    public void GetService_Contract_Miss()
+    public void GetServiceContractMiss()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -118,9 +123,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get services generic scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetServices", "Generic")]
-    public void GetServices_Generic()
+    public void GetServicesGeneric()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -131,9 +137,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get services materialized scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetServices", "Materialized")]
-    public void GetServices_Materialized()
+    public void GetServicesMaterialized()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -141,9 +148,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get services type scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetServices", "Type")]
-    public void GetServices_Type()
+    public void GetServicesType()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -154,9 +162,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the get services contract scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("GetServices", "Contract")]
-    public void GetServices_Contract()
+    public void GetServicesContract()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -167,9 +176,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the has registration generic hit scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("HasRegistration", "Generic", "Hit")]
-    public void HasRegistration_Generic_Hit()
+    public void HasRegistrationGenericHit()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -177,9 +187,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the has registration generic miss scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("HasRegistration", "Generic", "Miss")]
-    public void HasRegistration_Generic_Miss()
+    public void HasRegistrationGenericMiss()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -187,9 +198,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the has registration type hit scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("HasRegistration", "Type", "Hit")]
-    public void HasRegistration_Type_Hit()
+    public void HasRegistrationTypeHit()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -197,9 +209,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the has registration contract hit scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("HasRegistration", "Contract", "Hit")]
-    public void HasRegistration_Contract_Hit()
+    public void HasRegistrationContractHit()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -207,9 +220,10 @@ public class RetrievalBenchmarks
         }
     }
 
+    /// <summary>Measures the has registration contract miss scenario.</summary>
     [Benchmark]
     [BenchmarkCategory("HasRegistration", "Contract", "Miss")]
-    public void HasRegistration_Contract_Miss()
+    public void HasRegistrationContractMiss()
     {
         for (var i = 0; i < Iterations; i++)
         {
@@ -217,15 +231,17 @@ public class RetrievalBenchmarks
         }
     }
 
-    private ModernDependencyResolver CreateModernResolver()
+    /// <summary>Creates a modern resolver populated with the benchmark data set.</summary>
+    /// <returns>The populated resolver.</returns>
+    private static ModernDependencyResolver CreateModernResolver()
     {
         var resolver = new ModernDependencyResolver();
         for (var i = 0; i < BenchmarkConstants.DataSetSize; i++)
         {
-            resolver.Register(() => new ViewModel());
+            resolver.Register(static () => new ViewModel());
         }
 
-        resolver.Register(() => new ViewModel(), BenchmarkConstants.Contract1);
+        resolver.Register(static () => new ViewModel(), BenchmarkConstants.Contract1);
         return resolver;
     }
 }

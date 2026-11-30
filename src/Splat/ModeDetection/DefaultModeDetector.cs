@@ -4,6 +4,7 @@
 
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -91,6 +92,7 @@ public class DefaultModeDetector : IModeDetector, IEnableLogger
     ];
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool? InUnitTestRunner() => DetectUnitTestRunnerSafely();
 
     /// <summary>Determines whether any of the supplied markers appears within a candidate name.</summary>

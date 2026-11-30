@@ -14,7 +14,10 @@ public sealed class ResolverMixinsTests
     private AppLocatorScope? _scope;
 
     /// <summary>Marker service interface used by the tests.</summary>
-    private interface ITestService;
+    private interface ITestService
+    {
+        string Name { get; }
+    }
 
     /// <summary>Creates a fresh locator scope before each test.</summary>
     [Before(Test)]
@@ -31,7 +34,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TService) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TService_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -46,7 +49,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TService, WithContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TService_WithContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceWithContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -61,7 +64,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TService, WithFactory) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TService_WithFactory_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceWithFactoryShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -76,7 +79,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TService, WithFactoryAndContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TService_WithFactoryAndContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceWithFactoryAndContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -91,7 +94,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TServiceTImplementation) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TServiceTImplementation_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceTImplementationShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -106,7 +109,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TServiceTImplementation, WithContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TServiceTImplementation_WithContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceTImplementationWithContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -121,7 +124,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TServiceTImplementation, WithFactory) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TServiceTImplementation_WithFactory_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceTImplementationWithFactoryShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -136,7 +139,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterAnd registers the service (TServiceTImplementation, WithFactoryAndContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_TServiceTImplementation_WithFactoryAndContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterAndTServiceTImplementationWithFactoryAndContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -151,12 +154,12 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterConstantAnd registers the service (TypeBased) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantAnd_TypeBased_ShouldRegisterAndReturnResolver()
+    public async Task RegisterConstantAndTypeBasedShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
 
-        var result = resolver.RegisterConstantAnd(instance, typeof(ITestService));
+        var result = resolver.RegisterConstantAnd(instance, TestType.Erase(typeof(ITestService)));
 
         await Assert.That(result).IsEqualTo(resolver);
         var service = AppLocator.GetService<ITestService>();
@@ -166,12 +169,12 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterConstantAnd registers the service (TypeBased, WithContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantAnd_TypeBased_WithContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterConstantAndTypeBasedWithContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
 
-        var result = resolver.RegisterConstantAnd(instance, typeof(ITestService), "test");
+        var result = resolver.RegisterConstantAnd(instance, TestType.Erase(typeof(ITestService)), "test");
 
         await Assert.That(result).IsEqualTo(resolver);
         var service = AppLocator.GetService<ITestService>("test");
@@ -181,7 +184,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterConstantAnd registers the service (TService) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantAnd_TService_ShouldRegisterAndReturnResolver()
+    public async Task RegisterConstantAndTServiceShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -197,7 +200,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterConstantAnd registers the service (TService, WithContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantAnd_TService_WithContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterConstantAndTServiceWithContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -213,7 +216,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterConstantAnd registers the service (TService, WithValue) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantAnd_TService_WithValue_ShouldRegisterAndReturnResolver()
+    public async Task RegisterConstantAndTServiceWithValueShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -228,7 +231,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterConstantAnd registers the service (TService, WithValueAndContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantAnd_TService_WithValueAndContract_ShouldRegisterAndReturnResolver()
+    public async Task RegisterConstantAndTServiceWithValueAndContractShouldRegisterAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var instance = new TestService();
@@ -243,7 +246,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterLazySingletonAnd registers lazily the service (TypeBased) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonAnd_TypeBased_ShouldRegisterLazilyAndReturnResolver()
+    public async Task RegisterLazySingletonAndTypeBasedShouldRegisterLazilyAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var callCount = 0;
@@ -270,7 +273,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterLazySingletonAnd registers lazily the service (TypeBased, WithContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonAnd_TypeBased_WithContract_ShouldRegisterLazilyAndReturnResolver()
+    public async Task RegisterLazySingletonAndTypeBasedWithContractShouldRegisterLazilyAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var callCount = 0;
@@ -294,7 +297,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterLazySingletonAnd registers lazily the service (TService) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonAnd_TService_ShouldRegisterLazilyAndReturnResolver()
+    public async Task RegisterLazySingletonAndTServiceShouldRegisterLazilyAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -311,7 +314,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterLazySingletonAnd registers lazily the service (TService, WithContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonAnd_TService_WithContract_ShouldRegisterLazilyAndReturnResolver()
+    public async Task RegisterLazySingletonAndTServiceWithContractShouldRegisterLazilyAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
 
@@ -328,7 +331,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterLazySingletonAnd registers lazily the service (TService, WithFactory) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonAnd_TService_WithFactory_ShouldRegisterLazilyAndReturnResolver()
+    public async Task RegisterLazySingletonAndTServiceWithFactoryShouldRegisterLazilyAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var callCount = 0;
@@ -356,7 +359,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that RegisterLazySingletonAnd registers lazily the service (TService, WithFactoryAndContract) and returns the resolver for chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonAnd_TService_WithFactoryAndContract_ShouldRegisterLazilyAndReturnResolver()
+    public async Task RegisterLazySingletonAndTServiceWithFactoryAndContractShouldRegisterLazilyAndReturnResolver()
     {
         var resolver = AppLocator.CurrentMutable;
         var callCount = 0;
@@ -381,11 +384,10 @@ public sealed class ResolverMixinsTests
     /// <summary>Verifies that the RegisterAnd fluent API supports chaining.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterAnd_SupportsFluentChaining()
+    public async Task RegisterAndSupportsFluentChaining()
     {
-        var resolver = AppLocator.CurrentMutable;
 
-        _ = resolver
+        _ = AppLocator.CurrentMutable
             .RegisterAnd<TestService>()
             .RegisterConstantAnd<ITestService>(new TestService())
             .RegisterLazySingletonAnd<ITestService>(static () => new TestService(), "lazy");
@@ -400,5 +402,8 @@ public sealed class ResolverMixinsTests
     }
 
     /// <summary>Concrete test service implementation.</summary>
-    private sealed class TestService : ITestService;
+    private sealed class TestService : ITestService
+    {
+        public string Name => nameof(TestService);
+    }
 }

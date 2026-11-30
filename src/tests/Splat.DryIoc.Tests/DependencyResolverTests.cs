@@ -17,7 +17,7 @@ public class DependencyResolverTests
 
     /// <summary>Shoulds the resolve nulls.</summary>
     [Test] //// (Ignore("Further investigation required"))]
-    public void Can_Register_And_Resolve_Null_Types()
+    public void CanRegisterAndResolveNullTypes()
     {
         using var builder = new Container();
         builder.UseDryIocDependencyResolver();
@@ -61,7 +61,7 @@ public class DependencyResolverTests
 
     /// <summary>Should resolve the views.</summary>
     [Test]
-    public void DryIocDependencyResolver_Should_Register_But_Not_Create_Views()
+    public void DryIocDependencyResolverShouldRegisterButNotCreateViews()
     {
         using var container = new Container();
         container.UseDryIocDependencyResolver();
@@ -72,7 +72,7 @@ public class DependencyResolverTests
 
     /// <summary>Should resolve the views.</summary>
     [Test]
-    public void DryIocDependencyResolver_Should_Register_With_Contract_But_Not_Create_Views()
+    public void DryIocDependencyResolverShouldRegisterWithContractButNotCreateViews()
     {
         using var container = new Container();
         container.UseDryIocDependencyResolver();
@@ -84,15 +84,15 @@ public class DependencyResolverTests
     /// <summary>Should resolve the views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_Resolve_Views()
+    public async Task DryIocDependencyResolverShouldResolveViews()
     {
         await using var container = new Container();
         container.Register<IViewFor<ViewModelOne>, ViewOne>();
         container.Register<IViewFor<ViewModelTwo>, ViewTwo>();
         container.UseDryIocDependencyResolver();
 
-        var viewOne = AppLocator.Current.GetService(typeof(IViewFor<ViewModelOne>));
-        var viewTwo = AppLocator.Current.GetService(typeof(IViewFor<ViewModelTwo>));
+        var viewOne = AppLocator.Current.GetService(TestType.Erase(typeof(IViewFor<ViewModelOne>)));
+        var viewTwo = AppLocator.Current.GetService(TestType.Erase(typeof(IViewFor<ViewModelTwo>)));
 
         await Assert.That(viewOne).IsNotNull();
         using (Assert.Multiple())
@@ -107,13 +107,13 @@ public class DependencyResolverTests
     /// <summary>Should resolve the views.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_Resolve_Named_View()
+    public async Task DryIocDependencyResolverShouldResolveNamedView()
     {
         await using var container = new Container();
         container.Register<IViewFor<ViewModelTwo>, ViewTwo>(serviceKey: "Other");
         container.UseDryIocDependencyResolver();
 
-        var viewTwo = AppLocator.Current.GetService(typeof(IViewFor<ViewModelTwo>), "Other");
+        var viewTwo = AppLocator.Current.GetService(TestType.Erase(typeof(IViewFor<ViewModelTwo>)), "Other");
 
         await Assert.That(viewTwo).IsNotNull();
         await Assert.That(viewTwo).IsTypeOf<ViewTwo>();
@@ -122,7 +122,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve the view models.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_Resolve_View_Models()
+    public async Task DryIocDependencyResolverShouldResolveViewModels()
     {
         await using var container = new Container();
         container.Register<ViewModelOne>();
@@ -144,7 +144,7 @@ public class DependencyResolverTests
     /// <summary>Should resolve the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_Resolve_Screen()
+    public async Task DryIocDependencyResolverShouldResolveScreen()
     {
         await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton);
@@ -159,7 +159,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_UnregisterCurrent_Screen()
+    public async Task DryIocDependencyResolverShouldUnregisterCurrentScreen()
     {
         await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton);
@@ -167,7 +167,7 @@ public class DependencyResolverTests
 
         await Assert.That(AppLocator.Current.GetService<IScreen>()).IsNotNull();
 
-        AppLocator.CurrentMutable.UnregisterCurrent(typeof(IScreen));
+        AppLocator.CurrentMutable.UnregisterCurrent(TestType.Erase(typeof(IScreen)));
 
         await Assert.That(AppLocator.Current.GetService<IScreen>()).IsNull();
     }
@@ -175,7 +175,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_UnregisterCurrent_Screen_With_Contract()
+    public async Task DryIocDependencyResolverShouldUnregisterCurrentScreenWithContract()
     {
         await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton, serviceKey: nameof(MockScreen));
@@ -183,7 +183,7 @@ public class DependencyResolverTests
 
         await Assert.That(AppLocator.Current.GetService<IScreen>(nameof(MockScreen))).IsNotNull();
 
-        AppLocator.CurrentMutable.UnregisterCurrent(typeof(IScreen), nameof(MockScreen));
+        AppLocator.CurrentMutable.UnregisterCurrent(TestType.Erase(typeof(IScreen)), nameof(MockScreen));
 
         await Assert.That(AppLocator.Current.GetService<IScreen>(nameof(MockScreen))).IsNull();
     }
@@ -191,7 +191,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_UnregisterAll_Screen()
+    public async Task DryIocDependencyResolverShouldUnregisterAllScreen()
     {
         await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton);
@@ -199,7 +199,7 @@ public class DependencyResolverTests
 
         await Assert.That(AppLocator.Current.GetService<IScreen>()).IsNotNull();
 
-        AppLocator.CurrentMutable.UnregisterAll(typeof(IScreen));
+        AppLocator.CurrentMutable.UnregisterAll(TestType.Erase(typeof(IScreen)));
 
         await Assert.That(AppLocator.Current.GetService<IScreen>()).IsNull();
     }
@@ -207,7 +207,7 @@ public class DependencyResolverTests
     /// <summary>Should unregister the screen.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_UnregisterAll_Screen_With_Contract()
+    public async Task DryIocDependencyResolverShouldUnregisterAllScreenWithContract()
     {
         await using var builder = new Container();
         builder.Register<IScreen, MockScreen>(Reuse.Singleton, serviceKey: nameof(MockScreen));
@@ -215,29 +215,29 @@ public class DependencyResolverTests
 
         await Assert.That(AppLocator.Current.GetService<IScreen>(nameof(MockScreen))).IsNotNull();
 
-        AppLocator.CurrentMutable.UnregisterAll(typeof(IScreen), nameof(MockScreen));
+        AppLocator.CurrentMutable.UnregisterAll(TestType.Erase(typeof(IScreen)), nameof(MockScreen));
 
         await Assert.That(AppLocator.Current.GetService<IScreen>(nameof(MockScreen))).IsNull();
     }
 
     /// <summary>Should throw an exception if service registration call back called.</summary>
     [Test]
-    public void DryIocDependencyResolver_Should_Throw_If_ServiceRegistionCallback_Called()
+    public void DryIocDependencyResolverShouldThrowIfServiceRegistionCallbackCalled()
     {
         using var container = new Container();
         container.UseDryIocDependencyResolver();
 
         _ = Assert.Throws<NotSupportedException>(static () =>
-            AppLocator.CurrentMutable.ServiceRegistrationCallback(typeof(IScreen), static _ => { }));
+            AppLocator.CurrentMutable.ServiceRegistrationCallback(TestType.Erase(typeof(IScreen)), static _ => { }));
     }
 
     /// <summary>Check to ensure the correct logger is returned.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     /// <remarks>
     /// Introduced for Splat #331.
     /// </remarks>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_ReturnRegisteredLogger()
+    public async Task DryIocDependencyResolverShouldReturnRegisteredLogger()
     {
         // ConsoleLogger exposes both a parameterless and a TextWriter constructor, so DryIoc must be told how to
         // choose. ConstructorWithResolvableArguments selects the greediest constructor whose arguments can be
@@ -254,12 +254,12 @@ public class DependencyResolverTests
     }
 
     /// <summary>Test that a pre-init logger isn't overriden.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     /// <remarks>
     /// Introduced for Splat #331.
     /// </remarks>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_PreInit_Should_ReturnRegisteredLogger()
+    public async Task DryIocDependencyResolverPreInitShouldReturnRegisteredLogger()
     {
         await using var c = new Container();
         c.RegisterInstance<ILogManager>(
@@ -274,7 +274,7 @@ public class DependencyResolverTests
     /// <summary>DryIoc dependency resolver should resolve after duplicate keyed registratoion.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_Resolve_AfterDuplicateKeyedRegistration()
+    public async Task DryIocDependencyResolverShouldResolveAfterDuplicateKeyedRegistration()
     {
         await using var container = new Container();
         container.UseDryIocDependencyResolver();
@@ -289,26 +289,26 @@ public class DependencyResolverTests
     /// <summary>Removing the only default registration keeps the contract registration of the same service.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_UnregisterCurrent_Keeps_Contract_Registration()
+    public async Task DryIocDependencyResolverUnregisterCurrentKeepsContractRegistration()
     {
         await using var container = new Container();
         using var resolver = new DryIocDependencyResolver(container);
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
         resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne), ViewModelOneContract);
 
-        resolver.UnregisterCurrent(typeof(ViewModelOne));
+        resolver.UnregisterCurrent(TestType.Erase(typeof(ViewModelOne)));
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.GetService(typeof(ViewModelOne))).IsNull();
-            await Assert.That(resolver.GetService(typeof(ViewModelOne), ViewModelOneContract)).IsTypeOf<ViewModelOne>();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)))).IsNull();
+            await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)), ViewModelOneContract)).IsTypeOf<ViewModelOne>();
         }
     }
 
     /// <summary>DryIoc dependency resolver should create a resolved object only once when resolving.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DryIocDependencyResolver_Should_Create_Once_When_Resolving()
+    public async Task DryIocDependencyResolverShouldCreateOnceWhenResolving()
     {
         var container = new Container();
         var count = 0;
@@ -321,7 +321,7 @@ public class DependencyResolverTests
         using var resolver = new DryIocDependencyResolver(container);
 
         // Imitate a call to Locator.Current.GetService<ViewModelOne>()
-        var vms = resolver.GetServices(typeof(ViewModelOne));
+        var vms = resolver.GetServices(TestType.Erase(typeof(ViewModelOne)));
         await Assert.That(count).IsEqualTo(1);
 
         var viewModelOne = vms.LastOrDefault();

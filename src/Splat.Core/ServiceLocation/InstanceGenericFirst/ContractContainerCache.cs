@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 namespace Splat;
 
 /// <summary>Per-type static cache for contract-based instance-scoped containers keyed by <see cref="ResolverState"/>.</summary>
+/// <typeparam name="T">The service type.</typeparam>
 /// <remarks>
 /// <para>
 /// This cache is used by instance-scoped resolvers to store per-resolver contract registrations without requiring explicit cleanup.
@@ -18,7 +19,6 @@ namespace Splat;
 /// Each contract maps to an <see cref="ArrayHelpers.Entry{TValue}"/> that guards its mutable list and publishes a snapshot array for lock-free reads.
 /// </para>
 /// </remarks>
-/// <typeparam name="T">The service type.</typeparam>
 internal static class ContractContainerCache<T>
 {
     /// <summary>The conditional weak table mapping resolver state to the per-resolver <see cref="ContractContainer"/>.</summary>
@@ -79,10 +79,10 @@ internal static class ContractContainerCache<T>
         /// <returns>
         /// <see langword="true"/> if a registration exists and resolves to a non-null value; otherwise <see langword="false"/>.
         /// </returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
         /// <remarks>
         /// This method does not hold locks while invoking user factories.
         /// </remarks>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
         internal bool TryGet(string contract, [MaybeNullWhen(false)] out T instance)
         {
             ArgumentExceptionHelper.ThrowIfNull(contract);
@@ -99,10 +99,10 @@ internal static class ContractContainerCache<T>
         /// <summary>Resolves all registrations for a contract.</summary>
         /// <param name="contract">The contract key.</param>
         /// <returns>An array of resolved values; empty if no registrations exist.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
         /// <remarks>
         /// Factories are invoked during materialization.
         /// </remarks>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
         internal T[] GetAll(string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(contract);
@@ -143,10 +143,10 @@ internal static class ContractContainerCache<T>
 
         /// <summary>Removes the most recent registration for a contract (if any).</summary>
         /// <param name="contract">The contract key.</param>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
         /// <remarks>
         /// If removal empties the contract, the contract entry is removed from the dictionary.
         /// </remarks>
-        /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
         internal void RemoveCurrent(string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(contract);
@@ -169,6 +169,7 @@ internal static class ContractContainerCache<T>
         }
 
         /// <summary>Removes all registrations for all contracts in this container.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal void ClearAll() => _entries.Clear();
 
         /// <summary>Resolves the most recent registration from <paramref name="registrations"/> (last registration wins).</summary>

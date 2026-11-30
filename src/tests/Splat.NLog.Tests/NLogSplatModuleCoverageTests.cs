@@ -12,7 +12,7 @@ public class NLogSplatModuleCoverageTests
     /// <summary>Verifies that <see cref="NLogSplatModule.Configure"/> registers an <see cref="ILogManager"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_Registers_ILogManager()
+    public async Task ConfigureRegistersILogManager()
     {
         var resolver = new ModernDependencyResolver();
         var module = new NLogSplatModule();
@@ -27,7 +27,7 @@ public class NLogSplatModuleCoverageTests
     /// <summary>Verifies that the module's registered manager produces a usable logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Configure_Registered_Manager_Produces_Logger()
+    public async Task ConfigureRegisteredManagerProducesLogger()
     {
         var resolver = new ModernDependencyResolver();
         var module = new NLogSplatModule();

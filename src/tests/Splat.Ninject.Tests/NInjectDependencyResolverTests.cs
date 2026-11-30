@@ -21,7 +21,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Can_Register_And_Resolve_Null_Types()
+    public async Task CanRegisterAndResolveNullTypes()
     {
         var resolver = GetDependencyResolver();
 
@@ -72,7 +72,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that ServiceRegistrationCallback throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
@@ -82,7 +82,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that ServiceRegistrationCallback throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_WithExistingRegistration_InvokesImmediately()
+    public override Task ServiceRegistrationCallbackGenericWithExistingRegistrationInvokesImmediately()
     {
         var resolver = GetDependencyResolver();
 
@@ -95,7 +95,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that ServiceRegistrationCallback with contract throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_WithContract_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
         _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>("test", static _ => { }));
@@ -105,27 +105,27 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that non-generic ServiceRegistrationCallback throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_NonGeneric_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackNonGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), static _ => { }));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that non-generic ServiceRegistrationCallback with contract throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_NonGeneric_WithContract_InvokedWhenServiceRegistered()
+    public override Task ServiceRegistrationCallbackNonGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), "test", static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), "test", static _ => { }));
         return Task.CompletedTask;
     }
 
     /// <summary>Verifies that ServiceRegistrationCallback disposal throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Disposal_StopsReceivingNotifications()
+    public override Task ServiceRegistrationCallbackDisposalStopsReceivingNotifications()
     {
         var resolver = GetDependencyResolver();
 
@@ -137,7 +137,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that ServiceRegistrationCallback with null callback throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task ServiceRegistrationCallback_NullCallback_Throws()
+    public override async Task ServiceRegistrationCallbackNullCallbackThrows()
     {
         var resolver = GetDependencyResolver();
 
@@ -152,7 +152,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that ServiceRegistrationCallback invokes for each throws NotSupportedException for Ninject.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task ServiceRegistrationCallback_Generic_InvokesForEachExistingRegistration()
+    public override Task ServiceRegistrationCallbackGenericInvokesForEachExistingRegistration()
     {
         var resolver = GetDependencyResolver();
 
@@ -166,7 +166,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that Register after dispose throws NotSupportedException for Ninject (due to callbacks not implemented).</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task Register_AfterDispose_DoesNotInvokeCallbacks()
+    public override Task RegisterAfterDisposeDoesNotInvokeCallbacks()
     {
         var resolver = GetDependencyResolver();
         resolver.Dispose();
@@ -179,7 +179,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Verifies that Dispose suppresses exceptions from callbacks (NotApplicable for Ninject as callbacks throw).</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override Task Dispose_SuppressesExceptionsFromCallbacks()
+    public override Task DisposeSuppressesExceptionsFromCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -192,7 +192,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Ninject doesn't invoke callbacks on disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_InvokesCallbacks()
+    public override async Task DisposeInvokesCallbacks()
     {
         var resolver = GetDependencyResolver();
 
@@ -209,7 +209,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Ninject disposes the singleton-scoped services it activated on disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_DisposesRegisteredServices()
+    public override async Task DisposeDisposesRegisteredServices()
     {
         var resolver = GetDependencyResolver();
         var disposableService = new DisposableTestService();
@@ -227,7 +227,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Ninject does not create an unresolved lazy singleton just to dispose it.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_WithLazySingleton_DoesNotCreateIfNotAccessed()
+    public override async Task DisposeWithLazySingletonDoesNotCreateIfNotAccessed()
     {
         var resolver = GetDependencyResolver();
         var factoryCalled = false;
@@ -248,7 +248,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
     /// <summary>Ninject disposes a constructed singleton and rejects further resolution after disposal.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public override async Task Dispose_WhileLazySingletonUnderConstruction_DisposesServiceAndThrowsException()
+    public override async Task DisposeWhileLazySingletonUnderConstructionDisposesServiceAndThrowsException()
     {
         var resolver = GetDependencyResolver();
         var disposableService = new DisposableTestService();
@@ -260,7 +260,7 @@ public sealed class NInjectDependencyResolverTests : BaseDependencyResolverTests
 
         // Ninject disposes the constructed singleton and rejects further resolution once the kernel is disposed.
         await Assert.That(disposableService.IsDisposed).IsTrue();
-        await Assert.That(() => resolver.GetService(typeof(DisposableTestService))).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetService(TestType.Erase(typeof(DisposableTestService)))).Throws<ObjectDisposedException>();
     }
 
     /// <inheritdoc />

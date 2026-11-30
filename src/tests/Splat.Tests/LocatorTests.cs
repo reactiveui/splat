@@ -35,7 +35,7 @@ public class LocatorTests
     /// <summary>Verifies that <see cref="Locator.SetLocator"/> replaces the resolver returned by <see cref="Locator.GetLocator"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocator_ReplacesCurrentResolver()
+    public async Task SetLocatorReplacesCurrentResolver()
     {
         using var resolver = new ModernDependencyResolver();
 
@@ -47,7 +47,7 @@ public class LocatorTests
     /// <summary>Verifies that <see cref="Locator.SuppressResolverCallbackChangedNotifications"/> disables notifications until disposed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SuppressResolverCallbackChangedNotifications_DisablesNotificationsUntilDisposed()
+    public async Task SuppressResolverCallbackChangedNotificationsDisablesNotificationsUntilDisposed()
     {
         await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
 
@@ -62,7 +62,7 @@ public class LocatorTests
     /// <summary>Should the resolve nulls.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Can_Register_And_Resolve_Null_Types()
+    public async Task CanRegisterAndResolveNullTypes()
     {
         using var container = new InternalLocator();
 
@@ -108,12 +108,12 @@ public class LocatorTests
     /// <summary>Tests if the registrations are not empty on no external registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InitializeSplat_RegistrationsNotEmptyNoRegistrations()
+    public async Task InitializeSplatRegistrationsNotEmptyNoRegistrations()
     {
         // this is using the internal constructor and the Type-based GetService overload
         using var testLocator = new InternalLocator();
-        var logManager = testLocator.Current.GetService(typeof(ILogManager));
-        var logger = testLocator.Current.GetService(typeof(ILogger));
+        var logManager = testLocator.Current.GetService(TestType.Erase(typeof(ILogManager)));
+        var logger = testLocator.Current.GetService(TestType.Erase(typeof(ILogger)));
 
         using (Assert.Multiple())
         {
@@ -131,11 +131,11 @@ public class LocatorTests
     /// <summary>Tests that if we use a contract it returns null entries for that type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InitializeSplat_ContractRegistrationsNullNoRegistration()
+    public async Task InitializeSplatContractRegistrationsNullNoRegistration()
     {
         using var testLocator = new InternalLocator();
-        var logManager = testLocator.Current.GetService(typeof(ILogManager), "test");
-        var logger = testLocator.Current.GetService(typeof(ILogger), "test");
+        var logManager = testLocator.Current.GetService(TestType.Erase(typeof(ILogManager)), "test");
+        var logger = testLocator.Current.GetService(TestType.Erase(typeof(ILogger)), "test");
 
         using (Assert.Multiple())
         {
@@ -147,7 +147,7 @@ public class LocatorTests
     /// <summary>Tests that if we use a contract it returns null entries for that type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InitializeSplat_ContractRegistrationsExtensionMethodsNullNoRegistration()
+    public async Task InitializeSplatContractRegistrationsExtensionMethodsNullNoRegistration()
     {
         using var testLocator = new InternalLocator();
         var logManager = testLocator.Current.GetService<ILogManager>("test");
@@ -163,7 +163,7 @@ public class LocatorTests
     /// <summary>Tests using the extension methods that the retrieving of the default InitializeSplat() still work.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InitializeSplat_ExtensionMethodsNotNull()
+    public async Task InitializeSplatExtensionMethodsNotNull()
     {
         using var testLocator = new InternalLocator();
         var logManager = testLocator.Current.GetService<ILogManager>();
@@ -185,7 +185,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the locator's fire the resolver changed notifications.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithoutSuppress_NotificationsHappen()
+    public async Task WithoutSuppressNotificationsHappen()
     {
         var testLocator = new InternalLocator();
         var originalLocator = testLocator.Internal;
@@ -209,7 +209,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the locator's don't fire the resolver changed notifications if they are suppressed.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithSuppression_NotificationsDontHappen()
+    public async Task WithSuppressionNotificationsDontHappen()
     {
         var testLocator = new InternalLocator();
         var originalLocator = testLocator.Internal;
@@ -233,7 +233,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the locator's don't fire the resolver changed notifications if we use WithResolver().</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_NotificationsDontHappen()
+    public async Task WithResolverNotificationsDontHappen()
     {
         var numberNotifications = 0;
         void NotificationAction() => Interlocked.Increment(ref numberNotifications);
@@ -253,7 +253,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the locator's don't fire the resolver changed notifications if we use WithResolver().</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolver_NotificationsNotSuppressedHappen()
+    public async Task WithResolverNotificationsNotSuppressedHappen()
     {
         var numberNotifications = 0;
         void NotificationAction() => Interlocked.Increment(ref numberNotifications);
@@ -276,7 +276,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the unregister all functions correctly. This is a test when there are values registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModernDependencyResolver_UnregisterAll_WithValuesWorks()
+    public async Task ModernDependencyResolverUnregisterAllWithValuesWorks()
     {
         using var currentMutable = new ModernDependencyResolver();
 
@@ -370,7 +370,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the unregister all functions correctly. This is a test when there are values not registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModernDependencyResolver_UnregisterAll_NoValuesWorks()
+    public async Task ModernDependencyResolverUnregisterAllNoValuesWorks()
     {
         using var currentMutable = new ModernDependencyResolver();
 
@@ -388,7 +388,7 @@ public class LocatorTests
     /// <summary>Tests tomake sure that the unregister current functions correctly. This is a test when there are values registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModernDependencyResolver_UnregisterCurrent_WithValuesWorks()
+    public async Task ModernDependencyResolverUnregisterCurrentWithValuesWorks()
     {
         var dummy1 = new DummyObjectClass1();
         var dummy2 = new DummyObjectClass2();
@@ -433,7 +433,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the unregister all functions correctly. This is a test when there are values not registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ModernDependencyResolver_UnregisterCurrent_NoValuesWorks()
+    public async Task ModernDependencyResolverUnregisterCurrentNoValuesWorks()
     {
         using var currentMutable = new ModernDependencyResolver();
         var items = currentMutable.GetServices<IDummyInterface>();
@@ -450,7 +450,7 @@ public class LocatorTests
     /// <summary>Tests to make sure that the unregister all functions correctly. This is a test when there are values not registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FuncDependencyResolver_UnregisterAll()
+    public async Task FuncDependencyResolverUnregisterAll()
     {
         var unregisterAllCalled = false;
         Type? type = null;
@@ -487,7 +487,7 @@ public class LocatorTests
     /// <summary>Tests tomake sure that the unregister current functions correctly. This is a test when there are values registered.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FuncDependencyResolver_UnregisterCurrent()
+    public async Task FuncDependencyResolverUnregisterCurrent()
     {
         var unregisterAllCalled = false;
         Type? type = null;

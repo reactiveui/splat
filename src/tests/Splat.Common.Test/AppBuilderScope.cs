@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Builder;
 
 namespace Splat.Common.Test;
@@ -36,5 +37,6 @@ public sealed class AppBuilderScope : IDisposable
     }
 
     /// <summary>Restores the AppBuilder to its previous state.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose() => AppBuilder.RestoreState(_savedHasBeenBuilt, _savedUsingBuilder);
 }

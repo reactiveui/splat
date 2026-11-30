@@ -17,7 +17,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies the default manager path returns a session with the requested feature name.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FeatureUsageTrackingSession_ReturnsSessionWithFeatureName()
+    public async Task FeatureUsageTrackingSessionReturnsSessionWithFeatureName()
     {
         using var scope = new AppLocatorScope();
         var fixture = new TrackingEnabledFixture();
@@ -32,7 +32,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that the default manager produces a <see cref="DefaultFeatureUsageTrackingSession"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FeatureUsageTrackingSession_ReturnsDefaultSessionType()
+    public async Task FeatureUsageTrackingSessionReturnsDefaultSessionType()
     {
         using var scope = new AppLocatorScope();
         var fixture = new TrackingEnabledFixture();
@@ -45,7 +45,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that the session throws when no manager is registered with the locator.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FeatureUsageTrackingSession_ThrowsWhenManagerMissing()
+    public async Task FeatureUsageTrackingSessionThrowsWhenManagerMissing()
     {
         using var scope = new AppLocatorScope();
         AppLocator.CurrentMutable.UnregisterCurrent<IFeatureUsageTrackingManager>();
@@ -57,7 +57,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that WithFeatureUsageTrackingSession invokes the supplied action.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithFeatureUsageTrackingSession_InvokesAction()
+    public async Task WithFeatureUsageTrackingSessionInvokesAction()
     {
         using var scope = new AppLocatorScope();
         var fixture = new TrackingEnabledFixture();
@@ -73,7 +73,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that WithFeatureUsageTrackingSession throws when the action is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithFeatureUsageTrackingSession_ThrowsForNullAction()
+    public async Task WithFeatureUsageTrackingSessionThrowsForNullAction()
     {
         using var scope = new AppLocatorScope();
         var fixture = new TrackingEnabledFixture();
@@ -84,7 +84,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that WithFeatureUsageTrackingSession reports exceptions and rethrows them.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithFeatureUsageTrackingSession_ReportsAndRethrows()
+    public async Task WithFeatureUsageTrackingSessionReportsAndRethrows()
     {
         using var scope = new AppLocatorScope();
         var fixture = new TrackingEnabledFixture();
@@ -97,7 +97,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that WithSubFeatureUsageTrackingSession invokes the supplied action with a sub-feature session.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithSubFeatureUsageTrackingSession_InvokesActionWithSubFeature()
+    public async Task WithSubFeatureUsageTrackingSessionInvokesActionWithSubFeature()
     {
         using var scope = new AppLocatorScope();
         using var session = new DefaultFeatureUsageTrackingSession(Guid.NewGuid().ToString());
@@ -113,7 +113,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that WithSubFeatureUsageTrackingSession throws when the action is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithSubFeatureUsageTrackingSession_ThrowsForNullAction()
+    public async Task WithSubFeatureUsageTrackingSessionThrowsForNullAction()
     {
         using var scope = new AppLocatorScope();
         using var session = new DefaultFeatureUsageTrackingSession(Guid.NewGuid().ToString());
@@ -124,7 +124,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
     /// <summary>Verifies that WithSubFeatureUsageTrackingSession reports exceptions and rethrows them.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithSubFeatureUsageTrackingSession_ReportsAndRethrows()
+    public async Task WithSubFeatureUsageTrackingSessionReportsAndRethrows()
     {
         using var scope = new AppLocatorScope();
         using var session = new DefaultFeatureUsageTrackingSession(Guid.NewGuid().ToString());

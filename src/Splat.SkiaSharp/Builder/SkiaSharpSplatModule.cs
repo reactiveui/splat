@@ -9,11 +9,11 @@ using Splat.SkiaSharp;
 namespace Splat.Builder;
 
 /// <summary>Registers Skia as the bitmap loader when the application is built.</summary>
+/// <param name="sampling">The sampling to resize with, or <see langword="null"/> for the loader's default.</param>
 /// <remarks>
 /// Registration is a plain method call rather than assembly scanning, so it survives trimming and
 /// ahead-of-time compilation.
 /// </remarks>
-/// <param name="sampling">The sampling to resize with, or <see langword="null"/> for the loader's default.</param>
 public sealed class SkiaSharpSplatModule(SKSamplingOptions? sampling) : IModule
 {
     /// <summary>Initializes a new instance of the <see cref="SkiaSharpSplatModule"/> class.</summary>

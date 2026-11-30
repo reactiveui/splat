@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the ServiceTypeRegistry class.</summary>
@@ -39,19 +41,20 @@ public class ServiceTypeRegistryTests
     private const int FourItems = 4;
 
     /// <summary>Clears the registry state before each test.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Before(Test)]
     public void Setup() =>
         ServiceTypeRegistry.Clear(); // Clear the registry before each test
 
     /// <summary>Clears the registry state after each test.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [After(Test)]
-    public void Cleanup() =>
-        ServiceTypeRegistry.Clear(); // Clear the registry after each test
+    public void Cleanup() => Setup();
 
     /// <summary>Tests that track non generic registration tracks type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TrackNonGenericRegistration_TracksType()
+    public async Task TrackNonGenericRegistrationTracksType()
     {
         // Act
         ServiceTypeRegistry.TrackNonGenericRegistration(typeof(string));
@@ -63,7 +66,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that track non generic registration with contract tracks type and contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task TrackNonGenericRegistration_WithContract_TracksTypeAndContract()
+    public async Task TrackNonGenericRegistrationWithContractTracksTypeAndContract()
     {
         // Act
         ServiceTypeRegistry.TrackNonGenericRegistration(typeof(string), Contract);
@@ -76,13 +79,13 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that has non generic registrations when not tracked returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasNonGenericRegistrations_WhenNotTracked_ReturnsFalse() =>
+    public async Task HasNonGenericRegistrationsWhenNotTrackedReturnsFalse() =>
         await Assert.That(ServiceTypeRegistry.HasNonGenericRegistrations(typeof(string))).IsFalse(); // Act & Assert
 
     /// <summary>Tests that register stores factory.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_StoresFactory()
+    public async Task RegisterStoresFactory()
     {
         // Arrange
         const string expectedValue = "test";
@@ -99,7 +102,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that register with contract stores factory under contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithContract_StoresFactoryUnderContract()
+    public async Task RegisterWithContractStoresFactoryUnderContract()
     {
         // Arrange
         const string expectedValue = "contract value";
@@ -116,7 +119,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that register multiple for same type returns latest.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_MultipleForSameType_ReturnsLatest()
+    public async Task RegisterMultipleForSameTypeReturnsLatest()
     {
         // Act
         ServiceTypeRegistry.Register(typeof(string), static () => First);
@@ -132,7 +135,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get service when empty returns null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WhenEmpty_ReturnsNull()
+    public async Task GetServiceWhenEmptyReturnsNull()
     {
         // Act
         var result = ServiceTypeRegistry.GetService(typeof(string));
@@ -144,7 +147,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get service with wrong contract returns null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_WithWrongContract_ReturnsNull()
+    public async Task GetServiceWithWrongContractReturnsNull()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "test", "contract1");
@@ -159,7 +162,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get service invokes factory each time.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetService_InvokesFactoryEachTime()
+    public async Task GetServiceInvokesFactoryEachTime()
     {
         // Arrange
         var invocationCount = 0;
@@ -184,7 +187,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get services when empty returns empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WhenEmpty_ReturnsEmptyArray()
+    public async Task GetServicesWhenEmptyReturnsEmptyArray()
     {
         // Act
         var result = ServiceTypeRegistry.GetServices(typeof(string));
@@ -197,7 +200,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get services with multiple registrations returns all values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithMultipleRegistrations_ReturnsAllValues()
+    public async Task GetServicesWithMultipleRegistrationsReturnsAllValues()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => First);
@@ -217,7 +220,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get services only returns matching contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_OnlyReturnsMatchingContract()
+    public async Task GetServicesOnlyReturnsMatchingContract()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "no-contract-1");
@@ -237,7 +240,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get services filters out null values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_FiltersOutNullValues()
+    public async Task GetServicesFiltersOutNullValues()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "valid");
@@ -256,13 +259,13 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that has registration when empty returns false.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WhenEmpty_ReturnsFalse() =>
+    public async Task HasRegistrationWhenEmptyReturnsFalse() =>
         await Assert.That(ServiceTypeRegistry.HasRegistration(typeof(string))).IsFalse(); // Act & Assert
 
     /// <summary>Tests that has registration after registering returns true.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_AfterRegistering_ReturnsTrue()
+    public async Task HasRegistrationAfterRegisteringReturnsTrue()
     {
         // Act
         ServiceTypeRegistry.Register(typeof(string), static () => "test");
@@ -274,7 +277,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that has registration with contract only returns true for matching contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HasRegistration_WithContract_OnlyReturnsTrueForMatchingContract()
+    public async Task HasRegistrationWithContractOnlyReturnsTrueForMatchingContract()
     {
         // Act
         ServiceTypeRegistry.Register(typeof(string), static () => "test", Contract);
@@ -287,13 +290,13 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that unregister current when empty does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WhenEmpty_DoesNotThrow() =>
+    public async Task UnregisterCurrentWhenEmptyDoesNotThrow() =>
         ServiceTypeRegistry.UnregisterCurrent(typeof(string)); // Act & Assert - should not throw
 
     /// <summary>Tests that unregister current with single item clears registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WithSingleItem_ClearsRegistration()
+    public async Task UnregisterCurrentWithSingleItemClearsRegistration()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "test");
@@ -309,7 +312,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that unregister current with multiple items removes latest.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_WithMultipleItems_RemovesLatest()
+    public async Task UnregisterCurrentWithMultipleItemsRemovesLatest()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => First);
@@ -327,7 +330,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that unregister current only affects specified contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterCurrent_OnlyAffectsSpecifiedContract()
+    public async Task UnregisterCurrentOnlyAffectsSpecifiedContract()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "no contract");
@@ -344,7 +347,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that unregister all removes all registrations for type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_RemovesAllRegistrationsForType()
+    public async Task UnregisterAllRemovesAllRegistrationsForType()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => First);
@@ -363,7 +366,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that unregister all for a type that was never registered does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_WhenNotRegistered_DoesNotThrow()
+    public async Task UnregisterAllWhenNotRegisteredDoesNotThrow()
     {
         // Act & Assert - the registry has no entry for this type, so the removal short-circuits.
         await Assert.That(static () =>
@@ -378,7 +381,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get services where every factory yields null returns an empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetServices_WithAllNullFactories_ReturnsEmptyArray()
+    public async Task GetServicesWithAllNullFactoriesReturnsEmptyArray()
     {
         // Arrange - every factory returns null so materialization produces no values.
         ServiceTypeRegistry.Register(typeof(string), static () => null);
@@ -395,7 +398,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that unregister all only affects specified type and contract.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnregisterAll_OnlyAffectsSpecifiedTypeAndContract()
+    public async Task UnregisterAllOnlyAffectsSpecifiedTypeAndContract()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "string1");
@@ -414,7 +417,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that clear removes all registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Clear_RemovesAllRegistrations()
+    public async Task ClearRemovesAllRegistrations()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => "string");
@@ -431,15 +434,13 @@ public class ServiceTypeRegistryTests
     }
 
     /// <summary>Tests that clear when empty does not throw.</summary>
-    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Clear_WhenEmpty_DoesNotThrow() =>
-        ServiceTypeRegistry.Clear(); // Act & Assert - should not throw
+    public void ClearWhenEmptyDoesNotThrow() => Cleanup();
 
     /// <summary>Tests that registry with different types are isolated.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Registry_WithDifferentTypes_AreIsolated()
+    public async Task RegistryWithDifferentTypesAreIsolated()
     {
         // Arrange & Act
         ServiceTypeRegistry.Register(typeof(string), static () => "string value");
@@ -455,7 +456,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that registry thread safety concurrent adds.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Registry_ThreadSafety_ConcurrentAdds()
+    public async Task RegistryThreadSafetyConcurrentAdds()
     {
         // Arrange
         var tasks = new List<Task>();
@@ -479,7 +480,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that register with complex types works correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_WithComplexTypes_WorksCorrectly()
+    public async Task RegisterWithComplexTypesWorksCorrectly()
     {
         // Arrange
         var testObject = new TestClass { Id = 1, Name = "Test" };
@@ -497,7 +498,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that register large number of types maintains performance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Register_LargeNumberOfTypes_MaintainsPerformance()
+    public async Task RegisterLargeNumberOfTypesMaintainsPerformance()
     {
         // Arrange
         const int typeCount = 100;
@@ -521,7 +522,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get all factories for disposal when empty returns empty enumerable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAllFactoriesForDisposal_WhenEmpty_ReturnsEmptyEnumerable()
+    public async Task GetAllFactoriesForDisposalWhenEmptyReturnsEmptyEnumerable()
     {
         // Act
         var result = ServiceTypeRegistry.GetAllFactoriesForDisposal();
@@ -534,7 +535,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get all factories for disposal with multiple registrations returns all factories.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAllFactoriesForDisposal_WithMultipleRegistrations_ReturnsAllFactories()
+    public async Task GetAllFactoriesForDisposalWithMultipleRegistrationsReturnsAllFactories()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => First);
@@ -559,7 +560,7 @@ public class ServiceTypeRegistryTests
     /// <summary>Tests that get all factories for disposal returns snapshot not affected by subsequent changes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAllFactoriesForDisposal_ReturnsSnapshot_NotAffectedBySubsequentChanges()
+    public async Task GetAllFactoriesForDisposalReturnsSnapshotNotAffectedBySubsequentChanges()
     {
         // Arrange
         ServiceTypeRegistry.Register(typeof(string), static () => First);

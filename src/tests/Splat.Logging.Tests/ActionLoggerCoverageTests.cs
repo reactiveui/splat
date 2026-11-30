@@ -14,7 +14,7 @@ public class ActionLoggerCoverageTests
     /// <summary>Test that the Level property is settable and gettable.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_Should_Be_Settable()
+    public async Task LevelShouldBeSettable()
     {
         var logger = new ActionLogger(null!, null!, null!, null!) { Level = LogLevel.Warn };
 
@@ -24,7 +24,7 @@ public class ActionLoggerCoverageTests
     /// <summary>Test that the simple Write overload invokes the no-type action.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Message_Invokes_NoType_Action()
+    public async Task WriteMessageInvokesNoTypeAction()
     {
         string? message = null;
         LogLevel? level = null;
@@ -50,7 +50,7 @@ public class ActionLoggerCoverageTests
     /// <summary>Test that the typed Write overload invokes the with-type action.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Message_With_Type_Invokes_WithType_Action()
+    public async Task WriteMessageWithTypeInvokesWithTypeAction()
     {
         string? message = null;
         Type? type = null;
@@ -79,7 +79,7 @@ public class ActionLoggerCoverageTests
     /// <summary>Test that the exception Write overload invokes the no-type-with-exception action.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Exception_Message_Invokes_NoType_Exception_Action()
+    public async Task WriteExceptionMessageInvokesNoTypeExceptionAction()
     {
         Exception? captured = null;
         string? message = null;
@@ -109,7 +109,7 @@ public class ActionLoggerCoverageTests
     /// <summary>Test that the typed exception Write overload invokes the with-type-and-exception action.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Exception_Message_With_Type_Invokes_WithType_Exception_Action()
+    public async Task WriteExceptionMessageWithTypeInvokesWithTypeExceptionAction()
     {
         Exception? captured = null;
         string? message = null;
@@ -142,7 +142,7 @@ public class ActionLoggerCoverageTests
     /// <summary>Test that Write overloads do not throw when the backing actions are null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_With_Null_Actions_Should_Not_Throw()
+    public async Task WriteWithNullActionsShouldNotThrow()
     {
         var logger = new ActionLogger(null!, null!, null!, null!);
 

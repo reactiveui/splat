@@ -16,17 +16,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionOneArgumentMethod_Should_Write_Message()
+    public async Task DebugExceptionOneArgumentMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format1, Arg1);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionOneArgumentMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionOneArgumentMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format1, Arg1);
@@ -36,17 +36,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionTwoArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionTwoArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format2, Arg1, Arg2);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionTwoArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionTwoArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format2, Arg1, Arg2);
@@ -56,17 +56,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionThreeArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionThreeArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionThreeArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionThreeArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
@@ -76,17 +76,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionFourArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionFourArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionFourArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionFourArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
@@ -96,17 +96,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionFiveArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionFiveArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionFiveArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionFiveArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
@@ -116,17 +116,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionSixArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionSixArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionSixArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionSixArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
@@ -136,17 +136,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionSevenArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionSevenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
     }
 
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionSevenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionSevenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
@@ -156,17 +156,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionEightArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionEightArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
     }
 
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionEightArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionEightArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
@@ -176,17 +176,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionNineArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionNineArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
     }
 
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionNineArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionNineArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
@@ -196,17 +196,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionTenArgumentsMethod_Should_Write_Message()
+    public async Task DebugExceptionTenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Debug(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
     }
 
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugExceptionTenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionTenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Debug(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
@@ -216,17 +216,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionOneArgumentMethod_Should_Write_Message()
+    public async Task InfoExceptionOneArgumentMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format1, Arg1);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionOneArgumentMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionOneArgumentMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format1, Arg1);
@@ -236,17 +236,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionTwoArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionTwoArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format2, Arg1, Arg2);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionTwoArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionTwoArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format2, Arg1, Arg2);
@@ -256,17 +256,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionThreeArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionThreeArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionThreeArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionThreeArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
@@ -276,17 +276,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionFourArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionFourArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
     }
 
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionFourArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionFourArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
@@ -296,17 +296,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionFiveArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionFiveArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
     }
 
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionFiveArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionFiveArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
@@ -316,17 +316,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionSixArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionSixArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
     }
 
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionSixArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionSixArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
@@ -336,17 +336,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionSevenArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionSevenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
     }
 
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionSevenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionSevenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Info(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
@@ -356,17 +356,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionEightArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionEightArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
     }
 
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionEightArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionEightArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
@@ -376,17 +376,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionNineArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionNineArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
     }
 
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionNineArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionNineArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
@@ -396,17 +396,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionTenArgumentsMethod_Should_Write_Message()
+    public async Task InfoExceptionTenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Info(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
     }
 
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoExceptionTenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionTenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Info(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
@@ -416,17 +416,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionOneArgumentMethod_Should_Write_Message()
+    public async Task WarnExceptionOneArgumentMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format1, Arg1);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionOneArgumentMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionOneArgumentMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format1, Arg1);
@@ -436,17 +436,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionTwoArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionTwoArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format2, Arg1, Arg2);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionTwoArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionTwoArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format2, Arg1, Arg2);
@@ -456,17 +456,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionThreeArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionThreeArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionThreeArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionThreeArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
@@ -476,17 +476,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionFourArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionFourArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
     }
 
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionFourArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionFourArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
@@ -496,17 +496,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionFiveArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionFiveArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
     }
 
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionFiveArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionFiveArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
@@ -516,17 +516,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionSixArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionSixArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
     }
 
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionSixArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionSixArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
@@ -536,17 +536,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionSevenArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionSevenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
     }
 
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionSevenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionSevenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
@@ -556,17 +556,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionEightArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionEightArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
     }
 
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionEightArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionEightArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
@@ -576,17 +576,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionNineArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionNineArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
     }
 
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionNineArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionNineArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
@@ -596,17 +596,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionTenArgumentsMethod_Should_Write_Message()
+    public async Task WarnExceptionTenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Warn(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
     }
 
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnExceptionTenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionTenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Warn(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
@@ -616,17 +616,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes one argument.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionOneArgumentMethod_Should_Write_Message()
+    public async Task ErrorExceptionOneArgumentMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format1, Arg1);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
     }
 
     /// <summary>Tests the inner logger writes one argument.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionOneArgumentMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionOneArgumentMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format1, Arg1);
@@ -636,17 +636,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes two arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionTwoArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionTwoArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format2, Arg1, Arg2);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
     }
 
     /// <summary>Tests the inner logger writes two arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionTwoArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionTwoArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format2, Arg1, Arg2);
@@ -656,17 +656,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionThreeArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionThreeArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionThreeArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionThreeArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
@@ -676,17 +676,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionFourArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionFourArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
     }
 
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionFourArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionFourArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
@@ -696,17 +696,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionFiveArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionFiveArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
     }
 
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionFiveArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionFiveArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
@@ -716,17 +716,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionSixArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionSixArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
     }
 
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionSixArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionSixArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
@@ -736,17 +736,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionSevenArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionSevenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
     }
 
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionSevenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionSevenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
@@ -756,17 +756,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionEightArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionEightArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
     }
 
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionEightArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionEightArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
@@ -776,17 +776,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionNineArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionNineArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
     }
 
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionNineArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionNineArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
@@ -796,17 +796,17 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionTenArgumentsMethod_Should_Write_Message()
+    public async Task ErrorExceptionTenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Error(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
     }
 
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorExceptionTenArgumentsMethod_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionTenArgumentsMethodShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Error(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
@@ -816,100 +816,100 @@ public abstract class AllocateFreeErrorLoggerTestBase<T> : LoggerBase<T>
     /// <summary>Tests the inner logger writes one argument.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionOneArgumentMethod_Should_Write_Message()
+    public async Task FatalExceptionOneArgumentMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format1, Arg1);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException1);
     }
 
     /// <summary>Tests the inner logger writes two arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionTwoArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionTwoArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format2, Arg1, Arg2);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException2);
     }
 
     /// <summary>Tests the inner logger writes three arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionThreeArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionThreeArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format3, Arg1, Arg2, Arg3);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException3);
     }
 
     /// <summary>Tests the inner logger writes four arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionFourArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionFourArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format4, Arg1, Arg2, Arg3, Arg4);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException4);
     }
 
     /// <summary>Tests the inner logger writes five arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionFiveArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionFiveArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format5, Arg1, Arg2, Arg3, Arg4, Arg5);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException5);
     }
 
     /// <summary>Tests the inner logger writes six arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionSixArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionSixArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format6, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException6);
     }
 
     /// <summary>Tests the inner logger writes seven arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionSevenArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionSevenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format7, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException7);
     }
 
     /// <summary>Tests the inner logger writes eight arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionEightArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionEightArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format8, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException8);
     }
 
     /// <summary>Tests the inner logger writes nine arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionNineArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionNineArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format9, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException9);
     }
 
     /// <summary>Tests the inner logger writes ten arguments.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalExceptionTenArgumentsMethod_Should_Write_Message()
+    public async Task FatalExceptionTenArgumentsMethodShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Fatal(FormatHelper.Exception, Format10, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(ExpectedException10);
     }
 }

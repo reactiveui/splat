@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 
 using SkiaSharp;
 
@@ -20,7 +21,7 @@ public sealed class BitmapMixinsTests
     /// <summary>Verifies that a Skia bitmap becomes an <see cref="IBitmap"/> of the same size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FromNative_WrapsTheSkiaBitmap()
+    public async Task FromNativeWrapsTheSkiaBitmap()
     {
         using var bitmap = TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight).FromNative();
 
@@ -34,7 +35,7 @@ public sealed class BitmapMixinsTests
     /// <summary>Verifies that the conversion hands back the very bitmap that was wrapped.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ToNative_ReturnsTheWrappedSkiaBitmap()
+    public async Task ToNativeReturnsTheWrappedSkiaBitmap()
     {
         var native = TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight);
         using var bitmap = native.FromNative();
@@ -45,7 +46,7 @@ public sealed class BitmapMixinsTests
     /// <summary>Verifies that a released bitmap says so rather than handing out a dangling reference.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ToNative_AfterDispose_Throws()
+    public async Task ToNativeAfterDisposeThrows()
     {
         var bitmap = TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight).FromNative();
         bitmap.Dispose();
@@ -56,7 +57,7 @@ public sealed class BitmapMixinsTests
     /// <summary>Verifies that a bitmap has to be supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ToNative_WithoutABitmap_Throws()
+    public async Task ToNativeWithoutABitmapThrows()
     {
         const IBitmap bitmap = null!;
 
@@ -66,7 +67,7 @@ public sealed class BitmapMixinsTests
     /// <summary>Verifies that a bitmap from a different loader is rejected rather than reinterpreted.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ToNative_WithAForeignBitmap_Throws()
+    public async Task ToNativeWithAForeignBitmapThrows()
     {
         using var bitmap = new ForeignBitmap();
 
@@ -83,6 +84,7 @@ public sealed class BitmapMixinsTests
         public float Height => 0;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task Save(CompressedBitmapFormat format, float quality, Stream target) => Task.CompletedTask;
 
         /// <inheritdoc />

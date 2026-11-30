@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 
 using SkiaSharp;
 
@@ -13,6 +14,7 @@ namespace Splat.SkiaSharp;
 /// The instance owns the bitmap it is given and releases it on <see cref="Dispose"/>, so a caller
 /// that wants to keep drawing with the Skia bitmap afterwards has to hand over a copy.
 /// </remarks>
+[System.Diagnostics.DebuggerDisplay("SkiaBitmap: {Width}")]
 public sealed class SkiaBitmap : IBitmap
 {
     /// <summary>The percentage Skia's encoders express quality in.</summary>
@@ -56,6 +58,7 @@ public sealed class SkiaBitmap : IBitmap
     public SKBitmap? Inner => _inner;
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task Save(CompressedBitmapFormat format, float quality, Stream target) =>
         Save(format == CompressedBitmapFormat.Jpeg ? SKEncodedImageFormat.Jpeg : SKEncodedImageFormat.Png, quality, target);
 
@@ -88,6 +91,7 @@ public sealed class SkiaBitmap : IBitmap
     /// <param name="quality">A factor between 0 and 1, where 1 is the best quality.</param>
     /// <param name="target">The stream to write the encoded image to.</param>
     /// <returns>A task that completes once the encoded image has been written.</returns>
+    /// <exception cref="BitmapLoaderException">Thrown when <c>bitmap.Encode(format, ToEncoderQuality(quality))</c> is <see langword="null"/>.</exception>
     private static async Task SaveCore(SKBitmap bitmap, SKEncodedImageFormat format, float quality, Stream target)
     {
         using var data = bitmap.Encode(format, ToEncoderQuality(quality))

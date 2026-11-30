@@ -8,10 +8,10 @@ using System.Windows.Media.Imaging;
 namespace Splat;
 
 /// <summary>Provides an implementation of the IBitmap interface that wraps a WPF BitmapSource.</summary>
+/// <param name="bitmap">The platform-specific BitmapSource to wrap. Cannot be null.</param>
 /// <remarks>This class enables interoperability with WPF imaging APIs by exposing a BitmapSource as an IBitmap.
 /// The wrapped BitmapSource can be accessed via the Inner property. After disposal, the Inner property is set to null
 /// and the instance should not be used.</remarks>
-/// <param name="bitmap">The platform-specific BitmapSource to wrap. Cannot be null.</param>
 internal sealed class BitmapSourceBitmap(BitmapSource bitmap) : IBitmap
 {
     /// <summary>The scale that converts a normalized 0-1 quality into a 0-100 JPEG quality level.</summary>

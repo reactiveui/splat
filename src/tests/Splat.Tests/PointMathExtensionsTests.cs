@@ -24,7 +24,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that Floor method correctly floors point values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Floor_CorrectlyFloorsPoint()
+    public async Task FloorCorrectlyFloorsPoint()
     {
         var point = new Point((int)VecX, (int)VecY);
 
@@ -40,7 +40,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that Floor method handles negative values.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Floor_HandlesNegativeValues()
+    public async Task FloorHandlesNegativeValues()
     {
         var point = new Point((int)-VecX, (int)-VecY);
 
@@ -56,7 +56,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf returns true when points are within epsilon.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_ReturnsTrue_WhenPointsAreWithinEpsilon()
+    public async Task WithinEpsilonOfReturnsTrueWhenPointsAreWithinEpsilon()
     {
         const float point1X = 1.0F;
         const float point1Y = 2.0F;
@@ -74,7 +74,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf returns false when points are not within epsilon.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_ReturnsFalse_WhenPointsAreNotWithinEpsilon()
+    public async Task WithinEpsilonOfReturnsFalseWhenPointsAreNotWithinEpsilon()
     {
         const float point1X = 1.0F;
         const float point1Y = 2.0F;
@@ -92,7 +92,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that WithinEpsilonOf handles identical points.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithinEpsilonOf_HandlesIdenticalPoints()
+    public async Task WithinEpsilonOfHandlesIdenticalPoints()
     {
         const float pointX = 1.0F;
         const float pointY = 2.0F;
@@ -107,7 +107,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that DotProduct calculates correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DotProduct_CalculatesCorrectly()
+    public async Task DotProductCalculatesCorrectly()
     {
         var point1 = new PointF(VecX, VecY);
         const float otherX = 2.0F;
@@ -122,7 +122,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that DotProduct handles zero vectors.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DotProduct_HandlesZeroVectors()
+    public async Task DotProductHandlesZeroVectors()
     {
         var point1 = new PointF(VecX, VecY);
         var point2 = new PointF(0.0F, 0.0F);
@@ -135,7 +135,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ScaledBy scales point correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_ScalesPointCorrectly()
+    public async Task ScaledByScalesPointCorrectly()
     {
         const float pointX = 2.0F;
         const float pointY = 3.0F;
@@ -154,7 +154,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ScaledBy handles zero factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesZeroFactor()
+    public async Task ScaledByHandlesZeroFactor()
     {
         const float pointX = 2.0F;
         const float pointY = 3.0F;
@@ -173,7 +173,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ScaledBy handles negative factor.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ScaledBy_HandlesNegativeFactor()
+    public async Task ScaledByHandlesNegativeFactor()
     {
         const float pointX = 2.0F;
         const float pointY = 3.0F;
@@ -192,7 +192,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that Length calculates magnitude correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Length_CalculatesMagnitudeCorrectly()
+    public async Task LengthCalculatesMagnitudeCorrectly()
     {
         var point = new PointF(VecX, VecY);
 
@@ -204,7 +204,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that Length handles zero vector.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Length_HandlesZeroVector()
+    public async Task LengthHandlesZeroVector()
     {
         var point = new PointF(0.0F, 0.0F);
 
@@ -216,7 +216,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that Normalize creates unit vector correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Normalize_CreatesUnitVectorCorrectly()
+    public async Task NormalizeCreatesUnitVectorCorrectly()
     {
         var point = new PointF(VecX, VecY);
 
@@ -233,7 +233,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that Normalize handles zero vector correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Normalize_HandlesZeroVectorCorrectly()
+    public async Task NormalizeHandlesZeroVectorCorrectly()
     {
         var point = new PointF(0.0F, 0.0F);
 
@@ -249,7 +249,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that AngleInDegrees calculates angle correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AngleInDegrees_CalculatesAngleCorrectly()
+    public async Task AngleInDegreesCalculatesAngleCorrectly()
     {
         var point = new PointF(1.0F, 1.0F);
         const float expectedAngle = 45.0F;
@@ -263,7 +263,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that AngleInDegrees handles negative coordinates.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AngleInDegrees_HandlesNegativeCoordinates()
+    public async Task AngleInDegreesHandlesNegativeCoordinates()
     {
         var point = new PointF(-1.0F, 1.0F);
         const float expectedAngle = 135.0F;
@@ -277,7 +277,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that AngleInDegrees handles zero vector.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task AngleInDegrees_HandlesZeroVector()
+    public async Task AngleInDegreesHandlesZeroVector()
     {
         var point = new PointF(0.0F, 0.0F);
 
@@ -289,7 +289,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ProjectAlong projects correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ProjectAlong_ProjectsCorrectly()
+    public async Task ProjectAlongProjectsCorrectly()
     {
         var point = new PointF(VecX, VecY);
         var direction = new PointF(1.0F, 0.0F); // Unit vector along X-axis
@@ -306,7 +306,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ProjectAlong handles zero direction vector.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ProjectAlong_HandlesZeroDirection()
+    public async Task ProjectAlongHandlesZeroDirection()
     {
         var point = new PointF(VecX, VecY);
         var direction = new PointF(0.0F, 0.0F);
@@ -324,7 +324,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ProjectAlongAngle projects correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ProjectAlongAngle_ProjectsCorrectly()
+    public async Task ProjectAlongAngleProjectsCorrectly()
     {
         var point = new PointF(VecX, VecY);
         const float angle = 0.0F; // Along X-axis
@@ -341,7 +341,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that ProjectAlongAngle works with different angles.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ProjectAlongAngle_WorksWithDifferentAngles()
+    public async Task ProjectAlongAngleWorksWithDifferentAngles()
     {
         var point = new PointF(VecX, VecY);
         const float angle = 90.0F; // Along Y-axis
@@ -358,7 +358,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that DistanceTo calculates distance correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DistanceTo_CalculatesDistanceCorrectly()
+    public async Task DistanceToCalculatesDistanceCorrectly()
     {
         var point1 = new PointF(0.0F, 0.0F);
         var point2 = new PointF(VecX, VecY);
@@ -371,7 +371,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that DistanceTo handles same points.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DistanceTo_HandlesSamePoints()
+    public async Task DistanceToHandlesSamePoints()
     {
         const float pointX = 1.0F;
         const float pointY = 2.0F;
@@ -385,7 +385,7 @@ public class PointMathExtensionsTests
     /// <summary>Test that DistanceTo is symmetric.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DistanceTo_IsSymmetric()
+    public async Task DistanceToIsSymmetric()
     {
         const float point1X = 1.0F;
         const float point1Y = 2.0F;

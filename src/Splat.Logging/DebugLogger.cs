@@ -16,6 +16,7 @@ namespace Splat;
 /// written if their log level is greater than or equal to the configured Level property. This logger is typically used
 /// in development environments, as messages are not persisted and are only visible when a debugger is
 /// attached.</remarks>
+[System.Diagnostics.DebuggerDisplay("DebugLogger: {Level}")]
 public class DebugLogger : ILogger
 {
     /// <inheritdoc />

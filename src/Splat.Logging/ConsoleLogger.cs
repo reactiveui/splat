@@ -12,6 +12,7 @@ namespace Splat;
 /// console or another text stream. The logger supports configurable log levels and customizable exception message
 /// formatting. This class is not thread-safe; if used from multiple threads, external synchronization is
 /// required.</remarks>
+[System.Diagnostics.DebuggerDisplay("ConsoleLogger: {ExceptionMessageFormat}")]
 public class ConsoleLogger : ILogger
 {
     /// <summary>The text writer to write log messages to.</summary>

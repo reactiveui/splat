@@ -21,7 +21,7 @@ public class ContractContainerCacheTests
     /// <summary>Verifies that resolving all registrations for a contract with no entry returns an empty array.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task GetAll_ForUnregisteredContract_ReturnsEmpty()
+    public async Task GetAllForUnregisteredContractReturnsEmpty()
     {
         // Arrange - a registration exists for one contract, but not for the queried one.
         var state = new ResolverState();
@@ -39,7 +39,7 @@ public class ContractContainerCacheTests
     /// <summary>Verifies that clearing all contracts removes every contract's registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ClearAll_RemovesRegistrationsForEveryContract()
+    public async Task ClearAllRemovesRegistrationsForEveryContract()
     {
         // Arrange
         var state = new ResolverState();

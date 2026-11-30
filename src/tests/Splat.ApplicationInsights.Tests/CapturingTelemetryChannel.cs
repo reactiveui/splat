@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.ApplicationInsights;
 using Microsoft.ApplicationInsights.Channel;
 using Microsoft.ApplicationInsights.Extensibility;
@@ -21,6 +22,7 @@ internal sealed class CapturingTelemetryChannel : ITelemetryChannel
     internal List<ITelemetry> Sent { get; } = [];
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Send(ITelemetry item) => Sent.Add(item);
 
     /// <inheritdoc />

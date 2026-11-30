@@ -8,4 +8,8 @@ namespace Splat.Tests.Mocks;
 
 /// <summary>A dummy class used during Locator testing.</summary>
 [ExcludeFromCodeCoverage]
-public class DummyObjectClass3 : IDummyInterface;
+public class DummyObjectClass3 : IDummyInterface
+{
+    /// <inheritdoc />
+    public string Name => nameof(DummyObjectClass3);
+}

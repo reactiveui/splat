@@ -17,7 +17,7 @@ public abstract class LoggerBase<T>
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Logger_Level_Debug_Should_Be_correct()
+    public async Task LoggerLevelDebugShouldBeCorrect()
     {
         var (logger, _) = GetLogger(LogLevel.Debug);
 
@@ -27,7 +27,7 @@ public abstract class LoggerBase<T>
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Logger_Level_Info_Should_Be_correct()
+    public async Task LoggerLevelInfoShouldBeCorrect()
     {
         var (logger, _) = GetLogger(LogLevel.Info);
 
@@ -37,7 +37,7 @@ public abstract class LoggerBase<T>
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Logger_Level_Warn_Should_Be_correct()
+    public async Task LoggerLevelWarnShouldBeCorrect()
     {
         var (logger, _) = GetLogger(LogLevel.Warn);
 
@@ -47,7 +47,7 @@ public abstract class LoggerBase<T>
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Logger_Level_Error_Should_Be_correct()
+    public async Task LoggerLevelErrorShouldBeCorrect()
     {
         var (logger, _) = GetLogger(LogLevel.Error);
 
@@ -57,7 +57,7 @@ public abstract class LoggerBase<T>
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Logger_Level_Fatal_Should_Be_correct()
+    public async Task LoggerLevelFatalShouldBeCorrect()
     {
         var (logger, _) = GetLogger(LogLevel.Fatal);
 
@@ -67,77 +67,77 @@ public abstract class LoggerBase<T>
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Should_Write_Message()
+    public async Task WriteShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Write(TestMessage, LogLevel.Debug);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Write_Should_Write_Message()
+    public async Task InfoWriteShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
 
         logger.Write(TestMessage, LogLevel.Info);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Write_Should_Write_Message()
+    public async Task WarnWriteShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
 
         logger.Write(TestMessage, LogLevel.Warn);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Write_Should_Write_Message()
+    public async Task ErrorWriteShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
 
         logger.Write(TestMessage, LogLevel.Error);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Test to make sure the message writes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Write_Should_Write_Message()
+    public async Task FatalWriteShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
 
         logger.Write(TestMessage, LogLevel.Fatal);
 
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo(TestMessage);
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugException_Should_Write_Message()
+    public async Task DebugExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Debug);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugException_Should_Not_Write_If_Higher_Level()
+    public async Task DebugExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Debug);
@@ -147,17 +147,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoException_Should_Write_Message()
+    public async Task InfoExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Info);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoException_Should_Not_Write_If_Higher_Level()
+    public async Task InfoExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Info);
@@ -167,17 +167,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnException_Should_Write_Message()
+    public async Task WarnExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Warn);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnException_Should_Not_Write_If_Higher_Level()
+    public async Task WarnExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Warn);
@@ -187,17 +187,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorException_Should_Write_Message()
+    public async Task ErrorExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Error);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorException_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Error);
@@ -207,27 +207,27 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalException_Should_Write_Message()
+    public async Task FatalExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Write(FormatHelper.Exception, "1", LogLevel.Fatal);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugType_Should_Write_Message()
+    public async Task DebugTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Debug);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugType_Should_Not_Write_If_Higher_Level()
+    public async Task DebugTypeShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Debug);
@@ -237,17 +237,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoType_Should_Write_Message()
+    public async Task InfoTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Info);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoType_Should_Not_Write_If_Higher_Level()
+    public async Task InfoTypeShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Info);
@@ -257,17 +257,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnType_Should_Write_Message()
+    public async Task WarnTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Warn);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnType_Should_Not_Write_If_Higher_Level()
+    public async Task WarnTypeShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Warn);
@@ -277,17 +277,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorType_Should_Write_Message()
+    public async Task ErrorTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Error);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorType_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorTypeShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Error);
@@ -297,27 +297,27 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalType_Should_Write_Message()
+    public async Task FatalTypeShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Write("1", typeof(DummyObjectClass1), LogLevel.Fatal);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo("1");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugTypeException_Should_Write_Message()
+    public async Task DebugTypeExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Debug);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugTypeException_Should_Not_Write_If_Higher_Level()
+    public async Task DebugTypeExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Debug);
@@ -327,17 +327,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoTypeException_Should_Write_Message()
+    public async Task InfoTypeExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Info);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Info);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoTypeException_Should_Not_Write_If_Higher_Level()
+    public async Task InfoTypeExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Info);
@@ -347,17 +347,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnTypeException_Should_Write_Message()
+    public async Task WarnTypeExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Warn);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Warn);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnTypeException_Should_Not_Write_If_Higher_Level()
+    public async Task WarnTypeExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Warn);
@@ -367,17 +367,17 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorTypeException_Should_Write_Message()
+    public async Task ErrorTypeExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Error);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorTypeException_Should_Not_Write_If_Higher_Level()
+    public async Task ErrorTypeExceptionShouldNotWriteIfHigherLevel()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Error);
@@ -387,15 +387,15 @@ public abstract class LoggerBase<T>
     /// <summary>Tests that the inner logger writes correctly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalTypeException_Should_Write_Message()
+    public async Task FatalTypeExceptionShouldWriteMessage()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         logger.Write(FormatHelper.Exception, "1", typeof(DummyObjectClass1), LogLevel.Fatal);
-        await Assert.That(target.Logs.Last().message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
+        await Assert.That(target.Logs.Last().Message.Trim(FormatHelper.NewLine).Trim()).IsEqualTo($"1 {FormatHelper.Exception}");
     }
 
     /// <summary>Gets the logger to test.</summary>
     /// <param name="minimumLogLevel">The minimum log level.</param>
     /// <returns>The logger.</returns>
-    protected abstract (T logger, IMockLogTarget mockTarget) GetLogger(LogLevel minimumLogLevel);
+    protected abstract (T Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel);
 }

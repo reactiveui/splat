@@ -49,16 +49,6 @@ public class NLogLoggerCoverageTests
     /// <summary>The end-relative index of the third most recent captured log entry.</summary>
     private const int ThirdNewestLog = 3;
 
-    /// <summary>Mappings of Splat log levels to equivalent NLog log levels.</summary>
-    private static readonly Dictionary<LogLevel, global::NLog.LogLevel> _splat2NLog = new()
-    {
-        { LogLevel.Debug, global::NLog.LogLevel.Debug },
-        { LogLevel.Error, global::NLog.LogLevel.Error },
-        { LogLevel.Warn, global::NLog.LogLevel.Warn },
-        { LogLevel.Fatal, global::NLog.LogLevel.Fatal },
-        { LogLevel.Info, global::NLog.LogLevel.Info },
-    };
-
     /// <summary>Verifies the simple <see cref="NLogLogger.Write(string, LogLevel)"/> overload emits at each level.</summary>
     /// <param name="logLevel">The Splat log level under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -68,61 +58,61 @@ public class NLogLoggerCoverageTests
     [Arguments(LogLevel.Warn)]
     [Arguments(LogLevel.Error)]
     [Arguments(LogLevel.Fatal)]
-    public async Task Write_Message_LogLevel_Emits(LogLevel logLevel)
+    public async Task WriteMessageLogLevelEmits(LogLevel logLevel)
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Write("a message", logLevel);
 
-        await Assert.That(target.Logs[^1].logLevel).IsEqualTo(logLevel);
-        await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo("a message");
+        await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(logLevel);
+        await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo("a message");
     }
 
     /// <summary>Verifies the <see cref="NLogLogger.Write(Exception, string, LogLevel)"/> overload emits message and exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Exception_Message_LogLevel_Emits()
+    public async Task WriteExceptionMessageLogLevelEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Write(new InvalidOperationException("boom"), "with exception", LogLevel.Error);
 
-        await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
-        await Assert.That(target.Logs[^1].message).Contains("with exception");
-        await Assert.That(target.Logs[^1].message).Contains("boom");
+        await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
+        await Assert.That(target.Logs[^1].Message).Contains("with exception");
+        await Assert.That(target.Logs[^1].Message).Contains("boom");
     }
 
     /// <summary>Verifies the <see cref="NLogLogger.Write(string, Type, LogLevel)"/> type-based overload emits.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Message_Type_LogLevel_Emits()
+    public async Task WriteMessageTypeLogLevelEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Write("typed message", typeof(NLogLoggerCoverageTests), LogLevel.Warn);
 
-        await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
-        await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo("typed message");
+        await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
+        await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo("typed message");
     }
 
     /// <summary>Verifies the <see cref="NLogLogger.Write(Exception, string, Type, LogLevel)"/> type-and-exception overload emits.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Exception_Message_Type_LogLevel_Emits()
+    public async Task WriteExceptionMessageTypeLogLevelEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
         logger.Write(new InvalidOperationException("kaboom"), "typed with exception", typeof(NLogLoggerCoverageTests), LogLevel.Fatal);
 
-        await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
-        await Assert.That(target.Logs[^1].message).Contains("typed with exception");
-        await Assert.That(target.Logs[^1].message).Contains("kaboom");
+        await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
+        await Assert.That(target.Logs[^1].Message).Contains("typed with exception");
+        await Assert.That(target.Logs[^1].Message).Contains("kaboom");
     }
 
     /// <summary>Verifies that writing below the configured minimum level emits nothing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Below_Minimum_Level_Does_Not_Emit()
+    public async Task WriteBelowMinimumLevelDoesNotEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Error);
 
@@ -134,7 +124,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies that the cached <see cref="NLogLogger.Level"/> reflects the configured minimum level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Level_Reflects_Configured_Minimum()
+    public async Task LevelReflectsConfiguredMinimum()
     {
         var (logger, _) = GetLogger(LogLevel.Warn);
 
@@ -144,7 +134,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the IsXxxEnabled flags follow the configured minimum level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task IsEnabled_Flags_Follow_Minimum_Level()
+    public async Task IsEnabledFlagsFollowMinimumLevel()
     {
         var (logger, _) = GetLogger(LogLevel.Warn);
 
@@ -161,7 +151,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies that an unknown <see cref="LogLevel"/> value throws when mapped.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Write_Unknown_LogLevel_Throws()
+    public async Task WriteUnknownLogLevelThrows()
     {
         var (logger, _) = GetLogger(LogLevel.Debug);
 
@@ -171,7 +161,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies that disposing the logger does not throw.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Dispose_Does_Not_Throw()
+    public async Task DisposeDoesNotThrow()
     {
         var (logger, _) = GetLogger(LogLevel.Debug);
 
@@ -181,13 +171,13 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies that the constructor throws when given a null inner logger.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Constructor_Null_Inner_Throws() =>
+    public async Task ConstructorNullInnerThrows() =>
         await Assert.That(static () => new NLogLogger(null!)).Throws<ArgumentNullException>();
 
     /// <summary>Verifies the format-provider value overload emits at debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_FormatProvider_Value_Emits()
+    public async Task DebugFormatProviderValueEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object value = PlainMessage;
@@ -196,15 +186,15 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(PlainMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(PlainMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the exception-and-message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Exception_Message_Emits()
+    public async Task DebugExceptionMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -214,18 +204,18 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Debug);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload emits when debug is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Exception_Func_Emits_When_Enabled()
+    public async Task DebugExceptionFuncEmitsWhenEnabled()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -239,16 +229,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload skips work when debug is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Exception_Func_Does_Not_Emit_When_Disabled()
+    public async Task DebugExceptionFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -269,7 +259,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the params-array message overloads emit at debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Message_Args_Emit()
+    public async Task DebugMessageArgsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object[] args = [FirstArgument, SecondArgument];
@@ -281,19 +271,19 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Debug);
-            await Assert.That(target.Logs[^1].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^1].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^1].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the strongly-typed format-provider argument overloads emit at debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_FormatProvider_Arguments_Emit()
+    public async Task DebugFormatProviderArgumentsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -303,17 +293,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^ThirdNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].message).Contains(ThirdArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^ThirdNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(ThirdArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the obsolete debug-exception message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugException_Message_Emits()
+    public async Task DebugExceptionMessageEmitsOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -323,17 +313,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the obsolete debug-exception function overload emits when debug is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugException_Func_Emits_When_Enabled()
+    public async Task DebugExceptionFuncEmitsWhenEnabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -349,16 +339,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the obsolete debug-exception function overload skips work when debug is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DebugException_Func_Does_Not_Emit_When_Disabled()
+    public async Task DebugExceptionFuncDoesNotEmitWhenDisabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -381,7 +371,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the format-provider value overload emits at info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_FormatProvider_Value_Emits()
+    public async Task InfoFormatProviderValueEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object value = PlainMessage;
@@ -390,15 +380,15 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(PlainMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(PlainMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the exception-and-message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Exception_Message_Emits()
+    public async Task InfoExceptionMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -408,18 +398,18 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Info);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload emits when info is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Exception_Func_Emits_When_Enabled()
+    public async Task InfoExceptionFuncEmitsWhenEnabled()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -433,16 +423,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload skips work when info is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Exception_Func_Does_Not_Emit_When_Disabled()
+    public async Task InfoExceptionFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -463,7 +453,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the params-array message overloads emit at info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Message_Args_Emit()
+    public async Task InfoMessageArgsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object[] args = [FirstArgument, SecondArgument];
@@ -475,19 +465,19 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Info);
-            await Assert.That(target.Logs[^1].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^1].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^1].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the strongly-typed format-provider argument overloads emit at info level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_FormatProvider_Arguments_Emit()
+    public async Task InfoFormatProviderArgumentsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -497,17 +487,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^ThirdNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].message).Contains(ThirdArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^ThirdNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(ThirdArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the obsolete info-exception message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoException_Message_Emits()
+    public async Task InfoExceptionMessageEmitsOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -517,17 +507,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the obsolete info-exception function overload emits when info is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoException_Func_Emits_When_Enabled()
+    public async Task InfoExceptionFuncEmitsWhenEnabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -543,16 +533,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the obsolete info-exception function overload skips work when info is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task InfoException_Func_Does_Not_Emit_When_Disabled()
+    public async Task InfoExceptionFuncDoesNotEmitWhenDisabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -575,7 +565,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the format-provider value overload emits at warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_FormatProvider_Value_Emits()
+    public async Task WarnFormatProviderValueEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object value = PlainMessage;
@@ -584,15 +574,15 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(PlainMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(PlainMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the exception-and-message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Exception_Message_Emits()
+    public async Task WarnExceptionMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -602,18 +592,18 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Warn);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload emits when warn is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Exception_Func_Emits_When_Enabled()
+    public async Task WarnExceptionFuncEmitsWhenEnabled()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -627,16 +617,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload skips work when warn is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Exception_Func_Does_Not_Emit_When_Disabled()
+    public async Task WarnExceptionFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -657,7 +647,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the params-array message overloads emit at warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Message_Args_Emit()
+    public async Task WarnMessageArgsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object[] args = [FirstArgument, SecondArgument];
@@ -669,19 +659,19 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Warn);
-            await Assert.That(target.Logs[^1].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^1].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^1].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the strongly-typed format-provider argument overloads emit at warn level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_FormatProvider_Arguments_Emit()
+    public async Task WarnFormatProviderArgumentsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -691,17 +681,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^ThirdNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].message).Contains(ThirdArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^ThirdNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(ThirdArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the obsolete warn-exception message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnException_Message_Emits()
+    public async Task WarnExceptionMessageEmitsOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -711,17 +701,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the obsolete warn-exception function overload emits when warn is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnException_Func_Emits_When_Enabled()
+    public async Task WarnExceptionFuncEmitsWhenEnabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -737,16 +727,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the obsolete warn-exception function overload skips work when warn is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WarnException_Func_Does_Not_Emit_When_Disabled()
+    public async Task WarnExceptionFuncDoesNotEmitWhenDisabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -769,7 +759,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the format-provider value overload emits at error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_FormatProvider_Value_Emits()
+    public async Task ErrorFormatProviderValueEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object value = PlainMessage;
@@ -778,15 +768,15 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(PlainMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(PlainMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the exception-and-message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Exception_Message_Emits()
+    public async Task ErrorExceptionMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -796,18 +786,18 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Error);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload emits when error is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Exception_Func_Emits_When_Enabled()
+    public async Task ErrorExceptionFuncEmitsWhenEnabled()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -821,16 +811,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload skips work when error is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Exception_Func_Does_Not_Emit_When_Disabled()
+    public async Task ErrorExceptionFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -851,7 +841,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the params-array message overloads emit at error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Message_Args_Emit()
+    public async Task ErrorMessageArgsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object[] args = [FirstArgument, SecondArgument];
@@ -863,19 +853,19 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Error);
-            await Assert.That(target.Logs[^1].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^1].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^1].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the strongly-typed format-provider argument overloads emit at error level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_FormatProvider_Arguments_Emit()
+    public async Task ErrorFormatProviderArgumentsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -885,17 +875,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^ThirdNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].message).Contains(ThirdArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^ThirdNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(ThirdArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the obsolete error-exception message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorException_Message_Emits()
+    public async Task ErrorExceptionMessageEmitsOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -905,17 +895,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the obsolete error-exception function overload emits when error is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorException_Func_Emits_When_Enabled()
+    public async Task ErrorExceptionFuncEmitsWhenEnabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -931,16 +921,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the obsolete error-exception function overload skips work when error is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ErrorException_Func_Does_Not_Emit_When_Disabled()
+    public async Task ErrorExceptionFuncDoesNotEmitWhenDisabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Fatal);
         var invoked = false;
@@ -963,7 +953,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the format-provider value overload emits at fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_FormatProvider_Value_Emits()
+    public async Task FatalFormatProviderValueEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object value = PlainMessage;
@@ -972,15 +962,15 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(PlainMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(PlainMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the exception-and-message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Exception_Message_Emits()
+    public async Task FatalExceptionMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -990,18 +980,18 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Fatal);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload emits when fatal is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Exception_Func_Emits_When_Enabled()
+    public async Task FatalExceptionFuncEmitsWhenEnabled()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -1015,16 +1005,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the exception-and-function overload skips work when fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Exception_Func_Does_Not_Emit_When_Disabled()
+    public async Task FatalExceptionFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLoggerWithFatalDisabled();
         var invoked = false;
@@ -1045,7 +1035,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the plain-function overload skips work when fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Func_Does_Not_Emit_When_Disabled()
+    public async Task FatalFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLoggerWithFatalDisabled();
         var invoked = false;
@@ -1066,7 +1056,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the typed plain-function overload skips work when fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Generic_Func_Does_Not_Emit_When_Disabled()
+    public async Task FatalGenericFuncDoesNotEmitWhenDisabled()
     {
         var (logger, target) = GetLoggerWithFatalDisabled();
         var invoked = false;
@@ -1087,7 +1077,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the params-array message overloads emit at fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Message_Args_Emit()
+    public async Task FatalMessageArgsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         object[] args = [FirstArgument, SecondArgument];
@@ -1099,19 +1089,19 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Fatal);
-            await Assert.That(target.Logs[^1].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^1].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^1].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the strongly-typed format-provider argument overloads emit at fatal level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_FormatProvider_Arguments_Emit()
+    public async Task FatalFormatProviderArgumentsEmit()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -1121,17 +1111,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^ThirdNewestLog].message).Contains(FirstArgument);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(SecondArgument);
-            await Assert.That(target.Logs[^1].message).Contains(ThirdArgument);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^ThirdNewestLog].Message).Contains(FirstArgument);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(SecondArgument);
+            await Assert.That(target.Logs[^1].Message).Contains(ThirdArgument);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the obsolete fatal-exception message overload emits for both a supplied and a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalException_Message_Emits()
+    public async Task FatalExceptionMessageEmitsOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var exception = new InvalidOperationException(ExceptionMessage);
@@ -1141,17 +1131,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^SecondNewestLog].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^SecondNewestLog].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the obsolete fatal-exception function overload emits when fatal is enabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalException_Func_Emits_When_Enabled()
+    public async Task FatalExceptionFuncEmitsWhenEnabledOverload()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
         var invoked = false;
@@ -1167,16 +1157,16 @@ public class NLogLoggerCoverageTests
         using (Assert.Multiple())
         {
             await Assert.That(invoked).IsTrue();
-            await Assert.That(target.Logs[^1].message).Contains(PlainMessage);
-            await Assert.That(target.Logs[^1].message).Contains(ExceptionMessage);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^1].Message).Contains(PlainMessage);
+            await Assert.That(target.Logs[^1].Message).Contains(ExceptionMessage);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
     /// <summary>Verifies the obsolete fatal-exception function overload skips work when fatal is disabled.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task FatalException_Func_Does_Not_Emit_When_Disabled()
+    public async Task FatalExceptionFuncDoesNotEmitWhenDisabledOverload()
     {
         var (logger, target) = GetLoggerWithFatalDisabled();
         var invoked = false;
@@ -1199,7 +1189,7 @@ public class NLogLoggerCoverageTests
     /// <summary>Verifies the debug message overloads emit an empty string when given a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Debug_Null_Message_Emits()
+    public async Task DebugNullMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -1208,17 +1198,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Debug);
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^SecondNewestLog].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Debug);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Debug);
         }
     }
 
     /// <summary>Verifies the info message overloads emit an empty string when given a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Info_Null_Message_Emits()
+    public async Task InfoNullMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -1227,17 +1217,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Info);
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^SecondNewestLog].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Info);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Info);
         }
     }
 
     /// <summary>Verifies the warn message overloads emit an empty string when given a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Warn_Null_Message_Emits()
+    public async Task WarnNullMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -1246,17 +1236,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Warn);
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^SecondNewestLog].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Warn);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Warn);
         }
     }
 
     /// <summary>Verifies the error message overloads emit an empty string when given a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Error_Null_Message_Emits()
+    public async Task ErrorNullMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -1265,17 +1255,17 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Error);
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^SecondNewestLog].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Error);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Error);
         }
     }
 
     /// <summary>Verifies the fatal message overloads emit an empty string when given a null message.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task Fatal_Null_Message_Emits()
+    public async Task FatalNullMessageEmits()
     {
         var (logger, target) = GetLogger(LogLevel.Debug);
 
@@ -1284,10 +1274,10 @@ public class NLogLoggerCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(target.Logs[^SecondNewestLog].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^SecondNewestLog].logLevel).IsEqualTo(LogLevel.Fatal);
-            await Assert.That(target.Logs[^1].message.Trim()).IsEqualTo(string.Empty);
-            await Assert.That(target.Logs[^1].logLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^SecondNewestLog].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^SecondNewestLog].LogLevel).IsEqualTo(LogLevel.Fatal);
+            await Assert.That(target.Logs[^1].Message.Trim()).IsEqualTo(string.Empty);
+            await Assert.That(target.Logs[^1].LogLevel).IsEqualTo(LogLevel.Fatal);
         }
     }
 
@@ -1301,7 +1291,7 @@ public class NLogLoggerCoverageTests
         var errorTarget = new MemoryTargetWrapper { Layout = "${message} ${exception:format=tostring}", };
 
         configuration.AddTarget(errorTarget);
-        var errorLoggingRule = new LoggingRule("*", _splat2NLog[minimumLogLevel], errorTarget);
+        var errorLoggingRule = new LoggingRule("*", MapSplat2NLog(minimumLogLevel), errorTarget);
         configuration.LoggingRules.Add(errorLoggingRule);
 
         LogManager.Configuration = configuration;
@@ -1326,19 +1316,42 @@ public class NLogLoggerCoverageTests
         return (new NLogLogger(LogManager.GetCurrentClassLogger()), errorTarget);
     }
 
+    /// <summary>Mappings of Splat log levels to equivalent NLog log levels.</summary>
+    /// <param name="key">The key to map.</param>
+    /// <returns>The mapped value.</returns>
+    private static global::NLog.LogLevel MapSplat2NLog(LogLevel key)
+    {
+        if (key == LogLevel.Debug)
+        {
+            return global::NLog.LogLevel.Debug;
+        }
+
+        if (key == LogLevel.Error)
+        {
+            return global::NLog.LogLevel.Error;
+        }
+
+        if (key == LogLevel.Warn)
+        {
+            return global::NLog.LogLevel.Warn;
+        }
+
+        if (key == LogLevel.Fatal)
+        {
+            return global::NLog.LogLevel.Fatal;
+        }
+
+        if (key == LogLevel.Info)
+        {
+            return global::NLog.LogLevel.Info;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(key));
+    }
+
     /// <summary>An NLog target that captures rendered log events for assertions.</summary>
     private sealed class MemoryTargetWrapper : TargetWithLayout
     {
-        /// <summary>Mappings of NLog log levels to equivalent Splat log levels.</summary>
-        private static readonly Dictionary<global::NLog.LogLevel, LogLevel> _nlog2Splat = new()
-        {
-            { global::NLog.LogLevel.Debug, LogLevel.Debug },
-            { global::NLog.LogLevel.Error, LogLevel.Error },
-            { global::NLog.LogLevel.Warn, LogLevel.Warn },
-            { global::NLog.LogLevel.Fatal, LogLevel.Fatal },
-            { global::NLog.LogLevel.Info, LogLevel.Info },
-        };
-
         /// <summary>The captured log entries.</summary>
         private readonly List<(LogLevel LogLevel, string Message)> _logs = [];
 
@@ -1346,10 +1359,43 @@ public class NLogLoggerCoverageTests
         public MemoryTargetWrapper() => Name = "coverage wrapper";
 
         /// <summary>Gets the captured log entries.</summary>
-        public IReadOnlyList<(LogLevel logLevel, string message)> Logs => _logs;
+        public IReadOnlyList<(LogLevel LogLevel, string Message)> Logs => _logs;
 
         /// <summary>Renders the logging event message and records it.</summary>
         /// <param name="logEvent">The logging event.</param>
-        protected override void Write(LogEventInfo logEvent) => _logs.Add((_nlog2Splat[logEvent.Level], RenderLogEvent(Layout, logEvent)));
+        protected override void Write(LogEventInfo logEvent) => _logs.Add((MapNlog2Splat(logEvent.Level), RenderLogEvent(Layout, logEvent)));
+
+        /// <summary>Mappings of NLog log levels to equivalent Splat log levels.</summary>
+        /// <param name="key">The key to map.</param>
+        /// <returns>The mapped value.</returns>
+        private static LogLevel MapNlog2Splat(global::NLog.LogLevel key)
+        {
+            if (Equals(key, global::NLog.LogLevel.Debug))
+            {
+                return LogLevel.Debug;
+            }
+
+            if (Equals(key, global::NLog.LogLevel.Error))
+            {
+                return LogLevel.Error;
+            }
+
+            if (Equals(key, global::NLog.LogLevel.Warn))
+            {
+                return LogLevel.Warn;
+            }
+
+            if (Equals(key, global::NLog.LogLevel.Fatal))
+            {
+                return LogLevel.Fatal;
+            }
+
+            if (Equals(key, global::NLog.LogLevel.Info))
+            {
+                return LogLevel.Info;
+            }
+
+            throw new ArgumentOutOfRangeException(nameof(key));
+        }
     }
 }

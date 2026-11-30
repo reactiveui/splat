@@ -66,7 +66,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies an unconstrained request leaves the image at its source size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task NeitherDimensionRequested_LeavesTheSourceSize()
+    public async Task NeitherDimensionRequestedLeavesTheSourceSize()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeWidth, LandscapeHeight, null, null);
 
@@ -76,7 +76,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a source whose header could not be read is left at its source size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnmeasurableSource_LeavesTheSourceSize()
+    public async Task UnmeasurableSourceLeavesTheSourceSize()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(Unmeasurable, Unmeasurable, BoxEdge, BoxEdge);
 
@@ -86,7 +86,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a width-only request derives the height from the source proportions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WidthOnly_DerivesTheHeight()
+    public async Task WidthOnlyDerivesTheHeight()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeWidth, LandscapeHeight, BoxEdge, null);
 
@@ -96,7 +96,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a height-only request derives the width from the source proportions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task HeightOnly_DerivesTheWidth()
+    public async Task HeightOnlyDerivesTheWidth()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeWidth, LandscapeHeight, null, BoxEdge);
 
@@ -106,7 +106,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a source wider than the requested box is bound by its width, not stretched to both edges.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SourceWiderThanTheBox_IsBoundByWidth()
+    public async Task SourceWiderThanTheBoxIsBoundByWidth()
     {
         // 4000x2000 into a 200x200 box: the width scales by 0.05 and the height by 0.1, so the width binds and the
         // derived height lands on 100, inside the box.
@@ -118,7 +118,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a source taller than the requested box is bound by its height.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SourceTallerThanTheBox_IsBoundByHeight()
+    public async Task SourceTallerThanTheBoxIsBoundByHeight()
     {
         // The portrait source is the landscape one rotated, so the height binds instead.
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeHeight, LandscapeWidth, BoxEdge, BoxEdge);
@@ -129,7 +129,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a request matching the source proportions reaches both requested edges exactly.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RequestMatchingTheSourceProportions_ReachesBothEdges()
+    public async Task RequestMatchingTheSourceProportionsReachesBothEdges()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeWidth, LandscapeHeight, AspectMatchingWidth, BoxEdge);
 
@@ -139,7 +139,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a request smaller than a pixel still leaves an image a decoder can produce.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RequestSmallerThanAPixel_LeavesASinglePixel()
+    public async Task RequestSmallerThanAPixelLeavesASinglePixel()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeWidth, LandscapeHeight, SubPixelWidth, null);
 
@@ -149,7 +149,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a request larger than any addressable image is capped rather than wrapping round.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RequestLargerThanAnyAddressableImage_IsCapped()
+    public async Task RequestLargerThanAnyAddressableImageIsCapped()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeWidth, LandscapeHeight, float.MaxValue, null);
 
@@ -159,7 +159,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a derived edge larger than any addressable image is capped as well.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task DerivedEdgeLargerThanAnyAddressableImage_IsCapped()
+    public async Task DerivedEdgeLargerThanAnyAddressableImageIsCapped()
     {
         var fitted = BitmapDecodeSize.ChooseFittedSize(LandscapeHeight, LandscapeWidth, float.MaxValue, null);
 
@@ -169,7 +169,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a source whose header could not be read is decoded without subsampling.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubsamplingAnUnmeasurableSource_KeepsEveryPixel()
+    public async Task SubsamplingAnUnmeasurableSourceKeepsEveryPixel()
     {
         var sampleSize = BitmapDecodeSize.ChooseSampleSize(Unmeasurable, Unmeasurable, BoxEdge, HalfBoxEdge);
 
@@ -179,7 +179,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies an empty target size is decoded without subsampling rather than sampled without end.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubsamplingToAnEmptyTarget_KeepsEveryPixel()
+    public async Task SubsamplingToAnEmptyTargetKeepsEveryPixel()
     {
         var sampleSize = BitmapDecodeSize.ChooseSampleSize(LandscapeWidth, LandscapeHeight, Unmeasurable, Unmeasurable);
 
@@ -189,7 +189,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a target far below the source is reached by repeated halving, stopping before it undershoots.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubsamplingToAMuchSmallerTarget_HalvesUntilAFurtherStepWouldUndershoot()
+    public async Task SubsamplingToAMuchSmallerTargetHalvesUntilAFurtherStepWouldUndershoot()
     {
         // Halving 4000x2000 five times would leave 125x62, below the requested 200x100, so it stops at four.
         var sampleSize = BitmapDecodeSize.ChooseSampleSize(LandscapeWidth, LandscapeHeight, BoxEdge, HalfBoxEdge);
@@ -200,7 +200,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies the height stops the halving when it runs out of room before the width does.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubsamplingToATargetBoundByHeight_StopsOnTheHeight()
+    public async Task SubsamplingToATargetBoundByHeightStopsOnTheHeight()
     {
         var sampleSize = BitmapDecodeSize.ChooseSampleSize(LandscapeWidth, LandscapeHeight, HalfBoxEdge, TallBoxHeight);
 
@@ -210,7 +210,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a target at the source size is decoded without subsampling.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SubsamplingToTheSourceSize_KeepsEveryPixel()
+    public async Task SubsamplingToTheSourceSizeKeepsEveryPixel()
     {
         var sampleSize = BitmapDecodeSize.ChooseSampleSize(LandscapeWidth, LandscapeHeight, LandscapeWidth, LandscapeHeight);
 
@@ -220,7 +220,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies an unconstrained request leaves a thumbnail decoder unbounded.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ThumbnailWithNoRequestedSize_IsUnbounded()
+    public async Task ThumbnailWithNoRequestedSizeIsUnbounded()
     {
         var maxPixelSize = BitmapDecodeSize.ChooseThumbnailPixelSize(LandscapeWidth, LandscapeHeight, null, null);
 
@@ -230,7 +230,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a thumbnail of a landscape source is bounded by the fitted width.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ThumbnailOfALandscapeSource_IsBoundedByTheFittedWidth()
+    public async Task ThumbnailOfALandscapeSourceIsBoundedByTheFittedWidth()
     {
         var maxPixelSize = BitmapDecodeSize.ChooseThumbnailPixelSize(LandscapeWidth, LandscapeHeight, BoxEdge, BoxEdge);
 
@@ -240,7 +240,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies a thumbnail of a portrait source is bounded by the fitted height.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ThumbnailOfAPortraitSource_IsBoundedByTheFittedHeight()
+    public async Task ThumbnailOfAPortraitSourceIsBoundedByTheFittedHeight()
     {
         var maxPixelSize = BitmapDecodeSize.ChooseThumbnailPixelSize(LandscapeHeight, LandscapeWidth, BoxEdge, BoxEdge);
 
@@ -250,7 +250,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies pixels stored the way they are shown keep their dimensions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UprightPixels_KeepTheirDimensions()
+    public async Task UprightPixelsKeepTheirDimensions()
     {
         var oriented = BitmapDecodeSize.OrientedPixelSize(LandscapeWidth, LandscapeHeight, UprightOrientation);
 
@@ -260,7 +260,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies pixels stored a quarter turn away are measured the way they will be shown.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task QuarterTurnedPixels_AreTransposed()
+    public async Task QuarterTurnedPixelsAreTransposed()
     {
         var oriented = BitmapDecodeSize.OrientedPixelSize(LandscapeWidth, LandscapeHeight, QuarterTurnedOrientation);
 
@@ -270,7 +270,7 @@ public sealed class BitmapDecodeSizeCalculationTests
     /// <summary>Verifies an orientation nobody records leaves the stored dimensions alone.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task PixelsWithAnUnrecognisedOrientation_KeepTheirDimensions()
+    public async Task PixelsWithAnUnrecognisedOrientationKeepTheirDimensions()
     {
         var oriented = BitmapDecodeSize.OrientedPixelSize(LandscapeWidth, LandscapeHeight, OrientationPastTheKnownCodes);
 

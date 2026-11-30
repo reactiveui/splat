@@ -4,6 +4,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -19,6 +20,7 @@ public class PlatformBitmapLoader : IBitmapLoader
     private const double DefaultDpi = 96;
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight) =>
         Task.Run<IBitmap?>(() =>
         {
@@ -37,6 +39,7 @@ public class PlatformBitmapLoader : IBitmapLoader
         });
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) =>
         Task.Run<IBitmap?>(() =>
         {
@@ -59,6 +62,7 @@ public class PlatformBitmapLoader : IBitmapLoader
         });
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IBitmap Create(float width, float height) =>
         /*
          * Taken from MSDN:
@@ -70,15 +74,15 @@ public class PlatformBitmapLoader : IBitmapLoader
         new BitmapSourceBitmap(new WriteableBitmap((int)width, (int)height, DefaultDpi, DefaultDpi, PixelFormats.Pbgra32, null));
 
     /// <summary>Determines which single decode dimension reproduces the requested size without distorting the image.</summary>
+    /// <param name="sourceSize">The pixel dimensions of the source image, or <see langword="null"/> when they could not be read.</param>
+    /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
+    /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
+    /// <returns>The width and height to decode at, at most one of which is non-zero; zero means "derive from the other".</returns>
     /// <remarks>
     /// The imaging layer preserves the aspect ratio when exactly one of the decode dimensions is set, and stretches
     /// the image to fit when both are. Requesting both therefore has to be expressed as the one dimension that binds:
     /// whichever produces the smaller scale factor fits the whole image inside the requested box.
     /// </remarks>
-    /// <param name="sourceSize">The pixel dimensions of the source image, or <see langword="null"/> when they could not be read.</param>
-    /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
-    /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
-    /// <returns>The width and height to decode at, at most one of which is non-zero; zero means "derive from the other".</returns>
     internal static (int Width, int Height) ChooseDecodeSize((int Width, int Height)? sourceSize, float? desiredWidth, float? desiredHeight)
     {
         var width = desiredWidth is null ? 0 : Math.Max(1, (int)desiredWidth.Value);
@@ -133,14 +137,14 @@ public class PlatformBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Reads the pixel dimensions from an image resource without decoding its pixels.</summary>
+    /// <param name="source">The resource to inspect.</param>
+    /// <returns>The source dimensions, or <see langword="null"/> when the resource cannot be inspected.</returns>
     /// <remarks>
     /// Only a file is measured, and through a stream this method owns and closes. Handing the resource identifier
     /// straight to a decoder leaves it holding the file open, which would lock whatever the caller named. A resource
     /// that is not a file reports no size, and the caller then constrains the decode by width alone, which still
     /// preserves the proportions.
     /// </remarks>
-    /// <param name="source">The resource to inspect.</param>
-    /// <returns>The source dimensions, or <see langword="null"/> when the resource cannot be inspected.</returns>
     internal static (int Width, int Height)? ReadPixelSize(Uri source)
     {
         if (!source.IsAbsoluteUri || !source.IsFile)
@@ -184,13 +188,13 @@ public class PlatformBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Reads the pixel dimensions of a decoder's first frame.</summary>
+    /// <param name="decoder">The decoder to read from.</param>
+    /// <returns>The first frame's dimensions.</returns>
     /// <remarks>
     /// A decoder that was created successfully always carries a frame; anything malformed enough to produce none
     /// fails in <see cref="BitmapDecoder.Create(Uri, BitmapCreateOptions, BitmapCacheOption)"/> or when the frames are
     /// first touched, which the callers already treat as an unreadable header.
     /// </remarks>
-    /// <param name="decoder">The decoder to read from.</param>
-    /// <returns>The first frame's dimensions.</returns>
     private static (int Width, int Height) ReadFirstFrameSize(BitmapDecoder decoder)
     {
         var frame = decoder.Frames[0];
@@ -210,11 +214,11 @@ public class PlatformBitmapLoader : IBitmapLoader
     }
 
     /// <summary>Makes the bitmap cross-thread usable when it is in a state that allows it.</summary>
+    /// <param name="source">The bitmap to freeze.</param>
     /// <remarks>
     /// Both callers load the image up front, which leaves it freezable; the guard only matters for a source still
     /// being fetched, which neither of them produces.
     /// </remarks>
-    /// <param name="source">The bitmap to freeze.</param>
     [ExcludeFromCodeCoverage]
     private static void FreezeIfPossible(BitmapImage source)
     {

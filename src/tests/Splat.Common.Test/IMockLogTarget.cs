@@ -8,5 +8,5 @@ namespace Splat.Tests.Mocks;
 public interface IMockLogTarget
 {
     /// <summary>Gets the logs that have been sent.</summary>
-    ICollection<(LogLevel logLevel, string message)> Logs { get; }
+    ICollection<(LogLevel LogLevel, string Message)> Logs { get; }
 }

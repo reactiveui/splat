@@ -3,6 +3,7 @@ namespace Splat.Builder
     public sealed class MicrosoftExtensionsLoggingSplatModule : Splat.Builder.IModule
     {
         public MicrosoftExtensionsLoggingSplatModule(Microsoft.Extensions.Logging.ILoggerFactory loggerFactory) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Configure(Splat.IMutableDependencyResolver resolver) { }
     }
 }
@@ -11,6 +12,7 @@ namespace Splat.Microsoft.Extensions.Logging
     public sealed class MicrosoftExtensionsLogProvider : Microsoft.Extensions.Logging.ILoggerProvider
     {
         public MicrosoftExtensionsLogProvider() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) { }
         public void Dispose() { }
     }
@@ -34,7 +36,9 @@ namespace Splat.Microsoft.Extensions.Logging
     {
         public MicrosoftExtensionsLoggingLogger(Microsoft.Extensions.Logging.ILogger inner) { }
         public Splat.LogLevel Level { get; }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(string message, Splat.LogLevel logLevel) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Write(System.Exception exception, string message, Splat.LogLevel logLevel) { }
         public void Write(string message, System.Type type, Splat.LogLevel logLevel) { }
         public void Write(System.Exception exception, string message, System.Type type, Splat.LogLevel logLevel) { }

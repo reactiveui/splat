@@ -24,7 +24,7 @@ public sealed class ApplicationInsightsTelemetryFactoryTests
     /// <summary>Verifies that view navigation telemetry uses the documented custom PageView event shape.</summary>
     /// <returns>A task representing the asynchronous test.</returns>
     [Test]
-    public async Task CreateViewNavigationEvent_WithName_ReturnsPageViewEvent()
+    public async Task CreateViewNavigationEventWithNameReturnsPageViewEvent()
     {
         var telemetry = ApplicationInsightsTelemetryFactory.CreateViewNavigationEvent("Home");
 
@@ -38,7 +38,7 @@ public sealed class ApplicationInsightsTelemetryFactoryTests
     /// <summary>Verifies that root feature events include feature metadata without a parent reference.</summary>
     /// <returns>A task representing the asynchronous test.</returns>
     [Test]
-    public async Task CreateFeatureUsageEvent_WithRootFeature_ReturnsEventWithoutParentReference()
+    public async Task CreateFeatureUsageEventWithRootFeatureReturnsEventWithoutParentReference()
     {
         var featureReference = Guid.NewGuid();
 
@@ -60,7 +60,7 @@ public sealed class ApplicationInsightsTelemetryFactoryTests
     /// <summary>Verifies that child feature events include the parent feature reference.</summary>
     /// <returns>A task representing the asynchronous test.</returns>
     [Test]
-    public async Task CreateFeatureUsageEvent_WithChildFeature_ReturnsEventWithParentReference()
+    public async Task CreateFeatureUsageEventWithChildFeatureReturnsEventWithParentReference()
     {
         var featureReference = Guid.NewGuid();
         var parentReference = Guid.NewGuid();
@@ -82,7 +82,7 @@ public sealed class ApplicationInsightsTelemetryFactoryTests
     /// <summary>Verifies that exception telemetry carries the exception and feature metadata.</summary>
     /// <returns>A task representing the asynchronous test.</returns>
     [Test]
-    public async Task CreateExceptionTelemetry_WithException_ReturnsExceptionTelemetryWithFeatureMetadata()
+    public async Task CreateExceptionTelemetryWithExceptionReturnsExceptionTelemetryWithFeatureMetadata()
     {
         var exception = new InvalidOperationException("boom");
         var featureReference = Guid.NewGuid();

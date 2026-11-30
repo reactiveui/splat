@@ -9,4 +9,8 @@ namespace Splat.Common.Test;
 /// <summary>An <see cref="IScreen"/> implementation.</summary>
 /// <seealso cref="IScreen" />
 [ExcludeFromCodeCoverage]
-public class MockScreen : IScreen;
+public class MockScreen : IScreen
+{
+    /// <inheritdoc />
+    public string Name => nameof(MockScreen);
+}

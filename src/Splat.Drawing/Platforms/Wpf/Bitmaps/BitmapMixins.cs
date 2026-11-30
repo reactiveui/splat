@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using System.Windows.Media.Imaging;
 
 namespace Splat;
@@ -18,6 +19,7 @@ public static class BitmapMixins
     {
         /// <summary>Converts <see cref="IBitmap"/> to a native type.</summary>
         /// <returns>A <see cref="BitmapSource"/> bitmap.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IBitmap FromNative() => new BitmapSourceBitmap(value);
     }
 
@@ -27,6 +29,8 @@ public static class BitmapMixins
     {
         /// <summary>Converts a <see cref="BitmapSource"/> to a splat <see cref="IBitmap"/>.</summary>
         /// <returns>A <see cref="IBitmap"/> bitmap.</returns>
+        /// <exception cref="InvalidCastException">Thrown when <c>value is not BitmapSourceBitmap bitmapSourceBitmap</c>.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when <c>bitmapSourceBitmap.Inner</c> is <see langword="null"/>.</exception>
         public BitmapSource ToNative()
         {
             ArgumentExceptionHelper.ThrowIfNull(value);

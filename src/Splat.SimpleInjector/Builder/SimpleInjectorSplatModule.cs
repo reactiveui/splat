@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using SimpleInjector;
 
 using Splat.SimpleInjector;
@@ -13,6 +14,7 @@ namespace Splat.Builder;
 /// dependency resolution. It is typically used to configure dependency injection in applications that leverage both
 /// SimpleInjector and Splat. Thread safety and container lifetime management are determined by the provided
 /// SimpleInjector container.</remarks>
+[System.Diagnostics.DebuggerDisplay("SimpleInjectorSplatModule: {_container}")]
 public sealed class SimpleInjectorSplatModule : IModule
 {
     /// <summary>The SimpleInjector container that registrations are applied to when the module runs.</summary>
@@ -33,5 +35,6 @@ public sealed class SimpleInjectorSplatModule : IModule
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Configure(IMutableDependencyResolver resolver) => _container.UseSimpleInjectorDependencyResolver(_initializer);
 }

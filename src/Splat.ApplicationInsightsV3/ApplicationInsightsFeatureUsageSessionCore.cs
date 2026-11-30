@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.ApplicationInsights;
 
 namespace Splat.ApplicationInsightsV3;
@@ -51,10 +52,12 @@ internal sealed class ApplicationInsightsFeatureUsageSessionCore
         new(description, FeatureReference, _telemetryClient);
 
     /// <summary>Tracks the end of this feature usage session.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void TrackEnd() => TrackEvent(FeatureUsageEndEventName);
 
     /// <summary>Tracks an exception that occurred during this feature usage session.</summary>
     /// <param name="exception">The exception captured during the session.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void TrackException(Exception exception) =>
         _telemetryClient.TrackException(
             ApplicationInsightsTelemetryFactory.CreateExceptionTelemetry(
@@ -65,6 +68,7 @@ internal sealed class ApplicationInsightsFeatureUsageSessionCore
 
     /// <summary>Tracks a feature usage event for this session.</summary>
     /// <param name="eventName">The Application Insights event name.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void TrackEvent(string eventName) =>
         _telemetryClient.TrackEvent(
             ApplicationInsightsTelemetryFactory.CreateFeatureUsageEvent(

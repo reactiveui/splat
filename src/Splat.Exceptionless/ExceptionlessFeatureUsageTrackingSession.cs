@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Exceptionless;
 
 using Splat.ApplicationPerformanceMonitoring;
@@ -17,6 +18,7 @@ namespace Splat;
 /// sub-feature sessions for hierarchical tracking. Feature usage and exceptions are automatically submitted to
 /// Exceptionless upon session creation and when exceptions are reported. This class is not thread-safe and is intended
 /// for use within a single logical operation or request.</remarks>
+[System.Diagnostics.DebuggerDisplay("ExceptionlessFeatureUsageTrackingSession: {ParentReference}")]
 public sealed class ExceptionlessFeatureUsageTrackingSession : IFeatureUsageTrackingSession<Guid>
 {
     /// <summary>Initializes a new instance of the <see cref="ExceptionlessFeatureUsageTrackingSession"/> class.</summary>
@@ -38,9 +40,7 @@ public sealed class ExceptionlessFeatureUsageTrackingSession : IFeatureUsageTrac
         ParentReference = parentReference;
         FeatureName = featureName;
         FeatureReference = Guid.NewGuid();
-
-        var client = ExceptionlessClient.Default;
-        var eventBuilder = client.CreateFeatureUsage(featureName);
+        var eventBuilder = ExceptionlessClient.Default.CreateFeatureUsage(featureName);
 
         if (!parentReference.Equals(Guid.Empty))
         {
@@ -60,6 +60,7 @@ public sealed class ExceptionlessFeatureUsageTrackingSession : IFeatureUsageTrac
     public string FeatureName { get; }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IFeatureUsageTrackingSession SubFeature(string description) =>
         new ExceptionlessFeatureUsageTrackingSession(
             description,
