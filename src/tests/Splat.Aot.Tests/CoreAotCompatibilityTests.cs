@@ -898,6 +898,22 @@ public class CoreAotCompatibilityTests
         await Assert.That(disposableService.IsDisposed).IsTrue();
     }
 
+    /// <summary>Verifies that a resolved lazy singleton is disposed with its resolver.</summary>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task LazySingletonDisposalWorksWithAot()
+    {
+        var disposableService = new DisposableTestService();
+        using (var resolver = new InstanceGenericFirstDependencyResolver())
+        {
+            resolver.RegisterLazySingleton<ITestInterface>(() => disposableService);
+
+            await Assert.That(resolver.GetService<ITestInterface>()).IsSameReferenceAs(disposableService);
+        }
+
+        await Assert.That(disposableService.IsDisposed).IsTrue();
+    }
+
     /// <summary>Basic test implementation of <see cref="ITestInterface"/>.</summary>
     private sealed class TestImplementation : ITestInterface
     {
