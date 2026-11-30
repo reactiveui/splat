@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
     <PackageReference Include="Serilog.Exceptions" />
   </ItemGroup>
   <ItemGroup>
