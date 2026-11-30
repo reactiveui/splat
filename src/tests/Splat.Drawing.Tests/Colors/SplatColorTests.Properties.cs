@@ -79,6 +79,12 @@ public partial class SplatColorTests
             await Assert.That(grayscale.GetSaturation()).IsEqualTo(0F);
         });
 
+    /// <summary>Checks that a red-dominant color with equal green and blue channels has a hue of zero.</summary>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task GetHueWithEqualGreenAndBlueReturnsZero() =>
+        await Assert.That(SplatColor.FromArgb(0x01965353U).GetHue()).IsEqualTo(0F);
+
     /// <summary>Checks that parsing names does not depend on an application logger, even for malformed names.</summary>
     /// <returns>A task that completes after sampling names.</returns>
     [Test]

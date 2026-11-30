@@ -136,6 +136,24 @@ public sealed partial class SkiaBitmapLoaderTests
         await Assert.That(bitmap).IsNull();
     }
 
+    /// <summary>Verifies that both decode paths reject a JPEG signature without image data.</summary>
+    /// <param name="cancellationToken">Cancellation for the memory decode.</param>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task LoadWithOnlyAJpegSignatureReturnsNothing(CancellationToken cancellationToken)
+    {
+        const int JpegSignatureLength = 3;
+        var loader = new SkiaBitmapLoader();
+        var image = TestImages.Encode(SourceWidth, SourceHeight, SKEncodedImageFormat.Jpeg);
+        await using var stream = new MemoryStream(image, 0, JpegSignatureLength, writable: false);
+
+        using var fromMemory = loader.LoadFromMemory(image.AsMemory(0, JpegSignatureLength), null, null, cancellationToken);
+        using var fromStream = await loader.Load(stream, null, null);
+
+        await Assert.That(fromMemory).IsNull();
+        await Assert.That(fromStream).IsNull();
+    }
+
     /// <summary>Verifies that cancellation is observed before copying or decoding memory.</summary>
     /// <returns>The asynchronous test operation.</returns>
     [Test]

@@ -13,6 +13,22 @@ public sealed class DefaultPlatformModeDetectorTests
     /// <summary>A directory component longer than typical filesystem path limits.</summary>
     private const int OversizeComponentLength = 8192;
 
+    /// <summary>Checks that a network-style prefix does not consume the final executable name.</summary>
+    /// <param name="prefix">The opening separators of the malformed path.</param>
+    /// <param name="host">The final executable name.</param>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    [Arguments("//", "Blend.exe")]
+    [Arguments("/\\", "xDesProc.exe")]
+    public async Task NetworkStylePrefixDoesNotHideDesignHost(string prefix, string host) =>
+        await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry($"{prefix}server\0\u2603/{host}")).IsTrue();
+
+    /// <summary>Checks that a drive prefix is recognized only on Windows.</summary>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task DriveRelativeDesignHostUsesPlatformSeparators() =>
+        await Assert.That(DefaultPlatformModeDetector.IsDesignEnvironmentEntry("C:Blend.exe")).IsEqualTo(OperatingSystem.IsWindows());
+
     /// <summary>Checks hostile path strings without accessing the filesystem.</summary>
     /// <returns>A task that completes after sampling path strings and probe results.</returns>
     [Test]

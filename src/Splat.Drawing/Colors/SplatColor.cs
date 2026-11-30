@@ -280,7 +280,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
     public readonly uint ToArgb() => Value;
 
     /// <summary>Gets the hue of the color.</summary>
-    /// <returns>The hue component of the color.</returns>
+    /// <returns>The hue in degrees, from zero inclusive to 360 exclusive.</returns>
     public readonly float GetHue()
     {
         int r = R;
@@ -315,7 +315,7 @@ public partial struct SplatColor : IEquatable<SplatColor>
             hue = DegreesPerSextant * (BlueHueOffset + gnorm - rnorm);
         }
 
-        if (hue > DegreesPerCircle)
+        if (hue >= DegreesPerCircle)
         {
             hue -= DegreesPerCircle;
         }
