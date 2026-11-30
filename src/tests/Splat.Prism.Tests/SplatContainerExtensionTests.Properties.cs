@@ -83,10 +83,12 @@ public partial class SplatContainerExtensionTests
             using var locator = new AppLocatorScope();
             using var container = new SplatContainerExtension();
             _ = container.Register(typeof(OrderedArguments), typeof(OrderedArguments));
+            _ = container.Register(typeof(ResolvedValue), typeof(ResolvedValue));
             var arguments = values.Select(static value => (typeof(int), (object)value)).ToArray();
             var resolved = (OrderedArguments)container.Resolve(typeof(OrderedArguments), arguments);
             await Assert.That(resolved.Values.Cast<int>().SequenceEqual(values)).IsTrue();
             await Assert.That(() => container.Resolve(typeof(OrderedArguments), "missing", arguments)).Throws<InvalidOperationException>();
+            await Assert.That(() => container.Resolve(typeof(ResolvedValue), arguments)).Throws<InvalidOperationException>();
         },
         threads: 1);
 
