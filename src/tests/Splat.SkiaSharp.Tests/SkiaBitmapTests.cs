@@ -9,7 +9,7 @@ using SkiaSharp;
 namespace Splat.SkiaSharp.Tests;
 
 /// <summary>Unit tests for <see cref="SkiaBitmap"/>.</summary>
-public sealed class SkiaBitmapTests
+public sealed partial class SkiaBitmapTests
 {
     /// <summary>The width of the bitmaps the tests encode.</summary>
     private const int BitmapWidth = 20;

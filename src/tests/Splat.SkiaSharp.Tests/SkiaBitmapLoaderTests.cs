@@ -9,7 +9,7 @@ using SkiaSharp;
 namespace Splat.SkiaSharp.Tests;
 
 /// <summary>Unit tests for <see cref="SkiaBitmapLoader"/>.</summary>
-public sealed class SkiaBitmapLoaderTests
+public sealed partial class SkiaBitmapLoaderTests
 {
     /// <summary>The width of the images the tests decode.</summary>
     private const int SourceWidth = 400;
