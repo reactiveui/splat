@@ -20,9 +20,6 @@ public sealed class NinjectDependencyResolverPropertyTests : BaseDependencyResol
     protected override bool SupportsRegistrationCallbacks => false;
 
     /// <inheritdoc/>
-    protected override bool ReportsDisposalDuringLazyConstruction => false;
-
-    /// <inheritdoc/>
     protected override bool DisposesConstants => false;
 
     /// <summary>Checks that unkeyed registrations are not returned for explicitly named whitespace contracts.</summary>

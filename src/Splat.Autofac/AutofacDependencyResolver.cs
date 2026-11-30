@@ -80,6 +80,9 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// </summary>
     private bool _lifetimeScopeSet;
 
+    /// <summary>Indicates whether disposal has started.</summary>
+    private bool _isDisposed;
+
     /// <summary>Initializes a new instance of the <see cref="AutofacDependencyResolver" /> class.</summary>
     /// <param name="builder">Autofac container builder.</param>
     public AutofacDependencyResolver(ContainerBuilder builder)
@@ -428,8 +431,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void RegisterLazySingleton<
-        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-        T>(
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(
         Func<T?> valueFactory)
         where T : class
     {
@@ -441,12 +443,12 @@ public class AutofacDependencyResolver : IDependencyResolver
             }
 
             // Register as singleton with factory to both the application-wide container and internal lifetime
-            _ = _builder.Register(_ => valueFactory()!)
+            _ = _builder.Register(_ => CreateLazySingleton(valueFactory)!)
                 .As<T>()
                 .SingleInstance()
                 .AsImplementedInterfaces();
             _internalLifetimeScope = _internalLifetimeScope.BeginLifetimeScope(
-                new LazySingletonScopeConfigurator<T>(valueFactory, null).Configure);
+                new LazySingletonScopeConfigurator<T>(this, valueFactory, null).Configure);
         }
     }
 
@@ -454,8 +456,7 @@ public class AutofacDependencyResolver : IDependencyResolver
     [SuppressMessage("Maintainability", "SST2310:Remove deprecated member", Justification = "The member is obsolete public API; removing it would change the shipped public API.")]
     [Obsolete(RegisterObsoleteMessage)]
     public void RegisterLazySingleton<
-        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-        T>(
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(
         Func<T?> valueFactory,
         string? contract)
         where T : class
@@ -476,12 +477,12 @@ public class AutofacDependencyResolver : IDependencyResolver
             var contractName = contract!;
 
             // Register as singleton with factory to both the application-wide container and internal lifetime
-            _ = _builder.Register(_ => valueFactory()!)
+            _ = _builder.Register(_ => CreateLazySingleton(valueFactory)!)
                 .Named<T>(contractName)
                 .SingleInstance()
                 .AsImplementedInterfaces();
             _internalLifetimeScope = _internalLifetimeScope.BeginLifetimeScope(
-                new LazySingletonScopeConfigurator<T>(valueFactory, contractName).Configure);
+                new LazySingletonScopeConfigurator<T>(this, valueFactory, contractName).Configure);
         }
     }
 
@@ -609,11 +610,12 @@ public class AutofacDependencyResolver : IDependencyResolver
     {
         lock (_lockObject)
         {
-            if (!disposing)
+            if (!disposing || _isDisposed)
             {
                 return;
             }
 
+            Volatile.Write(ref _isDisposed, true);
             _lifetimeScope?.ComponentRegistry.Dispose();
             _internalContainer.Dispose();
         }
@@ -712,6 +714,24 @@ public class AutofacDependencyResolver : IDependencyResolver
         return serviceInstance;
     }
 
+    /// <summary>Creates a singleton for Autofac to own.</summary>
+    /// <typeparam name="T">The service type.</typeparam>
+    /// <param name="valueFactory">The singleton factory.</param>
+    /// <returns>The singleton instance.</returns>
+    private T? CreateLazySingleton<T>(Func<T?> valueFactory)
+        where T : class
+    {
+        var value = valueFactory();
+        if (Volatile.Read(ref _isDisposed))
+        {
+            // The factory returned after teardown, before Autofac could take ownership.
+            (value as IDisposable)?.Dispose();
+            ObjectDisposedExceptionHelper.ThrowIf(true, this);
+        }
+
+        return value;
+    }
+
     /// <summary>
     ///     Holds the state needed to replay a factory registration against a freshly created child lifetime scope.
     ///     Storing the state on a dedicated instance lets the scope configuration be supplied as a method group,
@@ -761,16 +781,17 @@ public class AutofacDependencyResolver : IDependencyResolver
     ///     lifetime scope without closing over any local of the calling method.
     /// </summary>
     /// <typeparam name="T">The service type to register the factory as.</typeparam>
+    /// <param name="resolver">The resolver that owns the setup scope.</param>
     /// <param name="valueFactory">The factory that produces the singleton instance on first resolution.</param>
     /// <param name="contractName">The contract name, or <see langword="null"/> to register without a contract.</param>
-    private sealed class LazySingletonScopeConfigurator<T>(Func<T?> valueFactory, string? contractName)
+    private sealed class LazySingletonScopeConfigurator<T>(AutofacDependencyResolver resolver, Func<T?> valueFactory, string? contractName)
         where T : class
     {
         /// <summary>Applies the stored registration to the supplied child scope builder.</summary>
         /// <param name="builder">The child scope builder to register against.</param>
         public void Configure(ContainerBuilder builder)
         {
-            var registration = builder.Register(_ => valueFactory()!);
+            var registration = builder.Register(_ => resolver.CreateLazySingleton(valueFactory)!);
             if (contractName is null)
             {
                 _ = registration.As<T>().SingleInstance().AsImplementedInterfaces();

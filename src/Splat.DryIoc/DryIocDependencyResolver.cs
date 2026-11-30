@@ -239,7 +239,7 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
         ArgumentExceptionHelper.ThrowIfNull(valueFactory);
 
         _container.RegisterDelegate(
-            _ => valueFactory()!,
+            _ => CreateLazySingleton(valueFactory)!,
             Reuse.Singleton,
             ifAlreadyRegistered: IfAlreadyRegistered.AppendNewImplementation);
     }
@@ -253,14 +253,14 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
         if (string.IsNullOrEmpty(contract))
         {
             _container.RegisterDelegate(
-                _ => valueFactory()!,
+                _ => CreateLazySingleton(valueFactory)!,
                 Reuse.Singleton,
                 ifAlreadyRegistered: IfAlreadyRegistered.AppendNewImplementation);
             return;
         }
 
         _container.RegisterDelegate(
-            _ => valueFactory()!,
+            _ => CreateLazySingleton(valueFactory)!,
             Reuse.Singleton,
             ifAlreadyRegistered: IfAlreadyRegistered.Replace,
             serviceKey: contract);
@@ -446,6 +446,24 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
 
         var run = Expression.Lambda(body, dataParam).Compile();
         return run.DynamicInvoke(data);
+    }
+
+    /// <summary>Creates a singleton for DryIoc to own.</summary>
+    /// <typeparam name="T">The service type.</typeparam>
+    /// <param name="valueFactory">The singleton factory.</param>
+    /// <returns>The singleton instance.</returns>
+    private T? CreateLazySingleton<T>(Func<T?> valueFactory)
+        where T : class
+    {
+        var value = valueFactory();
+        if (_container.IsDisposed)
+        {
+            // The singleton scope cannot track a value after its container is disposed.
+            (value as IDisposable)?.Dispose();
+            ObjectDisposedExceptionHelper.ThrowIf(true, this);
+        }
+
+        return value;
     }
 
     /// <summary>Removes the given registrations of <paramref name="serviceType"/> and keeps every other registration.</summary>

@@ -102,15 +102,15 @@ public abstract class BaseDependencyResolverPropertyTests<T>
     /// <summary>Gets a value indicating whether whitespace also aliases the null contract.</summary>
     protected virtual bool TreatsWhitespaceContractAsDefault => false;
 
-    /// <summary>Gets a value indicating whether resolving a lazy singleton whose factory disposes the resolver throws <see cref="ObjectDisposedException"/>.</summary>
-    protected virtual bool ReportsDisposalDuringLazyConstruction => true;
-
     /// <summary>Gets a value indicating whether constants are disposed with the resolver.</summary>
     /// <remarks><see cref="FuncDependencyResolver"/> only disposes the services its caller-supplied lookup returns, so it opts out.</remarks>
     protected virtual bool DisposesConstants => true;
 
     /// <summary>Gets a value indicating whether the resolver owns values created by its setup-phase singleton factories.</summary>
     protected virtual bool DisposesResolvedLazySingletons => true;
+
+    /// <summary>Gets a value indicating whether the container may finish an in-flight resolve for a non-disposable singleton after disposal.</summary>
+    protected virtual bool CompletesNonDisposableSingletonResolutionAfterDisposal => false;
 
     /// <summary>Gets the contracts the operations use.</summary>
     private string?[] Contracts => TreatsEmptyContractAsDefault ? DefaultAliasedContracts : DistinctContracts;
@@ -317,38 +317,42 @@ public abstract class BaseDependencyResolverPropertyTests<T>
             },
             threads: 1);
 
-    /// <summary>Verifies a lazy singleton built while its resolver is being disposed is disposed and the resolve fails.</summary>
+    /// <summary>Verifies that a disposable singleton is cleaned up when its factory closes the resolver.</summary>
     /// <param name="cancellationToken">A token that cancels the test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Task LazySingletonsBuiltDuringDisposalAreDisposed(CancellationToken cancellationToken)
-    {
-        if (!ReportsDisposalDuringLazyConstruction)
-        {
-            Skip.Test("The external container does not specify the result of a factory disposing its own resolver.");
-        }
-
-        return Gen.Int[0, ContractCount - 1].SampleAsync(
-            async contractIndex =>
+    public Task LazySingletonResolutionDuringDisposalRespectsOwnership(CancellationToken cancellationToken) =>
+        Gen.Select(Gen.Int[0, ContractCount - 1], Gen.Bool).SampleAsync(
+            async sample =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                var (contractIndex, disposable) = sample;
                 var contract = Contracts[contractIndex];
-                var probe = new DisposableProbe();
+                var probe = disposable ? new DisposableProbe() : null;
+                var value = (object?)probe ?? new object();
                 var resolver = GetDependencyResolver();
                 resolver.RegisterLazySingleton(
                     () =>
                     {
                         resolver.Dispose();
-                        return probe;
+                        return value;
                     },
                     contract);
 
-                await Assert.That(() => resolver.GetService<DisposableProbe>(contract)).Throws<ObjectDisposedException>();
-                await Assert.That(probe.DisposeCount).IsEqualTo(1);
+                if (!disposable && CompletesNonDisposableSingletonResolutionAfterDisposal)
+                {
+                    await Assert.That(resolver.GetService<object>(contract)).IsSameReferenceAs(value);
+                    return;
+                }
+
+                await Assert.That(() => resolver.GetService<object>(contract)).Throws<ObjectDisposedException>();
+                if (probe is not null)
+                {
+                    await Assert.That(probe.DisposeCount).IsEqualTo(1);
+                }
             },
             threads: 1);
-    }
 
     /// <summary>Creates a fresh resolver for one sample.</summary>
     /// <returns>The resolver under test.</returns>

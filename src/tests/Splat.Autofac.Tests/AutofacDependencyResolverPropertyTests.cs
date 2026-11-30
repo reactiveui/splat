@@ -26,9 +26,6 @@ public sealed class AutofacDependencyResolverPropertyTests : BaseDependencyResol
     protected override bool TreatsWhitespaceContractAsDefault => true;
 
     /// <inheritdoc/>
-    protected override bool ReportsDisposalDuringLazyConstruction => false;
-
-    /// <inheritdoc/>
     protected override bool DisposesConstants => false;
 
     /// <inheritdoc/>
@@ -62,21 +59,51 @@ public sealed class AutofacDependencyResolverPropertyTests : BaseDependencyResol
             await Assert.That(Array.TrueForAll(resolved, static value => value.DisposeCount == 1)).IsTrue();
         });
 
+    /// <summary>Checks that the built scope does not get a singleton whose factory disposed the adapter.</summary>
+    /// <returns>A task that completes after checking the resolution failure and disposal.</returns>
+    [Test]
+    public async Task BuiltScopeRejectsSingletonReturnedAfterResolverDisposal()
+    {
+        var builder = new ContainerBuilder();
+        var resolver = new AutofacDependencyResolver(builder);
+        var service = new TrackedValue(0);
+        RegisterSingleton(
+            resolver,
+            () =>
+            {
+                resolver.Dispose();
+                return service;
+            });
+
+        await using var container = builder.Build();
+        resolver.SetLifetimeScope(container);
+
+        await Assert.That(() => resolver.GetService<TrackedValue>(Name)).Throws<ObjectDisposedException>();
+        await Assert.That(service.DisposeCount).IsEqualTo(1);
+    }
+
     /// <inheritdoc/>
     protected override AutofacDependencyResolver GetDependencyResolver() => new(new ContainerBuilder());
 
     /// <summary>Registers each value with its own singleton factory.</summary>
-    /// <typeparam name="TResolver">The adapter exposing the supported resolver interface during setup.</typeparam>
     /// <param name="resolver">The setup-phase resolver.</param>
     /// <param name="values">The values to register in order.</param>
-    private static void RegisterSingletons<TResolver>(TResolver resolver, int[] values)
-        where TResolver : IDependencyResolver
+    private static void RegisterSingletons(AutofacDependencyResolver resolver, int[] values)
     {
         foreach (var value in values)
         {
-            resolver.RegisterLazySingleton(() => new TrackedValue(value), Name);
+            RegisterSingleton(resolver, () => new TrackedValue(value));
         }
     }
+
+    /// <summary>Registers a named singleton through the resolver interface during setup.</summary>
+    /// <typeparam name="TResolver">The resolver type.</typeparam>
+    /// <param name="resolver">The setup-phase resolver.</param>
+    /// <param name="factory">The singleton factory.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void RegisterSingleton<TResolver>(TResolver resolver, Func<TrackedValue> factory)
+        where TResolver : IDependencyResolver =>
+        resolver.RegisterLazySingleton(factory, Name);
 
     /// <summary>A tracked service owned by the built container.</summary>
     /// <param name="value">The value stored by the factory.</param>

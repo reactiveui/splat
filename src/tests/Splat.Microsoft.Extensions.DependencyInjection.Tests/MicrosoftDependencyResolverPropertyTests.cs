@@ -33,6 +33,9 @@ public sealed class MicrosoftDependencyResolverPropertyTests : BaseDependencyRes
     /// <inheritdoc/>
     protected override bool DisposesConstants => false;
 
+    /// <inheritdoc/>
+    protected override bool CompletesNonDisposableSingletonResolutionAfterDisposal => true;
+
     /// <summary>Verifies a resolver built over a finished provider reports exactly what was registered under each contract.</summary>
     /// <param name="cancellationToken">A token that cancels the test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

@@ -18,8 +18,5 @@ public sealed class DryIocDependencyResolverPropertyTests : BaseDependencyResolv
     protected override bool SupportsRegistrationCallbacks => false;
 
     /// <inheritdoc/>
-    protected override bool ReportsDisposalDuringLazyConstruction => false;
-
-    /// <inheritdoc/>
     protected override DryIocDependencyResolver GetDependencyResolver() => new(new Container());
 }

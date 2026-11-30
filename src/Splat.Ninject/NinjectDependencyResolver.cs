@@ -320,7 +320,7 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     {
         ArgumentExceptionHelper.ThrowIfNull(valueFactory);
 
-        _ = kernel.Bind<T>().ToMethod(_ => valueFactory()!).InSingletonScope();
+        _ = kernel.Bind<T>().ToMethod(_ => CreateLazySingleton(valueFactory)!).InSingletonScope();
     }
 
     /// <inheritdoc/>
@@ -331,11 +331,11 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
 
         if (contract is null)
         {
-            _ = kernel.Bind<T>().ToMethod(_ => valueFactory()!).InSingletonScope();
+            _ = kernel.Bind<T>().ToMethod(_ => CreateLazySingleton(valueFactory)!).InSingletonScope();
         }
         else
         {
-            _ = kernel.Bind<T>().ToMethod(_ => valueFactory()!).InSingletonScope().Named(contract);
+            _ = kernel.Bind<T>().ToMethod(_ => CreateLazySingleton(valueFactory)!).InSingletonScope().Named(contract);
         }
     }
 
@@ -509,5 +509,23 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
         }
 
         return last;
+    }
+
+    /// <summary>Creates a singleton for Ninject to own.</summary>
+    /// <typeparam name="T">The service type.</typeparam>
+    /// <param name="valueFactory">The singleton factory.</param>
+    /// <returns>The singleton instance.</returns>
+    private T? CreateLazySingleton<T>(Func<T?> valueFactory)
+        where T : class
+    {
+        var value = valueFactory();
+        if (Volatile.Read(ref _isDisposed) != 0)
+        {
+            // The kernel cleared its singleton cache before it could take ownership of this value.
+            (value as IDisposable)?.Dispose();
+            ObjectDisposedExceptionHelper.ThrowIf(true, this);
+        }
+
+        return value;
     }
 }
