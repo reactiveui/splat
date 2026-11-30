@@ -320,7 +320,7 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
 
         using (resolver.ServiceRegistrationCallback<ViewModelOne>(Contract, _ => invocations++))
         {
-            await Assert.That(invocations).IsGreaterThanOrEqualTo(ExpectedCallbackInvocations);
+            await Assert.That(invocations).IsEqualTo(ExpectedCallbackInvocations);
         }
 
         GlobalGenericFirstDependencyResolver.Clear();
@@ -591,6 +591,51 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
             resolver.UnregisterAll(TestType.Erase(typeof(ViewModelOne)));
             return Task.CompletedTask;
         }).Throws<ObjectDisposedException>();
+    }
+
+    /// <summary>Verifies a generic multi-resolve returns a generic and a non-generic registration once each, in registration order.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetServicesGenericWithGenericAndNonGenericRegistrationsReturnsEachOnce()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        var generic = new ViewModelOne();
+        var nonGeneric = new ViewModelOne();
+        resolver.RegisterConstant(generic);
+        resolver.Register(() => (object?)nonGeneric, typeof(ViewModelOne));
+
+        await Assert.That(resolver.GetServices<ViewModelOne>()).IsEquivalentTo([generic, nonGeneric], TUnit.Assertions.Enums.CollectionOrdering.Matching);
+        GlobalGenericFirstDependencyResolver.Clear();
+    }
+
+    /// <summary>Verifies a contract multi-resolve returns a generic and a non-generic registration once each.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetServicesGenericWithContractAndBothRegistrationKindsReturnsEachOnce()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => new ViewModelOne(), Contract);
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne), Contract);
+
+        await Assert.That(resolver.GetServices<ViewModelOne>(Contract).Count()).IsEqualTo(MixedServiceCount);
+        GlobalGenericFirstDependencyResolver.Clear();
+    }
+
+    /// <summary>Verifies a generic callback fires once for one existing generic registration.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task ServiceRegistrationCallbackGenericWithOneExistingRegistrationInvokesOnce()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => new ViewModelOne());
+        var invocations = 0;
+
+        using (resolver.ServiceRegistrationCallback<ViewModelOne>(_ => invocations++))
+        {
+            await Assert.That(invocations).IsEqualTo(ExpectedCallbackInvocations);
+        }
+
+        GlobalGenericFirstDependencyResolver.Clear();
     }
 
     /// <inheritdoc />

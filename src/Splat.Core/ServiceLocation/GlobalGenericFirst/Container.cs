@@ -41,11 +41,6 @@ internal static class Container<T>
         get => Container<T>.Entries.HasItems;
     }
 
-    /// <summary>Gets the number of registrations without invoking any factories.</summary>
-    /// <returns>The number of registrations currently stored.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static int GetCount() => Container<T>.Entries.Count;
-
     /// <summary>Adds a constant instance registration.</summary>
     /// <param name="service">The instance to register (may be <see langword="null"/>).</param>
     /// <remarks>

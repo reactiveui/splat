@@ -137,14 +137,6 @@ internal static class ContractContainer<T>
     internal static bool HasRegistrations(string contract) =>
         ContractContainer<T>.Entries.TryGetValue(NormalizeContract(contract), out var entry) && entry.HasItems;
 
-    /// <summary>Gets the number of registrations for a contract without invoking any factories.</summary>
-    /// <param name="contract">
-    /// The contract name. For compatibility, <see langword="null"/> is treated as the default contract.
-    /// </param>
-    /// <returns>The number of registrations for the contract.</returns>
-    internal static int GetCount(string contract) =>
-        ContractContainer<T>.Entries.TryGetValue(NormalizeContract(contract), out var entry) ? entry.Count : 0;
-
     /// <summary>Normalizes a contract key for internal storage and lookup.</summary>
     /// <param name="contract">Contract string, possibly <see langword="null"/>.</param>
     /// <returns>The normalized contract key. Never <see langword="null"/>.</returns>

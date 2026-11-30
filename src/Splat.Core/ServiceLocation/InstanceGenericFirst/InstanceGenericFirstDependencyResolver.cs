@@ -189,17 +189,12 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
             return [];
         }
 
-        var container = ContainerCache<T>.Get(Volatile.Read(ref _state));
-        var genericResults = container.GetAll();
-
+        // Every generic registration is also added to the registry, so once a non-generic registration exists
+        // the registry alone holds the full set in registration order.
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        if (registry.HasNonGenericRegistrations(TypeCache<T>.Type))
-        {
-            var fallbackResults = registry.GetServices(TypeCache<T>.Type);
-            return CombineResults(genericResults, fallbackResults);
-        }
-
-        return genericResults;
+        return registry.HasNonGenericRegistrations(TypeCache<T>.Type)
+            ? RegistryResults.Select<T>(registry.GetServices(TypeCache<T>.Type))
+            : ContainerCache<T>.Get(Volatile.Read(ref _state)).GetAll();
     }
 
     /// <inheritdoc />
@@ -215,17 +210,12 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
             return [];
         }
 
-        var contractContainer = ContractContainerCache<T>.Get(Volatile.Read(ref _state));
-        var contractResults = contractContainer.GetAll(contract);
-
+        // Every generic registration is also added to the registry, so once a non-generic registration exists
+        // the registry alone holds the full set in registration order.
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        if (registry.HasNonGenericRegistrations(TypeCache<T>.Type, contract))
-        {
-            var fallbackResults = registry.GetServices(TypeCache<T>.Type, contract);
-            return CombineResults(contractResults, fallbackResults);
-        }
-
-        return contractResults;
+        return registry.HasNonGenericRegistrations(TypeCache<T>.Type, contract)
+            ? RegistryResults.Select<T>(registry.GetServices(TypeCache<T>.Type, contract))
+            : ContractContainerCache<T>.Get(Volatile.Read(ref _state)).GetAll(contract);
     }
 
     /// <inheritdoc />
@@ -710,13 +700,9 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         var disp = AddCallback(TypeCache<T>.Type, contract, callback);
 
         // Invoke callback once per existing registration (matches ModernDependencyResolver behavior).
-        // Use counts to avoid invoking factories (especially lazy singletons).
-        var container = ContainerCache<T>.Get(Volatile.Read(ref _state));
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-
-        var count = contract is null
-            ? container.GetCount() + registry.GetCount(TypeCache<T>.Type)
-            : ContractContainerCache<T>.Get(Volatile.Read(ref _state)).GetCount(contract) + registry.GetCount(TypeCache<T>.Type, contract);
+        // Use counts to avoid invoking factories (especially lazy singletons). The registry also holds a copy of
+        // every generic registration, so its count alone covers both kinds.
+        var count = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state)).GetCount(TypeCache<T>.Type, contract);
 
         for (var i = 0; i < count; i++)
         {
@@ -900,63 +886,6 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     {
         var unwrapped = UnwrapNullServiceType(value);
         return unwrapped is T typedResult ? typedResult : default;
-    }
-
-    /// <summary>
-    /// Combines generic-first results with fallback non-generic results, preserving the existing behavior:
-    /// fallback results are unwrapped and included only when they can be cast to <typeparamref name="T"/>.
-    /// </summary>
-    /// <typeparam name="T">The element type of the combined results.</typeparam>
-    /// <param name="genericResults">Results from the generic container.</param>
-    /// <param name="fallbackResults">Results from the non-generic registry.</param>
-    /// <returns>An array containing the combined results.</returns>
-    /// <exception cref="ArgumentNullException">
-    /// Thrown when <paramref name="genericResults"/> or <paramref name="fallbackResults"/> is <see langword="null"/>.
-    /// </exception>
-    private static T[] CombineResults<T>(T[] genericResults, object[] fallbackResults)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(genericResults);
-        ArgumentExceptionHelper.ThrowIfNull(fallbackResults);
-
-        if (fallbackResults.Length == 0)
-        {
-            return genericResults;
-        }
-
-        // First pass: count additional typed items from fallback.
-        var extra = 0;
-        for (var i = 0; i < fallbackResults.Length; i++)
-        {
-            var unwrapped = UnwrapNullServiceType(fallbackResults[i]);
-            if (unwrapped is T)
-            {
-                extra++;
-            }
-        }
-
-        if (extra == 0)
-        {
-            return genericResults;
-        }
-
-        var combined = new T[genericResults.Length + extra];
-        Array.Copy(genericResults, combined, genericResults.Length);
-
-        // Second pass: fill additional elements.
-        var idx = genericResults.Length;
-        for (var i = 0; i < fallbackResults.Length; i++)
-        {
-            var unwrapped = UnwrapNullServiceType(fallbackResults[i]);
-            if (unwrapped is not T typed)
-            {
-                continue;
-            }
-
-            combined[idx] = typed;
-            idx++;
-        }
-
-        return combined;
     }
 
     /// <summary>Applies constructor-supplied bulk registrations against this fully-constructed instance.</summary>
