@@ -16,7 +16,7 @@ namespace Splat.DryIoc.Tests;
 /// </remarks>
 [NotInParallel]
 [InheritsTests]
-public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<DryIocDependencyResolver>
+public sealed partial class DryIocDependencyResolverTests : BaseDependencyResolverTests<DryIocDependencyResolver>
 {
     /// <summary>DryIoc does not support ServiceRegistrationCallback.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

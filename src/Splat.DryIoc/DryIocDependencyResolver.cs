@@ -26,9 +26,6 @@ namespace Splat.DryIoc;
     Justification = "The generic parameter is the caller-supplied service type for resolution/registration; it cannot appear in the parameter list without changing the public interface contract.")]
 public class DryIocDependencyResolver(IContainer? container = null) : IDependencyResolver
 {
-    /// <summary>Prefix used to synthesize service keys for registrations made without an explicit contract.</summary>
-    private const string DefaultKeyPrefix = "DefaultKey";
-
     /// <summary>The underlying DryIoc container used for registration and resolution.</summary>
     private readonly IContainer _container = container ?? new Container();
 
@@ -208,9 +205,10 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     {
         ArgumentExceptionHelper.ThrowIfNull(value);
 
+        // AppendNewImplementation would silently drop a second instance of the same type; every constant must stay resolvable.
         _container.RegisterInstance(
             value,
-            ifAlreadyRegistered: IfAlreadyRegistered.AppendNewImplementation);
+            ifAlreadyRegistered: IfAlreadyRegistered.AppendNotKeyed);
     }
 
     /// <inheritdoc/>
@@ -221,9 +219,10 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
 
         if (string.IsNullOrEmpty(contract))
         {
+            // AppendNewImplementation would silently drop a second instance of the same type; every constant must stay resolvable.
             _container.RegisterInstance(
                 value,
-                ifAlreadyRegistered: IfAlreadyRegistered.AppendNewImplementation);
+                ifAlreadyRegistered: IfAlreadyRegistered.AppendNotKeyed);
             return;
         }
 
@@ -401,7 +400,7 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
     /// appended). Both cases must be treated as default registrations when resolving or unregistering without a contract.
     /// </remarks>
     private static bool IsDefaultKey(object? serviceKey) =>
-        serviceKey is null || StartsWithDefaultKeyPrefix(serviceKey);
+        serviceKey is null or DefaultKey;
 
     /// <summary>Determines whether a registration is the one the caller asked for.</summary>
     /// <param name="registration">The registration to test.</param>
@@ -415,22 +414,12 @@ public class DryIocDependencyResolver(IContainer? container = null) : IDependenc
             return false;
         }
 
-        return contract is null
+        // Registering with an empty contract stores a contract-less registration, so an empty contract matches those too.
+        return string.IsNullOrEmpty(contract)
             ? IsDefaultKey(registration.OptionalServiceKey)
             : registration.OptionalServiceKey is string serviceKeyAsString
-              && contract.Equals(serviceKeyAsString, StringComparison.Ordinal);
+              && string.Equals(contract, serviceKeyAsString, StringComparison.Ordinal);
     }
-
-    /// <summary>Determines whether a non-null service key's string form is a DryIoc auto-generated default key.</summary>
-    /// <param name="serviceKey">The non-null service key of a registration.</param>
-    /// <returns><see langword="true"/> if the key's string form starts with the default-key prefix; otherwise <see langword="false"/>.</returns>
-    /// <remarks>
-    /// The null-conditional on the rendered key is a defensive guard: DryIoc default keys and string contracts
-    /// never render as <see langword="null"/>, so the null branch cannot be reached.
-    /// </remarks>
-    [ExcludeFromCodeCoverage]
-    private static bool StartsWithDefaultKeyPrefix(object serviceKey) =>
-        serviceKey.ToString()?.StartsWith(DefaultKeyPrefix, StringComparison.Ordinal) == true;
 
     /// <summary>Invokes the factory and converts the produced instance to the requested service type.</summary>
     /// <param name="serviceType">The service type the instance should be converted to.</param>

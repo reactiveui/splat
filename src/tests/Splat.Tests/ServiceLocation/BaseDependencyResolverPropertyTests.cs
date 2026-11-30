@@ -89,6 +89,16 @@ public abstract class BaseDependencyResolverPropertyTests<T>
     /// </remarks>
     protected virtual bool MixesGenericAndTypeRegistrations => true;
 
+    /// <summary>Gets a value indicating whether a registration under a non-empty contract replaces the earlier ones instead of adding to them.</summary>
+    protected virtual bool ReplacesNamedRegistrations => false;
+
+    /// <summary>Gets a value indicating whether the resolver supports registration callbacks.</summary>
+    /// <remarks>When it does not, subscribing must throw <see cref="NotSupportedException"/>.</remarks>
+    protected virtual bool SupportsRegistrationCallbacks => true;
+
+    /// <summary>Gets a value indicating whether resolving a lazy singleton whose factory disposes the resolver throws <see cref="ObjectDisposedException"/>.</summary>
+    protected virtual bool ReportsDisposalDuringLazyConstruction => true;
+
     /// <summary>Gets a value indicating whether constants are disposed with the resolver.</summary>
     /// <remarks><see cref="FuncDependencyResolver"/> only disposes the services its caller-supplied lookup returns, so it opts out.</remarks>
     protected virtual bool DisposesConstants => true;
@@ -113,7 +123,7 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                     cancellationToken.ThrowIfCancellationRequested();
                     var (operation, typeIndex, contractIndex) = operations[step];
                     var contract = Contracts[contractIndex];
-                    Apply(resolver, model, operation, typeIndex, contract, step, MixesGenericAndTypeRegistrations);
+                    Apply(resolver, model, operation, typeIndex, contract, step, new(MixesGenericAndTypeRegistrations, ReplacesNamedRegistrations));
                     await AssertMatchesAsync(resolver, model, typeIndex, contract);
                 }
 
@@ -170,6 +180,12 @@ public abstract class BaseDependencyResolverPropertyTests<T>
             async operations =>
             {
                 using var resolver = GetDependencyResolver();
+                if (!SupportsRegistrationCallbacks)
+                {
+                    await Assert.That(() => resolver.ServiceRegistrationCallback<FirstService>(static _ => { })).Throws<NotSupportedException>();
+                    return;
+                }
+
                 var registrations = new Dictionary<(int TypeIndex, string Contract), int>();
                 var subscriptions = new List<CallbackSubscription>();
 
@@ -284,6 +300,12 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                     },
                     contract);
 
+                if (!ReportsDisposalDuringLazyConstruction)
+                {
+                    await Assert.That(() => resolver.GetService<DisposableProbe>(contract)).Throws<Exception>();
+                    return;
+                }
+
                 await Assert.That(() => resolver.GetService<DisposableProbe>(contract)).Throws<ObjectDisposedException>();
                 await Assert.That(probe.DisposeCount).IsEqualTo(1);
             },
@@ -328,7 +350,7 @@ public abstract class BaseDependencyResolverPropertyTests<T>
     /// <param name="typeIndex">The service type index.</param>
     /// <param name="contract">The contract.</param>
     /// <param name="value">The value an added service carries.</param>
-    /// <param name="mixesPaths">Whether one service type may be registered through both the generic and the type overloads.</param>
+    /// <param name="traits">How the resolver differs from the plain dictionary-of-lists model.</param>
     private static void Apply(
         IDependencyResolver resolver,
         Dictionary<(int TypeIndex, string Contract), List<int>> model,
@@ -336,21 +358,27 @@ public abstract class BaseDependencyResolverPropertyTests<T>
         int typeIndex,
         string? contract,
         int value,
-        bool mixesPaths)
+        ResolverTraits traits)
     {
         var key = (typeIndex, contract ?? string.Empty);
+        var mixesPaths = traits.MixesPaths;
         if (operation <= RegisterLazyOperation)
         {
             Register(resolver, RegistrationOperation(operation, typeIndex, mixesPaths), typeIndex, contract, value);
-            CollectionsMarshal.GetValueRefOrAddDefault(model, key, out _) ??= [];
-            model[key].Add(value);
+            var list = CollectionsMarshal.GetValueRefOrAddDefault(model, key, out _) ??= [];
+            if (traits.ReplacesNamedRegistrations && !string.IsNullOrEmpty(contract))
+            {
+                list.Clear();
+            }
+
+            list.Add(value);
         }
         else if (operation is UnregisterCurrentGenericOperation or UnregisterCurrentNonGenericOperation)
         {
             UnregisterCurrent(resolver, UsesGenericOverload(operation == UnregisterCurrentGenericOperation, typeIndex, mixesPaths), typeIndex, contract);
-            if (model.TryGetValue(key, out var list) && list.Count > 0)
+            if (model.TryGetValue(key, out var current) && current.Count > 0)
             {
-                list.RemoveAt(list.Count - 1);
+                current.RemoveAt(current.Count - 1);
             }
         }
         else
@@ -502,6 +530,11 @@ public abstract class BaseDependencyResolverPropertyTests<T>
         await Assert.That(resolver.GetServices(type, contract).Cast<ValuedService>().Select(static item => item.Value).SequenceEqual(expected)).IsTrue();
         await Assert.That(resolver.HasRegistration(type, contract)).IsEqualTo(expected.Count > 0);
     }
+
+    /// <summary>How a resolver differs from the plain dictionary-of-lists model.</summary>
+    /// <param name="MixesPaths">Whether one service type may be registered through both the generic and the type overloads.</param>
+    /// <param name="ReplacesNamedRegistrations">Whether a registration under a non-empty contract replaces the earlier ones.</param>
+    private readonly record struct ResolverTraits(bool MixesPaths, bool ReplacesNamedRegistrations);
 
     /// <summary>A service that carries a value.</summary>
     /// <param name="value">The value the service carries.</param>
