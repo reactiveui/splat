@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="DisposalList"/>.</summary>
-public class DisposalListTests
+public partial class DisposalListTests
 {
     /// <summary>Verifies an empty list hands back no actions.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

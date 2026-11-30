@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="RegistryResults"/>.</summary>
-public class RegistryResultsTests
+public partial class RegistryResultsTests
 {
     /// <summary>The first plain value.</summary>
     private const string First = "first";

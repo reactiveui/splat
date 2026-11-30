@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the ArrayHelpers class.</summary>
-public class ArrayHelpersTests
+public partial class ArrayHelpersTests
 {
     /// <summary>The expected array length when two items are present.</summary>
     private const int TwoItems = 2;
