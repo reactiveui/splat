@@ -3,7 +3,7 @@
     <TargetFrameworks>$(SplatCoreTargets)</TargetFrameworks>
     <AssemblyName>Splat.ApplicationInsights</AssemblyName>
     <RootNamespace>Splat</RootNamespace>
-    <Authors>.NET Foundation and Contributors</Authors>
+    <Authors>ReactiveUI and Contributors</Authors>
     <Description>ApplicationInsights integrations for Splat</Description>
     <PackageId>Splat.ApplicationInsights</PackageId>
   </PropertyGroup>

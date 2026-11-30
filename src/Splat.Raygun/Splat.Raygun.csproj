@@ -3,7 +3,7 @@
     <TargetFrameworks>$(SplatCoreTargets)</TargetFrameworks>
     <AssemblyName>Splat.Raygun</AssemblyName>
     <RootNamespace>Splat</RootNamespace>
-    <Authors>.NET Foundation and Contributors</Authors>
+    <Authors>ReactiveUI and Contributors</Authors>
     <Description>Raygun integrations for Splat</Description>
     <PackageId>Splat.Raygun</PackageId>
   </PropertyGroup>

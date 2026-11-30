@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>$(SplatUiFinalTargetFrameworks)</TargetFrameworks>
     <RootNamespace>Splat</RootNamespace>
-    <Authors>.NET Foundation and Contributors</Authors>
+    <Authors>ReactiveUI and Contributors</Authors>
     <Description>A library to make things cross-platform that should be</Description>
     <PackageId>Splat.Drawing</PackageId>
     <Nullable>enable</Nullable>
