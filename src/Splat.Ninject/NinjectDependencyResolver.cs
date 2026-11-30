@@ -491,9 +491,10 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     /// <param name="metadata">The binding metadata to inspect.</param>
     /// <param name="contract">The contract name to match, or <see langword="null"/> for the default contract.</param>
     /// <returns><see langword="true"/> if the metadata matches the contract; otherwise, <see langword="false"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsCorrectMetadata(global::Ninject.Planning.Bindings.IBindingMetadata metadata, string? contract) =>
-        (metadata?.Name is null && string.IsNullOrWhiteSpace(contract))
-        || (metadata?.Name is not null && metadata.Name.Equals(contract, StringComparison.OrdinalIgnoreCase));
+        // Register assigns a name for every non-null contract, including empty or whitespace names.
+        string.Equals(metadata?.Name, contract, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Returns the last registration in the sequence, which is the one that wins.</summary>
     /// <typeparam name="T">The service type.</typeparam>

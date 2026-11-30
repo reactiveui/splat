@@ -96,12 +96,21 @@ public abstract class BaseDependencyResolverPropertyTests<T>
     /// <remarks>When it does not, subscribing must throw <see cref="NotSupportedException"/>.</remarks>
     protected virtual bool SupportsRegistrationCallbacks => true;
 
+    /// <summary>Gets a value indicating whether the underlying registration list can be changed by removal.</summary>
+    protected virtual bool SupportsUnregistration => true;
+
+    /// <summary>Gets a value indicating whether whitespace also aliases the null contract.</summary>
+    protected virtual bool TreatsWhitespaceContractAsDefault => false;
+
     /// <summary>Gets a value indicating whether resolving a lazy singleton whose factory disposes the resolver throws <see cref="ObjectDisposedException"/>.</summary>
     protected virtual bool ReportsDisposalDuringLazyConstruction => true;
 
     /// <summary>Gets a value indicating whether constants are disposed with the resolver.</summary>
     /// <remarks><see cref="FuncDependencyResolver"/> only disposes the services its caller-supplied lookup returns, so it opts out.</remarks>
     protected virtual bool DisposesConstants => true;
+
+    /// <summary>Gets a value indicating whether the resolver owns values created by its setup-phase singleton factories.</summary>
+    protected virtual bool DisposesResolvedLazySingletons => true;
 
     /// <summary>Gets the contracts the operations use.</summary>
     private string?[] Contracts => TreatsEmptyContractAsDefault ? DefaultAliasedContracts : DistinctContracts;
@@ -117,21 +126,34 @@ public abstract class BaseDependencyResolverPropertyTests<T>
             {
                 using var resolver = GetDependencyResolver();
                 var model = new Dictionary<(int TypeIndex, string Contract), List<int>>();
+                var traits = new ResolverTraits(MixesGenericAndTypeRegistrations, ReplacesNamedRegistrations, TreatsWhitespaceContractAsDefault);
 
                 for (var step = 0; step < operations.Length; step++)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     var (operation, typeIndex, contractIndex) = operations[step];
                     var contract = Contracts[contractIndex];
-                    Apply(resolver, model, operation, typeIndex, contract, step, new(MixesGenericAndTypeRegistrations, ReplacesNamedRegistrations));
-                    await AssertMatchesAsync(resolver, model, typeIndex, contract);
+                    if (SupportsUnregistration || operation <= RegisterLazyOperation)
+                    {
+                        Apply(resolver, model, operation, typeIndex, contract, step, traits);
+                    }
+                    else if (operation is UnregisterCurrentGenericOperation or UnregisterCurrentNonGenericOperation)
+                    {
+                        await Assert.That(() => UnregisterCurrent(resolver, operation == UnregisterCurrentGenericOperation, typeIndex, contract)).Throws<NotSupportedException>();
+                    }
+                    else
+                    {
+                        await Assert.That(() => UnregisterAll(resolver, operation == UnregisterAllGenericOperation, typeIndex, contract)).Throws<NotSupportedException>();
+                    }
+
+                    await AssertMatchesAsync(resolver, model, typeIndex, contract, traits.WhitespaceAliasesDefault);
                 }
 
                 for (var typeIndex = 0; typeIndex < ServiceTypeCount; typeIndex++)
                 {
                     foreach (var contract in Contracts)
                     {
-                        await AssertMatchesAsync(resolver, model, typeIndex, contract);
+                        await AssertMatchesAsync(resolver, model, typeIndex, contract, traits.WhitespaceAliasesDefault);
                     }
                 }
             },
@@ -240,6 +262,14 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                 var probes = new List<DisposableProbe>();
                 var unresolvedRuns = 0;
                 var resolver = GetDependencyResolver();
+                resolver.RegisterLazySingleton(
+                    () =>
+                    {
+                        unresolvedRuns++;
+                        return new DisposableProbe();
+                    },
+                    "unresolved");
+
                 for (var i = 0; i < lifetimes.Length; i++)
                 {
                     var contract = $"contract{i}";
@@ -255,7 +285,11 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                     }
                     else if (lifetimes[i] == ResolvedLazyLifetime)
                     {
-                        probes.Add(probe);
+                        if (DisposesResolvedLazySingletons)
+                        {
+                            probes.Add(probe);
+                        }
+
                         resolver.RegisterLazySingleton(() => probe, contract);
                         _ = resolver.GetService<DisposableProbe>(contract);
                     }
@@ -274,7 +308,11 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                 resolver.Dispose();
                 resolver.Dispose();
 
-                await Assert.That(probes.TrueForAll(static item => item.DisposeCount == 1)).IsTrue();
+                foreach (var probe in probes)
+                {
+                    await Assert.That(probe.DisposeCount).IsEqualTo(1);
+                }
+
                 await Assert.That(unresolvedRuns).IsEqualTo(0);
             },
             threads: 1);
@@ -284,8 +322,14 @@ public abstract class BaseDependencyResolverPropertyTests<T>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Task LazySingletonsBuiltDuringDisposalAreDisposed(CancellationToken cancellationToken) =>
-        Gen.Int[0, ContractCount - 1].SampleAsync(
+    public Task LazySingletonsBuiltDuringDisposalAreDisposed(CancellationToken cancellationToken)
+    {
+        if (!ReportsDisposalDuringLazyConstruction)
+        {
+            Skip.Test("The external container does not specify the result of a factory disposing its own resolver.");
+        }
+
+        return Gen.Int[0, ContractCount - 1].SampleAsync(
             async contractIndex =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -300,16 +344,11 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                     },
                     contract);
 
-                if (!ReportsDisposalDuringLazyConstruction)
-                {
-                    await Assert.That(() => resolver.GetService<DisposableProbe>(contract)).Throws<Exception>();
-                    return;
-                }
-
                 await Assert.That(() => resolver.GetService<DisposableProbe>(contract)).Throws<ObjectDisposedException>();
                 await Assert.That(probe.DisposeCount).IsEqualTo(1);
             },
             threads: 1);
+    }
 
     /// <summary>Creates a fresh resolver for one sample.</summary>
     /// <returns>The resolver under test.</returns>
@@ -360,13 +399,13 @@ public abstract class BaseDependencyResolverPropertyTests<T>
         int value,
         ResolverTraits traits)
     {
-        var key = (typeIndex, contract ?? string.Empty);
+        var key = (typeIndex, ModelContract(contract, traits.WhitespaceAliasesDefault));
         var mixesPaths = traits.MixesPaths;
         if (operation <= RegisterLazyOperation)
         {
             Register(resolver, RegistrationOperation(operation, typeIndex, mixesPaths), typeIndex, contract, value);
             var list = CollectionsMarshal.GetValueRefOrAddDefault(model, key, out _) ??= [];
-            if (traits.ReplacesNamedRegistrations && !string.IsNullOrEmpty(contract))
+            if (traits.ReplacesNamedRegistrations && key.Item2.Length > 0)
             {
                 list.Clear();
             }
@@ -510,14 +549,16 @@ public abstract class BaseDependencyResolverPropertyTests<T>
     /// <param name="model">The model.</param>
     /// <param name="typeIndex">The service type index.</param>
     /// <param name="contract">The contract.</param>
+    /// <param name="whitespaceAliasesDefault">Whether whitespace is unkeyed in this resolver.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     private static async Task AssertMatchesAsync(
         IDependencyResolver resolver,
         Dictionary<(int TypeIndex, string Contract), List<int>> model,
         int typeIndex,
-        string? contract)
+        string? contract,
+        bool whitespaceAliasesDefault)
     {
-        var expected = model.TryGetValue((typeIndex, contract ?? string.Empty), out var list) ? list : [];
+        var expected = model.TryGetValue((typeIndex, ModelContract(contract, whitespaceAliasesDefault)), out var list) ? list : [];
         int? expectedLast = expected.Count == 0 ? null : expected[^1];
         var type = ServiceType(typeIndex);
 
@@ -531,10 +572,18 @@ public abstract class BaseDependencyResolverPropertyTests<T>
         await Assert.That(resolver.HasRegistration(type, contract)).IsEqualTo(expected.Count > 0);
     }
 
+    /// <summary>Returns the model key for an explicit or default contract.</summary>
+    /// <param name="contract">The optional contract.</param>
+    /// <param name="whitespaceAliasesDefault">Whether whitespace is unkeyed in this resolver.</param>
+    /// <returns>The model key.</returns>
+    private static string ModelContract(string? contract, bool whitespaceAliasesDefault) =>
+        whitespaceAliasesDefault && string.IsNullOrWhiteSpace(contract) ? string.Empty : contract ?? string.Empty;
+
     /// <summary>How a resolver differs from the plain dictionary-of-lists model.</summary>
     /// <param name="MixesPaths">Whether one service type may be registered through both the generic and the type overloads.</param>
     /// <param name="ReplacesNamedRegistrations">Whether a registration under a non-empty contract replaces the earlier ones.</param>
-    private readonly record struct ResolverTraits(bool MixesPaths, bool ReplacesNamedRegistrations);
+    /// <param name="WhitespaceAliasesDefault">Whether whitespace represents a default registration.</param>
+    private readonly record struct ResolverTraits(bool MixesPaths, bool ReplacesNamedRegistrations, bool WhitespaceAliasesDefault);
 
     /// <summary>A service that carries a value.</summary>
     /// <param name="value">The value the service carries.</param>
