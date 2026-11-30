@@ -3,7 +3,6 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Runtime.CompilerServices;
-using Splat.Log4Net;
 
 using log4net;
 using log4net.Appender;
@@ -11,11 +10,13 @@ using log4net.Core;
 using log4net.Repository;
 using log4net.Repository.Hierarchy;
 
+using Log4NetLogger = Splat.Log4Net.Log4NetLogger;
+
 namespace Splat.Tests.Logging;
 
 /// <summary>Tests the <see cref="Log4NetLogger"/> construction guards, disposal, and handling of unmapped log levels.</summary>
 [NotInParallel]
-public sealed class Log4NetLoggerContractTests
+public sealed partial class Log4NetLoggerContractTests
 {
     /// <summary>The memory appender attached to the hierarchy root for the current test.</summary>
     private MemoryAppender? _appender;

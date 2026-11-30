@@ -15,7 +15,7 @@ namespace Splat.Tests.Logging.WrappingFullLoggers;
 
 /// <summary>Unit tests for the Exceptionless Logger.</summary>
 [InheritsTests]
-public class ExceptionlessLoggerTests : FullLoggerTestBase
+public partial class ExceptionlessLoggerTests : FullLoggerTestBase
 {
     /// <inheritdoc/>
     protected override (IFullLogger Logger, IMockLogTarget MockTarget) GetLogger(LogLevel minimumLogLevel)

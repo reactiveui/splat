@@ -10,7 +10,7 @@ namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
 /// <summary>Coverage tests for <see cref="ExceptionlessFeatureUsageTrackingSession"/> branches not covered by the inherited base tests.</summary>
 [NotInParallel]
-public sealed class ExceptionlessFeatureUsageTrackingSessionCoverageTests
+public sealed partial class ExceptionlessFeatureUsageTrackingSessionCoverageTests
 {
     /// <summary>Verifies the constructor throws when the feature name is null or whitespace.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
