@@ -76,16 +76,26 @@ public class DefaultPlatformModeDetector : IPlatformModeDetector
             return false;
         }
 
-        var executableName = new FileInfo(entry).Name;
-
-        if (executableName.Length == 0)
+        // The probe only needs the filename; do not validate or normalize the rest of the path.
+#if NETFRAMEWORK
+        const int DrivePrefixLength = 2;
+        var lastSeparator = Math.Max(entry!.LastIndexOf(Path.DirectorySeparatorChar), entry.LastIndexOf(Path.AltDirectorySeparatorChar));
+        var nameStart = lastSeparator == -1 && entry.Length >= DrivePrefixLength && entry[1] == Path.VolumeSeparatorChar ? DrivePrefixLength : lastSeparator + 1;
+#else
+        var executableName = Path.GetFileName(entry);
+        if (string.IsNullOrEmpty(executableName))
         {
             return false;
         }
+#endif
 
         foreach (var knownHost in _designEnvironments)
         {
+#if NETFRAMEWORK
+            if (entry.Length - nameStart == knownHost.Length && string.Compare(entry, nameStart, knownHost, 0, knownHost.Length, StringComparison.OrdinalIgnoreCase) == 0)
+#else
             if (string.Equals(knownHost, executableName, StringComparison.OrdinalIgnoreCase))
+#endif
             {
                 return true;
             }
