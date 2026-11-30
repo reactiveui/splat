@@ -34,6 +34,7 @@ public class NLogLoggerTests : FullLoggerTestBase
     /// <summary>Mappings of Splat log levels to equivalent NLog log levels.</summary>
     /// <param name="key">The key to map.</param>
     /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
     private static global::NLog.LogLevel MapSplat2NLog(LogLevel key)
     {
         if (key == LogLevel.Debug)
@@ -83,6 +84,7 @@ public class NLogLoggerTests : FullLoggerTestBase
         /// <summary>Mappings of NLog log levels to equivalent Splat log levels.</summary>
         /// <param name="key">The key to map.</param>
         /// <returns>The mapped value.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
         private static LogLevel MapNlog2Splat(global::NLog.LogLevel key)
         {
             if (Equals(key, global::NLog.LogLevel.Debug))

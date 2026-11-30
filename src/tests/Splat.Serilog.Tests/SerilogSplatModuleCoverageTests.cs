@@ -5,6 +5,7 @@
 using Serilog;
 
 using Splat.Builder;
+using Splat.Common.Test;
 using Splat.Serilog;
 
 namespace Splat.Tests.Logging;
@@ -24,7 +25,7 @@ public class SerilogSplatModuleCoverageTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(typeof(ILogManager))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ILogManager)))).IsTrue();
             await Assert.That(resolver.GetService<ILogManager>()).IsNotNull();
         }
     }

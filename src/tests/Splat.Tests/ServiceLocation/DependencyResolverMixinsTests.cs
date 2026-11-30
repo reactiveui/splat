@@ -16,6 +16,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Marker service interface used by the tests.</summary>
     private interface ITestService
     {
+        /// <summary>Gets the name.</summary>
         string Name { get; }
     }
 
@@ -244,7 +245,6 @@ public sealed class DependencyResolverMixinsTests
     [Test]
     public async Task RegisterTypeBasedShouldCreateNewInstanceEachTime()
     {
-
         AppLocator.CurrentMutable.Register<ITestService, TestService>();
 
         var service1 = AppLocator.GetService<ITestService>();
@@ -258,6 +258,7 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Concrete test service implementation.</summary>
     private sealed class TestService : ITestService
     {
+        /// <summary>Gets the name.</summary>
         public string Name => nameof(TestService);
     }
 }

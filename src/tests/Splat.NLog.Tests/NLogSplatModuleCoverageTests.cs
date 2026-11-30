@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using Splat.Builder;
+using Splat.Common.Test;
 
 namespace Splat.Tests.Logging;
 
@@ -19,7 +20,7 @@ public class NLogSplatModuleCoverageTests
 
         module.Configure(resolver);
 
-        var logManager = resolver.GetService(typeof(ILogManager));
+        var logManager = resolver.GetService(TestType.Erase(typeof(ILogManager)));
 
         await Assert.That(logManager).IsNotNull();
     }
@@ -34,7 +35,7 @@ public class NLogSplatModuleCoverageTests
 
         module.Configure(resolver);
 
-        var logManager = (ILogManager)resolver.GetService(typeof(ILogManager))!;
+        var logManager = (ILogManager)resolver.GetService(TestType.Erase(typeof(ILogManager)))!;
         var logger = logManager.GetLogger(typeof(NLogSplatModuleCoverageTests));
 
         await Assert.That(logger).IsNotNull();

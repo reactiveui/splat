@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
 using Splat.NLog;
 
 namespace Splat.Tests.Logging;
@@ -18,7 +19,7 @@ public class MutableDependencyResolverExtensionsCoverageTests
 
         resolver.UseNLogWithWrappingFullLogger();
 
-        var logManager = resolver.GetService(typeof(ILogManager));
+        var logManager = resolver.GetService(TestType.Erase(typeof(ILogManager)));
 
         await Assert.That(logManager).IsNotNull();
     }
@@ -32,7 +33,7 @@ public class MutableDependencyResolverExtensionsCoverageTests
 
         resolver.UseNLogWithWrappingFullLogger();
 
-        var logManager = (ILogManager)resolver.GetService(typeof(ILogManager))!;
+        var logManager = (ILogManager)resolver.GetService(TestType.Erase(typeof(ILogManager)))!;
         var logger = logManager.GetLogger(typeof(MutableDependencyResolverExtensionsCoverageTests));
 
         await Assert.That(logger).IsNotNull();

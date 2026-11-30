@@ -37,6 +37,7 @@ public class LoggingExceptionTests
 
     /// <summary>Test that LoggingException can be thrown and caught.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    /// <exception cref="LoggingException">Thrown and caught within the test.</exception>
     [Test]
     public async Task LoggingExceptionCanBeThrownAndCaught()
     {

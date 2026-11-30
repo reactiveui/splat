@@ -51,11 +51,7 @@ public sealed class NullServiceTypeTests
     /// <summary>Verifies that CachedType is the NullServiceType type.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CachedTypeShouldBeNullServiceType()
-    {
-
-        await Assert.That(NullServiceType.CachedType).IsEqualTo(typeof(NullServiceType));
-    }
+    public async Task CachedTypeShouldBeNullServiceType() => await Assert.That(NullServiceType.CachedType).IsEqualTo(typeof(NullServiceType));
 
     /// <summary>Verifies that CachedType returns the same instance on repeated access.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

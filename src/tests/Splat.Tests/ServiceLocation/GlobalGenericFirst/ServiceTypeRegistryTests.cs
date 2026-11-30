@@ -434,6 +434,7 @@ public class ServiceTypeRegistryTests
     }
 
     /// <summary>Tests that clear when empty does not throw.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public void ClearWhenEmptyDoesNotThrow() => Cleanup();
 

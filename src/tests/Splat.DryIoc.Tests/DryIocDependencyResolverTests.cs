@@ -25,7 +25,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override Task ServiceRegistrationCallbackGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -38,8 +38,8 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
         var resolver = GetDependencyResolver();
 
         // Register a service first so the callback would normally fire immediately; DryIoc still throws.
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -50,7 +50,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override Task ServiceRegistrationCallbackGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>("test", static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>("test", static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -61,7 +61,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override Task ServiceRegistrationCallbackNonGenericInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(Common.Test.ViewModelOne)), static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -72,7 +72,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override Task ServiceRegistrationCallbackNonGenericWithContractInvokedWhenServiceRegistered()
     {
         var resolver = GetDependencyResolver();
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(Common.Test.ViewModelOne)), "test", static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback(TestType.Erase(typeof(ViewModelOne)), "test", static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -85,7 +85,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
         var resolver = GetDependencyResolver();
 
         // The subscription disposable is never produced because DryIoc throws before returning it.
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }).Dispose());
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }).Dispose());
         return Task.CompletedTask;
     }
 
@@ -96,9 +96,9 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task ServiceRegistrationCallbackNullCallbackThrows()
     {
         var resolver = GetDependencyResolver();
-        await Assert.That(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(null!))
             .Throws<NotSupportedException>();
-        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(Common.Test.ViewModelOne), null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), null!))
             .Throws<NotSupportedException>();
     }
 
@@ -111,9 +111,9 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
         var resolver = GetDependencyResolver();
 
         // Register multiple services so the callback would normally fire for each; DryIoc still throws.
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -127,7 +127,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
         resolver.Dispose();
 
         // After disposal, ServiceRegistrationCallback still throws NotSupportedException for DryIoc.
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
         return Task.CompletedTask;
     }
 
@@ -140,7 +140,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
         var resolver = GetDependencyResolver();
 
         // Callbacks can never be registered (DryIoc throws), so disposal has nothing to suppress.
-        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }));
+        _ = Assert.Throws<NotSupportedException>(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }));
         resolver.Dispose();
         return Task.CompletedTask;
     }
@@ -153,7 +153,7 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
         var resolver = GetDependencyResolver();
 
         // DryIoc does not support registration callbacks, so there is nothing for disposal to invoke.
-        await Assert.That(() => resolver.ServiceRegistrationCallback<Common.Test.ViewModelOne>(static _ => { }))
+        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(static _ => { }))
             .Throws<NotSupportedException>();
         await Assert.That(() =>
         {
@@ -242,14 +242,14 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterCurrentRemoveLast()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
-        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsTrue();
 
         // UnregisterCurrent removes the last (here, only) default registration for the type.
-        resolver.UnregisterCurrent(TestType.Erase(typeof(Common.Test.ViewModelOne)));
+        resolver.UnregisterCurrent(TestType.Erase(typeof(ViewModelOne)));
 
-        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsFalse();
     }
 
     /// <summary>DryIoc's Unregister implementation has issues with DefaultKey-based registrations.</summary>
@@ -258,14 +258,14 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterCurrentGenericRemovesLastRegistration()
     {
         var resolver = GetDependencyResolver();
-        resolver.RegisterConstant(new Common.Test.ViewModelOne());
+        resolver.RegisterConstant(new ViewModelOne());
 
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>()).IsTrue();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>()).IsTrue();
 
-        resolver.UnregisterCurrent<Common.Test.ViewModelOne>();
+        resolver.UnregisterCurrent<ViewModelOne>();
 
         // UnregisterCurrent removes the last (here, only) default registration for the type.
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>()).IsFalse();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>()).IsFalse();
     }
 
     /// <summary>DryIoc's Unregister implementation has issues with DefaultKey-based registrations.</summary>
@@ -274,14 +274,14 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterAllGenericRemovesAllRegistrations()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne());
+        resolver.Register(static () => new ViewModelOne());
 
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>()).IsTrue();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>()).IsTrue();
 
-        resolver.UnregisterAll<Common.Test.ViewModelOne>();
+        resolver.UnregisterAll<ViewModelOne>();
 
         // DryIoc removes the default registration for the service type.
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>()).IsFalse();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>()).IsFalse();
     }
 
     /// <summary>DryIoc's Unregister implementation has issues with DefaultKey-based registrations.</summary>
@@ -290,12 +290,12 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterCurrentGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
-        resolver.RegisterConstant(new Common.Test.ViewModelOne());
+        resolver.RegisterConstant(new ViewModelOne());
 
         // A null contract delegates to the default (contract-less) unregister path.
-        resolver.UnregisterCurrent<Common.Test.ViewModelOne>(null);
+        resolver.UnregisterCurrent<ViewModelOne>(null);
 
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>()).IsFalse();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>()).IsFalse();
     }
 
     /// <summary>DryIoc's Unregister implementation has issues with DefaultKey-based registrations.</summary>
@@ -304,13 +304,13 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterCurrentNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
         // A null contract delegates to the default (contract-less) unregister path, removing only the last.
-        resolver.UnregisterCurrent(typeof(Common.Test.ViewModelOne), null);
+        resolver.UnregisterCurrent(typeof(ViewModelOne), null);
 
-        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsTrue();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsTrue();
     }
 
     /// <summary>DryIoc does not support multiple registrations with the same contract (Replace mode only).</summary>
@@ -320,11 +320,11 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
-        resolver.Register(static () => new Common.Test.ViewModelOne(), contract);
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne), contract);
+        resolver.Register(static () => new ViewModelOne(), contract);
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne), contract);
 
         // DryIoc uses Replace mode for keyed (contract) registrations, so only the last survives.
-        await Assert.That(resolver.GetServices<Common.Test.ViewModelOne>(contract).Count()).IsEqualTo(1);
+        await Assert.That(resolver.GetServices<ViewModelOne>(contract).Count()).IsEqualTo(1);
     }
 
     /// <summary>DryIoc does not support multiple registrations with the same contract (Replace mode only).</summary>
@@ -334,15 +334,15 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     {
         var resolver = GetDependencyResolver();
         const string contract = "test";
-        resolver.RegisterConstant(new Common.Test.ViewModelOne(), contract);
-        resolver.Register(static () => new Common.Test.ViewModelOne(), contract);
+        resolver.RegisterConstant(new ViewModelOne(), contract);
+        resolver.Register(static () => new ViewModelOne(), contract);
 
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>(contract)).IsTrue();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>(contract)).IsTrue();
 
-        resolver.UnregisterAll<Common.Test.ViewModelOne>(contract);
+        resolver.UnregisterAll<ViewModelOne>(contract);
 
         // DryIoc removes the keyed registration for the contract.
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>(contract)).IsFalse();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>(contract)).IsFalse();
     }
 
     /// <summary>DryIoc's UnregisterAll implementation has issues with DefaultKey-based registrations.</summary>
@@ -351,12 +351,12 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterAllGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne());
+        resolver.Register(static () => new ViewModelOne());
 
         // A null contract delegates to the default (contract-less) unregister-all path.
-        resolver.UnregisterAll<Common.Test.ViewModelOne>(null);
+        resolver.UnregisterAll<ViewModelOne>(null);
 
-        await Assert.That(resolver.HasRegistration<Common.Test.ViewModelOne>()).IsFalse();
+        await Assert.That(resolver.HasRegistration<ViewModelOne>()).IsFalse();
     }
 
     /// <summary>DryIoc's UnregisterAll implementation has issues with DefaultKey-based registrations.</summary>
@@ -365,12 +365,12 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public override async Task UnregisterAllNonGenericWithNullContractDelegatesToNonContract()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
         // A null contract delegates to the default (contract-less) unregister-all path.
-        resolver.UnregisterAll(typeof(Common.Test.ViewModelOne), null);
+        resolver.UnregisterAll(typeof(ViewModelOne), null);
 
-        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsFalse();
     }
 
     /// <summary>Verifies that querying an unregistered type skips registrations of other types and reports no registration.</summary>
@@ -379,10 +379,10 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public async Task HasRegistrationForUnregisteredTypeWithOtherRegistrationsPresentReturnsFalse()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
         // The only registration is for a different service type, so the predicate skips it and reports no match.
-        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelTwo)))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelTwo)))).IsFalse();
     }
 
     /// <summary>Verifies that unregistering the current registration for one type leaves registrations of other types intact.</summary>
@@ -391,15 +391,15 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public async Task UnregisterCurrentForTypeWithOtherRegistrationsPresentLeavesOthersRegistered()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
-        resolver.Register(static () => new Common.Test.ViewModelTwo(), typeof(Common.Test.ViewModelTwo));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelTwo(), typeof(ViewModelTwo));
 
-        resolver.UnregisterCurrent(TestType.Erase(typeof(Common.Test.ViewModelTwo)));
+        resolver.UnregisterCurrent(TestType.Erase(typeof(ViewModelTwo)));
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelTwo)))).IsFalse();
-            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelTwo)))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsTrue();
         }
     }
 
@@ -409,15 +409,15 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public async Task UnregisterAllForTypeWithOtherRegistrationsPresentLeavesOthersRegistered()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
-        resolver.Register(static () => new Common.Test.ViewModelTwo(), typeof(Common.Test.ViewModelTwo));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelTwo(), typeof(ViewModelTwo));
 
-        resolver.UnregisterAll(TestType.Erase(typeof(Common.Test.ViewModelTwo)));
+        resolver.UnregisterAll(TestType.Erase(typeof(ViewModelTwo)));
 
         using (Assert.Multiple())
         {
-            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelTwo)))).IsFalse();
-            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsTrue();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelTwo)))).IsFalse();
+            await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(ViewModelOne)))).IsTrue();
         }
     }
 
@@ -427,12 +427,12 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public async Task DisposeWhenNotDisposingLeavesContainerUsable()
     {
         using var resolver = new FinalizableDryIocDependencyResolver(new Container());
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
         // The non-disposing (finalizer) path must not dispose the container.
         resolver.InvokeDispose(false);
 
-        await Assert.That(resolver.GetService(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsNotNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)))).IsNotNull();
     }
 
     /// <summary>Verifies a resolver created without an explicit container provisions its own usable container.</summary>
@@ -441,9 +441,9 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public async Task ConstructorWithoutContainerCreatesUsableResolver()
     {
         using var resolver = new DryIocDependencyResolver();
-        resolver.Register(static () => new Common.Test.ViewModelOne(), typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
 
-        await Assert.That(resolver.GetService(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsNotNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)))).IsNotNull();
     }
 
     /// <summary>Verifies that a factory producing <see langword="null"/> resolves to no service.</summary>
@@ -452,9 +452,9 @@ public sealed class DryIocDependencyResolverTests : BaseDependencyResolverTests<
     public async Task GetServiceWhenFactoryReturnsNullReturnsNull()
     {
         var resolver = GetDependencyResolver();
-        resolver.Register(static () => null, typeof(Common.Test.ViewModelOne));
+        resolver.Register(static () => null, typeof(ViewModelOne));
 
-        await Assert.That(resolver.GetService(TestType.Erase(typeof(Common.Test.ViewModelOne)))).IsNull();
+        await Assert.That(resolver.GetService(TestType.Erase(typeof(ViewModelOne)))).IsNull();
     }
 
     /// <inheritdoc />

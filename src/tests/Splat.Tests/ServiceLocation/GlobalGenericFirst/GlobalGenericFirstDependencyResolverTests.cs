@@ -266,6 +266,66 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
         GlobalGenericFirstDependencyResolver.Clear();
     }
 
+    /// <summary>Verifies a generic multi-resolve keeps the castable fallback registrations and skips the others.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetServicesGenericKeepsCastableFallbackRegistrationsOnly()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => (object?)NonCastableValue, typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+
+        await Assert.That(resolver.GetServices<ViewModelOne>().Count()).IsEqualTo(SingleService);
+        GlobalGenericFirstDependencyResolver.Clear();
+    }
+
+    /// <summary>Verifies a non-generic multi-resolve drops null results and keeps the others.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetServicesNonGenericDropsNullResultsAmongServices()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => (object?)new NullServiceType(static () => null!), TestType.Erase(typeof(object)));
+        resolver.Register(static () => (object?)PlainValue, TestType.Erase(typeof(object)));
+
+        await Assert.That(resolver.GetServices(TestType.Erase(typeof(object))).Count()).IsEqualTo(SingleService);
+        GlobalGenericFirstDependencyResolver.Clear();
+    }
+
+    /// <summary>Verifies a contract callback with no registrations under that contract is not invoked on subscribe.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task ServiceRegistrationCallbackWithUnusedContractDoesNotInvokeImmediately()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => new ViewModelOne());
+        var invocations = 0;
+
+        using (resolver.ServiceRegistrationCallback<ViewModelOne>(nameof(ServiceRegistrationCallbackWithUnusedContractDoesNotInvokeImmediately), _ => invocations++))
+        {
+            await Assert.That(invocations).IsZero();
+        }
+
+        GlobalGenericFirstDependencyResolver.Clear();
+    }
+
+    /// <summary>Verifies a contract callback is invoked once for an existing registration under that contract.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task ServiceRegistrationCallbackWithRegisteredContractInvokesImmediately()
+    {
+        using var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register(static () => new ViewModelOne(), Contract);
+        var invocations = 0;
+
+        using (resolver.ServiceRegistrationCallback<ViewModelOne>(Contract, _ => invocations++))
+        {
+            await Assert.That(invocations).IsGreaterThanOrEqualTo(ExpectedCallbackInvocations);
+        }
+
+        GlobalGenericFirstDependencyResolver.Clear();
+    }
+
     /// <summary>Verifies non-generic ServiceRegistrationCallback fires once for each existing registration.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]

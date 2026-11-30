@@ -24,6 +24,7 @@ public class NinjectDependencyResolverActivationTests
     /// <summary>A marker service used by the activation tests.</summary>
     private interface IActivatable
     {
+        /// <summary>Gets the name.</summary>
         string Name { get; }
     }
 
@@ -126,6 +127,7 @@ public class NinjectDependencyResolverActivationTests
     /// <summary>A trivially constructible implementation of <see cref="IActivatable"/>.</summary>
     private sealed class SimpleActivatable : IActivatable
     {
+        /// <summary>Gets the name.</summary>
         public string Name => nameof(SimpleActivatable);
     }
 

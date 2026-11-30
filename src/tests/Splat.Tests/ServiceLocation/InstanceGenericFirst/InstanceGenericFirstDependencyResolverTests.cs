@@ -35,6 +35,9 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     /// <summary>The number of non-generic registrations made before subscribing a callback.</summary>
     private const int NonGenericExistingCount = 2;
 
+    /// <summary>The number of services expected after a null result is dropped.</summary>
+    private const int SingleService = 1;
+
     /// <summary>Verifies a contract-scoped generic resolve returns default for a fresh resolver with no registrations.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
@@ -195,6 +198,30 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
         resolver.Register(static () => (object?)NonCastableValue, typeof(ViewModelOne));
 
         await Assert.That(resolver.GetServices<ViewModelOne>()).IsEmpty();
+    }
+
+    /// <summary>Verifies a generic multi-resolve keeps the castable fallback registrations and skips the others.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetServicesGenericKeepsCastableFallbackRegistrationsOnly()
+    {
+        using var resolver = new InstanceGenericFirstDependencyResolver();
+        resolver.Register(static () => (object?)NonCastableValue, typeof(ViewModelOne));
+        resolver.Register(static () => new ViewModelOne(), typeof(ViewModelOne));
+
+        await Assert.That(resolver.GetServices<ViewModelOne>().Count()).IsEqualTo(SingleService);
+    }
+
+    /// <summary>Verifies a non-generic multi-resolve drops null results and keeps the others.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetServicesNonGenericDropsNullResultsAmongServices()
+    {
+        using var resolver = new InstanceGenericFirstDependencyResolver();
+        resolver.Register(static () => (object?)new NullServiceType(static () => null!), TestType.Erase(typeof(object)));
+        resolver.Register(static () => (object?)PlainValue, TestType.Erase(typeof(object)));
+
+        await Assert.That(resolver.GetServices(TestType.Erase(typeof(object))).Count()).IsEqualTo(SingleService);
     }
 
     /// <summary>Verifies that disposing a callback subscription after the resolver has been disposed does not throw.</summary>

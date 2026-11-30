@@ -38,6 +38,7 @@ public class MicrosoftExtensionsLoggingLoggerTests : FullLoggerTestBase
     /// <summary>Mappings of Splat log levels to equivalent Microsoft.Extensions.Logging log levels.</summary>
     /// <param name="key">The key to map.</param>
     /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
     private static global::Microsoft.Extensions.Logging.LogLevel MapSplat2MSLog(LogLevel key)
     {
         if (key == LogLevel.Debug)
@@ -106,6 +107,7 @@ public class MicrosoftExtensionsLoggingLoggerTests : FullLoggerTestBase
         /// <summary>Mappings of Microsoft.Extensions.Logging log levels to equivalent Splat log levels.</summary>
         /// <param name="key">The key to map.</param>
         /// <returns>The mapped value.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
         private static LogLevel MapMSLog2Splat(global::Microsoft.Extensions.Logging.LogLevel key)
         {
             if (key == global::Microsoft.Extensions.Logging.LogLevel.Debug)

@@ -43,6 +43,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Marker interface used by the tests.</summary>
     private interface ITestInterface
     {
+        /// <summary>Gets the name.</summary>
         string Name { get; }
     }
 
@@ -1120,6 +1121,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     /// <summary>Concrete implementation used as a test service.</summary>
     private sealed class TestClass : ITestInterface
     {
+        /// <summary>Gets the name.</summary>
         public string Name => nameof(TestClass);
     }
 

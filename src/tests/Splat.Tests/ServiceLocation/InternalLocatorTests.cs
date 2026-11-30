@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Splat.Common.Test;
 
 namespace Splat.Tests.ServiceLocation;
@@ -19,6 +20,7 @@ public sealed class InternalLocatorTests
     /// <summary>Marker service interface used by the tests.</summary>
     private interface ITestService
     {
+        /// <summary>Gets the name.</summary>
         string Name { get; }
     }
 
@@ -270,6 +272,19 @@ public sealed class InternalLocatorTests
         await Assert.That(() => locator.Dispose()).ThrowsNothing();
     }
 
+    /// <summary>Verifies the finalizer dispose path leaves the managed resolver usable.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task DisposeWithoutManagedResourcesKeepsResolverUsable()
+    {
+        using var locator = new FinalizerPathLocator();
+        locator.Internal.Register<ITestService>(static () => new TestService());
+
+        locator.DisposeUnmanagedOnly();
+
+        await Assert.That(locator.Internal.GetService<ITestService>()).IsNotNull();
+    }
+
     /// <summary>Verifies that a reentrant callback during SetLocator does not deadlock.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
@@ -319,5 +334,20 @@ public sealed class InternalLocatorTests
         await Assert.That(() => locator.SetLocator(newResolver)).ThrowsNothing();
 
         locator.Dispose();
+    }
+
+    /// <summary>Service implementation registered by the dispose tests.</summary>
+    private sealed class TestService : ITestService
+    {
+        /// <inheritdoc/>
+        public string Name => nameof(TestService);
+    }
+
+    /// <summary>Exposes the finalizer path of <see cref="InternalLocator.Dispose(bool)"/>.</summary>
+    private sealed class FinalizerPathLocator : InternalLocator
+    {
+        /// <summary>Runs the dispose path a finalizer takes.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void DisposeUnmanagedOnly() => Dispose(false);
     }
 }

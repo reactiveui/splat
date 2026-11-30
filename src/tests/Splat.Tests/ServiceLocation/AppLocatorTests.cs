@@ -16,6 +16,7 @@ public sealed class AppLocatorTests
     /// <summary>Marker service interface used by the tests.</summary>
     private interface ITestService
     {
+        /// <summary>Gets the name.</summary>
         string Name { get; }
     }
 
@@ -392,6 +393,7 @@ public sealed class AppLocatorTests
     /// <summary>Concrete test service implementation.</summary>
     private sealed class TestService : ITestService
     {
+        /// <summary>Gets the name.</summary>
         public string Name => nameof(TestService);
     }
 }

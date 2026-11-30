@@ -172,7 +172,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterCurrent throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
     public override Task UnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
@@ -183,7 +182,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterCurrent throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
     public override Task UnregisterCurrentRemoveLast()
     {
         var resolver = GetDependencyResolver();
@@ -197,7 +195,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterCurrent with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
     public override Task UnregisterCurrentByNameDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
@@ -208,7 +205,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterAll throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
     public override Task UnregisterAllUnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
@@ -219,7 +215,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that UnregisterAll with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
     public override Task UnregisterAllByContractUnregisterCurrentDoesntThrowWhenListEmpty()
     {
         var resolver = GetDependencyResolver();
@@ -230,7 +225,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterCurrent throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
     public override Task UnregisterCurrentGenericRemovesLastRegistration()
     {
         var resolver = GetDependencyResolver();
@@ -241,7 +235,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterCurrent with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterCurrent method")]
     public override Task UnregisterCurrentGenericWithContractRemovesRegistration()
     {
         var resolver = GetDependencyResolver();
@@ -252,7 +245,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterAll throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
     public override Task UnregisterAllGenericRemovesAllRegistrations()
     {
         var resolver = GetDependencyResolver();
@@ -263,7 +255,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Verifies that generic UnregisterAll with contract throws NotSupportedException for Autofac.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Testing obsolete UnregisterAll method")]
     public override Task UnregisterAllGenericWithContractRemovesAllContractRegistrations()
     {
         var resolver = GetDependencyResolver();
@@ -274,7 +265,6 @@ public class DependencyResolverTests : BaseDependencyResolverTests<AutofacDepend
     /// <summary>Should check registration with and without contracts.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    [Obsolete("Obsolete")]
 #pragma warning disable CS0809 // Obsolete member overrides non-obsolete member
     public override async Task HasRegistration()
 #pragma warning restore CS0809 // Obsolete member overrides non-obsolete member

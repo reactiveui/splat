@@ -109,6 +109,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
     /// <summary>Gets a list of mappings of Serilog levels and equivalent Splat log levels.</summary>
     /// <param name="key">The key to map.</param>
     /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
     private static LogEventLevel MapMappingsToSerilog(LogLevel key)
     {
         if (key == LogLevel.Debug)
@@ -165,6 +166,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
         /// <summary>Gets a list of mappings of Serilog levels and equivalent Splat log levels.</summary>
         /// <param name="key">The key to map.</param>
         /// <returns>The mapped value.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
         private static LogLevel MapMappingsToSplat(LogEventLevel key)
         {
             if (key == LogEventLevel.Debug)

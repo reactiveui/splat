@@ -87,6 +87,7 @@ public class Log4NetLoggerTests : FullLoggerTestBase
     /// <summary>Mappings of Splat log levels to equivalent log4net levels.</summary>
     /// <param name="key">The key to map.</param>
     /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
     private static Level MapSplat2log4net(LogLevel key)
     {
         if (key == LogLevel.Debug)

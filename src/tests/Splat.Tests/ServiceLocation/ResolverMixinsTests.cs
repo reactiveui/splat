@@ -16,6 +16,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Marker service interface used by the tests.</summary>
     private interface ITestService
     {
+        /// <summary>Gets the name.</summary>
         string Name { get; }
     }
 
@@ -386,7 +387,6 @@ public sealed class ResolverMixinsTests
     [Test]
     public async Task RegisterAndSupportsFluentChaining()
     {
-
         _ = AppLocator.CurrentMutable
             .RegisterAnd<TestService>()
             .RegisterConstantAnd<ITestService>(new TestService())
@@ -404,6 +404,7 @@ public sealed class ResolverMixinsTests
     /// <summary>Concrete test service implementation.</summary>
     private sealed class TestService : ITestService
     {
+        /// <summary>Gets the name.</summary>
         public string Name => nameof(TestService);
     }
 }

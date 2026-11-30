@@ -64,6 +64,7 @@ public class ExceptionlessLoggerTests : FullLoggerTestBase
     /// <summary>Maps each Exceptionless log level to the equivalent Splat <see cref="LogLevel"/>.</summary>
     /// <param name="key">The key to map.</param>
     /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
     private static LogLevel MapExceptionless2Splat(global::Exceptionless.Logging.LogLevel key)
     {
         if (Equals(key, global::Exceptionless.Logging.LogLevel.Debug))
@@ -97,6 +98,7 @@ public class ExceptionlessLoggerTests : FullLoggerTestBase
     /// <summary>Maps each Splat <see cref="LogLevel"/> to the equivalent Exceptionless log level.</summary>
     /// <param name="key">The key to map.</param>
     /// <returns>The mapped value.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the key has no mapping.</exception>
     private static global::Exceptionless.Logging.LogLevel MapSplat2Exceptionless(LogLevel key)
     {
         if (key == LogLevel.Debug)

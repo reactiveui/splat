@@ -42,6 +42,34 @@ public class MemoizingMRUCacheTests
         await Assert.That(() => instance.Get(null!)).Throws<ArgumentNullException>();
     }
 
+    /// <summary>Verifies Get returns the value another caller cached while this call was computing.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task GetReturnsValueCachedDuringCalculation()
+    {
+        MemoizingMRUCache<string, DummyObjectClass1>? cache = null;
+        DummyObjectClass1? innerValue = null;
+        var depth = 0;
+        cache = new(
+            (key, _) =>
+            {
+                // The outer call computes outside the cache lock, so a nested Get for the same key
+                // fills the entry first, as a concurrent caller would.
+                depth++;
+                if (depth == 1)
+                {
+                    innerValue = cache!.Get(key);
+                }
+
+                return new();
+            },
+            MaxCacheSize);
+
+        var outerValue = cache.Get(SampleKey);
+
+        await Assert.That(outerValue).IsSameReferenceAs(innerValue);
+    }
+
     /// <summary>Test that constructor throws ArgumentException for invalid max size.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
