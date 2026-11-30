@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for ContainerCache to verify per-resolver isolation via ConditionalWeakTable.</summary>
-public class ContainerCacheTests
+public partial class ContainerCacheTests
 {
     /// <summary>The value registered against the first resolver state.</summary>
     private const int FirstStateValue = 100;

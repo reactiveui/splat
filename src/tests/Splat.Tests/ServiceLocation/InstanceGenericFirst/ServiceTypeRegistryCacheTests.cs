@@ -5,7 +5,7 @@
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="ServiceTypeRegistryCache"/> per-resolver non-generic registries.</summary>
-public class ServiceTypeRegistryCacheTests
+public partial class ServiceTypeRegistryCacheTests
 {
     /// <summary>A sample value produced by the first registered factory.</summary>
     private const string First = "first";

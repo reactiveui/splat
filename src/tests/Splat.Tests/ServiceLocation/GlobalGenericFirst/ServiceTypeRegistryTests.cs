@@ -8,7 +8,7 @@ namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the ServiceTypeRegistry class.</summary>
 [NotInParallel] // ServiceTypeRegistry is static, tests must run sequentially
-public class ServiceTypeRegistryTests
+public partial class ServiceTypeRegistryTests
 {
     /// <summary>Contract name used when registering against a custom contract.</summary>
     private const string Contract = "contract";

@@ -6,7 +6,7 @@ namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the ContractContainer&lt;T&gt; class.</summary>
 [NotInParallel] // ContractContainer<T> is static, tests must run sequentially
-public class ContractContainerTests
+public partial class ContractContainerTests
 {
     /// <summary>The first contract name used in these tests.</summary>
     private const string Contract1 = "Contract1";
