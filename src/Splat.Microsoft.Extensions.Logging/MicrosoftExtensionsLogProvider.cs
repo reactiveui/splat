@@ -39,7 +39,10 @@ public sealed class MicrosoftExtensionsLogProvider : ILoggerProvider
 
             ArgumentExceptionHelper.ThrowIfNull(formatter);
 
-            var splatLogLevel = MsLoggingHelpers.MsLog2SplatDictionary[logLevel];
+            // Splat has no Trace level, so preserve those messages at its lowest level.
+            var splatLogLevel = logLevel == global::Microsoft.Extensions.Logging.LogLevel.Trace
+                ? LogLevel.Debug
+                : MsLoggingHelpers.MsLog2SplatDictionary[logLevel];
 
             var message = formatter(state, exception);
 
@@ -47,7 +50,8 @@ public sealed class MicrosoftExtensionsLogProvider : ILoggerProvider
         }
 
         /// <inheritdoc />
-        public bool IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel) => logLevel != global::Microsoft.Extensions.Logging.LogLevel.None;
+        public bool IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel) =>
+            logLevel is >= global::Microsoft.Extensions.Logging.LogLevel.Trace and <= global::Microsoft.Extensions.Logging.LogLevel.Critical;
 
         /// <inheritdoc />
         public IDisposable BeginScope<TState>(TState state)

@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
     <ProjectReference Include="..\..\Splat.Microsoft.Extensions.Logging\Splat.Microsoft.Extensions.Logging.csproj"/>
     <ProjectReference Include="..\Splat.Common.Test\Splat.Common.Test.csproj"/>
   </ItemGroup>

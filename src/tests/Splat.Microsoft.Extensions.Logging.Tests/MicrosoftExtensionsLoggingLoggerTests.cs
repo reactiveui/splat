@@ -14,7 +14,7 @@ namespace Splat.Tests.Logging;
 
 /// <summary>Tests that verify the <see cref="MicrosoftExtensionsLoggingLogger"/> class.</summary>
 [InheritsTests]
-public class MicrosoftExtensionsLoggingLoggerTests : FullLoggerTestBase
+public partial class MicrosoftExtensionsLoggingLoggerTests : FullLoggerTestBase
 {
     /// <summary>Verifies the effective level falls back to <see cref="LogLevel.Fatal"/> when the wrapped logger enables no level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
