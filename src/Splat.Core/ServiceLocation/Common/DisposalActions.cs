@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace Splat;
 
 /// <summary>Builds the actions the generic-first resolvers run when they are disposed.</summary>
@@ -12,7 +14,7 @@ internal static class DisposalActions
     /// <param name="lazy">The lazy wrapper around the singleton.</param>
     /// <returns>An action that disposes the value and swallows any exception the disposal throws.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="lazy"/> is <see langword="null"/>.</exception>
-    internal static Action ForLazy<T>(Lazy<T?> lazy)
+    internal static Action ForLazy<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Lazy<T?> lazy)
         where T : class
     {
         ArgumentExceptionHelper.ThrowIfNull(lazy);
