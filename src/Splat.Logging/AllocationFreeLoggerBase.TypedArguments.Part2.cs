@@ -3,7 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.ComponentModel;
-using System.Globalization;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -11,6 +11,7 @@ namespace Splat;
 public abstract partial class AllocationFreeLoggerBase
 {
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8>(
         Exception exception,
         string messageFormat,
@@ -21,28 +22,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument5 argument5,
         TArgument6 argument6,
         TArgument7 argument7,
-        TArgument8 argument8)
-    {
-        if (!IsErrorEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8),
-            LogLevel.Error);
-    }
+        TArgument8 argument8) =>
+        WriteFormatted(new(LogLevel.Error, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8));
 
     /// <inheritdoc />
     public virtual void Error<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9>(
@@ -55,30 +36,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument6 argument6,
         TArgument7 argument7,
         TArgument8 argument8,
-        TArgument9 argument9)
-    {
-        if (!IsErrorEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9),
-            LogLevel.Error);
-    }
+        TArgument9 argument9) =>
+        WriteFormatted(new(LogLevel.Error, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9>(
         Exception exception,
         string messageFormat,
@@ -90,29 +52,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument6 argument6,
         TArgument7 argument7,
         TArgument8 argument8,
-        TArgument9 argument9)
-    {
-        if (!IsErrorEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9),
-            LogLevel.Error);
-    }
+        TArgument9 argument9) =>
+        WriteFormatted(new(LogLevel.Error, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9));
 
     /// <inheritdoc />
     public virtual void Error<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9, TArgument10>(
@@ -126,31 +67,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument7 argument7,
         TArgument8 argument8,
         TArgument9 argument9,
-        TArgument10 argument10)
-    {
-        if (!IsErrorEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9,
-                argument10),
-            LogLevel.Error);
-    }
+        TArgument10 argument10) =>
+        WriteFormatted(new(LogLevel.Error, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9, argument10));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Error<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9, TArgument10>(
         Exception exception,
         string messageFormat,
@@ -163,129 +84,48 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument7 argument7,
         TArgument8 argument8,
         TArgument9 argument9,
-        TArgument10 argument10)
-    {
-        if (!IsErrorEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9,
-                argument10),
-            LogLevel.Error);
-    }
+        TArgument10 argument10) =>
+        WriteFormatted(new(LogLevel.Error, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9, argument10));
 
     /// <inheritdoc />
-    public virtual void Fatal<TArgument>([Localizable(false)] string messageFormat, TArgument argument)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(string.Format(CultureInfo.InvariantCulture, messageFormat, argument), LogLevel.Fatal);
-    }
+    public virtual void Fatal<TArgument>([Localizable(false)] string messageFormat, TArgument argument) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), argument);
 
     /// <inheritdoc />
-    public void Fatal<TArgument>(Exception exception, string messageFormat, TArgument argument)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument),
-            LogLevel.Fatal);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void Fatal<TArgument>(Exception exception, string messageFormat, TArgument argument) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, argument);
 
     /// <inheritdoc />
-    public virtual void Fatal<TArgument1, TArgument2>([Localizable(false)] string messageFormat, TArgument1 argument1, TArgument2 argument2)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2), LogLevel.Fatal);
-    }
+    public virtual void Fatal<TArgument1, TArgument2>([Localizable(false)] string messageFormat, TArgument1 argument1, TArgument2 argument2) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2>(
         Exception exception,
         string messageFormat,
         TArgument1 argument1,
-        TArgument2 argument2)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2),
-            LogLevel.Fatal);
-    }
+        TArgument2 argument2) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3>(
         [Localizable(false)] string messageFormat,
         TArgument1 argument1,
         TArgument2 argument2,
-        TArgument3 argument3)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2, argument3),
-            LogLevel.Fatal);
-    }
+        TArgument3 argument3) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3>(
         Exception exception,
         string messageFormat,
         TArgument1 argument1,
         TArgument2 argument2,
-        TArgument3 argument3)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3),
-            LogLevel.Fatal);
-    }
+        TArgument3 argument3) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4>(
@@ -293,43 +133,19 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument1 argument1,
         TArgument2 argument2,
         TArgument3 argument3,
-        TArgument4 argument4)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2, argument3, argument4),
-            LogLevel.Fatal);
-    }
+        TArgument4 argument4) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3, TArgument4>(
         Exception exception,
         string messageFormat,
         TArgument1 argument1,
         TArgument2 argument2,
         TArgument3 argument3,
-        TArgument4 argument4)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4),
-            LogLevel.Fatal);
-    }
+        TArgument4 argument4) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5>(
@@ -338,26 +154,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument2 argument2,
         TArgument3 argument3,
         TArgument4 argument4,
-        TArgument5 argument5)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5),
-            LogLevel.Fatal);
-    }
+        TArgument5 argument5) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4, argument5));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5>(
         Exception exception,
         string messageFormat,
@@ -365,25 +166,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument2 argument2,
         TArgument3 argument3,
         TArgument4 argument4,
-        TArgument5 argument5)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5),
-            LogLevel.Fatal);
-    }
+        TArgument5 argument5) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6>(
@@ -393,27 +177,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument3 argument3,
         TArgument4 argument4,
         TArgument5 argument5,
-        TArgument6 argument6)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6),
-            LogLevel.Fatal);
-    }
+        TArgument6 argument6) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6>(
         Exception exception,
         string messageFormat,
@@ -422,26 +190,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument3 argument3,
         TArgument4 argument4,
         TArgument5 argument5,
-        TArgument6 argument6)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6),
-            LogLevel.Fatal);
-    }
+        TArgument6 argument6) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7>(
@@ -452,28 +202,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument4 argument4,
         TArgument5 argument5,
         TArgument6 argument6,
-        TArgument7 argument7)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7),
-            LogLevel.Fatal);
-    }
+        TArgument7 argument7) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6, argument7));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7>(
         Exception exception,
         string messageFormat,
@@ -483,27 +216,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument4 argument4,
         TArgument5 argument5,
         TArgument6 argument6,
-        TArgument7 argument7)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7),
-            LogLevel.Fatal);
-    }
+        TArgument7 argument7) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8>(
@@ -515,29 +229,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument5 argument5,
         TArgument6 argument6,
         TArgument7 argument7,
-        TArgument8 argument8)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8),
-            LogLevel.Fatal);
-    }
+        TArgument8 argument8) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8>(
         Exception exception,
         string messageFormat,
@@ -548,28 +244,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument5 argument5,
         TArgument6 argument6,
         TArgument7 argument7,
-        TArgument8 argument8)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8),
-            LogLevel.Fatal);
-    }
+        TArgument8 argument8) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9>(
@@ -582,30 +258,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument6 argument6,
         TArgument7 argument7,
         TArgument8 argument8,
-        TArgument9 argument9)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9),
-            LogLevel.Fatal);
-    }
+        TArgument9 argument9) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9>(
         Exception exception,
         string messageFormat,
@@ -617,29 +274,8 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument6 argument6,
         TArgument7 argument7,
         TArgument8 argument8,
-        TArgument9 argument9)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9),
-            LogLevel.Fatal);
-    }
+        TArgument9 argument9) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9));
 
     /// <inheritdoc />
     public virtual void Fatal<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5, TArgument6, TArgument7, TArgument8, TArgument9, TArgument10>(
@@ -653,31 +289,11 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument7 argument7,
         TArgument8 argument8,
         TArgument9 argument9,
-        TArgument10 argument10)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9,
-                argument10),
-            LogLevel.Fatal);
-    }
+        TArgument10 argument10) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9, argument10));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Fatal<
         TArgument1,
         TArgument2,
@@ -700,120 +316,48 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument7 argument7,
         TArgument8 argument8,
         TArgument9 argument9,
-        TArgument10 argument10)
-    {
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9,
-                argument10),
-            LogLevel.Fatal);
-    }
+        TArgument10 argument10) =>
+        WriteFormatted(new(LogLevel.Fatal, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9, argument10));
 
     /// <inheritdoc />
-    public virtual void Info<TArgument>([Localizable(false)] string messageFormat, TArgument argument)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(string.Format(CultureInfo.InvariantCulture, messageFormat, argument), LogLevel.Info);
-    }
+    public virtual void Info<TArgument>([Localizable(false)] string messageFormat, TArgument argument) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), argument);
 
     /// <inheritdoc />
-    public void Info<TArgument>(Exception exception, string messageFormat, TArgument argument)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument),
-            LogLevel.Info);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void Info<TArgument>(Exception exception, string messageFormat, TArgument argument) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), exception, argument);
 
     /// <inheritdoc />
-    public virtual void Info<TArgument1, TArgument2>([Localizable(false)] string messageFormat, TArgument1 argument1, TArgument2 argument2)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2), LogLevel.Info);
-    }
+    public virtual void Info<TArgument1, TArgument2>([Localizable(false)] string messageFormat, TArgument1 argument1, TArgument2 argument2) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), (argument1, argument2));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<TArgument1, TArgument2>(
         Exception exception,
         string messageFormat,
         TArgument1 argument1,
-        TArgument2 argument2)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2),
-            LogLevel.Info);
-    }
+        TArgument2 argument2) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), exception, (argument1, argument2));
 
     /// <inheritdoc />
     public virtual void Info<TArgument1, TArgument2, TArgument3>(
         [Localizable(false)] string messageFormat,
         TArgument1 argument1,
         TArgument2 argument2,
-        TArgument3 argument3)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2, argument3),
-            LogLevel.Info);
-    }
+        TArgument3 argument3) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), (argument1, argument2, argument3));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<TArgument1, TArgument2, TArgument3>(
         Exception exception,
         string messageFormat,
         TArgument1 argument1,
         TArgument2 argument2,
-        TArgument3 argument3)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2, argument3),
-            LogLevel.Info);
-    }
+        TArgument3 argument3) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), exception, (argument1, argument2, argument3));
 
     /// <inheritdoc />
     public virtual void Info<TArgument1, TArgument2, TArgument3, TArgument4>(
@@ -821,43 +365,19 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument1 argument1,
         TArgument2 argument2,
         TArgument3 argument3,
-        TArgument4 argument4)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(CultureInfo.InvariantCulture, messageFormat, argument1, argument2, argument3, argument4),
-            LogLevel.Info);
-    }
+        TArgument4 argument4) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), (argument1, argument2, argument3, argument4));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Info<TArgument1, TArgument2, TArgument3, TArgument4>(
         Exception exception,
         string messageFormat,
         TArgument1 argument1,
         TArgument2 argument2,
         TArgument3 argument3,
-        TArgument4 argument4)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4),
-            LogLevel.Info);
-    }
+        TArgument4 argument4) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), exception, (argument1, argument2, argument3, argument4));
 
     /// <inheritdoc />
     public virtual void Info<TArgument1, TArgument2, TArgument3, TArgument4, TArgument5>(
@@ -866,22 +386,6 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument2 argument2,
         TArgument3 argument3,
         TArgument4 argument4,
-        TArgument5 argument5)
-    {
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5),
-            LogLevel.Info);
-    }
+        TArgument5 argument5) =>
+        WriteFormatted(new(LogLevel.Info, messageFormat), (argument1, argument2, argument3, argument4, argument5));
 }

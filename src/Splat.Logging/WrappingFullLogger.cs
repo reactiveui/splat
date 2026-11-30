@@ -138,17 +138,9 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     public void DebugException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Debug);
 
     /// <inheritdoc />
-    public void DebugException(Func<string> function, Exception exception)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(function);
-
-        if (!IsDebugEnabled)
-        {
-            return;
-        }
-
-        _inner.Write(exception, $"{function.Invoke()}: {exception}", LogLevel.Debug);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void DebugException(Func<string> function, Exception exception) =>
+        WriteException(LogLevel.Debug, function, exception);
 
     /// <inheritdoc />
     public void Info<T>(T value)
@@ -247,17 +239,9 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     public void InfoException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Info);
 
     /// <inheritdoc />
-    public void InfoException(Func<string> function, Exception exception)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(function);
-
-        if (!IsInfoEnabled)
-        {
-            return;
-        }
-
-        _inner.Write(exception, $"{function.Invoke()}: {exception}", LogLevel.Info);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void InfoException(Func<string> function, Exception exception) =>
+        WriteException(LogLevel.Info, function, exception);
 
     /// <inheritdoc />
     public void Warn<T>(T value)
@@ -356,17 +340,9 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     public void WarnException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Warn);
 
     /// <inheritdoc />
-    public void WarnException(Func<string> function, Exception exception)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(function);
-
-        if (!IsWarnEnabled)
-        {
-            return;
-        }
-
-        _inner.Write(exception, $"{function.Invoke()}: {exception}", LogLevel.Warn);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void WarnException(Func<string> function, Exception exception) =>
+        WriteException(LogLevel.Warn, function, exception);
 
     /// <inheritdoc />
     public void Error<T>(T value)
@@ -465,17 +441,9 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     public void ErrorException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Error);
 
     /// <inheritdoc />
-    public void ErrorException(Func<string> function, Exception exception)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(function);
-
-        if (!IsErrorEnabled)
-        {
-            return;
-        }
-
-        _inner.Write(exception, $"{function.Invoke()}: {exception}", LogLevel.Error);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void ErrorException(Func<string> function, Exception exception) =>
+        WriteException(LogLevel.Error, function, exception);
 
     /// <inheritdoc />
     public void Fatal<T>(T value)
@@ -574,17 +542,9 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     public void FatalException(string? message, Exception exception) => _inner.Write(exception, $"{message}: {exception}", LogLevel.Fatal);
 
     /// <inheritdoc />
-    public void FatalException(Func<string> function, Exception exception)
-    {
-        ArgumentExceptionHelper.ThrowIfNull(function);
-
-        if (!IsFatalEnabled)
-        {
-            return;
-        }
-
-        _inner.Write(exception, $"{function.Invoke()}: {exception}", LogLevel.Fatal);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void FatalException(Func<string> function, Exception exception) =>
+        WriteException(LogLevel.Fatal, function, exception);
 
     /// <summary>Formats a message with the supplied arguments using the given format provider.</summary>
     /// <param name="formatProvider">The format provider used to format the message.</param>
@@ -593,4 +553,21 @@ public partial class WrappingFullLogger : AllocationFreeLoggerBase, IFullLogger
     /// <returns>The formatted message.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static string InvokeStringFormat(IFormatProvider formatProvider, string message, object[] args) => string.Format(formatProvider, message, args);
+
+    /// <summary>Writes the message the function builds, followed by the exception, when <paramref name="level"/> is enabled.</summary>
+    /// <param name="level">The level the message is written at.</param>
+    /// <param name="function">Builds the message; it only runs when the level is enabled.</param>
+    /// <param name="exception">The exception to write with the message.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="function"/> is <see langword="null"/>.</exception>
+    private void WriteException(LogLevel level, Func<string> function, Exception exception)
+    {
+        ArgumentExceptionHelper.ThrowIfNull(function);
+
+        if (Level > level)
+        {
+            return;
+        }
+
+        _inner.Write(exception, $"{function.Invoke()}: {exception}", level);
+    }
 }

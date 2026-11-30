@@ -33,15 +33,7 @@ public class EmptyRetrievalBenchmarks
     /// <summary>Creates the resolver and registers the services before the benchmark runs.</summary>
     /// <exception cref="InvalidOperationException">Thrown when the resolver type is unknown.</exception>
     [IterationSetup]
-    public void Setup() => _resolver = Resolver switch
-        {
-            ResolverType.Global => new GlobalGenericFirstDependencyResolver(),
-            ResolverType.Instance => new InstanceGenericFirstDependencyResolver(),
-
-            // ModernDependencyResolver needs to be instantiated.
-            ResolverType.Modern => new ModernDependencyResolver(),
-            _ => throw new InvalidOperationException($"Unknown resolver type: {Resolver}"),
-        };
+    public void Setup() => _resolver = ResolverFactory.Create(Resolver);
 
     /// <summary>Disposes the resolver after the benchmark runs.</summary>
     [IterationCleanup]

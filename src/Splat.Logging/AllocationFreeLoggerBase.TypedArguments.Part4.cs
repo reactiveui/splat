@@ -2,7 +2,7 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
-using System.Globalization;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -10,6 +10,7 @@ namespace Splat;
 public abstract partial class AllocationFreeLoggerBase
 {
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Warn<
         TArgument1,
         TArgument2,
@@ -32,28 +33,6 @@ public abstract partial class AllocationFreeLoggerBase
         TArgument7 argument7,
         TArgument8 argument8,
         TArgument9 argument9,
-        TArgument10 argument10)
-    {
-        if (!IsWarnEnabled)
-        {
-            return;
-        }
-
-        inner.Write(
-            exception,
-            string.Format(
-                CultureInfo.InvariantCulture,
-                messageFormat,
-                argument1,
-                argument2,
-                argument3,
-                argument4,
-                argument5,
-                argument6,
-                argument7,
-                argument8,
-                argument9,
-                argument10),
-            LogLevel.Warn);
-    }
+        TArgument10 argument10) =>
+        WriteFormatted(new(LogLevel.Warn, messageFormat), exception, (argument1, argument2, argument3, argument4, argument5, argument6, argument7, argument8, argument9, argument10));
 }

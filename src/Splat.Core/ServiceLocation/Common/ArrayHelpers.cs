@@ -149,6 +149,22 @@ internal static class ArrayHelpers
         return result;
     }
 
+    /// <summary>Copies every item out of a snapshot of entries, in snapshot order.</summary>
+    /// <typeparam name="TKey">The key the entries are stored under.</typeparam>
+    /// <typeparam name="TValue">The value type stored in the entries.</typeparam>
+    /// <param name="entries">A snapshot of the keyed entries, taken once so a concurrent change cannot invalidate it.</param>
+    /// <returns>Every item across the entries, or an empty array when there are none.</returns>
+    internal static TValue[] CopyAllItems<TKey, TValue>(KeyValuePair<TKey, Entry<TValue>>[] entries)
+    {
+        var items = new List<TValue>();
+        for (var i = 0; i < entries.Length; i++)
+        {
+            entries[i].Value.CopyItemsTo(items);
+        }
+
+        return items.Count == 0 ? [] : [.. items];
+    }
+
     /// <summary>A concurrent, snapshot-backed list used as the per-registration storage primitive.</summary>
     /// <typeparam name="TValue">The value type stored in the entry.</typeparam>
     /// <remarks>

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat.SimpleInjector;
 
@@ -76,16 +77,8 @@ public class SimpleInjectorInitializer : IDependencyResolver
     }
 
     /// <inheritdoc/>
-    public T? GetService<T>(string? contract)
-    {
-        if (contract is null)
-        {
-            return GetService<T>();
-        }
-
-        var service = ContractFactories.ResolveLast(typeof(T), contract);
-        return service is null ? default : (T?)service;
-    }
+    public T? GetService<T>(string? contract) =>
+        contract is null ? GetService<T>() : ContractFactories.ResolveLast<T>(contract);
 
     /// <inheritdoc/>
     public IEnumerable<object> GetServices(Type? serviceType)
@@ -183,24 +176,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
         var isNull = serviceType is null;
         serviceType ??= NullServiceType.CachedType;
 
-        lock (_lockObject)
-        {
-#if NET6_0_OR_GREATER
-            ref var value = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(RegisteredFactories, serviceType, out _);
-            value ??= [];
-#else
-            if (!RegisteredFactories.TryGetValue(serviceType, out var value))
-            {
-                value = [];
-                RegisteredFactories.Add(serviceType, value);
-            }
-#endif
-
-            value.Add(() =>
-                isNull
-                    ? new NullServiceType(factory)
-                    : factory());
-        }
+        AddRegisteredFactory(serviceType, () => isNull ? new NullServiceType(factory) : factory());
     }
 
     /// <inheritdoc />
@@ -225,21 +201,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
     {
         ArgumentExceptionHelper.ThrowIfNull(factory);
 
-        lock (_lockObject)
-        {
-#if NET6_0_OR_GREATER
-            ref var value = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(RegisteredFactories, typeof(T), out _);
-            value ??= [];
-#else
-            if (!RegisteredFactories.TryGetValue(typeof(T), out var value))
-            {
-                value = [];
-                RegisteredFactories.Add(typeof(T), value);
-            }
-#endif
-
-            value.Add(() => factory());
-        }
+        AddRegisteredFactory(typeof(T), () => factory());
     }
 
     /// <inheritdoc/>
@@ -251,32 +213,15 @@ public class SimpleInjectorInitializer : IDependencyResolver
             return;
         }
 
-        ArgumentExceptionHelper.ThrowIfNull(factory);
-
-        ContractFactories.Add(typeof(T), contract, () => factory());
+        ContractFactories.AddFactory(contract, factory);
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<TService, TImplementation>()
         where TService : class
-        where TImplementation : class, TService, new()
-    {
-        lock (_lockObject)
-        {
-#if NET6_0_OR_GREATER
-            ref var value = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(RegisteredFactories, typeof(TService), out _);
-            value ??= [];
-#else
-            if (!RegisteredFactories.TryGetValue(typeof(TService), out var value))
-            {
-                value = [];
-                RegisteredFactories.Add(typeof(TService), value);
-            }
-#endif
-
-            value.Add(static () => new TImplementation());
-        }
-    }
+        where TImplementation : class, TService, new() =>
+        AddRegisteredFactory(typeof(TService), static () => new TImplementation());
 
     /// <inheritdoc/>
     public void Register<TService, TImplementation>(string? contract)
@@ -289,7 +234,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
             return;
         }
 
-        ContractFactories.Add(typeof(TService), contract, static () => new TImplementation());
+        ContractFactories.AddImplementation<TService, TImplementation>(contract);
     }
 
     /// <inheritdoc />
@@ -368,21 +313,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
     {
         ArgumentExceptionHelper.ThrowIfNull(value);
 
-        lock (_lockObject)
-        {
-#if NET6_0_OR_GREATER
-            ref var factories = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(RegisteredFactories, typeof(T), out _);
-            factories ??= [];
-#else
-            if (!RegisteredFactories.TryGetValue(typeof(T), out var factories))
-            {
-                factories = [];
-                RegisteredFactories.Add(typeof(T), factories);
-            }
-#endif
-
-            factories.Add(() => value);
-        }
+        AddRegisteredFactory(typeof(T), () => value);
     }
 
     /// <inheritdoc/>
@@ -395,9 +326,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
             return;
         }
 
-        ArgumentExceptionHelper.ThrowIfNull(value);
-
-        ContractFactories.Add(typeof(T), contract, () => value);
+        ContractFactories.AddConstant(contract, value);
     }
 
     /// <inheritdoc/>
@@ -408,21 +337,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
 
         var lazy = new Lazy<T?>(valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
 
-        lock (_lockObject)
-        {
-#if NET6_0_OR_GREATER
-            ref var factories = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(RegisteredFactories, typeof(T), out _);
-            factories ??= [];
-#else
-            if (!RegisteredFactories.TryGetValue(typeof(T), out var factories))
-            {
-                factories = [];
-                RegisteredFactories.Add(typeof(T), factories);
-            }
-#endif
-
-            factories.Add(() => lazy.Value);
-        }
+        AddRegisteredFactory(typeof(T), () => lazy.Value);
     }
 
     /// <inheritdoc/>
@@ -435,11 +350,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
             return;
         }
 
-        ArgumentExceptionHelper.ThrowIfNull(valueFactory);
-
-        var lazy = new Lazy<T?>(valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
-
-        ContractFactories.Add(typeof(T), contract, () => lazy.Value);
+        ContractFactories.AddLazySingleton(contract, valueFactory);
     }
 
     /// <inheritdoc />
@@ -453,5 +364,27 @@ public class SimpleInjectorInitializer : IDependencyResolver
     /// <param name="isDisposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool isDisposing)
     {
+    }
+
+    /// <summary>Appends a factory to the registrations for <paramref name="serviceType"/>, creating its list on first use.</summary>
+    /// <param name="serviceType">The service type the factory produces.</param>
+    /// <param name="factory">The factory that produces the service.</param>
+    private void AddRegisteredFactory(Type serviceType, Func<object?> factory)
+    {
+        lock (_lockObject)
+        {
+#if NET6_0_OR_GREATER
+            ref var factories = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(RegisteredFactories, serviceType, out _);
+            factories ??= [];
+#else
+            if (!RegisteredFactories.TryGetValue(serviceType, out var factories))
+            {
+                factories = [];
+                RegisteredFactories.Add(serviceType, factories);
+            }
+#endif
+
+            factories.Add(factory);
+        }
     }
 }

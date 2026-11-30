@@ -192,18 +192,9 @@ internal static class ServiceTypeRegistry
 
     /// <summary>Returns a snapshot of all registered factories for disposal.</summary>
     /// <returns>An array containing every registered factory across all entries at the time of the call.</returns>
-    internal static Func<object?>[] GetAllFactoriesForDisposal()
-    {
-        var entriesSnapshot = Entries.ToArray();
-
-        var factories = new List<Func<object?>>();
-        for (var i = 0; i < entriesSnapshot.Length; i++)
-        {
-            entriesSnapshot[i].Value.CopyItemsTo(factories);
-        }
-
-        return factories.Count == 0 ? [] : [.. factories];
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static Func<object?>[] GetAllFactoriesForDisposal() =>
+        ArrayHelpers.CopyAllItems(Entries.ToArray());
 
     /// <summary>Materializes an array of factories, invoking each factory once and excluding null results.</summary>
     /// <param name="factories">Factories to invoke.</param>
