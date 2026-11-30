@@ -55,14 +55,8 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     /// </remarks>
     private readonly Lock _callbackGate = new();
 
-    /// <summary>Gate protecting <see cref="_disposalActions"/> additions/enumeration/clearing.</summary>
-    private readonly Lock _disposalGate = new();
-
-    /// <summary>Actions executed during <see cref="Dispose()"/> to clean up registered disposables (constants and lazy singletons).</summary>
-    /// <remarks>
-    /// Mutated under <see cref="_disposalGate"/>. Enumerated and cleared during dispose using a snapshot to avoid holding locks while running user code.
-    /// </remarks>
-    private readonly List<Action> _disposalActions = [];
+    /// <summary>Actions run on <see cref="Dispose()"/> to dispose constants and lazy singletons.</summary>
+    private readonly DisposalList _disposals = new();
 
     /// <summary>Resolver-local state used by generic-first caches.</summary>
     /// <remarks>
@@ -440,7 +434,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
         MarkRegistered();
 
-        AddDisposableIfNeeded(value);
+        _disposals.AddIfDisposable(value);
 
         var container = ContainerCache<T>.Get(Volatile.Read(ref _state));
         container.Add(value!);
@@ -464,7 +458,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
         MarkRegistered();
 
-        AddDisposableIfNeeded(value);
+        _disposals.AddIfDisposable(value);
 
         var contractContainer = ContractContainerCache<T>.Get(Volatile.Read(ref _state));
         contractContainer.Add(value!, contract);
@@ -500,7 +494,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
             return value;
         });
 
-        AddLazyDisposal(lazy);
+        _disposals.AddLazy(lazy);
 
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
         registry.Register(TypeCache<T>.Type, () =>
@@ -551,7 +545,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
             },
             contract);
 
-        AddLazyDisposal(lazy);
+        _disposals.AddLazy(lazy);
 
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
         registry.Register(
@@ -630,12 +624,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         // every generic registration, so its count alone covers both kinds.
         var count = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state)).GetCount(TypeCache<T>.Type, contract);
 
-        for (var i = 0; i < count; i++)
-        {
-            callback(disp);
-        }
-
-        return disp;
+        return RegistrationCallbacks.ReplayExisting(count, callback, disp);
     }
 
     /// <inheritdoc />
@@ -655,12 +644,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
         var count = registry.GetCount(serviceType, contract);
 
-        for (var i = 0; i < count; i++)
-        {
-            callback(disp);
-        }
-
-        return disp;
+        return RegistrationCallbacks.ReplayExisting(count, callback, disp);
     }
 
     /// <inheritdoc />
@@ -680,12 +664,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         // Run user code outside locks.
         var callbacks = DrainCallbacks();
 
-        Action[]? disposalActionsSnapshot;
-        lock (_disposalGate)
-        {
-            disposalActionsSnapshot = _disposalActions.Count == 0 ? null : [.. _disposalActions];
-            _disposalActions.Clear();
-        }
+        var disposalActionsSnapshot = _disposals.TakeAll();
 
         // Dispose registration callbacks (exceptions suppressed).
         for (var i = 0; i < callbacks.Length; i++)
@@ -1004,38 +983,6 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         {
             var callback = snapshot[i];
             ResolverExceptionHelpers.RunSwallowingExceptions(() => callback(EmptyDisposable.Instance));
-        }
-    }
-
-    /// <summary>Adds a disposal action for a constant registration if it implements <see cref="IDisposable"/>.</summary>
-    /// <typeparam name="T">The registered service type.</typeparam>
-    /// <param name="value">The constant value; may be <see langword="null"/>.</param>
-    private void AddDisposableIfNeeded<T>(T? value)
-        where T : class
-    {
-        if (value is not IDisposable disposable)
-        {
-            return;
-        }
-
-        lock (_disposalGate)
-        {
-            _disposalActions.Add(() => ResolverExceptionHelpers.RunSwallowingExceptions(disposable.Dispose));
-        }
-    }
-
-    /// <summary>Adds a disposal action for a lazy singleton so that the created value is disposed if applicable.</summary>
-    /// <typeparam name="T">The lazy singleton value type.</typeparam>
-    /// <param name="lazy">The lazy wrapper.</param>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="lazy"/> is <see langword="null"/>.</exception>
-    private void AddLazyDisposal<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Lazy<T?> lazy)
-        where T : class
-    {
-        var disposal = DisposalActions.ForLazy(lazy);
-
-        lock (_disposalGate)
-        {
-            _disposalActions.Add(disposal);
         }
     }
 }
