@@ -90,7 +90,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     public IContainerRegistry Register(Type from, Type to)
     {
         _types[(from, null)] = to;
-        Instance.Register(() => Activator.CreateInstance(to) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage), from);
+        Instance.Register(CreateInstanceFactory(to), from);
         return this;
     }
 
@@ -110,7 +110,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     public IContainerRegistry Register(Type from, Type to, string name)
     {
         _types[(from, name)] = to;
-        Instance.Register(() => Activator.CreateInstance(to) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage), from, name);
+        Instance.Register(CreateInstanceFactory(to), from, name);
         return this;
     }
 
@@ -175,7 +175,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     public IContainerRegistry RegisterSingleton(Type from, Type to)
     {
         _types[(from, null)] = to;
-        Instance.RegisterLazySingleton(() => Activator.CreateInstance(to) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage), from);
+        Instance.RegisterLazySingleton(CreateInstanceFactory(to), from);
         return this;
     }
 
@@ -208,7 +208,7 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
     public IContainerRegistry RegisterSingleton(Type from, Type to, string name)
     {
         _types[(from, name)] = to;
-        Instance.RegisterLazySingleton(() => Activator.CreateInstance(to) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage), from, name);
+        Instance.RegisterLazySingleton(CreateInstanceFactory(to), from, name);
         return this;
     }
 
@@ -268,4 +268,10 @@ public class SplatContainerExtension : IContainerExtension<IDependencyResolver>,
 
         return [instances];
     }
+
+    /// <summary>Builds the factory that creates a new <paramref name="type"/> through its parameterless constructor.</summary>
+    /// <param name="type">The type each call creates.</param>
+    /// <returns>A factory that creates the type, or throws when it cannot.</returns>
+    private static Func<object> CreateInstanceFactory(Type type) =>
+        () => Activator.CreateInstance(type) ?? throw new InvalidOperationException(CouldNotCreateTypeMessage);
 }

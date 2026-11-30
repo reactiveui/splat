@@ -82,6 +82,7 @@ namespace Splat.SimpleInjector
         public void Register(System.Func<object?> factory, System.Type? serviceType, string? contract) { }
         public void Register<T>(System.Func<T?> factory) { }
         public void Register<T>(System.Func<T?> factory, string? contract) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public void Register<TService, TImplementation>() where TService : class where TImplementation : class, TService, new() { }
         public void Register<TService, TImplementation>(string? contract) where TService : class where TImplementation : class, TService, new() { }
         public void RegisterConstant<T>(T? value) where T : class { }

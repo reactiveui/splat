@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+
 namespace Splat.SimpleInjector;
 
 /// <summary>Holds the service factories that were registered against a contract, keyed by service type and contract.</summary>
@@ -42,6 +44,55 @@ internal sealed class ContractRegistrations
         }
     }
 
+    /// <summary>Records a factory for <typeparamref name="T"/> against the supplied contract.</summary>
+    /// <typeparam name="T">The service type the factory produces.</typeparam>
+    /// <param name="contract">The contract the registration is keyed by.</param>
+    /// <param name="factory">The factory that produces the service.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="factory"/> is <see langword="null"/>.</exception>
+    internal void AddFactory<T>(string contract, Func<T?> factory)
+    {
+        ArgumentExceptionHelper.ThrowIfNull(factory);
+
+        Add(typeof(T), contract, () => factory());
+    }
+
+    /// <summary>Records a factory that creates a new <typeparamref name="TImplementation"/> for <typeparamref name="TService"/> against the supplied contract.</summary>
+    /// <typeparam name="TService">The service type the registration is keyed by.</typeparam>
+    /// <typeparam name="TImplementation">The type each resolution creates.</typeparam>
+    /// <param name="contract">The contract the registration is keyed by.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void AddImplementation<TService, TImplementation>(string contract)
+        where TService : class
+        where TImplementation : class, TService, new() =>
+        Add(typeof(TService), contract, static () => new TImplementation());
+
+    /// <summary>Records a constant value for <typeparamref name="T"/> against the supplied contract.</summary>
+    /// <typeparam name="T">The service type the value is registered as.</typeparam>
+    /// <param name="contract">The contract the registration is keyed by.</param>
+    /// <param name="value">The value every resolution returns.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
+    internal void AddConstant<T>(string contract, T? value)
+        where T : class
+    {
+        ArgumentExceptionHelper.ThrowIfNull(value);
+
+        Add(typeof(T), contract, () => value);
+    }
+
+    /// <summary>Records a lazily created singleton for <typeparamref name="T"/> against the supplied contract.</summary>
+    /// <typeparam name="T">The service type the singleton is registered as.</typeparam>
+    /// <param name="contract">The contract the registration is keyed by.</param>
+    /// <param name="valueFactory">Creates the singleton on its first resolution.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="valueFactory"/> is <see langword="null"/>.</exception>
+    internal void AddLazySingleton<T>(string contract, Func<T?> valueFactory)
+        where T : class
+    {
+        ArgumentExceptionHelper.ThrowIfNull(valueFactory);
+
+        var lazy = new Lazy<T?>(valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
+        Add(typeof(T), contract, () => lazy.Value);
+    }
+
     /// <summary>Determines whether anything is registered for the supplied service type and contract.</summary>
     /// <param name="serviceType">The service type to look for.</param>
     /// <param name="contract">The contract to look for.</param>
@@ -64,6 +115,13 @@ internal sealed class ContractRegistrations
 
         return factories.Length == 0 ? null : factories[^1]();
     }
+
+    /// <summary>Resolves the most recently registered <typeparamref name="T"/> for the supplied contract.</summary>
+    /// <typeparam name="T">The service type to resolve.</typeparam>
+    /// <param name="contract">The contract to resolve under.</param>
+    /// <returns>The produced service, or <see langword="default"/> when nothing is registered under that contract.</returns>
+    internal T? ResolveLast<T>(string contract) =>
+        ResolveLast(typeof(T), contract) is { } service ? (T?)service : default;
 
     /// <summary>Resolves every factory registered for the supplied service type and contract, in registration order.</summary>
     /// <param name="serviceType">The service type to resolve.</param>

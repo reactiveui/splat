@@ -33,13 +33,7 @@ public class UnregisterBenchmarks
     [IterationSetup]
     public void Setup()
     {
-        _resolver = Resolver switch
-        {
-            ResolverType.Global => new GlobalGenericFirstDependencyResolver(),
-            ResolverType.Instance => new InstanceGenericFirstDependencyResolver(),
-            ResolverType.Modern => new ModernDependencyResolver(),
-            _ => throw new InvalidOperationException($"Unknown resolver type: {Resolver}"),
-        };
+        _resolver = ResolverFactory.Create(Resolver);
 
         for (var i = 0; i < RegistrationCount; i++)
         {

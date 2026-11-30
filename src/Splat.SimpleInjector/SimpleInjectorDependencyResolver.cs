@@ -107,16 +107,8 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
         (T?)GetService(typeof(T)); // SimpleInjector's generic methods require class constraint, so we always use the non-generic version
 
     /// <inheritdoc/>
-    public T? GetService<T>(string? contract)
-    {
-        if (contract is null)
-        {
-            return GetService<T>();
-        }
-
-        var service = _contractFactories.ResolveLast(typeof(T), contract);
-        return service is null ? default : (T?)service;
-    }
+    public T? GetService<T>(string? contract) =>
+        contract is null ? GetService<T>() : _contractFactories.ResolveLast<T>(contract);
 
     /// <inheritdoc />
     public IEnumerable<object> GetServices(Type? serviceType)
@@ -247,9 +239,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
-        ArgumentExceptionHelper.ThrowIfNull(factory);
-
-        _contractFactories.Add(typeof(T), contract, () => factory());
+        _contractFactories.AddFactory(contract, factory);
     }
 
     /// <inheritdoc/>
@@ -270,7 +260,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
-        _contractFactories.Add(typeof(TService), contract, static () => new TImplementation());
+        _contractFactories.AddImplementation<TService, TImplementation>(contract);
     }
 
     /// <inheritdoc />
@@ -358,9 +348,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
-        ArgumentExceptionHelper.ThrowIfNull(value);
-
-        _contractFactories.Add(typeof(T), contract, () => value);
+        _contractFactories.AddConstant(contract, value);
     }
 
     /// <inheritdoc/>
@@ -382,11 +370,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
-        ArgumentExceptionHelper.ThrowIfNull(valueFactory);
-
-        var lazy = new Lazy<T?>(valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
-
-        _contractFactories.Add(typeof(T), contract, () => lazy.Value);
+        _contractFactories.AddLazySingleton(contract, valueFactory);
     }
 
     /// <inheritdoc />

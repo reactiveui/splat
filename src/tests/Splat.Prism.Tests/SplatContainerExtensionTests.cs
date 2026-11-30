@@ -209,6 +209,18 @@ public class SplatContainerExtensionTests
         await Assert.That(AppLocator.Current.GetService<IScreen>()).IsNotNull();
     }
 
+    /// <summary>Verifies resolving a registered type that activation cannot create reports the failure.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task ResolveTypeActivationCannotCreateThrows()
+    {
+        // Activation of a nullable value type produces null rather than an instance.
+        using var container = new SplatContainerExtension();
+        _ = container.Register(typeof(int?), typeof(int?));
+
+        await Assert.That(() => container.Instance.GetService(TestType.Erase(typeof(int?)))).Throws<InvalidOperationException>();
+    }
+
     /// <summary>A container that exposes the protected <c>Dispose(bool)</c> method so the finalizer path can be exercised.</summary>
     private sealed class DisposeSpyContainer : SplatContainerExtension
     {
