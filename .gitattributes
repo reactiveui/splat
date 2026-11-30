@@ -1,55 +1,28 @@
-# Auto-detect text files and normalise line endings to LF in the repository.
-# Working trees check out LF on every platform (auto, no forced CRLF).
+# Every text file is stored and checked out with LF, on every platform.
+#
+# Without this, a Windows checkout with core.autocrlf=true rewrites LF to CRLF
+# on the way to disk. The line-ending analyzer then fails the whole build on the
+# Windows leg while the Linux and macOS legs pass, because the files on disk no
+# longer match what is in the repository. `eol=lf` pins the checkout, so the
+# working tree matches the index everywhere.
+#
+# The .editorconfig already sets end_of_line = lf for editors; this is the same
+# rule for git, which editors do not control.
 * text=auto eol=lf
 
-# Source code
-*.cs     text diff=csharp
-*.xaml   text
-*.c      text
-*.h      text
-*.cpp    text
-*.hpp    text
-
-# Projects and build
-*.slnx        text
-*.sln         text
-*.csproj      text
-*.vcxproj     text
-*.props       text
-*.targets     text
-*.msbuild     text
-*.config      text
-*.json        text
-*.xml         text
-*.yml         text
-*.yaml        text
-*.runsettings text
-*.editorconfig text
-
-# Documentation and scripts
-*.md       text
-*.markdown text
-*.txt      text
-*.tt       text
-*.sh       text
-*.ps1      text
-*.cmd      text
-*.bat      text
-
-# Binary files that should not be normalized or diffed
-*.png    binary
-*.jpg    binary
-*.bmp    binary
-*.gif    binary
-*.ico    binary
-*.rc     binary
-
-*.pfx    binary
-*.snk    binary
-*.dll    binary
-*.exe    binary
-*.lib    binary
-*.exp    binary
-*.pdb    binary
-*.sdf    binary
-*.7z     binary
+# Never normalise binary content — a stray LF-to-CRLF pass corrupts it.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.snk binary
+*.pfx binary
+*.dll binary
+*.exe binary
+*.zip binary
+*.nupkg binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
