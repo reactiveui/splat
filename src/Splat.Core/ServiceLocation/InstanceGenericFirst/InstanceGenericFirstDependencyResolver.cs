@@ -568,33 +568,8 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterCurrent<T>() =>
-        Unregister<T>(RegistrationRemoval.Current, null);
-
-    /// <inheritdoc />
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterCurrent<T>(string? contract) =>
-        Unregister<T>(RegistrationRemoval.Current, contract);
-
-    /// <inheritdoc />
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterCurrent(Type? serviceType) =>
-        Unregister(RegistrationRemoval.Current, serviceType, null);
-
-    /// <inheritdoc />
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterCurrent(Type? serviceType, string? contract) =>
-        Unregister(RegistrationRemoval.Current, serviceType, contract);
-
-    /// <inheritdoc />
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterAll<T>() =>
-        Unregister<T>(RegistrationRemoval.All, null);
-
-    /// <inheritdoc />
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterAll<T>(string? contract) =>
-        Unregister<T>(RegistrationRemoval.All, contract);
+    public void UnregisterAll(Type? serviceType, string? contract) =>
+        Unregister(RegistrationRemoval.All, serviceType, contract);
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -603,8 +578,33 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void UnregisterAll(Type? serviceType, string? contract) =>
-        Unregister(RegistrationRemoval.All, serviceType, contract);
+    public void UnregisterAll<T>(string? contract) =>
+        Unregister<T>(RegistrationRemoval.All, contract);
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterAll<T>() =>
+        Unregister<T>(RegistrationRemoval.All, null);
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent(Type? serviceType, string? contract) =>
+        Unregister(RegistrationRemoval.Current, serviceType, contract);
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent(Type? serviceType) =>
+        Unregister(RegistrationRemoval.Current, serviceType, null);
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent<T>(string? contract) =>
+        Unregister<T>(RegistrationRemoval.Current, contract);
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent<T>() =>
+        Unregister<T>(RegistrationRemoval.Current, null);
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
