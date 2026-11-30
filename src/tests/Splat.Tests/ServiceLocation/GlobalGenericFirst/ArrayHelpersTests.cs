@@ -596,4 +596,32 @@ public class ArrayHelpersTests
         await Assert.That(destination[1]).IsEqualTo(FirstValue);
         await Assert.That(destination[ThirdIndex]).IsEqualTo(SecondValue);
     }
+
+    /// <summary>Verifies CopyAllItems returns an empty array when there are no entries.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task CopyAllItemsWithNoEntriesReturnsEmpty() =>
+        await Assert.That(ArrayHelpers.CopyAllItems<string, int>([])).IsEmpty();
+
+    /// <summary>Verifies CopyAllItems returns an empty array when every entry is empty.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task CopyAllItemsWithOnlyEmptyEntriesReturnsEmpty() =>
+        await Assert.That(ArrayHelpers.CopyAllItems<string, int>([new("empty", new())])).IsEmpty();
+
+    /// <summary>Verifies CopyAllItems gathers every item across the entries, in snapshot order.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task CopyAllItemsGathersItemsAcrossEntriesInOrder()
+    {
+        var first = new ArrayHelpers.Entry<int>();
+        first.Add(FirstValue);
+        first.Add(SecondValue);
+        var second = new ArrayHelpers.Entry<int>();
+        second.Add(ThirdValue);
+
+        var items = ArrayHelpers.CopyAllItems<string, int>([new("first", first), new("second", second)]);
+
+        await Assert.That(items).IsEquivalentTo([FirstValue, SecondValue, ThirdValue], TUnit.Assertions.Enums.CollectionOrdering.Matching);
+    }
 }

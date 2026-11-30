@@ -165,7 +165,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
         serviceType ??= NullServiceType.CachedType;
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        return UnwrapNullServiceType(registry.GetService(serviceType));
+        return RegistryResults.Unwrap(registry.GetService(serviceType));
     }
 
     /// <inheritdoc />
@@ -178,7 +178,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
         serviceType ??= NullServiceType.CachedType;
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        return UnwrapNullServiceType(registry.GetService(serviceType, contract));
+        return RegistryResults.Unwrap(registry.GetService(serviceType, contract));
     }
 
     /// <inheritdoc />
@@ -573,118 +573,44 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
-    public void UnregisterCurrent<T>()
-    {
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        var container = ContainerCache<T>.Get(Volatile.Read(ref _state));
-        container.RemoveCurrent();
-
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterCurrent(TypeCache<T>.Type);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent<T>() =>
+        Unregister<T>(RegistrationRemoval.Current, null);
 
     /// <inheritdoc />
-    public void UnregisterCurrent<T>(string? contract)
-    {
-        if (contract is null)
-        {
-            UnregisterCurrent<T>();
-            return;
-        }
-
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        var contractContainer = ContractContainerCache<T>.Get(Volatile.Read(ref _state));
-        contractContainer.RemoveCurrent(contract);
-
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterCurrent(TypeCache<T>.Type, contract);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent<T>(string? contract) =>
+        Unregister<T>(RegistrationRemoval.Current, contract);
 
     /// <inheritdoc />
-    public void UnregisterCurrent(Type? serviceType)
-    {
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        serviceType ??= NullServiceType.CachedType;
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterCurrent(serviceType);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent(Type? serviceType) =>
+        Unregister(RegistrationRemoval.Current, serviceType, null);
 
     /// <inheritdoc />
-    public void UnregisterCurrent(Type? serviceType, string? contract)
-    {
-        serviceType ??= NullServiceType.CachedType;
-
-        if (contract is null)
-        {
-            UnregisterCurrent(serviceType);
-            return;
-        }
-
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterCurrent(serviceType, contract);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterCurrent(Type? serviceType, string? contract) =>
+        Unregister(RegistrationRemoval.Current, serviceType, contract);
 
     /// <inheritdoc />
-    public void UnregisterAll<T>()
-    {
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        var container = ContainerCache<T>.Get(Volatile.Read(ref _state));
-        container.Clear();
-
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterAll(TypeCache<T>.Type);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterAll<T>() =>
+        Unregister<T>(RegistrationRemoval.All, null);
 
     /// <inheritdoc />
-    public void UnregisterAll<T>(string? contract)
-    {
-        if (contract is null)
-        {
-            UnregisterAll<T>();
-            return;
-        }
-
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        var contractContainer = ContractContainerCache<T>.Get(Volatile.Read(ref _state));
-        contractContainer.Clear(contract);
-
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterAll(TypeCache<T>.Type, contract);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterAll<T>(string? contract) =>
+        Unregister<T>(RegistrationRemoval.All, contract);
 
     /// <inheritdoc />
-    public void UnregisterAll(Type? serviceType)
-    {
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        serviceType ??= NullServiceType.CachedType;
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterAll(serviceType);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterAll(Type? serviceType) =>
+        Unregister(RegistrationRemoval.All, serviceType, null);
 
     /// <inheritdoc />
-    public void UnregisterAll(Type? serviceType, string? contract)
-    {
-        serviceType ??= NullServiceType.CachedType;
-
-        if (contract is null)
-        {
-            UnregisterAll(serviceType);
-            return;
-        }
-
-        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
-
-        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.UnregisterAll(serviceType, contract);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void UnregisterAll(Type? serviceType, string? contract) =>
+        Unregister(RegistrationRemoval.All, serviceType, contract);
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -800,7 +726,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     /// <returns>An array of unwrapped, non-null objects.</returns>
     private static object[] UnwrapArray(object[] arr)
     {
-        var count = CountUnwrapped(arr);
+        var count = RegistryResults.CountUnwrapped(arr);
 
         // Reuse the source array only when nothing is filtered and no element changes under unwrap.
         if (count == arr.Length && !AnyChangedUnderUnwrap(arr))
@@ -817,7 +743,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         var idx = 0;
         for (var i = 0; i < arr.Length; i++)
         {
-            var v = UnwrapNullServiceType(arr[i]);
+            var v = RegistryResults.Unwrap(arr[i]);
             if (v is null)
             {
                 continue;
@@ -830,23 +756,6 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         return output;
     }
 
-    /// <summary>Counts the elements of <paramref name="arr"/> that survive unwrap/null-filtering.</summary>
-    /// <param name="arr">The raw array returned by the type registry.</param>
-    /// <returns>The number of non-null unwrapped elements.</returns>
-    private static int CountUnwrapped(object[] arr)
-    {
-        var count = 0;
-        for (var i = 0; i < arr.Length; i++)
-        {
-            if (UnwrapNullServiceType(arr[i]) is not null)
-            {
-                count++;
-            }
-        }
-
-        return count;
-    }
-
     /// <summary>Determines whether unwrapping any element of <paramref name="arr"/> yields a different reference.</summary>
     /// <param name="arr">The raw array returned by the type registry.</param>
     /// <returns><see langword="true"/> if any element changes under unwrap; otherwise <see langword="false"/>.</returns>
@@ -854,7 +763,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     {
         for (var i = 0; i < arr.Length; i++)
         {
-            if (!ReferenceEquals(arr[i], UnwrapNullServiceType(arr[i])))
+            if (!ReferenceEquals(arr[i], RegistryResults.Unwrap(arr[i])))
             {
                 return true;
             }
@@ -862,16 +771,6 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
         return false;
     }
-
-    /// <summary>Unwraps a <see cref="NullServiceType"/> marker by invoking its factory; otherwise returns the value unchanged.</summary>
-    /// <param name="value">The resolved value, possibly a <see cref="NullServiceType"/> marker.</param>
-    /// <returns>The unwrapped value.</returns>
-#if NET8_0_OR_GREATER
-    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-#else
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-#endif
-    private static object? UnwrapNullServiceType(object? value) => value is NullServiceType nullServiceType ? nullServiceType.Factory() : value;
 
     /// <summary>Unwraps a possible <see cref="NullServiceType"/> marker and casts the result to <typeparamref name="T"/>.</summary>
     /// <typeparam name="T">The expected service type.</typeparam>
@@ -884,7 +783,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 #endif
     private static T? TryCastAndUnwrap<T>(object? value)
     {
-        var unwrapped = UnwrapNullServiceType(value);
+        var unwrapped = RegistryResults.Unwrap(value);
         return unwrapped is T typedResult ? typedResult : default;
     }
 
@@ -899,6 +798,75 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     /// </returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private bool HasAnyRegistrations() => !_state.HasAnyRegistrations;
+
+    /// <summary>Removes the current or every generic registration of <typeparamref name="T"/>, and its registry copy.</summary>
+    /// <typeparam name="T">The service type.</typeparam>
+    /// <param name="removal">Whether the most recent registration or every registration is removed.</param>
+    /// <param name="contract">The contract, or <see langword="null"/> for the default registrations.</param>
+    /// <exception cref="ObjectDisposedException">Thrown when the resolver has been disposed.</exception>
+    private void Unregister<T>(RegistrationRemoval removal, string? contract)
+    {
+        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
+
+        var state = Volatile.Read(ref _state);
+        switch (removal, contract)
+        {
+            case (RegistrationRemoval.Current, null):
+                {
+                    ContainerCache<T>.Get(state).RemoveCurrent();
+                    break;
+                }
+
+            case (RegistrationRemoval.Current, { } named):
+                {
+                    ContractContainerCache<T>.Get(state).RemoveCurrent(named);
+                    break;
+                }
+
+            case (_, null):
+                {
+                    ContainerCache<T>.Get(state).Clear();
+                    break;
+                }
+
+            case (_, { } named):
+                {
+                    ContractContainerCache<T>.Get(state).Clear(named);
+                    break;
+                }
+        }
+
+        RemoveFromRegistry(removal, TypeCache<T>.Type, contract);
+    }
+
+    /// <summary>Removes the current or every registration of <paramref name="serviceType"/> from the non-generic registry.</summary>
+    /// <param name="removal">Whether the most recent registration or every registration is removed.</param>
+    /// <param name="serviceType">The service type, or <see langword="null"/> for the null service type.</param>
+    /// <param name="contract">The contract, or <see langword="null"/> for the default registrations.</param>
+    /// <exception cref="ObjectDisposedException">Thrown when the resolver has been disposed.</exception>
+    private void Unregister(RegistrationRemoval removal, Type? serviceType, string? contract)
+    {
+        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
+
+        RemoveFromRegistry(removal, serviceType ?? NullServiceType.CachedType, contract);
+    }
+
+    /// <summary>Removes registrations from this resolver's non-generic registry.</summary>
+    /// <param name="removal">Whether the most recent registration or every registration is removed.</param>
+    /// <param name="serviceType">The service type.</param>
+    /// <param name="contract">The contract, or <see langword="null"/> for the default registrations.</param>
+    private void RemoveFromRegistry(RegistrationRemoval removal, Type serviceType, string? contract)
+    {
+        var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
+        if (removal == RegistrationRemoval.Current)
+        {
+            registry.UnregisterCurrent(serviceType, contract);
+        }
+        else
+        {
+            registry.UnregisterAll(serviceType, contract);
+        }
+    }
 
     /// <summary>Marks the resolver as having at least one registration.</summary>
     /// <remarks>
@@ -1063,19 +1031,11 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
     private void AddLazyDisposal<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Lazy<T?> lazy)
         where T : class
     {
-        ArgumentExceptionHelper.ThrowIfNull(lazy);
+        var disposal = DisposalActions.ForLazy(lazy);
 
         lock (_disposalGate)
         {
-            _disposalActions.Add(() => ResolverExceptionHelpers.RunSwallowingExceptions(() =>
-            {
-                if (!lazy.IsValueCreated || lazy.Value is not IDisposable disposable)
-                {
-                    return;
-                }
-
-                disposable.Dispose();
-            }));
+            _disposalActions.Add(disposal);
         }
     }
 }

@@ -22,6 +22,9 @@ public class RegistryResultsTests
     /// <summary>The number of times a wrapper's factory runs for one selection.</summary>
     private const int SingleFactoryCall = 1;
 
+    /// <summary>The number of results that stay non-null once unwrapped in the counting test.</summary>
+    private const int TwoNonNullResults = 2;
+
     /// <summary>Verifies an empty result set selects nothing.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
@@ -61,6 +64,28 @@ public class RegistryResultsTests
         _ = RegistryResults.Select<string>(results);
 
         await Assert.That(calls).IsEqualTo(SingleFactoryCall);
+    }
+
+    /// <summary>Verifies Unwrap runs a wrapper's factory.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task UnwrapReturnsTheWrappedValue() =>
+        await Assert.That(RegistryResults.Unwrap(new NullServiceType(static () => Wrapped))).IsEqualTo(Wrapped);
+
+    /// <summary>Verifies Unwrap returns a plain value unchanged.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task UnwrapReturnsAPlainValueUnchanged() =>
+        await Assert.That(RegistryResults.Unwrap(First)).IsEqualTo(First);
+
+    /// <summary>Verifies CountUnwrapped counts the results that are not null once unwrapped.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task CountUnwrappedSkipsNullResults()
+    {
+        object[] results = [First, new NullServiceType(static () => null!), new NullServiceType(static () => Wrapped), null!];
+
+        await Assert.That(RegistryResults.CountUnwrapped(results)).IsEqualTo(TwoNonNullResults);
     }
 
     /// <summary>Verifies a null result set is rejected.</summary>

@@ -226,19 +226,9 @@ internal static class ServiceTypeRegistryCache
         /// <remarks>
         /// This method does not invoke factories. It snapshots the current lists under each entry gate.
         /// </remarks>
-        internal Func<object?>[] GetAllFactoriesForDisposal()
-        {
-            // Snapshot dictionary entries once (avoids enumerator invalidation if the dictionary is modified concurrently).
-            var entriesSnapshot = _entries.ToArray();
-
-            var factories = new List<Func<object?>>();
-            for (var i = 0; i < entriesSnapshot.Length; i++)
-            {
-                entriesSnapshot[i].Value.CopyItemsTo(factories);
-            }
-
-            return factories.Count == 0 ? [] : [.. factories];
-        }
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal Func<object?>[] GetAllFactoriesForDisposal() =>
+            ArrayHelpers.CopyAllItems(_entries.ToArray());
 
         /// <summary>Materializes an array of factories, invoking each factory once and excluding null results.</summary>
         /// <param name="factories">Factories to invoke.</param>
