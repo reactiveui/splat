@@ -275,7 +275,8 @@ public class FuncDependencyResolver(
         ArgumentExceptionHelper.ThrowIfNull(serviceType);
         ArgumentExceptionHelper.ThrowIfNull(callback);
 
-        var key = (serviceType, contract);
+        // A null contract is the default contract, the same as the empty one the contract-less overloads pass.
+        var key = (serviceType, contract ?? string.Empty);
 
 #if NET6_0_OR_GREATER
         ref var slot = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(_callbackRegistry, key, out _);
@@ -534,7 +535,8 @@ public class FuncDependencyResolver(
             serviceType,
             contract);
 
-        var key = (serviceType, contract);
+        // A null contract is the default contract, the same as the empty one the contract-less overloads pass.
+        var key = (serviceType, contract ?? string.Empty);
 
         if (!_callbackRegistry.TryGetValue(key, out var callbacks) || callbacks.Count == 0)
         {

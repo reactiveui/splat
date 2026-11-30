@@ -69,7 +69,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     private readonly Lock _callbackGate = new();
 
     /// <summary>Registration-change callbacks. Mutated under <see cref="_callbackGate"/>.</summary>
-    private readonly List<Action> _callbackChanged = [];
+    private readonly List<CallbackSubscription> _callbackChanged = [];
 
     /// <summary>Actions run on <see cref="Dispose()"/> to dispose constants and lazy singletons.</summary>
     private readonly DisposalList _disposals = new();
@@ -78,7 +78,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     /// <remarks>
     /// Written under <see cref="_callbackGate"/>, read via a Volatile Read.
     /// </remarks>
-    private Action[] _callbackSnapshot = [];
+    private CallbackSubscription[] _callbackSnapshot = [];
 
     /// <summary>Disposal flag for this resolver instance: 0 = not disposed, 1 = disposed.</summary>
     private int _disposed;
@@ -296,7 +296,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         Container<T>.Add(factory);
         ServiceTypeRegistry.Register(TypeCache<T>.Type, () => factory()!);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
 
     /// <inheritdoc />
@@ -316,7 +316,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ContractContainer<T>.Add(factory, contract);
         ServiceTypeRegistry.Register(TypeCache<T>.Type, () => factory()!, contract);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
 
     /// <inheritdoc />
@@ -332,7 +332,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ServiceTypeRegistry.Register(serviceType, factory);
         ServiceTypeRegistry.TrackNonGenericRegistration(serviceType);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(serviceType, null);
     }
 
     /// <inheritdoc />
@@ -354,7 +354,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ServiceTypeRegistry.Register(serviceType, factory, contract);
         ServiceTypeRegistry.TrackNonGenericRegistration(serviceType, contract);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(serviceType, contract);
     }
 
     /// <inheritdoc />
@@ -368,7 +368,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         Container<TService>.Add(static () => new TImplementation());
         ServiceTypeRegistry.Register(TypeCache<TService>.Type, static () => new TImplementation());
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<TService>.Type, null);
     }
 
     /// <inheritdoc />
@@ -388,7 +388,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ContractContainer<TService>.Add(static () => new TImplementation(), contract);
         ServiceTypeRegistry.Register(TypeCache<TService>.Type, static () => new TImplementation(), contract);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<TService>.Type, contract);
     }
 
     /// <inheritdoc />
@@ -403,7 +403,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         Container<T>.Add(value!);
         ServiceTypeRegistry.Register(TypeCache<T>.Type, () => value!);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
 
     /// <inheritdoc />
@@ -424,7 +424,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ContractContainer<T>.Add(value!, contract);
         ServiceTypeRegistry.Register(TypeCache<T>.Type, () => value!, contract);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
 
     /// <inheritdoc />
@@ -464,7 +464,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             return value;
         });
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
 
     /// <inheritdoc />
@@ -515,7 +515,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             },
             contract);
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
 
     /// <inheritdoc />
@@ -569,14 +569,14 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ArgumentExceptionHelper.ThrowIfNull(callback);
         ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
 
-        Action wrapper = () => callback(EmptyDisposable.Instance);
+        var subscription = new CallbackSubscription(TypeCache<T>.Type, contract, () => callback(EmptyDisposable.Instance));
 
-        AddCallback(wrapper);
+        AddCallback(subscription);
         PublishCallbackSnapshot();
 
         var disp = new ActionDisposable(() =>
         {
-            RemoveCallback(wrapper);
+            RemoveCallback(subscription);
             PublishCallbackSnapshot();
         });
 
@@ -599,14 +599,14 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         ArgumentExceptionHelper.ThrowIfNull(callback);
         ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
 
-        Action wrapper = () => callback(EmptyDisposable.Instance);
+        var subscription = new CallbackSubscription(serviceType, contract, () => callback(EmptyDisposable.Instance));
 
-        AddCallback(wrapper);
+        AddCallback(subscription);
         PublishCallbackSnapshot();
 
         var disp = new ActionDisposable(() =>
         {
-            RemoveCallback(wrapper);
+            RemoveCallback(subscription);
             PublishCallbackSnapshot();
         });
 
@@ -637,7 +637,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         // Invoke callbacks (exceptions suppressed).
         for (var i = 0; i < callbacks.Length; i++)
         {
-            ResolverExceptionHelpers.RunSwallowingExceptions(callbacks[i]);
+            ResolverExceptionHelpers.RunSwallowingExceptions(callbacks[i].Callback);
         }
 
         // Run disposal actions (exceptions suppressed).
@@ -823,30 +823,26 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             ServiceTypeRegistry.UnregisterAll(serviceType, contract);
         }
 
-        NotifyCallbackChanged();
+        NotifyCallbackChanged(serviceType, contract);
     }
 
     /// <summary>Adds a registration-change callback.</summary>
-    /// <param name="callback">The callback to add.</param>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="callback"/> is <see langword="null"/>.</exception>
-    private void AddCallback(Action callback)
+    /// <param name="subscription">The callback, with the service type and contract it listens to.</param>
+    private void AddCallback(CallbackSubscription subscription)
     {
-        ArgumentExceptionHelper.ThrowIfNull(callback);
         lock (_callbackGate)
         {
-            _callbackChanged.Add(callback);
+            _callbackChanged.Add(subscription);
         }
     }
 
     /// <summary>Removes a registration-change callback.</summary>
-    /// <param name="callback">The callback to remove.</param>
-    /// <exception cref="ArgumentNullException">Thrown when <paramref name="callback"/> is <see langword="null"/>.</exception>
-    private void RemoveCallback(Action callback)
+    /// <param name="subscription">The callback to remove.</param>
+    private void RemoveCallback(CallbackSubscription subscription)
     {
-        ArgumentExceptionHelper.ThrowIfNull(callback);
         lock (_callbackGate)
         {
-            _ = _callbackChanged.Remove(callback);
+            _ = _callbackChanged.Remove(subscription);
         }
     }
 
@@ -867,28 +863,42 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ApplyConfiguration(Action<IMutableDependencyResolver>? configure) => configure?.Invoke(this);
 
-    /// <summary>Notifies registered callbacks that the registration set changed.</summary>
+    /// <summary>Notifies the callbacks listening to one service type and contract that its registrations changed.</summary>
+    /// <param name="serviceType">The service type whose registrations changed.</param>
+    /// <param name="contract">The contract whose registrations changed, if any.</param>
     /// <remarks>
     /// Uses a published snapshot and suppresses exceptions thrown by callback implementations.
     /// </remarks>
     [ExcludeFromCodeCoverage] // Defensive: disposed guard only fires under a concurrent Dispose; the notify body stays covered in InvokeRegistrationCallbacks.
-    private void NotifyCallbackChanged()
+    private void NotifyCallbackChanged(Type serviceType, string? contract)
     {
         if (Volatile.Read(ref _disposed) != 0)
         {
             return;
         }
 
-        InvokeRegistrationCallbacks();
+        InvokeRegistrationCallbacks(serviceType, contract);
     }
 
-    /// <summary>Invokes the published callback snapshot, suppressing exceptions thrown by callback implementations.</summary>
-    private void InvokeRegistrationCallbacks()
+    /// <summary>Invokes the published callbacks listening to one service type and contract, suppressing exceptions thrown by callback implementations.</summary>
+    /// <param name="serviceType">The service type whose registrations changed.</param>
+    /// <param name="contract">The contract whose registrations changed, if any.</param>
+    private void InvokeRegistrationCallbacks(Type serviceType, string? contract)
     {
         var callbacks = Volatile.Read(ref _callbackSnapshot);
         for (var i = 0; i < callbacks.Length; i++)
         {
-            ResolverExceptionHelpers.RunSwallowingExceptions(callbacks[i]);
+            // A callback only hears about the service type and contract it subscribed to.
+            if (callbacks[i].ServiceType == serviceType && string.Equals(callbacks[i].Contract, contract, StringComparison.Ordinal))
+            {
+                ResolverExceptionHelpers.RunSwallowingExceptions(callbacks[i].Callback);
+            }
         }
     }
+
+    /// <summary>A registration callback with the service type and contract it listens to.</summary>
+    /// <param name="ServiceType">The service type the callback listens to.</param>
+    /// <param name="Contract">The contract the callback listens to, or <see langword="null"/> for the default registrations.</param>
+    /// <param name="Callback">The action that runs when a matching registration changes.</param>
+    private readonly record struct CallbackSubscription(Type ServiceType, string? Contract, Action Callback);
 }
