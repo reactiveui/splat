@@ -24,7 +24,7 @@
     <PackageVersion Include="ReactiveUI.Disposables" Version="10.4.0" />
     <PackageVersion Include="Serilog" Version="4.4.1" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="SimpleInjector" Version="5.6.0" />
     <PackageVersion Include="SkiaSharp" Version="4.159.0" />
     <!-- SkiaSharp brings only the macOS and Win32 native assets on the plain .NET target frameworks. -->
