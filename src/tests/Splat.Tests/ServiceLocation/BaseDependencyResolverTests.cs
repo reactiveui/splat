@@ -200,20 +200,20 @@ public abstract class BaseDependencyResolverTests<T>
     [Test]
     public async Task NullResolverTests()
     {
-        IMutableDependencyResolver? resolver1 = null;
-        IDependencyResolver? resolver2 = null;
+        var resolver1 = NullArgument.Of<IMutableDependencyResolver>(null);
+        var resolver2 = NullArgument.Of<IDependencyResolver>(null);
 
-        await Assert.That(() => resolver2!.WithResolver().Dispose()).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterLazySingleton(static () => new DefaultLogManager(AppLocator.Current), typeof(ILogManager))).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterLazySingletonAnd(static () => new DefaultLogManager(AppLocator.Current), typeof(ILogManager))).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterLazySingletonAnd<ViewModelOne>("eight")).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterLazySingletonAnd<DefaultLogManager>(static () => new(AppLocator.Current), SevenContract)).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterAnd<ViewModelOne>()).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterAnd(static () => new DefaultLogManager(AppLocator.Current))).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterAnd<IViewModelOne>(static () => new ViewModelOne())).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterConstantAnd(new ViewModelOne())).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterConstantAnd(new ViewModelOne())).Throws<ArgumentNullException>();
-        await Assert.That(() => resolver1!.RegisterConstantAnd<ViewModelOne>()).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver2.WithResolver().Dispose()).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterLazySingleton(static () => new DefaultLogManager(AppLocator.Current), typeof(ILogManager))).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterLazySingletonAnd(static () => new DefaultLogManager(AppLocator.Current), typeof(ILogManager))).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterLazySingletonAnd<ViewModelOne>("eight")).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterLazySingletonAnd<DefaultLogManager>(static () => new(AppLocator.Current), SevenContract)).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterAnd<ViewModelOne>()).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterAnd(static () => new DefaultLogManager(AppLocator.Current))).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterAnd<IViewModelOne>(static () => new ViewModelOne())).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterConstantAnd(new ViewModelOne())).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterConstantAnd(new ViewModelOne())).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver1.RegisterConstantAnd<ViewModelOne>()).Throws<ArgumentNullException>();
     }
 
     /// <summary>Registers the resolver and tests.</summary>
@@ -223,7 +223,7 @@ public abstract class BaseDependencyResolverTests<T>
     {
         var resolver = GetDependencyResolver();
 
-        await Assert.That(() => resolver.RegisterAnd<IViewModelOne>(null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver.RegisterAnd(NullArgument.Of<Func<IViewModelOne>>(null))).Throws<ArgumentNullException>();
 
         resolver.RegisterAnd<ViewModelOne>("one")
                 .RegisterAnd<IViewModelOne, ViewModelOne>("two")
@@ -658,10 +658,10 @@ public abstract class BaseDependencyResolverTests<T>
     {
         var resolver = GetDependencyResolver();
 
-        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<ArgumentNullException>();
 
-        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback(NonGenericServiceTypes.ViewModelOne, NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<ArgumentNullException>();
     }
 

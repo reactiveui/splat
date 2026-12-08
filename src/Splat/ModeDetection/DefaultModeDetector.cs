@@ -102,7 +102,7 @@ public class DefaultModeDetector : IModeDetector, IEnableLogger
     /// <returns><see langword="true"/> when <paramref name="name"/> contains any marker; otherwise <see langword="false"/>.</returns>
     internal static bool NameContainsAnyMarker(string? name, string[] markers, StringComparison comparison)
     {
-        if (string.IsNullOrEmpty(name))
+        if (StringHelper.IsNullOrEmpty(name))
         {
             return false;
         }
@@ -110,7 +110,7 @@ public class DefaultModeDetector : IModeDetector, IEnableLogger
         for (var i = 0; i < markers.Length; i++)
         {
 #if NETFRAMEWORK
-            if (name!.IndexOf(markers[i], comparison) >= 0)
+            if (name.IndexOf(markers[i], comparison) >= 0)
 #else
             if (name.Contains(markers[i], comparison))
 #endif
@@ -132,14 +132,14 @@ public class DefaultModeDetector : IModeDetector, IEnableLogger
     private static bool HasExplicitTestSignal()
     {
         var value = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_TEST");
-        if (string.IsNullOrWhiteSpace(value))
+        if (StringHelper.IsNullOrWhiteSpace(value))
         {
 #if NETFRAMEWORK
             var appCtx = AppDomain.CurrentDomain.GetData("DOTNET_RUNNING_IN_TEST") as string;
 #else
             var appCtx = AppContext.GetData("DOTNET_RUNNING_IN_TEST") as string;
 #endif
-            if (!string.IsNullOrWhiteSpace(appCtx))
+            if (!StringHelper.IsNullOrWhiteSpace(appCtx))
             {
                 value = appCtx;
             }
@@ -172,7 +172,7 @@ public class DefaultModeDetector : IModeDetector, IEnableLogger
         for (var i = 0; i < _exactEnvVars.Length; i++)
         {
             var v = Environment.GetEnvironmentVariable(_exactEnvVars[i]);
-            if (!string.IsNullOrEmpty(v))
+            if (!StringHelper.IsNullOrEmpty(v))
             {
                 return true;
             }
@@ -181,7 +181,7 @@ public class DefaultModeDetector : IModeDetector, IEnableLogger
         // Slower path: enumerate env vars once and check prefixes.
         foreach (DictionaryEntry kv in Environment.GetEnvironmentVariables(EnvironmentVariableTarget.Process))
         {
-            if (kv.Key is not string key || string.IsNullOrEmpty(key))
+            if (kv.Key is not string key || StringHelper.IsNullOrEmpty(key))
             {
                 continue;
             }

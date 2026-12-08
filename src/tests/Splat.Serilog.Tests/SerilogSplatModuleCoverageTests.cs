@@ -99,21 +99,16 @@ public class SerilogSplatModuleCoverageTests
     /// <summary>Tests that the parameterless extension method throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseSerilogFullLoggerDefaultThrowsForNullResolver()
-    {
-        const IMutableDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.UseSerilogFullLogger()).Throws<ArgumentNullException>();
-    }
+    public async Task UseSerilogFullLoggerDefaultThrowsForNullResolver() =>
+        await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).UseSerilogFullLogger()).Throws<ArgumentNullException>();
 
     /// <summary>Tests that the explicit-logger extension method throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task UseSerilogFullLoggerWithLoggerThrowsForNullResolver()
     {
-        const IMutableDependencyResolver resolver = null!;
         global::Serilog.ILogger logger = new LoggerConfiguration().CreateLogger();
 
-        await Assert.That(() => resolver.UseSerilogFullLogger(logger)).Throws<ArgumentNullException>();
+        await Assert.That(() => NullArgument.Of<IMutableDependencyResolver>(null).UseSerilogFullLogger(logger)).Throws<ArgumentNullException>();
     }
 }

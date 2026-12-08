@@ -96,6 +96,11 @@
     <!-- Runtime Async is incompatible with consumers running on Blazor WebAssembly. -->
     <UseRuntimeAsync>false</UseRuntimeAsync>
   </PropertyGroup>
+
+  <!-- No Android resources ship here, so skip the empty public Resource designer class. -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <AndroidGenerateResourceDesigner>false</AndroidGenerateResourceDesigner>
+  </PropertyGroup>
   <!-- Alias Lock to the dedicated System.Threading.Lock on .NET 9+ (faster EnterScope fast path),
      and to a plain object elsewhere (the lock statement falls back to Monitor). -->
   <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
@@ -136,11 +141,13 @@
     <Using Include="Splat.Internal.ArgumentExceptionHelper" Alias="ArgumentExceptionHelper" />
     <Using Include="Splat.Internal.ArgumentOutOfRangeExceptionHelper" Alias="ArgumentOutOfRangeExceptionHelper" />
     <Using Include="Splat.Internal.ObjectDisposedExceptionHelper" Alias="ObjectDisposedExceptionHelper" />
+    <Using Include="Splat.Internal.StringHelper" Alias="StringHelper" />
   </ItemGroup>
   <ItemGroup Condition="'$(_SplatCompilePolyfills)' == 'true' and !$(TargetFramework.StartsWith('net4'))">
     <Using Include="System.ArgumentNullException" Alias="ArgumentExceptionHelper" />
     <Using Include="System.ArgumentOutOfRangeException" Alias="ArgumentOutOfRangeExceptionHelper" />
     <Using Include="System.ObjectDisposedException" Alias="ObjectDisposedExceptionHelper" />
+    <Using Include="System.String" Alias="StringHelper" />
   </ItemGroup>
   <ItemGroup Condition="'$(_SplatCompilePolyfills)' == 'true'">
     <Using Include="Splat.Internal.ArgumentGuard" Alias="ArgumentGuard" />

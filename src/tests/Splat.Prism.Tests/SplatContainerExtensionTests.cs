@@ -111,7 +111,7 @@ public partial class SplatContainerExtensionTests
     {
         using var container = new SplatContainerExtension();
 
-        var result = container.RegisterMany(typeof(ViewOne), (Type[])null!);
+        var result = container.RegisterMany(typeof(ViewOne), NullArgument.Of<Type[]>(null));
 
         using (Assert.Multiple())
         {

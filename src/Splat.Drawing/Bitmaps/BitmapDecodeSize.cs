@@ -42,24 +42,16 @@ internal static class BitmapDecodeSize
     /// </returns>
     internal static (int Width, int Height)? ChooseFittedSize(int sourceWidth, int sourceHeight, float? desiredWidth, float? desiredHeight)
     {
-        if (desiredWidth is null && desiredHeight is null)
-        {
-            return null;
-        }
-
-        if (Math.Min(sourceWidth, sourceHeight) <= 0)
-        {
-            return null;
-        }
-
-        var width = ToWholePixels(desiredWidth);
-        var height = ToWholePixels(desiredHeight);
-
         // The edge that shrinks the image the most is the one that keeps all of it inside the requested box; cross
         // multiplying compares the two scale factors without dividing.
-        return height is null || (width is { } requestedWidth && (long)requestedWidth * sourceHeight <= (long)height.Value * sourceWidth)
-            ? (width!.Value, DeriveOppositeEdge(sourceHeight, width.Value, sourceWidth))
-            : (DeriveOppositeEdge(sourceWidth, height.Value, sourceHeight), height.Value);
+        return (ToWholePixels(desiredWidth), ToWholePixels(desiredHeight)) switch
+        {
+            _ when Math.Min(sourceWidth, sourceHeight) <= 0 => null,
+            ({ } width, { } height) when (long)width * sourceHeight <= (long)height * sourceWidth => (width, DeriveOppositeEdge(sourceHeight, width, sourceWidth)),
+            ({ } width, null) => (width, DeriveOppositeEdge(sourceHeight, width, sourceWidth)),
+            (_, { } height) => (DeriveOppositeEdge(sourceWidth, height, sourceHeight), height),
+            (null, null) => null,
+        };
     }
 
     /// <summary>

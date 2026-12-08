@@ -6,6 +6,8 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Model-based property tests shared by every in-box <see cref="IDependencyResolver"/>.</summary>
@@ -184,7 +186,7 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                 await Assert.That(runs).IsEqualTo(0);
                 for (var i = 0; i < resolutions; i++)
                 {
-                    await Assert.That(resolver.GetService<FirstService>(contract)!.Value).IsEqualTo(1);
+                    await Assert.That(RequiredValue.Of(resolver.GetService<FirstService>(contract)).Value).IsEqualTo(1);
                     await Assert.That(resolver.GetServices<FirstService>(contract).Count()).IsEqualTo(1);
                 }
 
@@ -237,7 +239,7 @@ public abstract class BaseDependencyResolverPropertyTests<T>
                     else if (subscriptions.Count > 0)
                     {
                         var subscription = subscriptions[step % subscriptions.Count];
-                        subscription.Handle!.Dispose();
+                        RequiredValue.Of(subscription.Handle).Dispose();
                         subscription.Disposed = true;
                     }
 

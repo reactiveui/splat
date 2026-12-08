@@ -49,7 +49,7 @@ public sealed class ExceptionlessSplatLogger : ILogger
         ArgumentExceptionHelper.ThrowIfNull(sourceType);
 
         ArgumentGuard.ThrowIfNullWithMessage(sourceType.FullName, "Cannot find the source type name");
-        _sourceType = sourceType.FullName!;
+        _sourceType = sourceType.FullName;
         ArgumentExceptionHelper.ThrowIfNull(exceptionlessClient);
         _exceptionlessClient = exceptionlessClient;
         _exceptionlessClient.Configuration.Changed += OnInnerLoggerReconfigured;

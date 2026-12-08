@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.Colors;
 
 /// <summary>Tests the invariants of color values and conversions.</summary>
@@ -95,7 +97,7 @@ public partial class SplatColorTests
             string?[] names = [name, null, " ", "5", "-1", "Red, Blue", "\u2603"];
             foreach (var candidate in names)
             {
-                var color = SplatColor.FromName(candidate!);
+                var color = SplatColor.FromName(NullArgument.Of(candidate));
                 await Assert.That(color.Name).IsNotNull();
                 await Assert.That(color.ToString()).IsNotEmpty();
             }

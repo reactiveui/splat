@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Property-based tests for <see cref="ArrayHelpers"/> and <see cref="ArrayHelpers.Entry{TValue}"/>.</summary>
@@ -183,7 +185,7 @@ public partial class ArrayHelpersTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task CopyItemsToRejectsANullDestination() =>
-        await Assert.That(static () => new ArrayHelpers.Entry<int>().CopyItemsTo(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new ArrayHelpers.Entry<int>().CopyItemsTo(NullArgument.Of<List<int>>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Verifies AppendNullable and RemoveLast match their array models and never change the input.</summary>
     /// <param name="cancellationToken">A token that cancels the test.</param>
@@ -264,5 +266,5 @@ public partial class ArrayHelpersTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task MaterializeRegistrationsRejectsANullArray() =>
-        await Assert.That(static () => ArrayHelpers.MaterializeRegistrations<string>(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => ArrayHelpers.MaterializeRegistrations(NullArgument.Of<Registration<string>[]>(null))).Throws<ArgumentNullException>();
 }

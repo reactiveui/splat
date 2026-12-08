@@ -6,6 +6,8 @@ using System.IO;
 
 using SkiaSharp;
 
+using Splat.Common.Test;
+
 namespace Splat.SkiaSharp.Tests;
 
 /// <summary>Unit tests for <see cref="SkiaBitmap"/>.</summary>
@@ -53,7 +55,7 @@ public sealed partial class SkiaBitmapTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConstructorWithoutABitmapThrows() =>
-        await Assert.That(static () => new SkiaBitmap(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new SkiaBitmap(NullArgument.Of<SKBitmap>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Verifies that a bitmap with no recorded orientation reports the upright one.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -147,7 +149,7 @@ public sealed partial class SkiaBitmapTests
     {
         using var bitmap = new SkiaBitmap(TestImages.CreateCornerMarked(BitmapWidth, BitmapHeight));
 
-        await Assert.That(async () => await bitmap.Save(CompressedBitmapFormat.Png, 1F, null!)).Throws<ArgumentNullException>();
+        await Assert.That(async () => await bitmap.Save(CompressedBitmapFormat.Png, 1F, NullArgument.Of<Stream>(null))).Throws<ArgumentNullException>();
     }
 
     /// <summary>Verifies that saving a released bitmap says so rather than writing nothing.</summary>

@@ -61,7 +61,7 @@ public sealed partial class ExceptionlessFeatureUsageTrackingSessionCoverageTest
     private static void ConfigureDefaultClient()
     {
         var configuration = ExceptionlessClient.Default.Configuration;
-        configuration.ApiKey = "someapikey";
+        configuration.ApiKey = GeneratedApiKey.DefaultClient;
         configuration.RemovePlugin("cancel-default");
         configuration.AddPlugin("cancel-default", static context => context.Cancel = true);
     }

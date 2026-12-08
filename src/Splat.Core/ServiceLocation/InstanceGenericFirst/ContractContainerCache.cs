@@ -106,10 +106,10 @@ internal static class ContractContainerCache<T>
         }
 
         /// <summary>Registers a constant instance under the specified contract.</summary>
-        /// <param name="service">The instance to register.</param>
+        /// <param name="service">The instance to register (may be <see langword="null"/>).</param>
         /// <param name="contract">The contract key.</param>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="contract"/> is <see langword="null"/>.</exception>
-        internal void Add(T service, string contract)
+        internal void Add(T? service, string contract)
         {
             ArgumentExceptionHelper.ThrowIfNull(contract);
 

@@ -6,6 +6,8 @@
 
 using Exceptionless;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
 /// <summary>Coverage tests for <see cref="ExceptionlessViewTracking"/>.</summary>
@@ -15,7 +17,7 @@ public sealed class ExceptionlessViewTrackingCoverageTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConstructorShouldThrowWhenClientIsNull() =>
-        await Assert.That(static () => new ExceptionlessViewTracking(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new ExceptionlessViewTracking(NullArgument.Of<ExceptionlessClient>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Verifies the constructor succeeds with a valid Exceptionless client.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -44,7 +46,7 @@ public sealed class ExceptionlessViewTrackingCoverageTests
     private static ExceptionlessClient CreateClient()
     {
         var client = new ExceptionlessClient();
-        client.Configuration.ApiKey = "someapikey";
+        client.Configuration.ApiKey = GeneratedApiKey.Create();
         client.Configuration.AddPlugin("cancel", static context => context.Cancel = true);
         return client;
     }

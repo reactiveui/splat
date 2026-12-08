@@ -50,9 +50,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
         Locator.CurrentMutable.UseSerilogFullLogger();
 
         await Assert.That(target.Logs).IsEmpty();
-
-        const IEnableLogger logger = null!;
-        logger!.Log().Debug<DummyObjectClass2>(LoggerTestConstants.TestMessage);
+        NullArgument.Of<IEnableLogger>(null).Log().Debug<DummyObjectClass2>(LoggerTestConstants.TestMessage);
 
         using (Assert.Multiple())
         {
@@ -70,8 +68,7 @@ public class SerilogLoggerTests : FullLoggerTestBase
         AppLocator.CurrentMutable.UseSerilogFullLogger(seriLogger);
 
         await Assert.That(target.Logs).IsEmpty();
-        const IEnableLogger logger = null!;
-        logger!.Log().Debug<DummyObjectClass2>(LoggerTestConstants.TestMessage);
+        NullArgument.Of<IEnableLogger>(null).Log().Debug<DummyObjectClass2>(LoggerTestConstants.TestMessage);
 
         using (Assert.Multiple())
         {

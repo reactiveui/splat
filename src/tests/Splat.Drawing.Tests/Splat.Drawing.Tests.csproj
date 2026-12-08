@@ -27,4 +27,9 @@
     <ProjectReference Include="..\Splat.Tests\Splat.Tests.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- BitmapLoaderTests reads these through GetManifestResourceStream by file name. -->
+    <EmbeddedResource Include="..\Splat.Tests\splatlogo.bmp;..\Splat.Tests\splatlogo.jpg;..\Splat.Tests\splatlogo.png" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

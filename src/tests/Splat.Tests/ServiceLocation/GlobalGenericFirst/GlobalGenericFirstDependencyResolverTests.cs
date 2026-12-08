@@ -300,7 +300,7 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
     public async Task GetServicesNonGenericDropsNullResultsAmongServices()
     {
         using var resolver = new GlobalGenericFirstDependencyResolver();
-        resolver.Register(static () => (object?)new NullServiceType(static () => null!), TestType.Erase(typeof(object)));
+        resolver.Register(static () => (object?)new NullServiceType(static () => null), TestType.Erase(typeof(object)));
         resolver.Register(static () => (object?)PlainValue, TestType.Erase(typeof(object)));
 
         await Assert.That(resolver.GetServices(TestType.Erase(typeof(object))).Count()).IsEqualTo(SingleService);
@@ -606,6 +606,68 @@ public sealed class GlobalGenericFirstDependencyResolverTests : BaseDependencyRe
             resolver.UnregisterAll(TestType.Erase(typeof(ViewModelOne)));
             return Task.CompletedTask;
         }).Throws<ObjectDisposedException>();
+    }
+
+    /// <summary>Verifies every read on a disposed resolver throws instead of returning a disposed constant.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task AfterDisposeReadsThrowObjectDisposedException()
+    {
+        var resolver = new GlobalGenericFirstDependencyResolver();
+        var constant = new DisposableTestService();
+        resolver.RegisterConstant(constant);
+        resolver.RegisterConstant(constant, Contract);
+        resolver.Dispose();
+
+        await Assert.That(constant.IsDisposed).IsTrue();
+        await Assert.That(() => resolver.GetService<DisposableTestService>()).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetService<DisposableTestService>(Contract)).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetService(TestType.Erase(typeof(DisposableTestService)))).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetService(TestType.Erase(typeof(DisposableTestService)), Contract)).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetServices<DisposableTestService>()).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetServices<DisposableTestService>(Contract)).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetServices(TestType.Erase(typeof(DisposableTestService)))).Throws<ObjectDisposedException>();
+        await Assert.That(() => resolver.GetServices(TestType.Erase(typeof(DisposableTestService)), Contract)).Throws<ObjectDisposedException>();
+        await Assert.That(resolver.HasRegistration<DisposableTestService>()).IsFalse();
+        await Assert.That(resolver.HasRegistration<DisposableTestService>(Contract)).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(DisposableTestService)))).IsFalse();
+        await Assert.That(resolver.HasRegistration(TestType.Erase(typeof(DisposableTestService)), Contract)).IsFalse();
+    }
+
+    /// <summary>Verifies a disposed resolver never invokes a transient factory.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task AfterDisposeTransientFactoryIsNotInvoked()
+    {
+        var invocations = 0;
+        var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.Register<IViewModelOne>(() =>
+        {
+            invocations++;
+            return new ViewModelOne();
+        });
+        resolver.Dispose();
+
+        await Assert.That(() => resolver.GetService<IViewModelOne>()).Throws<ObjectDisposedException>();
+        await Assert.That(invocations).IsEqualTo(0);
+    }
+
+    /// <summary>Verifies disposing one resolver stops another instance from returning the constants it disposed.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task AfterDisposeOtherInstanceDoesNotReturnDisposedConstant()
+    {
+        var resolver = new GlobalGenericFirstDependencyResolver();
+        resolver.RegisterConstant(new DisposableTestService());
+        resolver.RegisterConstant(new DisposableTestService(), Contract);
+        resolver.Dispose();
+
+        using var other = new GlobalGenericFirstDependencyResolver();
+
+        await Assert.That(other.GetService<DisposableTestService>()).IsNull();
+        await Assert.That(other.GetService<DisposableTestService>(Contract)).IsNull();
+        await Assert.That(other.GetServices<DisposableTestService>()).IsEmpty();
+        await Assert.That(other.HasRegistration<DisposableTestService>()).IsFalse();
     }
 
     /// <summary>Verifies a generic multi-resolve returns a generic and a non-generic registration once each, in registration order.</summary>

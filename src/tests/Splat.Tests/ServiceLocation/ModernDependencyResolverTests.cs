@@ -31,7 +31,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
     {
         var resolver = new ModernDependencyResolver();
 
-        await Assert.That(() => resolver.ServiceRegistrationCallback(null!, static _ => { }))
+        await Assert.That(() => resolver.ServiceRegistrationCallback(NullArgument.Of<Type>(null), static _ => { }))
             .Throws<ArgumentNullException>();
     }
 
@@ -97,7 +97,7 @@ public sealed class ModernDependencyResolverTests : BaseDependencyResolverTests<
         var probe = resolver.GetService<NestedResolutionProbe<ViewModelOne>>();
 
         await Assert.That(probe).IsNotNull();
-        await Assert.That(probe!.Service).IsNull();
+        await Assert.That(RequiredValue.Of(probe).Service).IsNull();
 
         var service = new ViewModelOne();
         resolver.RegisterConstant(service);

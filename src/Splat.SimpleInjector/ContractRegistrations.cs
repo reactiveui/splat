@@ -21,14 +21,37 @@ internal sealed class ContractRegistrations
     /// <summary>The registered factories, keyed by service type and contract, held in registration order.</summary>
     private readonly Dictionary<(Type ServiceType, string Contract), List<Func<object?>>> _factories = [];
 
+    /// <summary>Releases the constants and created lazy singletons registered here, in registration order.</summary>
+    private readonly List<Action> _disposals = [];
+
+    /// <summary>Whether <see cref="Detach"/> has run. Guarded by <see cref="_lockObject"/>.</summary>
+    private bool _detached;
+
     /// <summary>Records a factory against the supplied service type and contract.</summary>
     /// <param name="serviceType">The service type the factory produces.</param>
     /// <param name="contract">The contract the registration is keyed by.</param>
     /// <param name="factory">The factory that produces the service.</param>
-    internal void Add(Type serviceType, string contract, Func<object?> factory)
+    /// <exception cref="ObjectDisposedException">Thrown when the table has been detached.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void Add(Type serviceType, string contract, Func<object?> factory) => Add(serviceType, contract, factory, null);
+
+    /// <summary>Records a factory, and the action that releases what it produces, against the supplied service type and contract.</summary>
+    /// <param name="serviceType">The service type the factory produces.</param>
+    /// <param name="contract">The contract the registration is keyed by.</param>
+    /// <param name="factory">The factory that produces the service.</param>
+    /// <param name="disposal">Releases what the factory produced when the table is detached, or <see langword="null"/> when nothing is owned.</param>
+    /// <exception cref="ObjectDisposedException">Thrown when the table has been detached.</exception>
+    internal void Add(Type serviceType, string contract, Func<object?> factory, Action? disposal)
     {
         lock (_lockObject)
         {
+            ObjectDisposedExceptionHelper.ThrowIf(_detached, this);
+
+            if (disposal is not null)
+            {
+                _disposals.Add(disposal);
+            }
+
 #if NET6_0_OR_GREATER
             ref var registered = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(_factories, (serviceType, contract), out _);
             registered ??= [];
@@ -76,7 +99,7 @@ internal sealed class ContractRegistrations
     {
         ArgumentExceptionHelper.ThrowIfNull(value);
 
-        Add(typeof(T), contract, () => value);
+        Add(typeof(T), contract, () => value, value is IDisposable disposable ? disposable.Dispose : null);
     }
 
     /// <summary>Records a lazily created singleton for <typeparamref name="T"/> against the supplied contract.</summary>
@@ -90,7 +113,35 @@ internal sealed class ContractRegistrations
         ArgumentExceptionHelper.ThrowIfNull(valueFactory);
 
         var lazy = new Lazy<T?>(valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
-        Add(typeof(T), contract, () => lazy.Value);
+        var released = 0;
+
+        void Release()
+        {
+            // An unresolved singleton is never created just to be disposed, and a created one is disposed once.
+            if (lazy.IsValueCreated && Interlocked.Exchange(ref released, 1) == 0)
+            {
+                (lazy.Value as IDisposable)?.Dispose();
+            }
+        }
+
+        Add(
+            typeof(T),
+            contract,
+            () =>
+            {
+                var value = lazy.Value;
+
+                // A resolution that raced with Detach may have created the value after the disposals ran, so it is
+                // released here instead of being handed out.
+                if (Volatile.Read(ref _detached))
+                {
+                    Release();
+                    ObjectDisposedExceptionHelper.ThrowIf(true, this);
+                }
+
+                return value;
+            },
+            Release);
     }
 
     /// <summary>Determines whether anything is registered for the supplied service type and contract.</summary>
@@ -161,9 +212,11 @@ internal sealed class ContractRegistrations
 
     /// <summary>Copies every registration held here into <paramref name="destination"/>, preserving registration order.</summary>
     /// <param name="destination">The table the registrations are copied into.</param>
+    /// <remarks>The release actions are copied too, so the destination disposes the constants and created lazy singletons it now hands out.</remarks>
     internal void CopyTo(ContractRegistrations destination)
     {
         List<(Type ServiceType, string Contract, Func<object?> Factory)> snapshot;
+        Action[] disposals;
 
         lock (_lockObject)
         {
@@ -175,11 +228,50 @@ internal sealed class ContractRegistrations
                     snapshot.Add((entry.Key.ServiceType, entry.Key.Contract, factory));
                 }
             }
+
+            disposals = [.. _disposals];
         }
 
         foreach (var (serviceType, contract, factory) in snapshot)
         {
             destination.Add(serviceType, contract, factory);
+        }
+
+        lock (destination._lockObject)
+        {
+            ObjectDisposedExceptionHelper.ThrowIf(destination._detached, destination);
+            destination._disposals.AddRange(disposals);
+        }
+    }
+
+    /// <summary>Empties the table, stops further registrations and releases the constants and created lazy singletons it held.</summary>
+    /// <remarks>
+    /// Runs its release actions once: the first call empties the list, so later calls find nothing to release. Exceptions
+    /// thrown while releasing are suppressed so every action runs.
+    /// </remarks>
+    internal void Detach()
+    {
+        Action[] disposals;
+
+        lock (_lockObject)
+        {
+            Volatile.Write(ref _detached, true);
+            _factories.Clear();
+            disposals = [.. _disposals];
+            _disposals.Clear();
+        }
+
+        foreach (var disposal in disposals)
+        {
+            try
+            {
+                disposal();
+            }
+            catch (Exception ex)
+            {
+                // One failing Dispose implementation must not stop the remaining services from being released.
+                System.Diagnostics.Debug.WriteLine(ex);
+            }
         }
     }
 

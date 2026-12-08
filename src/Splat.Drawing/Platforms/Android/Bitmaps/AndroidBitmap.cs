@@ -44,7 +44,9 @@ internal sealed class AndroidBitmap(Bitmap inner) : IBitmap
             return Task.CompletedTask;
         }
 
-        var fmt = (format == CompressedBitmapFormat.Jpeg ? Bitmap.CompressFormat.Jpeg : Bitmap.CompressFormat.Png)!;
+        // The binding exposes the Java enum constants as nullable fields; Android always defines both.
+        var fmt = (format == CompressedBitmapFormat.Jpeg ? Bitmap.CompressFormat.Jpeg : Bitmap.CompressFormat.Png)
+            ?? throw new PlatformNotSupportedException($"Android does not define the {format} compress format.");
         return Task.Run(() => inner.Compress(fmt, (int)(quality * QualityPercentageScale), target));
     }
 

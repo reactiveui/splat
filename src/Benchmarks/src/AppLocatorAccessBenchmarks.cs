@@ -19,7 +19,7 @@ namespace Splat.Benchmarks;
 public class AppLocatorAccessBenchmarks : IDisposable
 {
     /// <summary>The resolver under test.</summary>
-    private InstanceGenericFirstDependencyResolver _scopedResolver = null!;
+    private InstanceGenericFirstDependencyResolver _scopedResolver = null;
 
     /// <summary>Gets or sets the iterations used by the benchmark.</summary>
     [Params(BenchmarkConstants.LargeIterations)]

@@ -78,7 +78,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
         using var scope = new AppLocatorScope();
         var fixture = new TrackingEnabledFixture();
 
-        await Assert.That(() => fixture.WithFeatureUsageTrackingSession(FeatureName, null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => fixture.WithFeatureUsageTrackingSession(FeatureName, NullArgument.Of<Action<IFeatureUsageTrackingSession>>(null))).Throws<ArgumentNullException>();
     }
 
     /// <summary>Verifies that WithFeatureUsageTrackingSession reports exceptions and rethrows them.</summary>
@@ -118,7 +118,7 @@ public sealed class EnableFeatureUsageTrackingExtensionsCoverageTests
         using var scope = new AppLocatorScope();
         using var session = new DefaultFeatureUsageTrackingSession(Guid.NewGuid().ToString());
 
-        await Assert.That(() => session.WithSubFeatureUsageTrackingSession("sub", null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => session.WithSubFeatureUsageTrackingSession("sub", NullArgument.Of<Action<IFeatureUsageTrackingSession>>(null))).Throws<ArgumentNullException>();
     }
 
     /// <summary>Verifies that WithSubFeatureUsageTrackingSession reports exceptions and rethrows them.</summary>

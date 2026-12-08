@@ -21,7 +21,7 @@ namespace Splat.Benchmarks;
 public class MutationBenchmarks
 {
     /// <summary>The resolver under test.</summary>
-    private IMutableDependencyResolver _resolver = null!;
+    private IMutableDependencyResolver _resolver = null;
 
     /// <summary>Gets or sets the resolver used by the benchmark.</summary>
     [ParamsAllValues]

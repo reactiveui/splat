@@ -8,6 +8,7 @@ using Exceptionless;
 using Exceptionless.Models;
 using Exceptionless.Plugins;
 
+using Splat.Common.Test;
 using Splat.Exceptionless;
 using Splat.Tests.Mocks;
 
@@ -23,7 +24,7 @@ public partial class ExceptionlessLoggerTests : FullLoggerTestBase
         var logTarget = new InMemoryExceptionlessLogTarget();
 
         var exceptionlessClient = new ExceptionlessClient();
-        exceptionlessClient.Configuration.ApiKey = "someapikey";
+        exceptionlessClient.Configuration.ApiKey = GeneratedApiKey.Create();
 
         var exceptionlessMinLogLevel = MapSplat2Exceptionless(minimumLogLevel);
         _ = exceptionlessClient.Configuration.UseInMemoryLogger(exceptionlessMinLogLevel);
@@ -51,7 +52,7 @@ public partial class ExceptionlessLoggerTests : FullLoggerTestBase
 
         var level = obj.Event.Data.GetValueOrDefault(Event.KnownDataKeys.Level) as string;
 
-        var logLevel = global::Exceptionless.Logging.LogLevel.FromString(level!);
+        var logLevel = global::Exceptionless.Logging.LogLevel.FromString(RequiredValue.Of(level));
 
         var splatLogLevel = GetSplatLogLevel(logLevel);
         var exception = obj.ContextData.HasException() ? obj.ContextData.GetException() : null;

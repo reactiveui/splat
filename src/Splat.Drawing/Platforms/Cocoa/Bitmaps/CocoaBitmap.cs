@@ -53,7 +53,8 @@ internal sealed class CocoaBitmap(UIImage inner) : IBitmap
         return Task.Run(() =>
         {
 #if UIKIT
-            var data = (format == CompressedBitmapFormat.Jpeg ? inner.AsJPEG(quality) : inner.AsPNG())!;
+            var data = (format == CompressedBitmapFormat.Jpeg ? inner.AsJPEG(quality) : inner.AsPNG())
+                ?? throw new InvalidOperationException("Failed to encode the image");
             data.AsStream().CopyTo(target);
 
 #else

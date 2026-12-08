@@ -96,9 +96,9 @@ public sealed partial class DryIocDependencyResolverTests : BaseDependencyResolv
     public override async Task ServiceRegistrationCallbackNullCallbackThrows()
     {
         var resolver = GetDependencyResolver();
-        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<NotSupportedException>();
-        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback(NonGenericServiceTypes.ViewModelOne, NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<NotSupportedException>();
     }
 

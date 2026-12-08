@@ -163,7 +163,7 @@ public class CoreAotCompatibilityTests
         // Logging methods shouldn't throw in AOT
         await Assert.That(() =>
         {
-            logger!.Debug("Test debug message");
+            RequiredValue.Of(logger).Debug("Test debug message");
             logger.Info("Test info message");
             logger.Warn("Test warning message");
             logger.Error("Test error message");
@@ -182,7 +182,7 @@ public class CoreAotCompatibilityTests
         using (Assert.Multiple())
         {
             await Assert.That(inUnitTest).IsNotNull();
-            await Assert.That(inUnitTest!.Value).IsTrue(); // We're running in a unit test
+            await Assert.That(RequiredValue.Of(inUnitTest)).IsTrue(); // We're running in a unit test
         }
     }
 
@@ -394,7 +394,7 @@ public class CoreAotCompatibilityTests
         // Generic logging methods + culture + exceptions shouldn't throw
         await Assert.That(() =>
         {
-            logger!.Debug<string>("Debug with generic type");
+            RequiredValue.Of(logger).Debug<string>("Debug with generic type");
             logger.Info<int>("Info with generic type");
             logger.Warn<CoreAotCompatibilityTests>("Warn with generic type");
             logger.Error<ITestInterface>("Error with generic type");
@@ -432,7 +432,7 @@ public class CoreAotCompatibilityTests
 
         await Assert.That(() =>
         {
-            logger!.Debug(CultureInfo.InvariantCulture, SimpleMessageFormat, "arg1");
+            RequiredValue.Of(logger).Debug(CultureInfo.InvariantCulture, SimpleMessageFormat, "arg1");
             logger.Debug(CultureInfo.InvariantCulture, TwoArgsFormat, "arg1", "arg2");
             logger.Debug(CultureInfo.InvariantCulture, ThreeArgsFormat, "arg1", "arg2", "arg3");
 
@@ -521,11 +521,11 @@ public class CoreAotCompatibilityTests
         using (Assert.Multiple())
         {
             await Assert.That(inUnitTest1).IsNotNull();
-            await Assert.That(inUnitTest1!.Value).IsTrue();
+            await Assert.That(RequiredValue.Of(inUnitTest1)).IsTrue();
 
             // We're not in design mode during tests
             await Assert.That(inDesignMode).IsNotNull();
-            await Assert.That(inDesignMode!.Value).IsFalse();
+            await Assert.That(RequiredValue.Of(inDesignMode)).IsFalse();
         }
     }
 
@@ -768,11 +768,11 @@ public class CoreAotCompatibilityTests
         using (Assert.Multiple())
         {
             await Assert.That(enumerable).IsNotNull();
-            await Assert.That(factory).IsNotNull();
+            await Assert.That(RequiredValue.Of(factory)).IsNotNull();
             await Assert.That(lazy).IsNotNull();
-            await Assert.That(enumerable!.Count()).IsEqualTo(ExpectedTwoRegistrations);
+            await Assert.That(RequiredValue.Of(enumerable).Count()).IsEqualTo(ExpectedTwoRegistrations);
             await Assert.That(factory()).IsNotNull();
-            await Assert.That(lazy!.Value).IsTypeOf<DebugLogger>();
+            await Assert.That(RequiredValue.Of(lazy).Value).IsTypeOf<DebugLogger>();
         }
     }
 
@@ -870,7 +870,7 @@ public class CoreAotCompatibilityTests
         using var resolver = new InstanceGenericFirstDependencyResolver();
         resolver.RegisterConstant<ILogger>(new DebugLogger());
 
-        resolver.Register<ITestInterface>(() => new TestImplementationWithDependency(resolver.GetService<ILogger>()!));
+        resolver.Register<ITestInterface>(() => new TestImplementationWithDependency(RequiredValue.Of(resolver.GetService<ILogger>())));
 
         var service = resolver.GetService<ITestInterface>();
 

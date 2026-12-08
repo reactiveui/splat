@@ -461,7 +461,7 @@ public class LocatorTests
             unregisterAll: (passedType, passedContract) =>
             {
                 unregisterAllCalled = true;
-                contract = passedContract!;
+                contract = passedContract;
                 type = passedType;
             });
 
@@ -498,7 +498,7 @@ public class LocatorTests
             unregisterCurrent: (passedType, passedContract) =>
             {
                 unregisterAllCalled = true;
-                contract = passedContract!;
+                contract = passedContract;
                 type = passedType;
             });
 

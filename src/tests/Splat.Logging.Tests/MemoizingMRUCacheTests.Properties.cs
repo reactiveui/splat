@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.Logging;
 
 /// <summary>Property-based tests for <see cref="MemoizingMRUCache{TParam, TVal}"/>.</summary>
@@ -129,7 +131,7 @@ public partial class MemoizingMRUCacheTests
 
             var exception = await Assert.That(() => cache.InvalidateAll(aggregateReleaseExceptions: true)).Throws<AggregateException>();
 
-            await Assert.That(exception!.InnerExceptions.Count).IsEqualTo(count);
+            await Assert.That(RequiredValue.Of(exception).InnerExceptions.Count).IsEqualTo(count);
             await Assert.That(releaseAttempts).IsEqualTo(count);
             await Assert.That(cache.CachedValues()).IsEmpty();
         });

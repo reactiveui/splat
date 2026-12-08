@@ -18,6 +18,9 @@ public sealed class Log4NetLogger : ILogger, IDisposable
     /// <summary>The underlying log4net logger that messages are forwarded to.</summary>
     private readonly log4net.ILog _logger;
 
+    /// <summary>The repository whose configuration changes this logger listens to; Dispose unsubscribes from it.</summary>
+    private readonly log4net.Repository.ILoggerRepository _repository;
+
     /// <summary>Initializes a new instance of the <see cref="Log4NetLogger"/> class.</summary>
     /// <param name="inner">The Log4Net logger instance to wrap.</param>
     /// <exception cref="ArgumentNullException">Thrown when the Log4Net logger is null.</exception>
@@ -25,20 +28,18 @@ public sealed class Log4NetLogger : ILogger, IDisposable
     {
         ArgumentExceptionHelper.ThrowIfNull(inner);
         _logger = inner;
-        if (_logger.Logger.Repository is null)
-        {
-            throw new ArgumentNullException(nameof(inner), "Log4Net repository is not initialized. Configure Log4Net before using with Splat.");
-        }
+        _repository = _logger.Logger.Repository
+            ?? throw new ArgumentNullException(nameof(inner), "Log4Net repository is not initialized. Configure Log4Net before using with Splat.");
 
         SetLogLevel();
-        _logger.Logger.Repository.ConfigurationChanged += OnInnerLoggerReconfigured;
+        _repository.ConfigurationChanged += OnInnerLoggerReconfigured;
     }
 
     /// <inheritdoc />
     public LogLevel Level { get; private set; }
 
     /// <inheritdoc />
-    public void Dispose() => _logger.Logger.Repository!.ConfigurationChanged -= OnInnerLoggerReconfigured;
+    public void Dispose() => _repository.ConfigurationChanged -= OnInnerLoggerReconfigured;
 
     /// <inheritdoc />
     public void Write(string message, LogLevel logLevel)

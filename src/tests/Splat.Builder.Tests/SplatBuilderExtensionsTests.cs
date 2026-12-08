@@ -30,19 +30,13 @@ public class SplatBuilderExtensionsTests
 
     /// <summary>Applies the throws on null module.</summary>
     [Test]
-    public void ApplyThrowsOnNullModule()
-    {
-        const IModule module = null!;
-        _ = Assert.Throws<ArgumentNullException>(static () => module!.Apply());
-    }
+    public void ApplyThrowsOnNullModule() =>
+        _ = Assert.Throws<ArgumentNullException>(static () => NullArgument.Of<IModule>(null).Apply());
 
     /// <summary>Creates the splat builder throws on null resolver.</summary>
     [Test]
-    public void CreateSplatBuilderThrowsOnNullResolver()
-    {
-        const IMutableDependencyResolver resolver = null!;
-        _ = Assert.Throws<ArgumentNullException>(static () => resolver!.CreateSplatBuilder());
-    }
+    public void CreateSplatBuilderThrowsOnNullResolver() =>
+        _ = Assert.Throws<ArgumentNullException>(static () => NullArgument.Of<IMutableDependencyResolver>(null).CreateSplatBuilder());
 
     /// <summary>Creates the splat builder returns application builder.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -57,11 +51,8 @@ public class SplatBuilderExtensionsTests
 
     /// <summary>Creates the splat builder with configure action throws on null resolver.</summary>
     [Test]
-    public void CreateSplatBuilderWithConfigureActionThrowsOnNullResolver()
-    {
-        const IMutableDependencyResolver resolver = null!;
-        _ = Assert.Throws<ArgumentNullException>(static () => resolver!.CreateSplatBuilder(static _ => { }));
-    }
+    public void CreateSplatBuilderWithConfigureActionThrowsOnNullResolver() =>
+        _ = Assert.Throws<ArgumentNullException>(static () => NullArgument.Of<IMutableDependencyResolver>(null).CreateSplatBuilder(static _ => { }));
 
     /// <summary>Creates the splat builder with configure action returns application builder.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

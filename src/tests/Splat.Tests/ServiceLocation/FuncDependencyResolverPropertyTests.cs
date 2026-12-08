@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Property-based tests for <see cref="FuncDependencyResolver"/>, backed by a dictionary-of-lists store.</summary>
@@ -35,8 +37,8 @@ public sealed class FuncDependencyResolverPropertyTests : BaseDependencyResolver
 
         return new(
             getAllServices: (type, contract) => services.TryGetValue(Key(type, contract), out var list) && list.Count > 0
-                ? [.. list.Select(static factory => factory()!)]
-                : null!,
+                ? [.. list.Select(static factory => factory()).OfType<object>()]
+                : NullArgument.Of<IEnumerable<object>>(null),
             register: (factory, type, contract) => Add(services, Key(type, contract), factory),
             unregisterCurrent: (type, contract) => RemoveCurrent(services, Key(type, contract)),
             unregisterAll: (type, contract) => services.Remove(Key(type, contract)));

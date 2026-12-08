@@ -6,6 +6,7 @@
 
 using Exceptionless;
 
+using Splat.Common.Test;
 using Splat.Exceptionless;
 
 namespace Splat.Tests.ApplicationPerformanceMonitoring;
@@ -38,7 +39,7 @@ public sealed class MutableDependencyResolverExtensionsCoverageTests
         resolver.UseExceptionlessWithWrappingFullLogger(client);
 
         var logManager = resolver.GetService<ILogManager>();
-        var logger = logManager!.GetLogger(typeof(MutableDependencyResolverExtensionsCoverageTests));
+        var logger = RequiredValue.Of(logManager).GetLogger(typeof(MutableDependencyResolverExtensionsCoverageTests));
         await Assert.That(logger).IsNotNull();
     }
 
@@ -47,7 +48,7 @@ public sealed class MutableDependencyResolverExtensionsCoverageTests
     private static ExceptionlessClient CreateClient()
     {
         var client = new ExceptionlessClient();
-        client.Configuration.ApiKey = "someapikey";
+        client.Configuration.ApiKey = GeneratedApiKey.Create();
         client.Configuration.AddPlugin("cancel", static context => context.Cancel = true);
         return client;
     }

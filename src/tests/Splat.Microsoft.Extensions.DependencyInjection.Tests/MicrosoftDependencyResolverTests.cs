@@ -148,10 +148,10 @@ public sealed class MicrosoftDependencyResolverTests : BaseDependencyResolverTes
         var resolver = GetDependencyResolver();
 
         // MS.DI throws NotSupportedException before checking for null
-        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback<ViewModelOne>(NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<NotSupportedException>();
 
-        await Assert.That(() => resolver.ServiceRegistrationCallback(typeof(ViewModelOne), null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback(NonGenericServiceTypes.ViewModelOne, NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<NotSupportedException>();
     }
 

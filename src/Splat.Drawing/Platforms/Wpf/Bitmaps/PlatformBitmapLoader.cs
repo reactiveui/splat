@@ -4,6 +4,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.IO.Packaging;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -18,6 +19,9 @@ public class PlatformBitmapLoader : IBitmapLoader
 {
     /// <summary>The default screen DPI used when creating a blank writeable bitmap.</summary>
     private const double DefaultDpi = 96;
+
+    /// <summary>The message reported when a resource name could reach outside the application and the local disk.</summary>
+    private const string ResourceSourceMessage = "The source must be a relative application resource, a pack://application URI or a local file.";
 
     /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -39,11 +43,16 @@ public class PlatformBitmapLoader : IBitmapLoader
         });
 
     /// <inheritdoc />
+    /// <exception cref="ArgumentException">Thrown when <paramref name="source"/> names something other than an application resource or a local file.</exception>
+    /// <remarks>
+    /// The source may be a relative application resource, a <c>pack://application:,,,/</c> URI or a local file. Anything
+    /// that could reach the network - HTTP, FTP, a UNC share or a site-of-origin pack URI - is rejected.
+    /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task<IBitmap?> LoadFromResource(string source, float? desiredWidth, float? desiredHeight) =>
         Task.Run<IBitmap?>(() =>
         {
-            var uri = new Uri(source, UriKind.RelativeOrAbsolute);
+            var uri = ParseResourceUri(source);
             var sourceSize = ReadPixelSize(uri);
             var ret = new BitmapImage();
 
@@ -103,6 +112,36 @@ public class PlatformBitmapLoader : IBitmapLoader
         return (double)width / source.Width <= (double)height / source.Height
             ? (width, 0)
             : (0, height);
+    }
+
+    /// <summary>Parses a resource name, accepting only sources that stay inside the application or on the local disk.</summary>
+    /// <param name="source">The resource name the caller supplied.</param>
+    /// <returns>The parsed resource identifier.</returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="source"/> is empty or names a source that could reach the network.</exception>
+    /// <remarks>
+    /// <see cref="BitmapImage.UriSource"/> fetches any URI it is given, including HTTP and UNC shares, so a resource
+    /// name taken from a less trusted place could otherwise make the application send network requests.
+    /// </remarks>
+    internal static Uri ParseResourceUri(string source)
+    {
+        ArgumentExceptionHelper.ThrowIfNullOrWhiteSpace(source);
+
+        // Reading the scheme name runs PackUriHelper's static constructor, which registers the pack URI parser.
+        var applicationPackPrefix = $"{PackUriHelper.UriSchemePack}://application:,,,/";
+
+        if (!Uri.TryCreate(source, UriKind.RelativeOrAbsolute, out var uri))
+        {
+            throw new ArgumentException(ResourceSourceMessage, nameof(source));
+        }
+
+        if (!uri.IsAbsoluteUri
+            || (uri.IsFile && !uri.IsUnc)
+            || source.StartsWith(applicationPackPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            return uri;
+        }
+
+        throw new ArgumentException(ResourceSourceMessage, nameof(source));
     }
 
     /// <summary>Reads the pixel dimensions from an image stream without decoding its pixels, restoring the position.</summary>

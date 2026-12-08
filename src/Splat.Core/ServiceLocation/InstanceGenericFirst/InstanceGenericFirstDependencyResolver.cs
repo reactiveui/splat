@@ -318,7 +318,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
         // Also register in ServiceTypeRegistry so non-generic GetService(Type) can find it.
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.Register(TypeCache<T>.Type, () => factory()!);
+        registry.Register(TypeCache<T>.Type, () => factory());
 
         NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
@@ -342,7 +342,7 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
 
         // Also register in ServiceTypeRegistry so non-generic GetService(Type, contract) can find it.
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.Register(TypeCache<T>.Type, () => factory()!, contract);
+        registry.Register(TypeCache<T>.Type, () => factory(), contract);
 
         NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
@@ -437,10 +437,10 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         _disposals.AddIfDisposable(value);
 
         var container = ContainerCache<T>.Get(Volatile.Read(ref _state));
-        container.Add(value!);
+        container.Add(value);
 
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.Register(TypeCache<T>.Type, () => value!);
+        registry.Register(TypeCache<T>.Type, () => value);
 
         NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
@@ -461,10 +461,10 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
         _disposals.AddIfDisposable(value);
 
         var contractContainer = ContractContainerCache<T>.Get(Volatile.Read(ref _state));
-        contractContainer.Add(value!, contract);
+        contractContainer.Add(value, contract);
 
         var registry = ServiceTypeRegistryCache.Get(Volatile.Read(ref _state));
-        registry.Register(TypeCache<T>.Type, () => value!, contract);
+        registry.Register(TypeCache<T>.Type, () => value, contract);
 
         NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
@@ -925,11 +925,9 @@ public sealed class InstanceGenericFirstDependencyResolver : IDependencyResolver
                 return;
             }
 
-            if (!entry.Remove(callback))
-            {
-                return;
-            }
-
+            // The ActionDisposable from AddCallback runs this once, and a key is only dropped when its entry empties,
+            // so the callback is always still in the entry here.
+            _ = entry.Remove(callback);
             Volatile.Write(ref _callbackCount, _callbackCount - 1);
 
             if (entry.Count == 0)

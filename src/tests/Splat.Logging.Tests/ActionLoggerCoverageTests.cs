@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.Logging;
 
 /// <summary>Coverage tests for the <see cref="ActionLogger"/> class.</summary>
@@ -16,7 +18,12 @@ public class ActionLoggerCoverageTests
     [Test]
     public async Task LevelShouldBeSettable()
     {
-        var logger = new ActionLogger(null!, null!, null!, null!) { Level = LogLevel.Warn };
+        var logger = new ActionLogger(
+            NullArgument.Of<Action<string, LogLevel>>(null),
+            NullArgument.Of<Action<string, Type, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null))
+        { Level = LogLevel.Warn };
 
         await Assert.That(logger.Level).IsEqualTo(LogLevel.Warn);
     }
@@ -34,9 +41,9 @@ public class ActionLoggerCoverageTests
                 message = m;
                 level = l;
             },
-            null!,
-            null!,
-            null!);
+            NullArgument.Of<Action<string, Type, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         logger.Write(TestMessage, LogLevel.Info);
 
@@ -56,15 +63,15 @@ public class ActionLoggerCoverageTests
         Type? type = null;
         LogLevel? level = null;
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (m, t, l) =>
             {
                 message = m;
                 type = t;
                 level = l;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         logger.Write(TestMessage, typeof(ActionLoggerCoverageTests), LogLevel.Warn);
 
@@ -86,15 +93,15 @@ public class ActionLoggerCoverageTests
         LogLevel? level = null;
         var expected = new Exception("boom");
         var logger = new ActionLogger(
-            null!,
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
+            NullArgument.Of<Action<string, Type, LogLevel>>(null),
             (e, m, l) =>
             {
                 captured = e;
                 message = m;
                 level = l;
             },
-            null!);
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         logger.Write(expected, TestMessage, LogLevel.Error);
 
@@ -117,9 +124,9 @@ public class ActionLoggerCoverageTests
         LogLevel? level = null;
         var expected = new Exception("boom");
         var logger = new ActionLogger(
-            null!,
-            null!,
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
+            NullArgument.Of<Action<string, Type, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
             (e, m, t, l) =>
             {
                 captured = e;
@@ -144,7 +151,11 @@ public class ActionLoggerCoverageTests
     [Test]
     public async Task WriteWithNullActionsShouldNotThrow()
     {
-        var logger = new ActionLogger(null!, null!, null!, null!);
+        var logger = new ActionLogger(
+            NullArgument.Of<Action<string, LogLevel>>(null),
+            NullArgument.Of<Action<string, Type, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         await Assert.That(() =>
         {

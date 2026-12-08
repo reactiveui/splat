@@ -8,6 +8,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.Logging;
 
 /// <summary>Tests lazy filtering and the formatting of values passed to the underlying logger.</summary>
@@ -57,14 +59,18 @@ public sealed class WrappingFullLoggerTests
             var (number, fraction, text, name) = sample;
             var oldCulture = CultureInfo.CurrentCulture;
             var messages = new List<string>();
-            var logger = new WrappingFullLogger(new ActionLogger((message, _) => messages.Add(message), null!, null!, null!));
+            var logger = new WrappingFullLogger(new ActionLogger(
+                (message, _) => messages.Add(message),
+                NullArgument.Of<Action<string, Type, LogLevel>>(null),
+                NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+                NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null)));
             var date = DateTime.UnixEpoch;
             try
             {
                 var culture = CultureInfo.GetCultureInfo(name);
                 CultureInfo.CurrentCulture = culture;
                 logger.Info<int, double, string?, DateTime>(ValueFormat, number, fraction, text, date);
-                logger.Info(culture, ValueFormat, number, fraction, text!, date);
+                logger.Info(culture, ValueFormat, number, fraction, NullArgument.Of(text), date);
 
                 await Assert.That(messages.SequenceEqual(
                     [string.Format(CultureInfo.InvariantCulture, ParsedValueFormat, number, fraction, text, date), string.Format(culture, ParsedValueFormat, number, fraction, text, date)])).IsTrue();

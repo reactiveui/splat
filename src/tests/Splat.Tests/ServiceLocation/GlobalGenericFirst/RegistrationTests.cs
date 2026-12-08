@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the Registration&lt;T&gt; struct.</summary>
@@ -70,7 +72,7 @@ public partial class RegistrationTests
 
         // Act
         var resultFactory = registration.GetFactory();
-        await Assert.That(resultFactory).IsNotNull();
+        await Assert.That(RequiredValue.Of(resultFactory)).IsNotNull();
         var result = resultFactory();
 
         // Assert
@@ -106,7 +108,7 @@ public partial class RegistrationTests
         var success = registration.TryGetFactory(out var resultFactory);
         await Assert.That(success).IsTrue();
         await Assert.That(resultFactory is not null).IsTrue();
-        var result = resultFactory!();
+        var result = RequiredValue.Of(resultFactory)();
 
         // Assert
         await Assert.That(result).IsNull();
@@ -157,7 +159,7 @@ public partial class RegistrationTests
         // Assert
         await Assert.That(result).IsNotNull();
         await Assert.That(result).IsEqualTo(complexObject);
-        await Assert.That(result.Value).IsEqualTo(expectedValue);
+        await Assert.That(RequiredValue.Of(result).Value).IsEqualTo(expectedValue);
         await Assert.That(result.Name).IsEqualTo("Test");
     }
 
@@ -173,12 +175,12 @@ public partial class RegistrationTests
 
         // Act
         var resultFactory = registration.GetFactory();
-        await Assert.That(resultFactory).IsNotNull();
+        await Assert.That(RequiredValue.Of(resultFactory)).IsNotNull();
         var result = resultFactory();
 
         // Assert
         await Assert.That(result).IsNotNull();
-        await Assert.That(result!.Value).IsEqualTo(expectedValue);
+        await Assert.That(RequiredValue.Of(result).Value).IsEqualTo(expectedValue);
         await Assert.That(result.Name).IsEqualTo("Factory");
     }
 

@@ -74,14 +74,14 @@ public class DefaultPlatformModeDetector : IPlatformModeDetector
     /// positive for every name that is a fragment of one, including the empty name a directory path yields.</remarks>
     internal static bool IsDesignEnvironmentEntry(string? entry)
     {
-        if (string.IsNullOrEmpty(entry))
+        if (StringHelper.IsNullOrEmpty(entry))
         {
             return false;
         }
 
         // Root parsing can consume the filename when a malformed path looks like a UNC share.
         const int DrivePrefixLength = 2;
-        var lastSeparator = entry!.LastIndexOfAny(_directorySeparators);
+        var lastSeparator = entry.LastIndexOfAny(_directorySeparators);
         var nameStart = lastSeparator == -1 && entry.Length >= DrivePrefixLength && entry[1] == Path.VolumeSeparatorChar ? DrivePrefixLength : lastSeparator + 1;
 
         foreach (var knownHost in _designEnvironments)

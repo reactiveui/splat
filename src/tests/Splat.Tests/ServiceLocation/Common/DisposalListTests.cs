@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="DisposalList"/>.</summary>
@@ -23,7 +25,7 @@ public partial class DisposalListTests
 
         list.AddIfDisposable(value);
         var actions = list.TakeAll();
-        actions![0]();
+        RequiredValue.Of(actions)[0]();
 
         await Assert.That(actions.Length).IsEqualTo(1);
         await Assert.That(value.IsDisposed).IsTrue();
@@ -52,9 +54,9 @@ public partial class DisposalListTests
         _ = lazy.Value;
 
         list.AddLazy(lazy);
-        list.TakeAll()![0]();
+        RequiredValue.Of(list.TakeAll())[0]();
 
-        await Assert.That(lazy.Value!.IsDisposed).IsTrue();
+        await Assert.That(RequiredValue.Of(lazy.Value).IsDisposed).IsTrue();
     }
 
     /// <summary>Verifies taking the actions clears the list.</summary>

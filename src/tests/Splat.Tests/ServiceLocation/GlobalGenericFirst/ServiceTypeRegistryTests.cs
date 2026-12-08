@@ -4,6 +4,8 @@
 
 using System.Runtime.CompilerServices;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the ServiceTypeRegistry class.</summary>
@@ -492,7 +494,7 @@ public partial class ServiceTypeRegistryTests
 
         // Assert
         await Assert.That(result).IsNotNull();
-        await Assert.That(result!.Id).IsEqualTo(1);
+        await Assert.That(RequiredValue.Of(result).Id).IsEqualTo(1);
         await Assert.That(result.Name).IsEqualTo("Test");
     }
 

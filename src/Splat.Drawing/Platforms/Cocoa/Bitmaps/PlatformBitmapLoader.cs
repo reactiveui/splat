@@ -36,9 +36,11 @@ public class PlatformBitmapLoader : IBitmapLoader
     private const string DecodeFailureMessage = "Failed to load image";
 
     /// <inheritdoc />
-    public Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight)
+    /// <exception cref="InvalidDataException">Thrown when the stream holds more than 128 MiB.</exception>
+    public async Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight)
     {
-        var data = NSData.FromStream(sourceStream);
+        var encoded = await EncodedImageReader.ReadAsync(sourceStream, EncodedImageReader.DefaultMaxEncodedBytes, CancellationToken.None).ConfigureAwait(false);
+        var data = NSData.FromArray(encoded.ToArray());
 
         var tcs = new TaskCompletionSource<IBitmap?>(TaskCreationOptions.RunContinuationsAsynchronously);
 #if UIKIT
@@ -47,7 +49,7 @@ public class PlatformBitmapLoader : IBitmapLoader
         Publish(tcs, () => DecodeData(data, desiredWidth, desiredHeight), StreamFailureMessage);
 #endif
 
-        return tcs.Task;
+        return await tcs.Task.ConfigureAwait(false);
     }
 
     /// <inheritdoc />

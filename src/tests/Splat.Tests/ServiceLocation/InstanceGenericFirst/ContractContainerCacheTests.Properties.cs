@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Property-based tests for <see cref="ContractContainerCache{T}"/>.</summary>
@@ -21,8 +23,8 @@ public partial class ContractContainerCacheTests
             var other = ContractContainerCache<ContainerPropertyService>.Get(new());
             var container = ContractContainerCache<ContainerPropertyService>.Get(new());
             var adapter = new ContractStoreAdapter(
-                (contract, service) => container.Add(service, contract!),
-                (contract, factory) => container.Add(factory, contract!),
+                (contract, service) => container.Add(service, RequiredValue.Of(contract)),
+                (contract, factory) => container.Add(factory, RequiredValue.Of(contract)),
                 container.RemoveCurrent,
                 container.Clear,
                 container.ClearAll,
@@ -34,9 +36,9 @@ public partial class ContractContainerCacheTests
 
             foreach (var contract in ContractStoreModel.NonNullContracts)
             {
-                other.Add(new ContainerPropertyService(operations.Length), contract!);
-                await Assert.That(container.HasRegistrations(contract!)).IsFalse();
-                await Assert.That(other.HasRegistrations(contract!)).IsTrue();
+                other.Add(new ContainerPropertyService(operations.Length), RequiredValue.Of(contract));
+                await Assert.That(container.HasRegistrations(contract)).IsFalse();
+                await Assert.That(other.HasRegistrations(contract)).IsTrue();
             }
         });
 }

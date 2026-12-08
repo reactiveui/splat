@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests;
 
 /// <summary>Tests for the assembly finder helpers.</summary>
@@ -73,7 +75,7 @@ public partial class AssemblyFinderTests
     public async Task AttemptToLoadTypeHandlesNull()
     {
         // Act
-        var result = AssemblyFinder.AttemptToLoadType<string>(null!);
+        var result = AssemblyFinder.AttemptToLoadType<string>(NullArgument.Of<string>(null));
 
         // Assert
         await Assert.That(result).IsNull();

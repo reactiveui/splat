@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using Splat.Builder;
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 namespace Splat.Tests.Logging;
@@ -52,5 +53,5 @@ public class SplatLoggerModuleCoverageTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConfigureWithNullResolverThrows() =>
-        await Assert.That(static () => new SplatLoggerModule().Configure(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new SplatLoggerModule().Configure(NullArgument.Of<IMutableDependencyResolver>(null))).Throws<ArgumentNullException>();
 }

@@ -26,7 +26,7 @@ internal static class RegistrationSnapshot
         var last = registrations[^1];
         if (last.TryGetFactory(out var factory))
         {
-            instance = factory.Invoke()!;
+            instance = factory.Invoke();
             return instance is not null;
         }
 

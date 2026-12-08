@@ -137,7 +137,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     public async Task GetServicesShouldReturnEmptyListWhenGetAllServicesReturnsNull()
     {
         // Arrange
-        using var resolver = new FuncDependencyResolver(static (_, _) => null!);
+        using var resolver = new FuncDependencyResolver(static (_, _) => NullArgument.Of<IEnumerable<object>>(null));
 
         // Act
         var result = resolver.GetServices<string>().ToList();
@@ -226,7 +226,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     public async Task HasRegistrationShouldReturnFalseWhenGetAllServicesReturnsNull()
     {
         // Arrange
-        using var resolver = new FuncDependencyResolver(static (_, _) => null!);
+        using var resolver = new FuncDependencyResolver(static (_, _) => NullArgument.Of<IEnumerable<object>>(null));
 
         // Act
         var result = resolver.HasRegistration<string>();
@@ -292,7 +292,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         resolver.Register(static () => "test", typeof(string));
 
         // Assert
-        await Assert.That(capturedFactory).IsNotNull();
+        await Assert.That(RequiredValue.Of(capturedFactory)).IsNotNull();
         await Assert.That(capturedType).IsEqualTo(typeof(string));
         await Assert.That(capturedContract).IsEqualTo(string.Empty);
     }
@@ -347,7 +347,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
             register: static (_, _, _) => { });
 
         // Act & Assert
-        await Assert.That(() => resolver.Register<string>(null!))
+        await Assert.That(() => resolver.Register(NullArgument.Of<Func<string?>>(null)))
             .Throws<ArgumentNullException>();
     }
 
@@ -383,7 +383,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
             register: static (_, _, _) => { });
 
         // Act & Assert
-        await Assert.That(() => resolver.RegisterLazySingleton<TestClass>(null!))
+        await Assert.That(() => resolver.RegisterLazySingleton(NullArgument.Of<Func<TestClass?>>(null)))
             .Throws<ArgumentNullException>();
     }
 
@@ -397,7 +397,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         Func<object?>? capturedFactory = null;
 
         using var resolver = new FuncDependencyResolver(
-            getAllServices: static (_, _) => null!, // Return null to avoid triggering factories during registration callbacks
+            getAllServices: static (_, _) => NullArgument.Of<IEnumerable<object>>(null), // Return null to avoid triggering factories during registration callbacks
             register: (factory, _, _) => capturedFactory = factory);
 
         // Act
@@ -408,10 +408,10 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         });
 
         // Assert - factory should be captured
-        await Assert.That(capturedFactory).IsNotNull();
+        await Assert.That(RequiredValue.Of(capturedFactory)).IsNotNull();
 
         // Call the factory twice to verify lazy singleton behavior
-        var value1 = capturedFactory!();
+        var value1 = capturedFactory();
         var value2 = capturedFactory();
 
         // Should only create once (lazy singleton)
@@ -565,7 +565,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         var resolver = new FuncDependencyResolver(static (_, _) => []);
 
         // Act & Assert
-        await Assert.That(() => resolver.ServiceRegistrationCallback<string>(null!))
+        await Assert.That(() => resolver.ServiceRegistrationCallback<string>(NullArgument.Of<Action<IDisposable>>(null)))
             .Throws<ArgumentNullException>();
     }
 
@@ -746,8 +746,8 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         resolver.Register<ITestInterface, TestClass>();
 
         // Assert
-        await Assert.That(capturedFactory).IsNotNull();
-        var instance1 = capturedFactory!();
+        await Assert.That(RequiredValue.Of(capturedFactory)).IsNotNull();
+        var instance1 = capturedFactory();
         var instance2 = capturedFactory();
 
         await Assert.That(instance1).IsTypeOf<TestClass>();
@@ -993,7 +993,7 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
     [Test]
     public async Task DisposeWithNullGetAllServicesDoesNotThrow()
     {
-        var resolver = new FuncDependencyResolver(getAllServices: null!);
+        var resolver = new FuncDependencyResolver(getAllServices: NullArgument.Of<Func<Type?, string?, IEnumerable<object>>>(null));
 
         await Assert.That(() =>
         {
@@ -1032,7 +1032,11 @@ public class FuncDependencyResolverTests : BaseDependencyResolverTests<FuncDepen
         string? contract)
     {
         var key = NormalizeKey(type, contract);
-        return services.TryGetValue(key, out var list) && list.Count > 0 ? [.. list.Select(static f => f()!)] : null!;
+
+        // The resolver treats a null sequence as "nothing registered", although the delegate type does not admit it.
+        return services.TryGetValue(key, out var list) && list.Count > 0
+            ? [.. list.Select(static f => f()).OfType<object>()]
+            : NullArgument.Of<IEnumerable<object>>(null);
     }
 
     /// <summary>Registers a factory for the given service type and contract.</summary>

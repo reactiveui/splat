@@ -38,18 +38,17 @@ public partial class RegistryResultsTests
         {
             cancellationToken.ThrowIfCancellationRequested();
             var wrapperRuns = 0;
-            var results = new object[kinds.Length];
+            var results = new object?[kinds.Length];
             var expected = new List<string>();
             var expectedNonNull = 0;
             for (var i = 0; i < kinds.Length; i++)
             {
                 var text = $"value{i}";
-                var index = i;
                 results[i] = kinds[i] switch
                 {
-                    NullKind => null!,
+                    NullKind => null,
                     StringKind => text,
-                    IntegerKind => index,
+                    IntegerKind => i,
                     WrappedStringKind => new NullServiceType(() =>
                     {
                         wrapperRuns++;

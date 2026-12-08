@@ -13,6 +13,12 @@
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Condition="$([MSBuild]::IsOsPlatform('Linux'))" />
   </ItemGroup>
 
+  <!-- The nullable test helpers, shared without referencing Splat.Common.Test and its Splat.Drawing dependency. -->
+  <ItemGroup>
+    <Compile Include="..\Splat.Common.Test\NullArgument.cs" Link="Shared\NullArgument.cs" />
+    <Compile Include="..\Splat.Common.Test\RequiredValue.cs" Link="Shared\RequiredValue.cs" />
+  </ItemGroup>
+
   <!-- The shipped targets do not travel over a project reference, so import them here to keep this
        project's output the same size as a consumer's. -->
   <Import Project="..\..\Splat.SkiaSharp\build\Splat.SkiaSharp.targets" />

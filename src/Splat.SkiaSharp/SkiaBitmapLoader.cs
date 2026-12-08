@@ -18,6 +18,12 @@ namespace Splat.SkiaSharp;
 [System.Diagnostics.DebuggerDisplay("SkiaBitmapLoader: {Sampling}")]
 public sealed class SkiaBitmapLoader : IBitmapLoader
 {
+    /// <summary>The default encoded-byte limit, 128 MiB.</summary>
+    private const long DefaultEncodedLimit = 134_217_728;
+
+    /// <summary>The default decoded-byte limit, 512 MiB.</summary>
+    private const long DefaultDecodedLimit = 536_870_912;
+
     /// <summary>The buffer size used when opening a file, matching the framework's own default.</summary>
     private const int FileBufferSize = 4096;
 
@@ -35,24 +41,68 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
 
     /// <summary>Initializes a new instance of the <see cref="SkiaBitmapLoader"/> class.</summary>
     /// <param name="sampling">The sampling to resize with. Skia offers nearest, linear and cubic resamplers.</param>
-    public SkiaBitmapLoader(SKSamplingOptions sampling) => _sampling = sampling;
+    public SkiaBitmapLoader(SKSamplingOptions sampling)
+        : this(sampling, DefaultMaxEncodedBytes, DefaultMaxDecodedBytes)
+    {
+    }
+
+    /// <summary>Initializes a new instance of the <see cref="SkiaBitmapLoader"/> class.</summary>
+    /// <param name="sampling">The sampling to resize with. Skia offers nearest, linear and cubic resamplers.</param>
+    /// <param name="maxEncodedBytes">The largest encoded image, in bytes, read from a stream.</param>
+    /// <param name="maxDecodedBytes">The most memory, in bytes, the decoded, turned and resized pixels may occupy at once.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when a limit is not positive, or <paramref name="maxEncodedBytes"/> is larger than an array can hold.</exception>
+    public SkiaBitmapLoader(SKSamplingOptions sampling, long maxEncodedBytes, long maxDecodedBytes)
+    {
+        ArgumentOutOfRangeExceptionHelper.ThrowIfNegativeOrZero(maxEncodedBytes);
+        ArgumentOutOfRangeExceptionHelper.ThrowIfGreaterThan(maxEncodedBytes, Array.MaxLength);
+        ArgumentOutOfRangeExceptionHelper.ThrowIfNegativeOrZero(maxDecodedBytes);
+
+        _sampling = sampling;
+        MaxEncodedBytes = maxEncodedBytes;
+        MaxDecodedBytes = maxDecodedBytes;
+    }
+
+    /// <summary>Gets the largest encoded image, in bytes, a loader reads from a stream unless told otherwise (128 MiB).</summary>
+    public static long DefaultMaxEncodedBytes { get; } = DefaultEncodedLimit;
+
+    /// <summary>Gets the most memory, in bytes, a loader lets the decoded pixels occupy at once unless told otherwise (512 MiB).</summary>
+    public static long DefaultMaxDecodedBytes { get; } = DefaultDecodedLimit;
 
     /// <summary>Gets the sampling this loader resizes with.</summary>
     public SKSamplingOptions Sampling => _sampling;
 
+    /// <summary>Gets the largest encoded image, in bytes, this loader reads from a stream.</summary>
+    public long MaxEncodedBytes { get; }
+
+    /// <summary>Gets the most memory, in bytes, the decoded, turned and resized pixels may occupy at once.</summary>
+    public long MaxDecodedBytes { get; }
+
     /// <inheritdoc />
+    /// <exception cref="InvalidDataException">Thrown when the stream or the decoded image is larger than this loader's limits.</exception>
     /// <remarks>
     /// Supplying both dimensions fits the image inside that box without distorting it; supplying one
     /// derives the other from the image's proportions. Only some codecs - JPEG in practice - can decode
     /// straight to a smaller size, so the rest are decoded whole and then resized.
     /// </remarks>
-    public async Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight) =>
+        Load(sourceStream, desiredWidth, desiredHeight, CancellationToken.None);
+
+    /// <summary>Loads a bitmap from a stream, applying the requested size and recorded orientation.</summary>
+    /// <param name="sourceStream">The stream to read the encoded image from.</param>
+    /// <param name="desiredWidth">The desired width, or null to leave it unconstrained.</param>
+    /// <param name="desiredHeight">The desired height, or null to leave it unconstrained.</param>
+    /// <param name="cancellationToken">Cancellation for reading the stream, also checked between native image operations.</param>
+    /// <returns>The decoded bitmap, or null when the stream does not contain a recognised image.</returns>
+    /// <exception cref="InvalidDataException">Thrown when the stream or the decoded image is larger than this loader's limits.</exception>
+    public async Task<IBitmap?> Load(Stream sourceStream, float? desiredWidth, float? desiredHeight, CancellationToken cancellationToken)
     {
         ArgumentExceptionHelper.ThrowIfNull(sourceStream);
 
-        using var data = await ReadAsync(sourceStream, CancellationToken.None).ConfigureAwait(false);
+        var encoded = await EncodedImageReader.ReadAsync(sourceStream, MaxEncodedBytes, cancellationToken).ConfigureAwait(false);
+        using var data = SKData.CreateCopy(encoded.AsSpan());
 
-        return Decode(data, desiredWidth, desiredHeight, _sampling, CancellationToken.None);
+        return Decode(data, desiredWidth, desiredHeight, _sampling, MaxDecodedBytes, cancellationToken);
     }
 
     /// <summary>Decodes an encoded image from memory, applying the requested size and recorded orientation.</summary>
@@ -70,6 +120,7 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     /// <param name="desiredHeight">The desired height, or null to leave it unconstrained.</param>
     /// <param name="cancellationToken">Cancellation checked between native image operations; an operation in progress cannot be interrupted.</param>
     /// <returns>The decoded bitmap, or null when the memory does not contain a recognised image.</returns>
+    /// <exception cref="InvalidDataException">Thrown when the memory or the decoded image is larger than this loader's limits.</exception>
     public IBitmap? LoadFromMemory(ReadOnlyMemory<byte> source, float? desiredWidth, float? desiredHeight, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -78,9 +129,14 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
             return null;
         }
 
+        if (source.Length > MaxEncodedBytes)
+        {
+            throw EncodedImageReader.TooLarge(MaxEncodedBytes);
+        }
+
         using var data = SKData.CreateCopy(source.Span);
 
-        return Decode(data, desiredWidth, desiredHeight, _sampling, cancellationToken);
+        return Decode(data, desiredWidth, desiredHeight, _sampling, MaxDecodedBytes, cancellationToken);
     }
 
     /// <inheritdoc />
@@ -207,9 +263,11 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
     /// <param name="desiredWidth">The requested width, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <param name="desiredHeight">The requested height, or <see langword="null"/> when the caller did not constrain it.</param>
     /// <param name="sampling">The sampling to resize with.</param>
+    /// <param name="maxDecodedBytes">The most memory, in bytes, the decoded, turned and resized pixels may occupy at once.</param>
     /// <param name="cancellationToken">Cancellation checked between image operations.</param>
     /// <returns>The decoded image, or <see langword="null"/> when no codec recognised the data.</returns>
-    internal static SkiaBitmap? Decode(SKData data, float? desiredWidth, float? desiredHeight, SKSamplingOptions sampling, CancellationToken cancellationToken)
+    /// <exception cref="InvalidDataException">Thrown when decoding would need more than <paramref name="maxDecodedBytes"/>.</exception>
+    internal static SkiaBitmap? Decode(SKData data, float? desiredWidth, float? desiredHeight, SKSamplingOptions sampling, long maxDecodedBytes, CancellationToken cancellationToken)
     {
         using var codec = CreateCodec(data, cancellationToken);
         if (codec is null)
@@ -221,19 +279,29 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
         var encoded = codec.Info.Size;
         var oriented = SwapsDimensions(origin) ? new SKSizeI(encoded.Height, encoded.Width) : encoded;
         var target = ChooseTargetSize(oriented, desiredWidth, desiredHeight);
+        var decodeInfo = codec.Info.WithSize(ChooseDecodeSize(codec, encoded, oriented, target));
+
+        // The header is cheap to read but its dimensions are chosen by whoever made the file, so a few
+        // kilobytes can claim billions of pixels. The budget is checked before Skia allocates any of them.
+        if (PeakDecodedBytes(decodeInfo, origin, target) > maxDecodedBytes)
+        {
+            throw new InvalidDataException($"Decoding the image would need more than the {maxDecodedBytes} byte limit.");
+        }
 
         SKBitmap? decoded = null;
         try
         {
-            decoded = DecodeAtLeast(codec, encoded, oriented, target, cancellationToken);
-            if (decoded is null)
+            cancellationToken.ThrowIfCancellationRequested();
+
+            // A recognized header does not guarantee that Skia can decode the pixel data, and Skia can also fail
+            // to resize it; either way there is no bitmap to return.
+            decoded = SKBitmap.Decode(codec, decodeInfo);
+            if (decoded is not null)
             {
-                // A recognized header does not guarantee that Skia can decode the pixel data.
-                return null;
+                decoded = ApplyEncodedOrigin(decoded, origin, sampling, cancellationToken);
+                decoded = ResizeTo(decoded, target, sampling, cancellationToken);
             }
 
-            decoded = ApplyEncodedOrigin(decoded, origin, sampling, cancellationToken);
-            decoded = ResizeTo(decoded, target, sampling, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             if (decoded is null)
             {
@@ -264,27 +332,44 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
         return SKCodec.Create(data);
     }
 
-    /// <summary>Decodes at the closest size at or above the target that the codec can produce directly.</summary>
+    /// <summary>Picks the closest size at or above the target that the codec can decode to directly.</summary>
     /// <param name="codec">The codec to decode with.</param>
     /// <param name="encoded">The encoded pixel dimensions.</param>
     /// <param name="oriented">The encoded dimensions as they will be displayed.</param>
     /// <param name="target">The size wanted, in display orientation.</param>
-    /// <param name="cancellationToken">Cancellation checked before decoding.</param>
-    /// <returns>The decoded bitmap, or null when the pixels cannot be decoded.</returns>
+    /// <returns>The size to decode to, in encoded orientation.</returns>
     /// <remarks>
     /// Only some codecs - JPEG in practice - support a scaled decode; the rest report their full size and
     /// are resized afterwards. Asking for a size the codec did not offer makes it refuse to decode at all,
     /// so the size has to come from the codec rather than from the caller.
     /// </remarks>
-    private static SKBitmap? DecodeAtLeast(SKCodec codec, SKSizeI encoded, SKSizeI oriented, SKSizeI target, CancellationToken cancellationToken)
+    private static SKSizeI ChooseDecodeSize(SKCodec codec, SKSizeI encoded, SKSizeI oriented, SKSizeI target)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-
         // Orientation only exchanges the two axes, so the linear scale factor is the same either way round.
         var scale = (float)target.Width / oriented.Width;
-        var scaled = scale >= 1F ? encoded : codec.GetScaledDimensions(scale);
+        return scale >= 1F ? encoded : codec.GetScaledDimensions(scale);
+    }
 
-        return SKBitmap.Decode(codec, codec.Info.WithSize(scaled));
+    /// <summary>Works out the most pixel memory a decode holds at once.</summary>
+    /// <param name="decodeInfo">The size and pixel format the codec decodes to.</param>
+    /// <param name="origin">The orientation the image recorded.</param>
+    /// <param name="target">The size the result is resized to.</param>
+    /// <returns>The peak number of bytes.</returns>
+    /// <remarks>
+    /// Turning the image upright holds the decoded and the turned copies together, and resizing holds a
+    /// copy of the decoded size and the resized result together, so the peak is the decoded size plus the
+    /// larger of the other two. Header dimensions are attacker-chosen, so the sum is worked out in
+    /// <see cref="Int128"/>: two 32-bit dimensions times a pixel size and doubled stays far below its range,
+    /// so no combination can overflow and wrap past the budget check.
+    /// </remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Int128 PeakDecodedBytes(SKImageInfo decodeInfo, SKEncodedOrigin origin, SKSizeI target)
+    {
+        Int128 bytesPerPixel = Math.Max(1, decodeInfo.BytesPerPixel);
+        var decoded = (Int128)decodeInfo.Width * decodeInfo.Height * bytesPerPixel;
+        var upright = origin == SKEncodedOrigin.TopLeft ? Int128.Zero : decoded;
+        var resized = (Int128)target.Width * target.Height * bytesPerPixel;
+        return decoded + Int128.Max(upright, resized);
     }
 
     /// <summary>Resizes to the target size, when the bitmap is not already that size.</summary>
@@ -306,19 +391,6 @@ public sealed class SkiaBitmapLoader : IBitmapLoader
         {
             return source.Resize(target, sampling);
         }
-    }
-
-    /// <summary>Reads a stream into memory Skia can decode from.</summary>
-    /// <param name="source">The stream to read.</param>
-    /// <param name="cancellationToken">Cancellation for reading the source stream.</param>
-    /// <returns>The stream's remaining content.</returns>
-    private static async Task<SKData> ReadAsync(Stream source, CancellationToken cancellationToken)
-    {
-        await using var buffer = new MemoryStream();
-
-        await source.CopyToAsync(buffer, cancellationToken).ConfigureAwait(false);
-
-        return SKData.CreateCopy(buffer.GetBuffer().AsSpan(0, (int)buffer.Length));
     }
 
     /// <summary>Scales one dimension by the ratio another was scaled by.</summary>

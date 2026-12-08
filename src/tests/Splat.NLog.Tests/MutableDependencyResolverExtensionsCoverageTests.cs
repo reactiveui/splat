@@ -33,8 +33,8 @@ public class MutableDependencyResolverExtensionsCoverageTests
 
         resolver.UseNLogWithWrappingFullLogger();
 
-        var logManager = (ILogManager)resolver.GetService(TestType.Erase(typeof(ILogManager)))!;
-        var logger = logManager.GetLogger(typeof(MutableDependencyResolverExtensionsCoverageTests));
+        var logManager = (ILogManager)RequiredValue.Of(resolver.GetService(TestType.Erase(typeof(ILogManager))));
+        var logger = RequiredValue.Of(logManager).GetLogger(typeof(MutableDependencyResolverExtensionsCoverageTests));
 
         await Assert.That(logger).IsNotNull();
         await Assert.That(logger).IsTypeOf<NLogLogger>();
@@ -43,10 +43,6 @@ public class MutableDependencyResolverExtensionsCoverageTests
     /// <summary>Verifies that the extension throws when invoked on a null resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UseNLogWithWrappingFullLoggerNullResolverThrows()
-    {
-        const IMutableDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.UseNLogWithWrappingFullLogger()).Throws<ArgumentNullException>();
-    }
+    public async Task UseNLogWithWrappingFullLoggerNullResolverThrows() =>
+        await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).UseNLogWithWrappingFullLogger()).Throws<ArgumentNullException>();
 }

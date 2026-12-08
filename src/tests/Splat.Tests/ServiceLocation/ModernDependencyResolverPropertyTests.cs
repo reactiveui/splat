@@ -41,11 +41,11 @@ public sealed class ModernDependencyResolverPropertyTests : BaseDependencyResolv
             cancellationToken.ThrowIfCancellationRequested();
             var (before, afterOriginal, afterDuplicate) = triple;
             using var original = new ModernDependencyResolver();
-            var originalModel = new List<string>[ContractCount];
+            var originalModel = new List<string>?[ContractCount];
             ApplyAll(original, originalModel, before, 0);
 
             using var duplicate = original.Duplicate();
-            var duplicateModel = originalModel.Select(static list => list is null ? null! : new List<string>(list)).ToArray();
+            var duplicateModel = originalModel.Select(static list => list is null ? null : new List<string>(list)).ToArray();
             await AssertMatchesAsync(duplicate, duplicateModel);
 
             ApplyAll(original, originalModel, afterOriginal, before.Length);
@@ -63,7 +63,7 @@ public sealed class ModernDependencyResolverPropertyTests : BaseDependencyResolv
     /// <param name="model">The model, one list per contract.</param>
     /// <param name="operations">The operations.</param>
     /// <param name="firstId">The number used to label the first registered value.</param>
-    private static void ApplyAll(ModernDependencyResolver resolver, List<string>[] model, (int Operation, int ContractIndex)[] operations, int firstId)
+    private static void ApplyAll(ModernDependencyResolver resolver, List<string>?[] model, (int Operation, int ContractIndex)[] operations, int firstId)
     {
         for (var i = 0; i < operations.Length; i++)
         {
@@ -96,7 +96,7 @@ public sealed class ModernDependencyResolverPropertyTests : BaseDependencyResolv
     /// <param name="resolver">The resolver.</param>
     /// <param name="model">The model, one list per contract.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-    private static async Task AssertMatchesAsync(ModernDependencyResolver resolver, List<string>[] model)
+    private static async Task AssertMatchesAsync(ModernDependencyResolver resolver, List<string>?[] model)
     {
         for (var contractIndex = 0; contractIndex < ContractCount; contractIndex++)
         {

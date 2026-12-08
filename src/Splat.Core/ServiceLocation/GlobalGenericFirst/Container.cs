@@ -47,7 +47,7 @@ internal static class Container<T>
     /// This is an O(1) operation. Snapshot rebuild is deferred until a read occurs.
     /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static void Add(T service) => Entries.Add(Registration<T>.FromInstance(service));
+    internal static void Add(T? service) => Entries.Add(Registration<T>.FromInstance(service));
 
     /// <summary>Adds a factory registration.</summary>
     /// <param name="factory">Factory delegate used to produce instances.</param>

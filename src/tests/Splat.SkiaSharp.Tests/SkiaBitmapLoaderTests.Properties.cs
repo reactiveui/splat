@@ -42,7 +42,7 @@ public sealed partial class SkiaBitmapLoaderTests
                     cancellationToken.ThrowIfCancellationRequested();
                     using var memory = loader.LoadFromMemory(bytes, height, width, cancellationToken);
                     await using var stream = new MemoryStream(bytes, writable: false);
-                    using var streamed = await loader.Load(stream, height, width);
+                    using var streamed = await loader.Load(stream, height, width, cancellationToken);
 
                     await Assert.That((memory?.Width, memory?.Height)).IsEqualTo((streamed?.Width, streamed?.Height));
                     if (ReferenceEquals(bytes, valid))

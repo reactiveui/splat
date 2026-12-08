@@ -2,13 +2,13 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
-using Splat.Log4Net;
-using Splat.Tests.Mocks;
-
 using log4net;
 using log4net.Core;
 using log4net.Layout;
 using log4net.Repository.Hierarchy;
+
+using IMockLogTarget = Splat.Tests.Mocks.IMockLogTarget;
+using Log4NetLogger = Splat.Log4Net.Log4NetLogger;
 
 namespace Splat.Tests.Logging;
 

@@ -6,6 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 namespace Splat.Tests.Logging;
@@ -22,7 +23,7 @@ public sealed class StaticLoggerTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConstructorWithNullLoggerThrowsArgumentNullException() =>
-        await Assert.That(static () => new StaticFullLogger(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new StaticFullLogger(NullArgument.Of<IFullLogger>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Base tests for the static logger.</summary>
     public abstract class BaseStaticLoggerTests

@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the ArrayHelpers class.</summary>
@@ -98,10 +100,10 @@ public partial class ArrayHelpersTests
 
         // Assert
         await Assert.That(result).IsNotNull();
-        await Assert.That(result!.Length).IsEqualTo(ThreeItems);
+        await Assert.That(RequiredValue.Of(result).Length).IsEqualTo(ThreeItems);
         for (int i = 0; i < items.Length; i++)
         {
-            await Assert.That(result[i]).IsEqualTo(items[i]);
+            await Assert.That(RequiredValue.Of(result)[i]).IsEqualTo(items[i]);
         }
     }
 

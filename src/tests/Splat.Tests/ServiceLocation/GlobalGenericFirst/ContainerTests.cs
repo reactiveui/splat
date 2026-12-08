@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation.GenericFirst;
 
 /// <summary>Tests for the Container&lt;T&gt; class.</summary>
@@ -375,7 +377,7 @@ public partial class ContainerTests
         // Assert
         await Assert.That(success).IsTrue();
         await Assert.That(result).IsEqualTo(service);
-        await Assert.That(result!.Id).IsEqualTo(1);
+        await Assert.That(RequiredValue.Of(result).Id).IsEqualTo(1);
         await Assert.That(result.Name).IsEqualTo("Test");
     }
 

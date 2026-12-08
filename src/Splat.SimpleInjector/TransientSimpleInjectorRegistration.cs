@@ -19,7 +19,11 @@ namespace Splat.SimpleInjector;
 internal sealed class TransientSimpleInjectorRegistration(
     Container container,
     Type implementationType,
-    Func<object?>? instanceCreator = null) : Registration(Lifestyle.Transient, container, implementationType, instanceCreator!)
+    Func<object?>? instanceCreator = null) : Registration(
+        Lifestyle.Transient,
+        container,
+        implementationType,
+        instanceCreator is null ? null : () => RegisteredDelegateResult.Require(instanceCreator(), implementationType))
 {
     public override Expression BuildExpression() => BuildTransientExpression();
 }

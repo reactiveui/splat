@@ -4,6 +4,8 @@
 
 using System.IO;
 
+using Splat.Common.Test;
+
 namespace Splat.Drawing.Tests;
 
 /// <summary>Unit tests covering how <see cref="DefaultPlatformModeDetector"/> decides that a designer is hosting the application.</summary>
@@ -90,7 +92,7 @@ public sealed class DesignModeDetectionTests
         var hostExecutablePath = DefaultPlatformModeDetector.HostExecutablePath;
 
         await Assert.That(hostExecutablePath).IsNotNullOrEmpty();
-        await Assert.That(new FileInfo(hostExecutablePath!).Name).IsNotEmpty();
+        await Assert.That(new FileInfo(RequiredValue.Of(hostExecutablePath)).Name).IsNotEmpty();
     }
 
     /// <summary>Verifies that the running test host is not mistaken for a design environment.</summary>
