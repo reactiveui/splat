@@ -4,13 +4,11 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Autofac" Version="9.3.4" />
+    <PackageVersion Include="Autofac" Version="9.3.5" />
     <PackageVersion Include="CsCheck" Version="5.0.2" />
-    <PackageVersion Include="DryIoc.Dll" Version="6.0.0" />
+    <PackageVersion Include="DryIoc.Dll" Version="6.0.1" />
     <PackageVersion Include="Exceptionless" Version="6.2.0" />
     <PackageVersion Include="log4net" Version="3.6.0" />
-    <PackageVersion Include="Microsoft.AppCenter.Analytics" Version="5.0.7" />
-    <PackageVersion Include="Microsoft.AppCenter.Crashes" Version="5.0.7" />
     <!-- Pinned at the latest 2.x: Microsoft.ApplicationInsights 3.x removed PageViewTelemetry,
          which Splat.ApplicationInsights exposes on its public API (OnViewNavigation/GetPageViewTelemetry). -->
     <PackageVersion Include="Microsoft.ApplicationInsights" Version="2.23.0" />
@@ -21,8 +19,8 @@
     <PackageVersion Include="Ninject" Version="3.3.6" />
     <PackageVersion Include="NLog" Version="6.2.2" />
     <PackageVersion Include="Prism.Core" Version="9.0.537" />
-    <PackageVersion Include="ReactiveUI.Disposables" Version="10.4.0" />
-    <PackageVersion Include="Serilog" Version="4.4.1" />
+    <PackageVersion Include="ReactiveUI.Disposables" Version="10.4.1" />
+    <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="SimpleInjector" Version="5.6.0" />
@@ -31,15 +29,14 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
-    <PackageVersion Include="StyleSharp.Analyzers" Version="5.2.0" />
-    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.2.0" />
-    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.2.0" />
+    <PackageVersion Include="StyleSharp.Analyzers" Version="5.5.4" />
+    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.5.4" />
+    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.5.4" />
     <PackageVersion Include="System.Net.Http" Version="4.3.4" />
     <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
-    <PackageVersion Include="TUnit" Version="1.90.3" />
+    <PackageVersion Include="TUnit" Version="1.90.6" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-    <PackageVersion Include="Microsoft.Testing.Platform.MSBuild" Version="2.5.3" />
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
   </ItemGroup>
 
@@ -51,7 +48,6 @@
         <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.0" />
         <PackageVersion Include="System.Collections.Immutable" Version="11.0.0" />
         <PackageVersion Include="System.Runtime.Serialization.Formatters" Version="11.0.0" />
-        <PackageVersion Include="System.Text.Json" Version="11.0.0" />
       </ItemGroup>
     </When>
     <When Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
@@ -61,7 +57,6 @@
         <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
         <PackageVersion Include="System.Collections.Immutable" Version="10.0.15" />
         <PackageVersion Include="System.Runtime.Serialization.Formatters" Version="10.0.15" />
-        <PackageVersion Include="System.Text.Json" Version="10.0.15" />
       </ItemGroup>
     </When>
     <Otherwise>
