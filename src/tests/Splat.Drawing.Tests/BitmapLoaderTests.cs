@@ -4,6 +4,8 @@
 #if !IS_SHARED_NET
 using System.IO;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests;
 
 /// <summary>Unit tests for the platform bitmap loader.</summary>
@@ -47,20 +49,19 @@ public sealed class BitmapLoaderTests
     [Arguments("splatlogo.bmp")]
     [Arguments("splatlogo.jpg")]
     [Arguments("splatlogo.png")]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2025:Do not pass 'IDisposable' instances into unawaited tasks", Justification = "Test so lack of dispose ok")]
     public async Task LoadSucceeds(string imageName)
     {
         var instance = new PlatformBitmapLoader();
 
         await using var sourceStream = GetStream(imageName);
+        using var bitmap = await instance.Load(sourceStream, LoadWidth, LoadHeight);
 
-        object? result = null;
-        await Assert.That(() => result = instance.Load(
-                sourceStream,
-                LoadWidth,
-                LoadHeight)).ThrowsNothing();
-
-        await Assert.That(result).IsNotNull();
+        using (Assert.Multiple())
+        {
+            await Assert.That(bitmap).IsNotNull();
+            await Assert.That(RequiredValue.Of(bitmap).Width).IsGreaterThan(0F);
+            await Assert.That(RequiredValue.Of(bitmap).Height).IsGreaterThan(0F);
+        }
     }
 
     /// <summary>Opens the named test image as a stream from the platform's resource store.</summary>
@@ -72,7 +73,7 @@ public sealed class BitmapLoaderTests
         return Android.App.Application.Context.Assets.Open(imageName);
 #else
         var assembly = typeof(BitmapLoaderTests).Assembly;
-        return assembly.GetManifestResourceStream(imageName)!;
+        return RequiredValue.Of(assembly.GetManifestResourceStream(imageName));
 #endif
     }
 }

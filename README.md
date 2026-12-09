@@ -802,14 +802,20 @@ You can then load your images in a cross platform way:
 ```cs
 //
 // Load an Image
-// This code even works in a Portable Library
 //
 
-var wc = new WebClient();
-Stream imageStream = wc.OpenRead("http://octodex.github.com/images/Professortocat_v2.png");
+// Share one HttpClient for the life of the app, use HTTPS, and cap the time and size of the download.
+private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30), MaxResponseContentBufferSize = 10 * 1024 * 1024 };
 
-// IBitmap is a type that provides basic image information such as dimensions
-IBitmap profileImage = await BitmapLoader.Current.Load(imageStream, null /* Use original width */, null /* Use original height */);
+public async Task<IBitmap?> LoadProfileImage(CancellationToken cancellationToken)
+{
+    // Buffers the body, failing once it passes MaxResponseContentBufferSize, and checks the status code.
+    var imageBytes = await Http.GetByteArrayAsync("https://octodex.github.com/images/Professortocat_v2.png", cancellationToken);
+
+    // IBitmap is a type that provides basic image information such as dimensions
+    using var imageStream = new MemoryStream(imageBytes);
+    return await BitmapLoader.Current.Load(imageStream, null /* Use original width */, null /* Use original height */);
+}
 ```
 
 Then later, in your View:

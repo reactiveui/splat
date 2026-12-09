@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using Serilog.Events;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.Logging;
 
 /// <summary>
@@ -32,70 +34,70 @@ public class SerilogFullLoggerExceptionOverloadTests
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task DebugExceptionMessageFallsBackFromMessageToExceptionToEmpty() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Debug(exception!, message), LogEventLevel.Debug);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Debug(NullArgument.Of(exception), message), LogEventLevel.Debug);
 
     /// <summary>Verifies the Info <c>(Exception, message)</c> overload and its message fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task InfoExceptionMessageFallsBackFromMessageToExceptionToEmpty() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Info(exception!, message), LogEventLevel.Information);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Info(NullArgument.Of(exception), message), LogEventLevel.Information);
 
     /// <summary>Verifies the Warn <c>(Exception, message)</c> overload and its message fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task WarnExceptionMessageFallsBackFromMessageToExceptionToEmpty() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Warn(exception!, message), LogEventLevel.Warning);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Warn(NullArgument.Of(exception), message), LogEventLevel.Warning);
 
     /// <summary>Verifies the Error <c>(Exception, message)</c> overload and its message fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task ErrorExceptionMessageFallsBackFromMessageToExceptionToEmpty() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Error(exception!, message), LogEventLevel.Error);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Error(NullArgument.Of(exception), message), LogEventLevel.Error);
 
     /// <summary>Verifies the Fatal <c>(Exception, message)</c> overload and its message fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task FatalExceptionMessageFallsBackFromMessageToExceptionToEmpty() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Fatal(exception!, message), LogEventLevel.Fatal);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.Fatal(NullArgument.Of(exception), message), LogEventLevel.Fatal);
 
     /// <summary>Verifies the <see cref="SerilogFullLogger.DebugException(string, Exception)"/> overload fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task DebugExceptionMessageFallsBackFromMessageToExceptionToEmptyOverload() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.DebugException(message, exception!), LogEventLevel.Debug);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.DebugException(message, NullArgument.Of(exception)), LogEventLevel.Debug);
 
     /// <summary>Verifies the <see cref="SerilogFullLogger.InfoException(string, Exception)"/> overload fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task InfoExceptionMessageFallsBackFromMessageToExceptionToEmptyOverload() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.InfoException(message, exception!), LogEventLevel.Information);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.InfoException(message, NullArgument.Of(exception)), LogEventLevel.Information);
 
     /// <summary>Verifies the <see cref="SerilogFullLogger.WarnException(string, Exception)"/> overload fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task WarnExceptionMessageFallsBackFromMessageToExceptionToEmptyOverload() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.WarnException(message, exception!), LogEventLevel.Warning);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.WarnException(message, NullArgument.Of(exception)), LogEventLevel.Warning);
 
     /// <summary>Verifies the <see cref="SerilogFullLogger.ErrorException(string, Exception)"/> overload fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task ErrorExceptionMessageFallsBackFromMessageToExceptionToEmptyOverload() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.ErrorException(message, exception!), LogEventLevel.Error);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.ErrorException(message, NullArgument.Of(exception)), LogEventLevel.Error);
 
     /// <summary>Verifies the <see cref="SerilogFullLogger.FatalException(string, Exception)"/> overload fallbacks.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public Task FatalExceptionMessageFallsBackFromMessageToExceptionToEmptyOverload() =>
-        AssertMessageFallbackAsync(static (logger, exception, message) => logger.FatalException(message, exception!), LogEventLevel.Fatal);
+        AssertMessageFallbackAsync(static (logger, exception, message) => logger.FatalException(message, NullArgument.Of(exception)), LogEventLevel.Fatal);
 
     /// <summary>Verifies the Debug deferred <c>(Exception, Func)</c> overload honours enablement.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -174,7 +176,7 @@ public class SerilogFullLoggerExceptionOverloadTests
     {
         var (logger, _) = RecordingSerilogSink.Create();
 
-        await Assert.That(() => logger.Debug(_exception, (Func<string>)null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => logger.Debug(_exception, NullArgument.Of<Func<string>>(null))).Throws<ArgumentNullException>();
     }
 
     /// <summary>Verifies the deferred <c>DebugException(Func, Exception)</c> overload rejects a null callback.</summary>
@@ -184,7 +186,7 @@ public class SerilogFullLoggerExceptionOverloadTests
     {
         var (logger, _) = RecordingSerilogSink.Create();
 
-        await Assert.That(() => logger.DebugException((Func<string>)null!, _exception)).Throws<ArgumentNullException>();
+        await Assert.That(() => logger.DebugException(NullArgument.Of<Func<string>>(null), _exception)).Throws<ArgumentNullException>();
     }
 
     /// <summary>Creates a logger that has every level below Fatal disabled.</summary>

@@ -35,8 +35,8 @@ public class NLogSplatModuleCoverageTests
 
         module.Configure(resolver);
 
-        var logManager = (ILogManager)resolver.GetService(TestType.Erase(typeof(ILogManager)))!;
-        var logger = logManager.GetLogger(typeof(NLogSplatModuleCoverageTests));
+        var logManager = (ILogManager)RequiredValue.Of(resolver.GetService(TestType.Erase(typeof(ILogManager))));
+        var logger = RequiredValue.Of(logManager).GetLogger(typeof(NLogSplatModuleCoverageTests));
 
         await Assert.That(logger).IsNotNull();
     }

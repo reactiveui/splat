@@ -38,9 +38,6 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// <summary>The mutable service collection used until the provider is built.</summary>
     private IServiceCollection? _serviceCollection;
 
-    /// <summary>Indicates whether the container has been built and can no longer be mutated.</summary>
-    private bool _isImmutable;
-
     /// <summary>The built service provider used for resolution once the container is immutable.</summary>
     private IServiceProvider? _serviceProvider;
 
@@ -73,14 +70,21 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Gets a value indicating whether the container was built from a provider and can no longer be mutated.
+    /// Only <see cref="UpdateContainer(IServiceProvider)"/> drops the service collection, so a missing collection means immutable.
+    /// </summary>
+    [MemberNotNullWhen(false, nameof(_serviceCollection))]
+    private bool IsImmutable => _serviceCollection is null;
+
     /// <summary>Updates this instance with a collection of configured services.</summary>
     /// <param name="services">An instance of <see cref="IServiceCollection"/>.</param>
-    /// <exception cref="InvalidOperationException">Thrown when <c>_isImmutable</c>.</exception>
+    /// <exception cref="InvalidOperationException">Thrown when <c>IsImmutable</c>.</exception>
     public void UpdateContainer(IServiceCollection services)
     {
         ArgumentExceptionHelper.ThrowIfNull(services);
 
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -114,7 +118,6 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
             _serviceProvider = serviceProvider;
             _serviceCollection = null;
-            _isImmutable = true;
         }
     }
 
@@ -222,7 +225,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// <inheritdoc />
     public virtual void Register(Func<object?> factory, Type? serviceType)
     {
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -233,10 +236,10 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         lock (_syncLock)
         {
-            _serviceCollection?.AddTransient(serviceType, _ =>
+            _serviceCollection?.AddTransient(serviceType, AllowNullResult(_ =>
             isNull
                 ? new NullServiceType(factory)
-                : factory()!);
+                : factory()));
 
             // required so that it gets rebuilt if not injected externally.
             DisposeServiceProvider(_serviceProvider);
@@ -253,7 +256,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
             return;
         }
 
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -264,10 +267,10 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         lock (_syncLock)
         {
-            _serviceCollection?.AddKeyedTransient(serviceType, contract, (_, _) =>
+            _serviceCollection?.AddKeyedTransient(serviceType, contract, AllowNullResult((_, _) =>
             isNull
                 ? new NullServiceType(factory)
-                : factory()!);
+                : factory()));
 
             // required so that it gets rebuilt if not injected externally.
             DisposeServiceProvider(_serviceProvider);
@@ -290,7 +293,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
         where TService : class
         where TImplementation : class, TService, new()
     {
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -316,7 +319,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
             return;
         }
 
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -334,7 +337,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// <inheritdoc/>
     public virtual void UnregisterCurrent(Type? serviceType)
     {
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -364,7 +367,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
             return;
         }
 
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -397,7 +400,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// <inheritdoc />
     public virtual void UnregisterAll(Type? serviceType)
     {
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -406,11 +409,9 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         lock (_syncLock)
         {
-            // A null collection would mean the container was already built from a provider and became immutable,
-            // a state rejected above, so the null-conditional simply keeps the nullable analyzer satisfied.
-            foreach (var descriptor in CollectUnkeyedDescriptors(serviceType))
+            foreach (var descriptor in CollectUnkeyedDescriptors(_serviceCollection, serviceType))
             {
-                _ = _serviceCollection!.Remove(descriptor);
+                _ = _serviceCollection.Remove(descriptor);
             }
 
             // required so that it gets rebuilt if not injected externally.
@@ -426,7 +427,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     /// </summary>
     /// <param name="serviceType">The service type to unregister.</param>
     /// <param name="contract">A value which will remove only objects registered with the same contract.</param>
-    /// <exception cref="InvalidOperationException">Thrown when <c>_isImmutable</c>.</exception>
+    /// <exception cref="InvalidOperationException">Thrown when <c>IsImmutable</c>.</exception>
     public virtual void UnregisterAll(Type? serviceType, string? contract)
     {
         if (contract is null)
@@ -435,7 +436,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
             return;
         }
 
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -444,11 +445,9 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         lock (_syncLock)
         {
-            // A null collection would mean the container was already built from a provider and became immutable,
-            // a state rejected above, so the null-conditional simply keeps the nullable analyzer satisfied.
-            foreach (var descriptor in CollectKeyedDescriptors(serviceType, contract))
+            foreach (var descriptor in CollectKeyedDescriptors(_serviceCollection, serviceType, contract))
             {
-                _ = _serviceCollection!.Remove(descriptor);
+                _ = _serviceCollection.Remove(descriptor);
             }
 
             // required so that it gets rebuilt if not injected externally.
@@ -489,7 +488,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     {
         serviceType ??= NullServiceType.CachedType;
 
-        if (!_isImmutable)
+        if (!IsImmutable)
         {
             return _serviceCollection?.Any(sd => !sd.IsKeyedService && sd.ServiceType == serviceType) == true;
         }
@@ -511,7 +510,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         serviceType ??= NullServiceType.CachedType;
 
-        return !_isImmutable ? _serviceCollection?.Any(sd => MatchesKeyedContract(serviceType, contract, sd)) == true : _serviceProvider is IKeyedServiceProvider keyedServiceProvider
+        return !IsImmutable ? _serviceCollection?.Any(sd => MatchesKeyedContract(serviceType, contract, sd)) == true : _serviceProvider is IKeyedServiceProvider keyedServiceProvider
                && keyedServiceProvider.GetKeyedService(serviceType, contract) is not null;
     }
 
@@ -528,14 +527,17 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     public void RegisterConstant<T>(T? value)
         where T : class
     {
-        if (_isImmutable)
+        // Microsoft.Extensions.DependencyInjection cannot hold a null instance; AddSingleton rejects it with the same exception.
+        ArgumentExceptionHelper.ThrowIfNull(value);
+
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
 
         lock (_syncLock)
         {
-            _serviceCollection?.AddSingleton<T>(value!);
+            _serviceCollection?.AddSingleton<T>(value);
 
             // required so that it gets rebuilt if not injected externally.
             DisposeServiceProvider(_serviceProvider);
@@ -553,14 +555,17 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
             return;
         }
 
-        if (_isImmutable)
+        // Microsoft.Extensions.DependencyInjection cannot hold a null instance; AddKeyedSingleton rejects it with the same exception.
+        ArgumentExceptionHelper.ThrowIfNull(value);
+
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
 
         lock (_syncLock)
         {
-            _serviceCollection?.AddKeyedSingleton<T>(contract, value!);
+            _serviceCollection?.AddKeyedSingleton<T>(contract, value);
 
             // required so that it gets rebuilt if not injected externally.
             DisposeServiceProvider(_serviceProvider);
@@ -572,7 +577,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     public void RegisterLazySingleton<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(Func<T?> valueFactory)
         where T : class
     {
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -581,7 +586,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         lock (_syncLock)
         {
-            _serviceCollection?.AddSingleton<T>(_ => lazy.Value!);
+            _serviceCollection?.AddSingleton(typeof(T), AllowNullResult(_ => lazy.Value));
 
             // required so that it gets rebuilt if not injected externally.
             DisposeServiceProvider(_serviceProvider);
@@ -599,7 +604,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
             return;
         }
 
-        if (_isImmutable)
+        if (IsImmutable)
         {
             throw new InvalidOperationException(ImmutableExceptionMessage);
         }
@@ -608,7 +613,7 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
 
         lock (_syncLock)
         {
-            _serviceCollection?.AddKeyedSingleton<T>(contract, (_, _) => lazy.Value!);
+            _serviceCollection?.AddKeyedSingleton(typeof(T), contract, AllowNullResult((_, _) => lazy.Value));
 
             // required so that it gets rebuilt if not injected externally.
             DisposeServiceProvider(_serviceProvider);
@@ -684,21 +689,46 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
                 continue;
             }
 
-            services.Add(isNull ? ((NullServiceType)service).Factory()! : service);
+            // A null-type factory may itself return null; the sequence holds non-null services only.
+            if ((isNull ? ((NullServiceType)service).Factory() : service) is { } value)
+            {
+                services.Add(value);
+            }
         }
 
         return services;
     }
 
+    /// <summary>
+    /// Converts a factory that may return <see langword="null"/> to the delegate type the service collection takes.
+    /// Microsoft.Extensions.DependencyInjection annotates factory results as non-null, but returns a null result to the
+    /// caller unchanged, and Splat's resolver contract allows null services. Nullability is not part of the runtime
+    /// delegate type, so the conversion keeps the factory exactly as it is.
+    /// </summary>
+    /// <param name="factory">The factory.</param>
+    /// <returns>The same factory, typed for the service collection.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Func<IServiceProvider, object> AllowNullResult(Func<IServiceProvider, object?> factory) =>
+        (Func<IServiceProvider, object>)(Delegate)factory;
+
+    /// <summary>
+    /// Converts a keyed factory that may return <see langword="null"/> to the delegate type the service collection takes.
+    /// See <see cref="AllowNullResult(Func{IServiceProvider, object?})"/>.
+    /// </summary>
+    /// <param name="factory">The factory.</param>
+    /// <returns>The same factory, typed for the service collection.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Func<IServiceProvider, object?, object> AllowNullResult(Func<IServiceProvider, object?, object?> factory) =>
+        (Func<IServiceProvider, object?, object>)(Delegate)factory;
+
     /// <summary>Copies out the unkeyed descriptors for a service type so the collection can be mutated while removing them.</summary>
+    /// <param name="services">The service collection to search.</param>
     /// <param name="serviceType">The service type to match.</param>
     /// <returns>The matching descriptors.</returns>
-    private List<ServiceDescriptor> CollectUnkeyedDescriptors(Type? serviceType)
+    private static List<ServiceDescriptor> CollectUnkeyedDescriptors(IServiceCollection services, Type? serviceType)
     {
-        // A null collection would mean the container was already built from a provider and became
-        // immutable, a state the caller rejects before reaching here.
         var matches = new List<ServiceDescriptor>();
-        foreach (var descriptor in _serviceCollection!)
+        foreach (var descriptor in services)
         {
             if (!descriptor.IsKeyedService && descriptor.ServiceType == serviceType)
             {
@@ -710,15 +740,14 @@ public class MicrosoftDependencyResolver : IDependencyResolver, IAsyncDisposable
     }
 
     /// <summary>Copies out the descriptors registered under a contract so the collection can be mutated while removing them.</summary>
+    /// <param name="services">The service collection to search.</param>
     /// <param name="serviceType">The service type to match.</param>
     /// <param name="contract">The contract the descriptor is keyed under.</param>
     /// <returns>The matching descriptors.</returns>
-    private List<ServiceDescriptor> CollectKeyedDescriptors(Type? serviceType, string? contract)
+    private static List<ServiceDescriptor> CollectKeyedDescriptors(IServiceCollection services, Type? serviceType, string? contract)
     {
-        // A null collection would mean the container was already built from a provider and became
-        // immutable, a state the caller rejects before reaching here.
         var matches = new List<ServiceDescriptor>();
-        foreach (var descriptor in _serviceCollection!)
+        foreach (var descriptor in services)
         {
             if (MatchesKeyedContract(serviceType, contract, descriptor))
             {

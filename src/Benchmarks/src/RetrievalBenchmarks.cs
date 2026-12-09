@@ -23,7 +23,7 @@ namespace Splat.Benchmarks;
 public class RetrievalBenchmarks
 {
     /// <summary>The resolver under test.</summary>
-    private IDependencyResolver _resolver = null!;
+    private IDependencyResolver _resolver = null;
 
     /// <summary>Gets or sets the resolver used by the benchmark.</summary>
     [ParamsAllValues]

@@ -40,6 +40,10 @@ namespace Splat;
 /// <list type="bullet">
 ///   <item><description>Constants and lazy singletons that implement <see cref="IDisposable"/> are disposed when this resolver instance is disposed.</description></item>
 ///   <item><description>Callback and disposal exceptions are suppressed during <see cref="Dispose()"/>.</description></item>
+///   <item><description>
+///     Disposing clears the process-wide registrations, as <see cref="Clear()"/> does, and later reads on the
+///     disposed instance throw <see cref="ObjectDisposedException"/>.
+///   </description></item>
 /// </list>
 /// </para>
 /// <para>
@@ -124,6 +128,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T? GetService<T>()
     {
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return default;
@@ -146,6 +152,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             return GetService<T>();
         }
 
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return default;
@@ -162,6 +170,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     /// <inheritdoc />
     public object? GetService(Type? serviceType)
     {
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return null;
@@ -174,6 +184,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     /// <inheritdoc />
     public object? GetService(Type? serviceType, string? contract)
     {
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return null;
@@ -186,6 +198,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     /// <inheritdoc />
     public IEnumerable<T> GetServices<T>()
     {
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return [];
@@ -206,6 +220,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             return GetServices<T>();
         }
 
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return [];
@@ -221,6 +237,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     /// <inheritdoc />
     public IEnumerable<object> GetServices(Type? serviceType)
     {
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return [];
@@ -238,6 +256,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             return GetServices(serviceType);
         }
 
+        ThrowIfDisposed();
+
         if (HasNeverRegistered())
         {
             return [];
@@ -248,18 +268,18 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
-    public bool HasRegistration<T>() => !HasNeverRegistered() && (Container<T>.HasRegistrations || ServiceTypeRegistry.HasRegistration(TypeCache<T>.Type));
+    public bool HasRegistration<T>() => !IsDisposedOrNeverRegistered() && (Container<T>.HasRegistrations || ServiceTypeRegistry.HasRegistration(TypeCache<T>.Type));
 
     /// <inheritdoc />
     public bool HasRegistration<T>(string? contract) =>
         contract is null
             ? HasRegistration<T>()
-            : !HasNeverRegistered() && (ContractContainer<T>.HasRegistrations(contract) || ServiceTypeRegistry.HasRegistration(TypeCache<T>.Type, contract));
+            : !IsDisposedOrNeverRegistered() && (ContractContainer<T>.HasRegistrations(contract) || ServiceTypeRegistry.HasRegistration(TypeCache<T>.Type, contract));
 
     /// <inheritdoc />
     public bool HasRegistration(Type? serviceType)
     {
-        if (HasNeverRegistered())
+        if (IsDisposedOrNeverRegistered())
         {
             return false;
         }
@@ -276,7 +296,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             return HasRegistration(serviceType);
         }
 
-        if (HasNeverRegistered())
+        if (IsDisposedOrNeverRegistered())
         {
             return false;
         }
@@ -294,7 +314,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         MarkRegistered();
 
         Container<T>.Add(factory);
-        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => factory()!);
+        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => factory());
 
         NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
@@ -314,7 +334,7 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
         MarkRegistered();
 
         ContractContainer<T>.Add(factory, contract);
-        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => factory()!, contract);
+        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => factory(), contract);
 
         NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
@@ -400,8 +420,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
 
         _disposals.AddIfDisposable(value);
 
-        Container<T>.Add(value!);
-        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => value!);
+        Container<T>.Add(value);
+        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => value);
 
         NotifyCallbackChanged(TypeCache<T>.Type, null);
     }
@@ -421,8 +441,8 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
 
         _disposals.AddIfDisposable(value);
 
-        ContractContainer<T>.Add(value!, contract);
-        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => value!, contract);
+        ContractContainer<T>.Add(value, contract);
+        ServiceTypeRegistry.Register(TypeCache<T>.Type, () => value, contract);
 
         NotifyCallbackChanged(TypeCache<T>.Type, contract);
     }
@@ -649,8 +669,9 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
             }
         }
 
-        // Clear global registry for non-generic lookups.
-        ServiceTypeRegistry.Clear();
+        // Registrations live in process-wide static containers, so they are cleared here as well. Otherwise another
+        // resolver instance could still hand out the constants and singletons that were just disposed above.
+        Clear();
     }
 
     /// <summary>Registers a clear action for a static generic container.</summary>
@@ -756,6 +777,16 @@ public sealed class GlobalGenericFirstDependencyResolver : IDependencyResolver
 
         _ = Interlocked.CompareExchange(ref _hasAnyRegistrations, 1, 0);
     }
+
+    /// <summary>Throws when this resolver has been disposed.</summary>
+    /// <exception cref="ObjectDisposedException">Thrown when the resolver has been disposed.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void ThrowIfDisposed() => ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
+
+    /// <summary>Returns <see langword="true"/> when this resolver is disposed or the process has never observed a registration.</summary>
+    /// <returns><see langword="true"/> when no registration can be reported; otherwise <see langword="false"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool IsDisposedOrNeverRegistered() => Volatile.Read(ref _disposed) != 0 || HasNeverRegistered();
 
     /// <summary>Removes the current or every generic registration of <typeparamref name="T"/>, and its registry copy.</summary>
     /// <typeparam name="T">The service type.</typeparam>

@@ -7,6 +7,7 @@
 using Exceptionless;
 
 using Splat.Builder;
+using Splat.Common.Test;
 
 namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
@@ -17,7 +18,7 @@ public sealed class ExceptionlessSplatModuleCoverageTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConstructorShouldThrowWhenClientIsNull() =>
-        await Assert.That(static () => new ExceptionlessSplatModule(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new ExceptionlessSplatModule(NullArgument.Of<ExceptionlessClient>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Verifies <see cref="ExceptionlessSplatModule.Configure(IMutableDependencyResolver)"/> registers an <see cref="ILogManager"/>.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -39,7 +40,7 @@ public sealed class ExceptionlessSplatModuleCoverageTests
     private static ExceptionlessClient CreateClient()
     {
         var client = new ExceptionlessClient();
-        client.Configuration.ApiKey = "someapikey";
+        client.Configuration.ApiKey = GeneratedApiKey.Create();
         client.Configuration.AddPlugin("cancel", static context => context.Cancel = true);
         return client;
     }

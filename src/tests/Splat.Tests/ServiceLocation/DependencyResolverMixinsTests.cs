@@ -35,12 +35,8 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that WithResolver throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task WithResolverWithNullResolverShouldThrow()
-    {
-        const IDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.WithResolver()).ThrowsExactly<ArgumentNullException>();
-    }
+    public async Task WithResolverWithNullResolverShouldThrow() =>
+        await Assert.That(static () => NullArgument.Of<IDependencyResolver>(null).WithResolver()).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that WithResolver temporarily overrides the active resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -144,13 +140,9 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterConstant throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterConstantTypeBasedWithNullResolverShouldThrow()
-    {
-        const IMutableDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.RegisterConstant(new TestService(), typeof(ITestService)))
+    public async Task RegisterConstantTypeBasedWithNullResolverShouldThrow() =>
+        await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).RegisterConstant(new TestService(), typeof(ITestService)))
             .ThrowsExactly<ArgumentNullException>();
-    }
 
     /// <summary>Verifies that the type-based RegisterConstant registers a constant instance.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -183,13 +175,9 @@ public sealed class DependencyResolverMixinsTests
     /// <summary>Verifies that the type-based RegisterLazySingleton throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterLazySingletonTypeBasedWithNullResolverShouldThrow()
-    {
-        const IMutableDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.RegisterLazySingleton(static () => new TestService(), typeof(ITestService)))
+    public async Task RegisterLazySingletonTypeBasedWithNullResolverShouldThrow() =>
+        await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).RegisterLazySingleton(static () => new TestService(), typeof(ITestService)))
             .ThrowsExactly<ArgumentNullException>();
-    }
 
     /// <summary>Verifies that the type-based RegisterLazySingleton defers creation until first resolution.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

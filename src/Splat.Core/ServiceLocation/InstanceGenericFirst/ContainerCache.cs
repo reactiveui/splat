@@ -99,7 +99,7 @@ internal static class ContainerCache<T>
         /// <summary>Registers a constant instance.</summary>
         /// <param name="service">The instance to register (may be <see langword="null"/>).</param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal void Add(T service) => _entry.Add(Registration<T>.FromInstance(service));
+        internal void Add(T? service) => _entry.Add(Registration<T>.FromInstance(service));
 
         /// <summary>Registers a factory delegate.</summary>
         /// <param name="factory">The factory used to produce instances.</param>

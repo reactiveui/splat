@@ -4,6 +4,8 @@
 
 using System.Runtime.CompilerServices;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="DisposalActions"/>.</summary>
@@ -19,7 +21,7 @@ public class DisposalActionsTests
 
         DisposalActions.ForLazy(lazy).Invoke();
 
-        await Assert.That(lazy.Value!.IsDisposed).IsTrue();
+        await Assert.That(RequiredValue.Of(lazy.Value).IsDisposed).IsTrue();
     }
 
     /// <summary>Verifies the action leaves a value that was never created uncreated.</summary>
@@ -60,7 +62,7 @@ public class DisposalActionsTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ForLazyWithNullLazyThrows() =>
-        await Assert.That(static () => DisposalActions.ForLazy<object>(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => DisposalActions.ForLazy(NullArgument.Of<Lazy<object?>>(null))).Throws<ArgumentNullException>();
 
     /// <summary>A disposable that records whether it was disposed.</summary>
     private sealed class TrackingDisposable : IDisposable

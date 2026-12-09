@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.Logging;
 
 /// <summary>Checks how the type, level and caller decorations compose.</summary>
@@ -20,7 +22,11 @@ public partial class WrappingPrefixLoggerTests
             var (message, caller, level) = sample;
             var expectedFailure = new InvalidOperationException(message);
             var logs = new List<(Exception Failure, string Message, Type Type, LogLevel Level)>();
-            var sink = new ActionLogger(null!, null!, null!, (failure, text, type, priority) => logs.Add((failure, text, type, priority)));
+            var sink = new ActionLogger(
+                NullArgument.Of<Action<string, LogLevel>>(null),
+                NullArgument.Of<Action<string, Type, LogLevel>>(null),
+                NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+                (failure, text, type, priority) => logs.Add((failure, text, type, priority)));
             var logger = new StaticFullLogger(new WrappingFullLogger(new WrappingPrefixLogger(new WrappingLogLevelLogger(sink), typeof(object))));
             logger.Write(expectedFailure, message, typeof(string), level, caller);
             sink.Write(message ?? string.Empty, level);

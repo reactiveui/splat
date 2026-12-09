@@ -324,10 +324,6 @@ public static class RectExtensions
         public Android.Graphics.RectF ToNative() { }
     }
 }
-public class Resource : _Microsoft.Android.Resource.Designer.Resource
-{
-    public Resource() { }
-}
 public static class ServiceLocationDrawingInitializationExtensions
 {
     extension(Splat.IMutableDependencyResolver resolver)

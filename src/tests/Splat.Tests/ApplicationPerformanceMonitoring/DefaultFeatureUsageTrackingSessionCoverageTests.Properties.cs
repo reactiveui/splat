@@ -35,7 +35,7 @@ public sealed partial class DefaultFeatureUsageTrackingSessionCoverageTests
             }
 
             await Assert.That(() => root.SubFeature(" \t")).Throws<ArgumentException>();
-            await Assert.That(() => root.SubFeature(null!)).Throws<ArgumentNullException>();
+            await Assert.That(() => root.SubFeature(NullArgument.Of<string>(null))).Throws<ArgumentNullException>();
         },
         threads: 1);
 }

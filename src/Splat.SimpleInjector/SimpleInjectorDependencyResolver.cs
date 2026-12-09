@@ -33,7 +33,9 @@ namespace Splat.SimpleInjector;
 /// <para>
 /// Service unregistration and registration callbacks are not supported, as SimpleInjector does not provide mechanisms
 /// for removing registrations or observing registration events after initial configuration. The resolver manages the
-/// lifetime of the underlying container and disposes it when the resolver is disposed.
+/// lifetime of the underlying container and disposes it when the resolver is disposed. Disposal also releases the
+/// contract constants and the contract lazy singletons that were created; later calls throw
+/// <see cref="ObjectDisposedException"/>.
 /// </para>
 /// </remarks>
 [System.Diagnostics.DebuggerDisplay("SimpleInjectorDependencyResolver: {_container}")]
@@ -58,6 +60,9 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     /// before the first resolution.</remarks>
     private readonly HashSet<Type> _collectionServiceTypes = [];
 
+    /// <summary>Disposal flag: 0 = not disposed, 1 = disposed.</summary>
+    private int _disposed;
+
     /// <summary>Initializes a new instance of the <see cref="SimpleInjectorDependencyResolver"/> class.</summary>
     /// <param name="container">The container.</param>
     /// <param name="initializer">The initializer.</param>
@@ -73,6 +78,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     /// <inheritdoc />
     public object? GetService(Type? serviceType)
     {
+        ThrowIfDisposed();
         serviceType ??= NullServiceType.CachedType;
         try
         {
@@ -88,7 +94,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
                 last = register;
             }
 
-            return last!;
+            return last;
         }
         catch (ActivationException)
         {
@@ -97,22 +103,37 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
-    public object? GetService(Type? serviceType, string? contract) =>
-        contract is null
-            ? GetService(serviceType)
-            : _contractFactories.ResolveLast(serviceType ?? NullServiceType.CachedType, contract);
+    public object? GetService(Type? serviceType, string? contract)
+    {
+        if (contract is null)
+        {
+            return GetService(serviceType);
+        }
+
+        ThrowIfDisposed();
+        return _contractFactories.ResolveLast(serviceType ?? NullServiceType.CachedType, contract);
+    }
 
     /// <inheritdoc/>
     public T? GetService<T>() =>
         (T?)GetService(typeof(T)); // SimpleInjector's generic methods require class constraint, so we always use the non-generic version
 
     /// <inheritdoc/>
-    public T? GetService<T>(string? contract) =>
-        contract is null ? GetService<T>() : _contractFactories.ResolveLast<T>(contract);
+    public T? GetService<T>(string? contract)
+    {
+        if (contract is null)
+        {
+            return GetService<T>();
+        }
+
+        ThrowIfDisposed();
+        return _contractFactories.ResolveLast<T>(contract);
+    }
 
     /// <inheritdoc />
     public IEnumerable<object> GetServices(Type? serviceType)
     {
+        ThrowIfDisposed();
         serviceType ??= NullServiceType.CachedType;
         try
         {
@@ -130,10 +151,16 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     }
 
     /// <inheritdoc />
-    public IEnumerable<object> GetServices(Type? serviceType, string? contract) =>
-        contract is null
-            ? GetServices(serviceType)
-            : _contractFactories.ResolveAll(serviceType ?? NullServiceType.CachedType, contract);
+    public IEnumerable<object> GetServices(Type? serviceType, string? contract)
+    {
+        if (contract is null)
+        {
+            return GetServices(serviceType);
+        }
+
+        ThrowIfDisposed();
+        return _contractFactories.ResolveAll(serviceType ?? NullServiceType.CachedType, contract);
+    }
 
     /// <inheritdoc/>
     /// <remarks>SimpleInjector's generic methods require a class constraint, so the non-generic overload does the work.</remarks>
@@ -158,6 +185,11 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     /// <inheritdoc />
     public bool HasRegistration(Type? serviceType)
     {
+        if (IsDisposed())
+        {
+            return false;
+        }
+
         serviceType ??= NullServiceType.CachedType;
 
         lock (_lockObject)
@@ -175,7 +207,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     public bool HasRegistration(Type? serviceType, string? contract) =>
         contract is null
             ? HasRegistration(serviceType)
-            : _contractFactories.Contains(serviceType ?? NullServiceType.CachedType, contract);
+            : !IsDisposed() && _contractFactories.Contains(serviceType ?? NullServiceType.CachedType, contract);
 
     /// <inheritdoc/>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -184,7 +216,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
 
     /// <inheritdoc/>
     public bool HasRegistration<T>(string? contract) =>
-        contract is null ? HasRegistration<T>() : _contractFactories.Contains(typeof(T), contract);
+        contract is null ? HasRegistration<T>() : !IsDisposed() && _contractFactories.Contains(typeof(T), contract);
 
     /// <inheritdoc />
     /// <exception cref="InvalidOperationException">The container has already resolved a service and can no longer be changed.</exception>
@@ -212,6 +244,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
         }
 
         ArgumentExceptionHelper.ThrowIfNull(factory);
+        ThrowIfDisposed();
 
         var isNull = serviceType is null;
 
@@ -239,6 +272,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
+        ThrowIfDisposed();
         _contractFactories.AddFactory(contract, factory);
     }
 
@@ -260,6 +294,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
+        ThrowIfDisposed();
         _contractFactories.AddImplementation<TService, TImplementation>(contract);
     }
 
@@ -348,6 +383,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
+        ThrowIfDisposed();
         _contractFactories.AddConstant(contract, value);
     }
 
@@ -357,7 +393,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     {
         ArgumentExceptionHelper.ThrowIfNull(valueFactory);
 
-        _container.RegisterSingleton(() => valueFactory()!);
+        _container.RegisterSingleton(() => RegisteredDelegateResult.Require(valueFactory(), typeof(T)));
     }
 
     /// <inheritdoc/>
@@ -370,6 +406,7 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
             return;
         }
 
+        ThrowIfDisposed();
         _contractFactories.AddLazySingleton(contract, valueFactory);
     }
 
@@ -384,13 +421,24 @@ public class SimpleInjectorDependencyResolver : IDependencyResolver
     /// <param name="disposing">Whether or not the instance is disposing.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (!disposing)
+        if (!disposing || Interlocked.Exchange(ref _disposed, 1) != 0)
         {
             return;
         }
 
+        // Contract registrations live beside the container, so the container's own disposal does not release them.
+        _contractFactories.Detach();
         _container.Dispose();
     }
+
+    /// <summary>Returns whether this resolver has been disposed.</summary>
+    /// <returns><see langword="true"/> once the resolver has been disposed; otherwise <see langword="false"/>.</returns>
+    private bool IsDisposed() => Volatile.Read(ref _disposed) != 0;
+
+    /// <summary>Throws when this resolver has been disposed.</summary>
+    /// <exception cref="ObjectDisposedException">Thrown when the resolver has been disposed.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void ThrowIfDisposed() => ObjectDisposedExceptionHelper.ThrowIf(IsDisposed(), this);
 
     /// <summary>Registers the collection of factories captured by the initializer into the underlying container.</summary>
     /// <param name="initializer">The initializer containing the registered factories to apply to the container.</param>

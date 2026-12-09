@@ -14,9 +14,6 @@ public sealed partial class InternalLocatorTests
     /// <summary>The internal locator scope created for the duration of each test.</summary>
     private InternalLocatorScope? _scope;
 
-    /// <summary>The internal locator under test, obtained from the current scope.</summary>
-    private InternalLocator _locator = null!;
-
     /// <summary>Marker service interface used by the tests.</summary>
     private interface ITestService
     {
@@ -24,13 +21,12 @@ public sealed partial class InternalLocatorTests
         string Name { get; }
     }
 
+    /// <summary>Gets the internal locator under test, obtained from the current scope.</summary>
+    private InternalLocator Locator => RequiredValue.Of(_scope).Locator;
+
     /// <summary>Creates a fresh locator scope before each test.</summary>
     [Before(Test)]
-    public void SetUp()
-    {
-        _scope = new();
-        _locator = _scope.Locator;
-    }
+    public void SetUp() => _scope = new();
 
     /// <summary>Disposes the locator scope after each test.</summary>
     [After(Test)]
@@ -45,24 +41,25 @@ public sealed partial class InternalLocatorTests
     [Test]
     public async Task ConstructorShouldInitializeWithDefaultResolver()
     {
-        await Assert.That(_locator.Internal).IsNotNull();
-        await Assert.That(_locator.Internal).IsTypeOf<InstanceGenericFirstDependencyResolver>();
+        await Assert.That(Locator.Internal).IsNotNull();
+        await Assert.That(Locator.Internal).IsTypeOf<InstanceGenericFirstDependencyResolver>();
     }
 
     /// <summary>Verifies that Current returns the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CurrentShouldReturnInternal() => await Assert.That(_locator.Current).IsEqualTo(_locator.Internal);
+    public async Task CurrentShouldReturnInternal() => await Assert.That(Locator.Current).IsEqualTo(Locator.Internal);
 
     /// <summary>Verifies that CurrentMutable returns the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task CurrentMutableShouldReturnInternal() => await Assert.That(_locator.CurrentMutable).IsEqualTo(_locator.Internal);
+    public async Task CurrentMutableShouldReturnInternal() => await Assert.That(Locator.CurrentMutable).IsEqualTo(Locator.Internal);
 
     /// <summary>Verifies that SetLocator throws when the resolver is null.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocatorWithNullResolverShouldThrowArgumentNullException() => await Assert.That(() => _locator.SetLocator(null!)).ThrowsExactly<ArgumentNullException>();
+    public async Task SetLocatorWithNullResolverShouldThrowArgumentNullException() =>
+        await Assert.That(() => Locator.SetLocator(NullArgument.Of<IDependencyResolver>(null))).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that SetLocator updates the internal resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -70,14 +67,14 @@ public sealed partial class InternalLocatorTests
     public async Task SetLocatorShouldUpdateInternal()
     {
         var newResolver = new FuncDependencyResolver(
-            static (_, _) => null!,
+            static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
             static (_, _, _) => { },
             static (_, _) => { },
             static (_, _) => { });
 
-        _locator.SetLocator(newResolver);
+        Locator.SetLocator(newResolver);
 
-        await Assert.That(_locator.Internal).IsEqualTo(newResolver);
+        await Assert.That(Locator.Internal).IsEqualTo(newResolver);
     }
 
     /// <summary>Verifies that SetLocator invokes registered change callbacks.</summary>
@@ -87,15 +84,15 @@ public sealed partial class InternalLocatorTests
     {
         var callbackInvoked = false;
 
-        _ = _locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
+        _ = Locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
         callbackInvoked = false; // Reset after initial registration
 
         var newResolver = new FuncDependencyResolver(
-            static (_, _) => null!,
+            static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
             static (_, _, _) => { },
             static (_, _) => { },
             static (_, _) => { });
-        _locator.SetLocator(newResolver);
+        Locator.SetLocator(newResolver);
 
         await Assert.That(callbackInvoked).IsTrue();
     }
@@ -107,17 +104,17 @@ public sealed partial class InternalLocatorTests
     {
         var callbackInvoked = false;
 
-        _ = _locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
+        _ = Locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
         callbackInvoked = false; // Reset after initial registration
 
-        using (_locator.SuppressResolverCallbackChangedNotifications())
+        using (Locator.SuppressResolverCallbackChangedNotifications())
         {
             var newResolver = new FuncDependencyResolver(
-                static (_, _) => null!,
+                static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
                 static (_, _, _) => { },
                 static (_, _) => { },
                 static (_, _) => { });
-            _locator.SetLocator(newResolver);
+            Locator.SetLocator(newResolver);
 
             await Assert.That(callbackInvoked).IsFalse();
         }
@@ -128,7 +125,7 @@ public sealed partial class InternalLocatorTests
     /// <remarks>InternalLocator does not validate the parameter, so the null reaches the delegate invocation.</remarks>
     [Test]
     public async Task RegisterResolverCallbackChangedWithNullCallbackShouldThrowNullReferenceException() =>
-        await Assert.That(() => _locator.RegisterResolverCallbackChanged(null!)).ThrowsExactly<NullReferenceException>();
+        await Assert.That(() => Locator.RegisterResolverCallbackChanged(NullArgument.Of<Action>(null))).ThrowsExactly<NullReferenceException>();
 
     /// <summary>Verifies that RegisterResolverCallbackChanged invokes the callback immediately.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -137,7 +134,7 @@ public sealed partial class InternalLocatorTests
     {
         var callbackInvoked = false;
 
-        _ = _locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
+        _ = Locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
 
         await Assert.That(callbackInvoked).IsTrue();
     }
@@ -149,17 +146,17 @@ public sealed partial class InternalLocatorTests
     {
         var callCount = 0;
 
-        var subscription = _locator.RegisterResolverCallbackChanged(() => callCount++);
+        var subscription = Locator.RegisterResolverCallbackChanged(() => callCount++);
         callCount = 0; // Reset after initial registration
 
         subscription.Dispose();
 
         var newResolver = new FuncDependencyResolver(
-            static (_, _) => null!,
+            static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
             static (_, _, _) => { },
             static (_, _) => { },
             static (_, _) => { });
-        _locator.SetLocator(newResolver);
+        Locator.SetLocator(newResolver);
 
         await Assert.That(callCount).IsEqualTo(0);
     }
@@ -172,18 +169,18 @@ public sealed partial class InternalLocatorTests
         var callback1Invoked = false;
         var callback2Invoked = false;
 
-        _ = _locator.RegisterResolverCallbackChanged(() => callback1Invoked = true);
-        _ = _locator.RegisterResolverCallbackChanged(() => callback2Invoked = true);
+        _ = Locator.RegisterResolverCallbackChanged(() => callback1Invoked = true);
+        _ = Locator.RegisterResolverCallbackChanged(() => callback2Invoked = true);
 
         callback1Invoked = false;
         callback2Invoked = false;
 
         var newResolver = new FuncDependencyResolver(
-            static (_, _) => null!,
+            static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
             static (_, _, _) => { },
             static (_, _) => { },
             static (_, _) => { });
-        _locator.SetLocator(newResolver);
+        Locator.SetLocator(newResolver);
 
         await Assert.That(callback1Invoked).IsTrue();
         await Assert.That(callback2Invoked).IsTrue();
@@ -194,14 +191,14 @@ public sealed partial class InternalLocatorTests
     [Test]
     public async Task SuppressResolverCallbackChangedNotificationsShouldDisableCallbacks()
     {
-        await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
+        await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
 
-        using (_locator.SuppressResolverCallbackChangedNotifications())
+        using (Locator.SuppressResolverCallbackChangedNotifications())
         {
-            await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
+            await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
         }
 
-        await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
+        await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
     }
 
     /// <summary>Verifies that suppression scopes can be nested.</summary>
@@ -209,19 +206,19 @@ public sealed partial class InternalLocatorTests
     [Test]
     public async Task SuppressResolverCallbackChangedNotificationsCanBeNested()
     {
-        using (_locator.SuppressResolverCallbackChangedNotifications())
+        using (Locator.SuppressResolverCallbackChangedNotifications())
         {
-            await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
+            await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
 
-            using (_locator.SuppressResolverCallbackChangedNotifications())
+            using (Locator.SuppressResolverCallbackChangedNotifications())
             {
-                await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
+                await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
             }
 
-            await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
+            await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsFalse();
         }
 
-        await Assert.That(_locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
+        await Assert.That(Locator.AreResolverCallbackChangedNotificationsEnabled()).IsTrue();
     }
 
     /// <summary>Verifies that a callback registered while suppressed is not invoked immediately.</summary>
@@ -231,9 +228,9 @@ public sealed partial class InternalLocatorTests
     {
         var callbackInvoked = false;
 
-        using (_locator.SuppressResolverCallbackChangedNotifications())
+        using (Locator.SuppressResolverCallbackChangedNotifications())
         {
-            _ = _locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
+            _ = Locator.RegisterResolverCallbackChanged(() => callbackInvoked = true);
 
             await Assert.That(callbackInvoked).IsFalse();
         }
@@ -292,7 +289,7 @@ public sealed partial class InternalLocatorTests
     {
         var callCount = 0;
 
-        _ = _locator.RegisterResolverCallbackChanged(() =>
+        _ = Locator.RegisterResolverCallbackChanged(() =>
         {
             callCount++;
             if (callCount != 1)
@@ -302,11 +299,11 @@ public sealed partial class InternalLocatorTests
 
             // This would cause a deadlock if the implementation doesn't handle it
             var anotherResolver = new FuncDependencyResolver(
-                static (_, _) => null!,
+                static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
                 static (_, _, _) => { },
                 static (_, _) => { },
                 static (_, _) => { });
-            _locator.SetLocator(anotherResolver);
+            Locator.SetLocator(anotherResolver);
         });
 
         // Should complete without deadlock
@@ -320,12 +317,12 @@ public sealed partial class InternalLocatorTests
     {
         // This test covers the early return path in the constructor's callback
         // when CurrentMutable is null. This can happen during disposal or in edge cases.
-        var locator = new InternalLocator { Internal = null! };
+        var locator = new InternalLocator { Internal = NullArgument.Of<IDependencyResolver>(null) };
 
         // Now trigger a resolver change which will invoke the constructor's callback
         // The callback should handle CurrentMutable being null gracefully
         var newResolver = new FuncDependencyResolver(
-            static (_, _) => null!,
+            static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
             static (_, _, _) => { },
             static (_, _) => { },
             static (_, _) => { });

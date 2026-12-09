@@ -537,7 +537,7 @@ public sealed partial class NLogLogger : IFullLogger, IDisposable
         var levels = new LogLevel[values.Length];
         for (var i = 0; i < values.Length; i++)
         {
-            levels[i] = (LogLevel)values.GetValue(i)!;
+            levels[i] = (LogLevel)values.GetValue(i);
         }
 
         return levels;

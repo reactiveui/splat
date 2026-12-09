@@ -28,20 +28,15 @@ internal static class AssemblyFinder
         Justification = "T is the caller-supplied target type to instantiate; it is identified by its fully qualified name string, not a value of type T, so it cannot appear in the parameter list.")]
     internal static T? AttemptToLoadType<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] T>(string fullTypeName)
     {
-        var thisType = typeof(AssemblyFinder);
-
-        // AssemblyQualifiedName is null only for a generic type parameter; AssemblyFinder is a concrete
-        // non-generic type, so it is always populated here.
-        var thisTypeName = thisType.AssemblyQualifiedName!;
+        var thisAssemblyName = typeof(AssemblyFinder).Assembly.GetName().FullName;
 
         AssemblyName[] toSearch =
         [
+            new(thisAssemblyName),
 #if NET6_0_OR_GREATER
-            new(thisTypeName.Replace($"{thisType.FullName}, ", string.Empty, StringComparison.CurrentCulture)),
-            new(thisTypeName.Replace($"{thisType.FullName}, ", string.Empty, StringComparison.CurrentCulture).Replace(".Portable", string.Empty, StringComparison.CurrentCulture)),
+            new(thisAssemblyName.Replace(".Portable", string.Empty, StringComparison.Ordinal)),
 #else
-            new(thisTypeName.Replace($"{thisType.FullName}, ", string.Empty)),
-            new(thisTypeName.Replace($"{thisType.FullName}, ", string.Empty).Replace(".Portable", string.Empty)),
+            new(thisAssemblyName.Replace(".Portable", string.Empty)),
 #endif
         ];
 

@@ -15,6 +15,10 @@
     <ProjectReference Include="..\Splat.Drawing\Splat.Drawing.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The bounded stream reader is shared as source: it is internal to Splat.Drawing, and a production assembly gets no friend access. -->
+    <Compile Include="..\Splat.Drawing\Bitmaps\EncodedImageReader.cs" Link="Bitmaps\EncodedImageReader.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Splat.SkiaSharp.Tests" />
   </ItemGroup>
   <!-- Shipped to consumers, and imported here so this repository's own output matches theirs. -->

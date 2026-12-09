@@ -6,6 +6,8 @@ using System.IO;
 
 using SkiaSharp;
 
+using Splat.Common.Test;
+
 namespace Splat.SkiaSharp.Tests;
 
 /// <summary>Unit tests for <see cref="SkiaBitmapLoader"/>.</summary>
@@ -39,7 +41,7 @@ public sealed partial class SkiaBitmapLoaderTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(bitmap!.Width).IsEqualTo((float)SourceWidth);
+            await Assert.That(RequiredValue.Of(bitmap).Width).IsEqualTo((float)SourceWidth);
             await Assert.That(bitmap.Height).IsEqualTo((float)SourceHeight);
         }
     }
@@ -80,13 +82,13 @@ public sealed partial class SkiaBitmapLoaderTests
         ReadOnlyMemory<byte> source = padded.AsMemory(1, image.Length);
         await using var stream = TestImages.OpenStream(SourceWidth, SourceHeight, format);
 
-        using var expected = await loader.Load(stream, SourceHeight, SourceHeight);
+        using var expected = await loader.Load(stream, SourceHeight, SourceHeight, cancellationToken);
         using var actual = loader.LoadFromMemory(source, SourceHeight, SourceHeight, cancellationToken);
 
         using (Assert.Multiple())
         {
             await Assert.That(actual).IsNotNull();
-            await Assert.That(actual!.Width).IsEqualTo(expected!.Width);
+            await Assert.That(RequiredValue.Of(actual).Width).IsEqualTo(RequiredValue.Of(expected).Width);
             await Assert.That(actual.Height).IsEqualTo(expected.Height);
         }
     }
@@ -108,15 +110,15 @@ public sealed partial class SkiaBitmapLoaderTests
         var loader = new SkiaBitmapLoader();
         var image = TestImages.EncodeWithOrientation(SourceWidth, SourceHeight, orientation);
         await using var stream = new MemoryStream(image, writable: false);
-        using var expected = (SkiaBitmap)(await loader.Load(stream, null, null))!;
-        using var actual = (SkiaBitmap)loader.LoadFromMemory(image, null, null)!;
+        using var expected = (SkiaBitmap)RequiredValue.Of(await loader.Load(stream, null, null));
+        using var actual = (SkiaBitmap)RequiredValue.Of(loader.LoadFromMemory(image, null, null));
 
         using (Assert.Multiple())
         {
-            await Assert.That(actual.Width).IsEqualTo(expected.Width);
+            await Assert.That(RequiredValue.Of(actual).Width).IsEqualTo(RequiredValue.Of(expected).Width);
             await Assert.That(actual.Height).IsEqualTo(expected.Height);
             await Assert.That(actual.EncodedOrigin).IsEqualTo(expected.EncodedOrigin);
-            await Assert.That(actual.Inner!.GetPixelSpan().SequenceEqual(expected.Inner!.GetPixelSpan())).IsTrue();
+            await Assert.That(RequiredValue.Of(actual.Inner).GetPixelSpan().SequenceEqual(RequiredValue.Of(expected.Inner).GetPixelSpan())).IsTrue();
         }
     }
 
@@ -148,7 +150,7 @@ public sealed partial class SkiaBitmapLoaderTests
         await using var stream = new MemoryStream(image, 0, JpegSignatureLength, writable: false);
 
         using var fromMemory = loader.LoadFromMemory(image.AsMemory(0, JpegSignatureLength), null, null, cancellationToken);
-        using var fromStream = await loader.Load(stream, null, null);
+        using var fromStream = await loader.Load(stream, null, null, cancellationToken);
 
         await Assert.That(fromMemory).IsNull();
         await Assert.That(fromStream).IsNull();
@@ -202,7 +204,7 @@ public sealed partial class SkiaBitmapLoaderTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(bitmap!.Width).IsEqualTo((float)expectedWidth);
+            await Assert.That(RequiredValue.Of(bitmap).Width).IsEqualTo((float)expectedWidth);
             await Assert.That(bitmap.Height).IsEqualTo((float)expectedHeight);
             await Assert.That(bitmap.Width / bitmap.Height).IsEqualTo((float)SourceWidth / SourceHeight).Within(AspectTolerance);
         }
@@ -239,7 +241,7 @@ public sealed partial class SkiaBitmapLoaderTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(bitmap!.Width).IsEqualTo((float)expectedWidth);
+            await Assert.That(RequiredValue.Of(bitmap).Width).IsEqualTo((float)expectedWidth);
             await Assert.That(bitmap.Height).IsEqualTo((float)expectedHeight);
             await Assert.That(((SkiaBitmap)bitmap).EncodedOrigin).IsEqualTo(expectedOrigin);
         }
@@ -265,7 +267,7 @@ public sealed partial class SkiaBitmapLoaderTests
     {
         var loader = new SkiaBitmapLoader();
 
-        await Assert.That(async () => await loader.Load(null!, null, null)).Throws<ArgumentNullException>();
+        await Assert.That(async () => await loader.Load(NullArgument.Of<Stream>(null), null, null)).Throws<ArgumentNullException>();
     }
 
     /// <summary>Verifies that the sampling the loader was built with is the one it reports.</summary>
@@ -301,7 +303,7 @@ public sealed partial class SkiaBitmapLoaderTests
 
             using var bitmap = await loader.LoadFromResource(name, desiredWidth, null);
 
-            await Assert.That(bitmap!.Width).IsEqualTo((float)expectedWidth);
+            await Assert.That(RequiredValue.Of(bitmap).Width).IsEqualTo((float)expectedWidth);
         }
         finally
         {
@@ -329,7 +331,7 @@ public sealed partial class SkiaBitmapLoaderTests
 
             using (Assert.Multiple())
             {
-                await Assert.That(bitmap!.Width).IsEqualTo((float)expectedWidth);
+                await Assert.That(RequiredValue.Of(bitmap).Width).IsEqualTo((float)expectedWidth);
                 await Assert.That(bitmap.Height).IsEqualTo((float)expectedHeight);
             }
         }
@@ -350,7 +352,7 @@ public sealed partial class SkiaBitmapLoaderTests
     {
         var loader = new SkiaBitmapLoader();
 
-        await Assert.That(async () => await loader.LoadFromResource(source!, null, null)).Throws<ArgumentException>();
+        await Assert.That(async () => await loader.LoadFromResource(NullArgument.Of(source), null, null)).Throws<ArgumentException>();
     }
 
     /// <summary>Verifies that an empty canvas is created at the requested size.</summary>
@@ -408,7 +410,7 @@ public sealed partial class SkiaBitmapLoaderTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(bitmap!.Width).IsEqualTo((float)expectedWidth);
+            await Assert.That(RequiredValue.Of(bitmap).Width).IsEqualTo((float)expectedWidth);
             await Assert.That(bitmap.Height).IsEqualTo((float)expectedHeight);
         }
     }

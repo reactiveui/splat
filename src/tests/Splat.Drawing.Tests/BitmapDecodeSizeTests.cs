@@ -171,7 +171,7 @@ public sealed partial class BitmapDecodeSizeTests
 
         await Assert.That(scaled).IsNotNull();
 
-        await Assert.That(scaled!.Width).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
+        await Assert.That(scaled.Width).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
         await Assert.That(scaled.Height).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
         await Assert.That(scaled.Width / scaled.Height)
             .IsEqualTo((float)SourceImageWidth / SourceImageHeight)
@@ -189,7 +189,7 @@ public sealed partial class BitmapDecodeSizeTests
         var scaled = await loader.Load(stream, null, BoxEdge);
 
         await Assert.That(scaled).IsNotNull();
-        await Assert.That(scaled!.Height).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
+        await Assert.That(scaled.Height).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
         await Assert.That(scaled.Width / scaled.Height)
             .IsEqualTo((float)SourceImageWidth / SourceImageHeight)
             .Within(AspectTolerance);
@@ -206,7 +206,7 @@ public sealed partial class BitmapDecodeSizeTests
         var natural = await loader.Load(stream, null, null);
 
         await Assert.That(natural).IsNotNull();
-        await Assert.That(natural!.Width).IsEqualTo(SourceImageWidth).Within(BoxFitTolerance);
+        await Assert.That(natural.Width).IsEqualTo(SourceImageWidth).Within(BoxFitTolerance);
     }
 
     /// <summary>Verifies the source dimensions are read from a stream and its position restored.</summary>
@@ -308,7 +308,7 @@ public sealed partial class BitmapDecodeSizeTests
             var scaled = await loader.LoadFromResource(new Uri(path).AbsoluteUri, BoxEdge, BoxEdge);
 
             await Assert.That(scaled).IsNotNull();
-            await Assert.That(scaled!.Width).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
+            await Assert.That(scaled.Width).IsLessThanOrEqualTo(BoxEdge + BoxFitTolerance);
             await Assert.That(scaled.Width / scaled.Height)
                 .IsEqualTo((float)SourceImageWidth / SourceImageHeight)
                 .Within(AspectTolerance);

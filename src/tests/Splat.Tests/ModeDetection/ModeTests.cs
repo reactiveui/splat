@@ -102,7 +102,7 @@ public class ModeTests
     public async Task ModeDetectorHandlesNullDetector()
     {
         // Arrange
-        ModeDetector.OverrideModeDetector(null!);
+        ModeDetector.OverrideModeDetector(NullArgument.Of<IModeDetector>(null));
 
         // Act
         var result = ModeDetector.InUnitTestRunner();

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using Splat.Builder;
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 namespace Splat.Tests.Logging;
@@ -57,6 +58,6 @@ public class SplatLogManagerModuleCoverageTests
     {
         var current = new ModernDependencyResolver();
 
-        await Assert.That(() => new SplatLogManagerModule(current).Configure(null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => new SplatLogManagerModule(current).Configure(NullArgument.Of<IMutableDependencyResolver>(null))).Throws<ArgumentNullException>();
     }
 }

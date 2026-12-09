@@ -76,7 +76,7 @@ public sealed partial class Log4NetLoggerContractTests
 
         logger.Write("fallback-message", (LogLevel)int.MaxValue);
 
-        var logged = _appender!.GetEvents().Single();
+        var logged = Common.Test.RequiredValue.Of(_appender).GetEvents().Single();
         using (Assert.Multiple())
         {
             await Assert.That(logged.Level).IsEqualTo(Level.Debug);
@@ -93,7 +93,7 @@ public sealed partial class Log4NetLoggerContractTests
 
         logger.Write(new InvalidOperationException("boom"), "fallback-exception", (LogLevel)int.MaxValue);
 
-        var logged = _appender!.GetEvents().Single();
+        var logged = Common.Test.RequiredValue.Of(_appender).GetEvents().Single();
         using (Assert.Multiple())
         {
             await Assert.That(logged.Level).IsEqualTo(Level.Debug);
@@ -110,7 +110,7 @@ public sealed partial class Log4NetLoggerContractTests
 
         logger.Write("typed-fallback-message", typeof(Log4NetLoggerContractTests), (LogLevel)int.MaxValue);
 
-        var logged = _appender!.GetEvents().Single();
+        var logged = Common.Test.RequiredValue.Of(_appender).GetEvents().Single();
         using (Assert.Multiple())
         {
             await Assert.That(logged.Level).IsEqualTo(Level.Debug);
@@ -127,7 +127,7 @@ public sealed partial class Log4NetLoggerContractTests
 
         logger.Write(new InvalidOperationException("boom"), "typed-fallback-exception", typeof(Log4NetLoggerContractTests), (LogLevel)int.MaxValue);
 
-        var logged = _appender!.GetEvents().Single();
+        var logged = Common.Test.RequiredValue.Of(_appender).GetEvents().Single();
         using (Assert.Multiple())
         {
             await Assert.That(logged.Level).IsEqualTo(Level.Debug);
@@ -162,7 +162,7 @@ public sealed partial class Log4NetLoggerContractTests
         public string Name => "null-repository";
 
         /// <inheritdoc />
-        public ILoggerRepository Repository => null!;
+        public ILoggerRepository Repository => Common.Test.NullArgument.Of<ILoggerRepository>(null);
 
         /// <inheritdoc />
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

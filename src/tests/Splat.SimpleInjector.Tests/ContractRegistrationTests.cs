@@ -553,9 +553,9 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(() => resolver.Register(null!, typeof(IViewModelOne), Contract)).Throws<ArgumentNullException>();
-            await Assert.That(() => resolver.Register((Func<IViewModelOne?>)null!, Contract)).Throws<ArgumentNullException>();
-            await Assert.That(() => resolver.RegisterLazySingleton((Func<ViewModelOne?>)null!, Contract)).Throws<ArgumentNullException>();
+            await Assert.That(() => resolver.Register(NullArgument.Of<Func<object?>>(null), typeof(IViewModelOne), Contract)).Throws<ArgumentNullException>();
+            await Assert.That(() => resolver.Register(NullArgument.Of<Func<IViewModelOne?>>(null), Contract)).Throws<ArgumentNullException>();
+            await Assert.That(() => resolver.RegisterLazySingleton(NullArgument.Of<Func<ViewModelOne?>>(null), Contract)).Throws<ArgumentNullException>();
             await Assert.That(() => resolver.RegisterConstant((ViewModelOne?)null, Contract)).Throws<ArgumentNullException>();
         }
     }
@@ -663,8 +663,8 @@ public class ContractRegistrationTests
 
         using (Assert.Multiple())
         {
-            await Assert.That(() => initializer.Register((Func<IViewModelOne?>)null!, Contract)).Throws<ArgumentNullException>();
-            await Assert.That(() => initializer.RegisterLazySingleton((Func<ViewModelOne?>)null!, Contract)).Throws<ArgumentNullException>();
+            await Assert.That(() => initializer.Register(NullArgument.Of<Func<IViewModelOne?>>(null), Contract)).Throws<ArgumentNullException>();
+            await Assert.That(() => initializer.RegisterLazySingleton(NullArgument.Of<Func<ViewModelOne?>>(null), Contract)).Throws<ArgumentNullException>();
             await Assert.That(() => initializer.RegisterConstant((ViewModelOne?)null, Contract)).Throws<ArgumentNullException>();
         }
     }

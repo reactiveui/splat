@@ -23,7 +23,7 @@ internal static class RegistryResults
     /// <summary>Counts the results that are not <see langword="null"/> once unwrapped.</summary>
     /// <param name="results">Results returned by the non-generic registry.</param>
     /// <returns>The number of non-null unwrapped results.</returns>
-    internal static int CountUnwrapped(object[] results)
+    internal static int CountUnwrapped(object?[] results)
     {
         var count = 0;
         for (var i = 0; i < results.Length; i++)
@@ -42,7 +42,7 @@ internal static class RegistryResults
     /// <param name="results">Results returned by the non-generic registry.</param>
     /// <returns>The results that are <typeparamref name="T"/>, in registration order.</returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="results"/> is <see langword="null"/>.</exception>
-    internal static T[] Select<T>(object[] results)
+    internal static T[] Select<T>(object?[] results)
     {
         ArgumentExceptionHelper.ThrowIfNull(results);
 

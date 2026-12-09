@@ -52,7 +52,7 @@ public class SimpleInjectorInitializer : IDependencyResolver
                 return null;
             }
 
-            return factories.Count == 0 ? null : factories[^1].Invoke()!;
+            return factories.Count == 0 ? null : factories[^1].Invoke();
         }
     }
 
@@ -95,7 +95,11 @@ public class SimpleInjectorInitializer : IDependencyResolver
             var services = new List<object>(factories.Count);
             foreach (var factory in factories)
             {
-                services.Add(factory()!);
+                // Null results are skipped: the sequence holds non-null services.
+                if (factory() is { } service)
+                {
+                    services.Add(service);
+                }
             }
 
             return services;
@@ -121,7 +125,11 @@ public class SimpleInjectorInitializer : IDependencyResolver
             var services = new List<T>(factories.Count);
             foreach (var factory in factories)
             {
-                services.Add((T)factory()!);
+                // Null results are skipped: the sequence holds non-null services.
+                if (factory() is { } service)
+                {
+                    services.Add((T)service);
+                }
             }
 
             return services;

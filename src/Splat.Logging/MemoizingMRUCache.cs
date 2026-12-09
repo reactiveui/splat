@@ -139,9 +139,7 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         var computed = _calculationFunction(key, context);
 
         // Insert under the gate (double-check in case another thread filled it).
-        TVal? evictedToRelease = default;
-        var hasEvictedToRelease = false;
-        List<TVal>? evictedBatch = null;
+        var evicted = default(EvictedValue);
 
         lock (_gate)
         {
@@ -155,24 +153,18 @@ public sealed class MemoizingMRUCache<TParam, TVal>
             _mruList.AddFirst(node);
             _entries[key] = (node, computed);
 
-            // Maintain size under lock, but do not invoke release under lock.
-            if (_entries.Count > _maxCacheSize)
+            // Maintain size under lock, but do not invoke release under lock. The dictionary and the MRU list always
+            // hold the same keys, so a cache over its size has a tail.
+            if (_entries.Count > _maxCacheSize && _mruList.Last is { } tail)
             {
-                EvictToSize_NoThrow(ref evictedToRelease, ref hasEvictedToRelease, ref evictedBatch);
+                Evict_NoThrow(tail, ref evicted);
             }
         }
 
-        // Invoke release callbacks outside the lock. A single Get inserts one entry and therefore
-        // evicts at most one value, so only the single-value slot is ever populated through the public
-        // API; the batch path exists for defensive robustness and is isolated in ReleaseEvictedBatchNoThrow.
+        // Invoke release callbacks outside the lock.
         if (_releaseFunction is not null)
         {
-            if (hasEvictedToRelease)
-            {
-                _releaseFunction(evictedToRelease!);
-            }
-
-            ReleaseEvictedBatchNoThrow(_releaseFunction, evictedBatch);
+            evicted.Release(_releaseFunction);
         }
 
         return computed;
@@ -208,33 +200,21 @@ public sealed class MemoizingMRUCache<TParam, TVal>
     {
         ArgumentExceptionHelper.ThrowIfNull(key);
 
-        TVal? toRelease = default;
-        var hasRelease = false;
+        (LinkedListNode<TParam> Node, TVal Value) found;
 
         lock (_gate)
         {
-            if (!_entries.TryGetValue(key, out var found))
+            if (!_entries.TryGetValue(key, out found))
             {
                 return;
             }
 
             _mruList.Remove(found.Node);
             _ = _entries.Remove(key);
-
-            if (_releaseFunction is not null)
-            {
-                toRelease = found.Value;
-                hasRelease = true;
-            }
         }
 
         // Release outside lock.
-        if (!hasRelease)
-        {
-            return;
-        }
-
-        _releaseFunction!.Invoke(toRelease!);
+        _releaseFunction?.Invoke(found.Value);
     }
 
     /// <summary>Invalidates all items in the cache.</summary>
@@ -325,64 +305,6 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         }
     }
 
-    /// <summary>Releases every value in a multi-eviction batch.</summary>
-    /// <param name="releaseFunction">The release callback.</param>
-    /// <param name="batchEvicted">The batch of evicted values, or <see langword="null"/> when no batch was produced.</param>
-    /// <remarks>
-    /// A single <see cref="Get(TParam, object?)"/> inserts one entry and therefore evicts at most one value, so a batch
-    /// is never produced through the public API. This method is retained for defensive robustness against a future
-    /// multi-eviction drain and is excluded from coverage because it cannot be reached through that API.
-    /// </remarks>
-    [ExcludeFromCodeCoverage]
-    private static void ReleaseEvictedBatchNoThrow(Action<TVal> releaseFunction, List<TVal>? batchEvicted)
-    {
-        if (batchEvicted is null)
-        {
-            return;
-        }
-
-        for (var i = 0; i < batchEvicted.Count; i++)
-        {
-            releaseFunction(batchEvicted[i]);
-        }
-    }
-
-    /// <summary>Records an evicted value into either the single slot or a batch list.</summary>
-    /// <param name="value">The value that was evicted.</param>
-    /// <param name="singleEvicted">Single-value slot.</param>
-    /// <param name="hasSingleEvicted">Whether the single-value slot contains a value.</param>
-    /// <param name="batchEvicted">Batch list for multiple evictions.</param>
-    /// <remarks>
-    /// The batch-upgrade paths run only when a single drain evicts more than one entry. Because <see cref="_maxCacheSize"/>
-    /// is fixed and a single <see cref="Get(TParam, object?)"/> evicts at most one entry, only the single-slot path is
-    /// reachable through the public API; the method is excluded from coverage as the multi-eviction paths are defensive.
-    /// </remarks>
-#if NET8_0_OR_GREATER
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-#endif
-    [ExcludeFromCodeCoverage]
-    private static void RecordEvictedValueNoThrow(TVal value, ref TVal? singleEvicted, ref bool hasSingleEvicted, ref List<TVal>? batchEvicted)
-    {
-        if (batchEvicted is not null)
-        {
-            batchEvicted.Add(value);
-            return;
-        }
-
-        // First eviction goes to the single slot.
-        if (!hasSingleEvicted)
-        {
-            singleEvicted = value;
-            hasSingleEvicted = true;
-            return;
-        }
-
-        // Second eviction upgrades to a list.
-        batchEvicted = new(capacity: 4) { singleEvicted!, value };
-        singleEvicted = default;
-        hasSingleEvicted = false;
-    }
-
     /// <summary>Moves a node to the front of the MRU list.</summary>
     /// <param name="node">The node to refresh.</param>
 #if NET8_0_OR_GREATER
@@ -400,36 +322,32 @@ public sealed class MemoizingMRUCache<TParam, TVal>
         _mruList.AddFirst(node);
     }
 
-    /// <summary>Evicts least-recently-used entries until the cache size is within <see cref="_maxCacheSize"/>.</summary>
-    /// <param name="singleEvicted">Receives a single evicted value when exactly one eviction occurs.</param>
-    /// <param name="hasSingleEvicted">Receives whether a single evicted value was recorded.</param>
-    /// <param name="batchEvicted">Receives evicted values when multiple evictions occur.</param>
+    /// <summary>Evicts the least-recently-used entry.</summary>
+    /// <param name="tail">The last node of the MRU list, which holds the least-recently-used key.</param>
+    /// <param name="evicted">Receives the evicted value.</param>
     /// <remarks>
-    /// Caller must hold <c>lock(_gate)</c>. This method does not invoke the release callback.
+    /// Caller must hold <c>lock(_gate)</c>. This method does not invoke the release callback. A Get inserts one entry
+    /// at a time, so the cache is never more than one entry over its size and one eviction restores it.
     /// </remarks>
 #if NET8_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
 #endif
-    private void EvictToSize_NoThrow(ref TVal? singleEvicted, ref bool hasSingleEvicted, ref List<TVal>? batchEvicted)
+    private void Evict_NoThrow(LinkedListNode<TParam> tail, ref EvictedValue evicted)
     {
-        while (_entries.Count > _maxCacheSize)
-        {
-            // _entries.Count > _maxCacheSize > 0 guarantees the MRU list is non-empty, so a tail node always exists here.
-            var key = _mruList.Last!.Value;
+        var key = tail.Value;
 
 #if NET8_0_OR_GREATER
-            ref var entry = ref CollectionsMarshal.GetValueRefOrNullRef(_entries, key);
-            if (!Unsafe.IsNullRef(ref entry))
-            {
-                RecordEvictedValueNoThrow(entry.Value, ref singleEvicted, ref hasSingleEvicted, ref batchEvicted);
-            }
+        ref var entry = ref CollectionsMarshal.GetValueRefOrNullRef(_entries, key);
+        if (!Unsafe.IsNullRef(ref entry))
+        {
+            evicted.Set(entry.Value);
+        }
 #else
-            RecordEvictedValueNoThrow(_entries[key].Value, ref singleEvicted, ref hasSingleEvicted, ref batchEvicted);
+        evicted.Set(_entries[key].Value);
 #endif
 
-            _ = _entries.Remove(key);
-            _mruList.RemoveLast();
-        }
+        _ = _entries.Remove(key);
+        _mruList.RemoveLast();
     }
 
     /// <summary>Ensures cache invariants are maintained.</summary>
@@ -443,5 +361,33 @@ public sealed class MemoizingMRUCache<TParam, TVal>
     {
         Contract.Invariant(_entries.Count == _mruList.Count);
         Contract.Invariant(_entries.Count <= _maxCacheSize);
+    }
+
+    /// <summary>The value one call evicts, to release once the gate is released.</summary>
+    private struct EvictedValue
+    {
+        /// <summary>The evicted value; read only when <see cref="_hasValue"/> is set.</summary>
+        private TVal _value;
+
+        /// <summary>Whether <see cref="_value"/> holds a value.</summary>
+        private bool _hasValue;
+
+        /// <summary>Records the evicted value.</summary>
+        /// <param name="value">The evicted value.</param>
+        internal void Set(TVal value)
+        {
+            _value = value;
+            _hasValue = true;
+        }
+
+        /// <summary>Passes the recorded value, if any, to <paramref name="release"/>.</summary>
+        /// <param name="release">The release callback.</param>
+        internal readonly void Release(Action<TVal> release)
+        {
+            if (_hasValue)
+            {
+                release(_value);
+            }
+        }
     }
 }

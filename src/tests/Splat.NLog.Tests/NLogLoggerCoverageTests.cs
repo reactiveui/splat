@@ -4,6 +4,7 @@
 
 using System.Globalization;
 
+using Splat.Common.Test;
 using Splat.NLog;
 
 namespace Splat.Tests.Logging;
@@ -168,7 +169,7 @@ public partial class NLogLoggerCoverageTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConstructorNullInnerThrows() =>
-        await Assert.That(static () => new NLogLogger(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new NLogLogger(NullArgument.Of<global::NLog.Logger>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Verifies the format-provider value overload emits at debug level.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

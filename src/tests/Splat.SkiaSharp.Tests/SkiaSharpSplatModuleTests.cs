@@ -5,6 +5,7 @@
 using SkiaSharp;
 
 using Splat.Builder;
+using Splat.Common.Test;
 
 namespace Splat.SkiaSharp.Tests;
 
@@ -37,7 +38,7 @@ public sealed class SkiaSharpSplatModuleTests
 
         new SkiaSharpSplatModule(sampling).Configure(resolver);
 
-        await Assert.That(((SkiaBitmapLoader)resolver.GetService<IBitmapLoader>()!).Sampling).IsEqualTo(sampling);
+        await Assert.That(((SkiaBitmapLoader)RequiredValue.Of(resolver.GetService<IBitmapLoader>())).Sampling).IsEqualTo(sampling);
     }
 
     /// <summary>Verifies that configuring twice leaves a usable registration.</summary>
@@ -58,7 +59,7 @@ public sealed class SkiaSharpSplatModuleTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConfigureWithoutAResolverThrows() =>
-        await Assert.That(static () => new SkiaSharpSplatModule().Configure(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => new SkiaSharpSplatModule().Configure(NullArgument.Of<IMutableDependencyResolver>(null))).Throws<ArgumentNullException>();
 
     /// <summary>Verifies that the registration extension registers a loader that can be resolved.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -84,7 +85,7 @@ public sealed class SkiaSharpSplatModuleTests
 
         resolver.UseSkiaSharpBitmapLoader(sampling);
 
-        await Assert.That(((SkiaBitmapLoader)resolver.GetService<IBitmapLoader>()!).Sampling).IsEqualTo(sampling);
+        await Assert.That(((SkiaBitmapLoader)RequiredValue.Of(resolver.GetService<IBitmapLoader>())).Sampling).IsEqualTo(sampling);
     }
 
     /// <summary>Verifies that the registration extensions reject a missing resolver.</summary>
@@ -92,13 +93,12 @@ public sealed class SkiaSharpSplatModuleTests
     [Test]
     public async Task UseSkiaSharpBitmapLoaderWithoutAResolverThrows()
     {
-        const IMutableDependencyResolver resolver = null!;
         var sampling = new SKSamplingOptions(SKFilterMode.Nearest);
 
         using (Assert.Multiple())
         {
-            await Assert.That(static () => resolver.UseSkiaSharpBitmapLoader()).Throws<ArgumentNullException>();
-            await Assert.That(() => resolver.UseSkiaSharpBitmapLoader(sampling)).Throws<ArgumentNullException>();
+            await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).UseSkiaSharpBitmapLoader()).Throws<ArgumentNullException>();
+            await Assert.That(() => NullArgument.Of<IMutableDependencyResolver>(null).UseSkiaSharpBitmapLoader(sampling)).Throws<ArgumentNullException>();
         }
     }
 

@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for <see cref="RegistryResults"/>.</summary>
@@ -43,7 +45,7 @@ public partial class RegistryResultsTests
     [Test]
     public async Task SelectUnwrapsAndFiltersMixedResults()
     {
-        object[] results = [First, NotAString, new NullServiceType(static () => Wrapped), new NullServiceType(static () => null!), Second];
+        object[] results = [First, NotAString, new NullServiceType(static () => Wrapped), new NullServiceType(static () => null), Second];
 
         await Assert.That(RegistryResults.Select<string>(results))
             .IsEquivalentTo([First, Wrapped, Second], TUnit.Assertions.Enums.CollectionOrdering.Matching);
@@ -83,7 +85,7 @@ public partial class RegistryResultsTests
     [Test]
     public async Task CountUnwrappedSkipsNullResults()
     {
-        object[] results = [First, new NullServiceType(static () => null!), new NullServiceType(static () => Wrapped), null!];
+        object[] results = [First, new NullServiceType(static () => null), new NullServiceType(static () => Wrapped), NullArgument.Of<object>(null)];
 
         await Assert.That(RegistryResults.CountUnwrapped(results)).IsEqualTo(TwoNonNullResults);
     }
@@ -92,5 +94,5 @@ public partial class RegistryResultsTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task SelectWithNullResultsThrows() =>
-        await Assert.That(static () => RegistryResults.Select<string>(null!)).Throws<ArgumentNullException>();
+        await Assert.That(static () => RegistryResults.Select<string>(NullArgument.Of<object[]>(null))).Throws<ArgumentNullException>();
 }

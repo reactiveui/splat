@@ -441,6 +441,20 @@ public class FuncDependencyResolver(
         }
     }
 
+    /// <summary>Adds each service to <paramref name="target"/>, invoking <see cref="NullServiceType"/> factories and skipping null results.</summary>
+    /// <param name="target">The list to fill.</param>
+    /// <param name="services">The resolved services.</param>
+    private static void AddUnwrapped(List<object> target, IEnumerable<object> services)
+    {
+        foreach (var s in services)
+        {
+            if ((s is NullServiceType nst ? nst.Factory() : s) is { } service)
+            {
+                target.Add(service);
+            }
+        }
+    }
+
     /// <summary>Resolves all services for the specified type/contract pair, handling null service-type semantics.</summary>
     /// <param name="serviceType">
     /// The service type to resolve. When <see langword="null"/>, a sentinel type is used and results are unwrapped
@@ -486,19 +500,12 @@ public class FuncDependencyResolver(
         if (services is ICollection<object> c)
         {
             var list = new List<object>(c.Count);
-            foreach (var s in services)
-            {
-                list.Add(s is NullServiceType nst ? nst.Factory()! : s);
-            }
-
+            AddUnwrapped(list, services);
             return list;
         }
 
         var unwrapped = new List<object>();
-        foreach (var s in services)
-        {
-            unwrapped.Add(s is NullServiceType nst ? nst.Factory()! : s);
-        }
+        AddUnwrapped(unwrapped, services);
 
         return unwrapped;
     }

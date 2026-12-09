@@ -41,7 +41,7 @@ public partial class MicrosoftExtensionsLogProviderCoverageTests
                 await Assert.That(capture.Logs[^1]).IsEqualTo((splatLevel, $"{state}: {message} (Log)"));
             }
 
-            logger.Log(MsLogLevel.None, new(state), state, null, null!);
+            logger.Log(MsLogLevel.None, new(state), state, null, NullIntegerFormatter);
             await Assert.That(capture.Logs.Count).IsEqualTo(levels.Length);
         },
         threads: 1);

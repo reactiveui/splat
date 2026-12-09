@@ -75,7 +75,7 @@ public static class ResolverMixins
             ArgumentExceptionHelper.ThrowIfNull(resolver);
             ArgumentExceptionHelper.ThrowIfNull(factory);
 
-            resolver.Register(() => factory()!);
+            resolver.Register(() => factory());
             return resolver;
         }
 
@@ -96,7 +96,7 @@ public static class ResolverMixins
             ArgumentExceptionHelper.ThrowIfNull(resolver);
             ArgumentExceptionHelper.ThrowIfNull(factory);
 
-            resolver.Register(() => factory()!, contract);
+            resolver.Register(() => factory(), contract);
             return resolver;
         }
 
@@ -152,7 +152,7 @@ public static class ResolverMixins
             ArgumentExceptionHelper.ThrowIfNull(resolver);
             ArgumentExceptionHelper.ThrowIfNull(factory);
 
-            resolver.Register<TService>(() => factory()!);
+            resolver.Register<TService>(() => factory());
             return resolver;
         }
 
@@ -174,7 +174,7 @@ public static class ResolverMixins
             ArgumentExceptionHelper.ThrowIfNull(resolver);
             ArgumentExceptionHelper.ThrowIfNull(factory);
 
-            resolver.Register<TService>(() => factory()!, contract);
+            resolver.Register<TService>(() => factory(), contract);
             return resolver;
         }
 
@@ -381,7 +381,7 @@ public static class ResolverMixins
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
 
-            var val = new Lazy<TService?>(() => valueFactory()!, LazyThreadSafetyMode.ExecutionAndPublication);
+            var val = new Lazy<TService?>(() => valueFactory(), LazyThreadSafetyMode.ExecutionAndPublication);
             resolver.Register(() => val.Value);
             return resolver;
         }
@@ -402,7 +402,7 @@ public static class ResolverMixins
         {
             ArgumentExceptionHelper.ThrowIfNull(resolver);
 
-            var val = new Lazy<TService?>(() => valueFactory()!, LazyThreadSafetyMode.ExecutionAndPublication);
+            var val = new Lazy<TService?>(() => valueFactory(), LazyThreadSafetyMode.ExecutionAndPublication);
             resolver.Register(() => val.Value, contract);
             return resolver;
         }

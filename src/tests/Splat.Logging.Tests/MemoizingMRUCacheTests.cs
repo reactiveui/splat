@@ -2,6 +2,7 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 namespace Splat.Tests.Logging;
@@ -39,7 +40,7 @@ public partial class MemoizingMRUCacheTests
     public async Task ThrowsArgumentNullException()
     {
         var instance = GetTestInstance();
-        await Assert.That(() => instance.Get(null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => instance.Get(NullArgument.Of<string>(null))).Throws<ArgumentNullException>();
     }
 
     /// <summary>Verifies Get returns the value another caller cached while this call was computing.</summary>
@@ -58,7 +59,7 @@ public partial class MemoizingMRUCacheTests
                 depth++;
                 if (depth == 1)
                 {
-                    innerValue = cache!.Get(key);
+                    innerValue = RequiredValue.Of(cache).Get(key);
                 }
 
                 return new();
@@ -89,7 +90,7 @@ public partial class MemoizingMRUCacheTests
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task ConstructorThrowsArgumentNullExceptionForNullCalculationFunction() =>
-        await Assert.That(static () => new MemoizingMRUCache<string, DummyObjectClass1>(null!, MaxCacheSize))
+        await Assert.That(static () => new MemoizingMRUCache<string, DummyObjectClass1>(NullArgument.Of<Func<string, object?, DummyObjectClass1>>(null), MaxCacheSize))
             .Throws<ArgumentNullException>();
 
     /// <summary>Test that TryGet throws ArgumentNullException for null key.</summary>
@@ -98,7 +99,7 @@ public partial class MemoizingMRUCacheTests
     public async Task TryGetThrowsArgumentNullExceptionForNullKey()
     {
         var instance = GetTestInstance();
-        await Assert.That(() => instance.TryGet(null!, out _)).Throws<ArgumentNullException>();
+        await Assert.That(() => instance.TryGet(NullArgument.Of<string>(null), out _)).Throws<ArgumentNullException>();
     }
 
     /// <summary>Test that Invalidate throws ArgumentNullException for null key.</summary>
@@ -107,7 +108,7 @@ public partial class MemoizingMRUCacheTests
     public async Task InvalidateThrowsArgumentNullExceptionForNullKey()
     {
         var instance = GetTestInstance();
-        await Assert.That(() => instance.Invalidate(null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => instance.Invalidate(NullArgument.Of<string>(null))).Throws<ArgumentNullException>();
     }
 
     /// <summary>Test that cache evicts old items when max size is reached.</summary>
@@ -170,7 +171,7 @@ public partial class MemoizingMRUCacheTests
 
         var exception = await Assert.That(() => instance.InvalidateAll(true)).Throws<AggregateException>();
         await Assert.That(exception).IsNotNull();
-        await Assert.That(exception.InnerExceptions).Count().IsEqualTo(TwoCachedItems);
+        await Assert.That(RequiredValue.Of(exception).InnerExceptions).Count().IsEqualTo(TwoCachedItems);
     }
 
     /// <summary>Test that InvalidateAll without aggregating exceptions throws on first error.</summary>

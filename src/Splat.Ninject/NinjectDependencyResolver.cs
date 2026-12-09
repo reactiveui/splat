@@ -32,14 +32,14 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     public virtual object? GetService(Type? serviceType)
     {
         ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-        return Last(GetServices(serviceType))!;
+        return Last(GetServices(serviceType));
     }
 
     /// <inheritdoc />
     public virtual object? GetService(Type? serviceType, string? contract)
     {
         ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-        return Last(GetServices(serviceType, contract))!;
+        return Last(GetServices(serviceType, contract));
     }
 
     /// <inheritdoc/>
@@ -250,20 +250,24 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     }
 
     /// <inheritdoc/>
+    /// <remarks>
+    /// The factory may return <see langword="null"/>, so the binding is made for <c>T?</c>. That is the same runtime
+    /// type as <typeparamref name="T"/>, and lets Ninject's <c>ToMethod</c> take the factory's nullable result.
+    /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Register<T>(Func<T?> factory) =>
-        kernel.Bind<T>().ToMethod(_ => factory()!);
+        kernel.Bind<T?>().ToMethod(_ => factory());
 
     /// <inheritdoc/>
     public void Register<T>(Func<T?> factory, string? contract)
     {
         if (contract is null)
         {
-            _ = kernel.Bind<T>().ToMethod(_ => factory()!);
+            _ = kernel.Bind<T?>().ToMethod(_ => factory());
         }
         else
         {
-            _ = kernel.Bind<T>().ToMethod(_ => factory()!).Named(contract);
+            _ = kernel.Bind<T?>().ToMethod(_ => factory()).Named(contract);
         }
     }
 
@@ -320,7 +324,7 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
     {
         ArgumentExceptionHelper.ThrowIfNull(valueFactory);
 
-        _ = kernel.Bind<T>().ToMethod(_ => CreateLazySingleton(valueFactory)!).InSingletonScope();
+        _ = kernel.Bind<T?>().ToMethod(_ => CreateLazySingleton(valueFactory)).InSingletonScope();
     }
 
     /// <inheritdoc/>
@@ -331,11 +335,11 @@ public class NinjectDependencyResolver(IKernel kernel) : IDependencyResolver
 
         if (contract is null)
         {
-            _ = kernel.Bind<T>().ToMethod(_ => CreateLazySingleton(valueFactory)!).InSingletonScope();
+            _ = kernel.Bind<T?>().ToMethod(_ => CreateLazySingleton(valueFactory)).InSingletonScope();
         }
         else
         {
-            _ = kernel.Bind<T>().ToMethod(_ => CreateLazySingleton(valueFactory)!).InSingletonScope().Named(contract);
+            _ = kernel.Bind<T?>().ToMethod(_ => CreateLazySingleton(valueFactory)).InSingletonScope().Named(contract);
         }
     }
 

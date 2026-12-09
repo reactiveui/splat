@@ -2,6 +2,7 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 using static Splat.Tests.Logging.LoggerTestConstants;
@@ -25,9 +26,9 @@ public class ActionLoggerTests
                 passedMessage = message;
                 passedLevel = level;
             },
-            null!,
-            null!,
-            null!);
+            NullArgument.Of<Action<string, Type, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -50,15 +51,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -82,15 +83,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -114,15 +115,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -146,15 +147,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -178,15 +179,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -210,15 +211,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -242,15 +243,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -274,15 +275,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -306,15 +307,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 
@@ -338,15 +339,15 @@ public class ActionLoggerTests
         Type? passedType = null;
 
         var logger = new ActionLogger(
-            null!,
+            NullArgument.Of<Action<string, LogLevel>>(null),
             (message, type, level) =>
             {
                 passedMessage = message;
                 passedType = type;
                 passedLevel = level;
             },
-            null!,
-            null!);
+            NullArgument.Of<Action<Exception, string, LogLevel>>(null),
+            NullArgument.Of<Action<Exception, string, Type, LogLevel>>(null));
 
         var fullLogger = new WrappingFullLogger(logger);
 

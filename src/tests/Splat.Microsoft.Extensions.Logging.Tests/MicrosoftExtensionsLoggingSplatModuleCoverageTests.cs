@@ -5,6 +5,7 @@
 using Microsoft.Extensions.Logging.Abstractions;
 
 using Splat.Builder;
+using Splat.Common.Test;
 
 namespace Splat.Tests.Logging;
 
@@ -36,7 +37,7 @@ public class MicrosoftExtensionsLoggingSplatModuleCoverageTests
 
         var logManager = resolver.GetService<ILogManager>();
         await Assert.That(logManager).IsNotNull();
-        await Assert.That(logManager!.GetLogger(typeof(MicrosoftExtensionsLoggingSplatModuleCoverageTests))).IsNotNull();
+        await Assert.That(RequiredValue.Of(logManager).GetLogger(typeof(MicrosoftExtensionsLoggingSplatModuleCoverageTests))).IsNotNull();
     }
 
     /// <summary>Verifies Configure can be invoked repeatedly without throwing.</summary>
@@ -60,6 +61,6 @@ public class MicrosoftExtensionsLoggingSplatModuleCoverageTests
     {
         var module = new MicrosoftExtensionsLoggingSplatModule(NullLoggerFactory.Instance);
 
-        await Assert.That(() => module.Configure(null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => module.Configure(NullArgument.Of<IMutableDependencyResolver>(null))).Throws<ArgumentNullException>();
     }
 }

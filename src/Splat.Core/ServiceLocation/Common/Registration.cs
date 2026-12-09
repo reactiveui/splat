@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace Splat;
 
@@ -36,24 +37,23 @@ internal readonly record struct Registration<T>
     /// <summary>Initializes a new instance of the <see cref="Registration{T}"/> struct.</summary>
     /// <param name="instance">Instance for instance-mode registrations; otherwise <see langword="null"/>.</param>
     /// <param name="factory">Factory for factory-mode registrations; otherwise <see langword="null"/>.</param>
-    /// <param name="isFactory"><see langword="true"/> for factory-mode; <see langword="false"/> for instance-mode.</param>
-    private Registration(T? instance, Func<T?>? factory, bool isFactory)
+    private Registration(T? instance, Func<T?>? factory)
     {
         _instance = instance;
         _factory = factory;
-        IsFactory = isFactory;
     }
 
     /// <summary>Gets a value indicating whether this registration stores a factory delegate.</summary>
     /// <value>
     /// <see langword="true"/> if this registration is a factory; <see langword="false"/> if it is a constant instance.
     /// </value>
-    internal bool IsFactory { get; }
+    [MemberNotNullWhen(true, nameof(_factory))]
+    internal bool IsFactory => _factory is not null;
 
     /// <summary>Creates a registration that stores a constant instance.</summary>
     /// <param name="instance">The instance to register. May be <see langword="null"/>.</param>
     /// <returns>A registration in instance mode.</returns>
-    internal static Registration<T> FromInstance(T? instance) => new(instance, null, isFactory: false);
+    internal static Registration<T> FromInstance(T? instance) => new(instance, null);
 
     /// <summary>Creates a registration that stores a factory delegate.</summary>
     /// <param name="factory">The factory delegate to register.</param>
@@ -62,7 +62,7 @@ internal readonly record struct Registration<T>
     internal static Registration<T> FromFactory(Func<T?> factory)
     {
         ArgumentExceptionHelper.ThrowIfNull(factory);
-        return new(default, factory, isFactory: true);
+        return new(default, factory);
     }
 
     /// <summary>Gets the stored instance.</summary>
@@ -79,35 +79,24 @@ internal readonly record struct Registration<T>
     /// This method is intended to be used only when <see cref="IsFactory"/> is <see langword="true"/>.
     /// For performance reasons, this method does not throw if the registration is in instance mode; it returns <see langword="null"/>.
     /// </remarks>
-    internal Func<T?>? GetFactory() => IsFactory ? _factory! : null;
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal Func<T?>? GetFactory() => _factory;
 
     /// <summary>Attempts to retrieve the stored instance when in instance mode.</summary>
-    /// <param name="instance">Receives the instance when available.</param>
+    /// <param name="instance">Receives the instance when available. A constant registration may hold <see langword="null"/>.</param>
     /// <returns><see langword="true"/> if this registration is in instance mode; otherwise <see langword="false"/>.</returns>
-    internal bool TryGetInstance([MaybeNullWhen(false)] out T instance)
+    internal bool TryGetInstance(out T? instance)
     {
-        if (!IsFactory)
-        {
-            instance = _instance!;
-            return true;
-        }
-
-        instance = default;
-        return false;
+        instance = IsFactory ? default : _instance;
+        return !IsFactory;
     }
 
     /// <summary>Attempts to retrieve the stored factory when in factory mode.</summary>
     /// <param name="factory">Receives the factory delegate when available.</param>
     /// <returns><see langword="true"/> if this registration is in factory mode; otherwise <see langword="false"/>.</returns>
-    internal bool TryGetFactory([MaybeNullWhen(false)] out Func<T?> factory)
+    internal bool TryGetFactory([NotNullWhen(true)] out Func<T?>? factory)
     {
-        if (IsFactory)
-        {
-            factory = _factory!;
-            return true;
-        }
-
-        factory = null;
-        return false;
+        factory = _factory;
+        return factory is not null;
     }
 }

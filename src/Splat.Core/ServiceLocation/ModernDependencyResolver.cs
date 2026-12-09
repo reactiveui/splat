@@ -37,21 +37,12 @@ public class ModernDependencyResolver : IDependencyResolver
     /// <summary>Default capacity for a per-key registration factory list.</summary>
     private const int DefaultRegistrationListCapacity = 4;
 
-#if NET9_0_OR_GREATER
     /// <summary>Synchronization primitive guarding mutations to the resolver's internal state.</summary>
     /// <remarks>
     /// This protects updates to <see cref="_snapshot"/>, <see cref="_callbackRegistry"/>, and <see cref="_disposables"/>.
     /// Reads resolve from <see cref="_snapshot"/> without locking.
     /// </remarks>
     private readonly Lock _gate = new();
-#else
-    /// <summary>Synchronization primitive guarding mutations to the resolver's internal state.</summary>
-    /// <remarks>
-    /// This protects updates to <see cref="_snapshot"/>, <see cref="_callbackRegistry"/>, and <see cref="_disposables"/>.
-    /// Reads resolve from <see cref="_snapshot"/> without locking.
-    /// </remarks>
-    private readonly object _gate = new();
-#endif
 
     /// <summary>Stores registered callback actions associated with each service type and contract combination.</summary>
     /// <remarks>Each entry maps a tuple of service type and optional contract name to a list of actions to be
@@ -169,10 +160,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
         lock (_gate)
         {
-            ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-
-            // Guaranteed non-null here: Dispose nulls the snapshot under this same gate only after setting the disposed flag, which the check above already rejected.
-            var snap = _snapshot!;
+            var snap = GetSnapshotUnderGate();
 
             // Copy-on-write update of the registry for this key only.
             var newRegistry = CloneRegistryShallow(snap.Registry);
@@ -216,10 +204,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
         lock (_gate)
         {
-            ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-
-            // Guaranteed non-null here: Dispose nulls the snapshot under this same gate only after setting the disposed flag, which the check above already rejected.
-            var snap = _snapshot!;
+            var snap = GetSnapshotUnderGate();
 
             var newRegistry = CloneRegistryShallow(snap.Registry);
 
@@ -355,7 +340,11 @@ public class ModernDependencyResolver : IDependencyResolver
         var results = new List<object>(list.Count);
         for (var i = 0; i < list.Count; i++)
         {
-            results.Add(Unwrap(list[i](), allowNullServiceTypeUnwrap: true)!);
+            // Null results are skipped, as the generic-first resolvers do: the sequence holds non-null services.
+            if (Unwrap(list[i](), allowNullServiceTypeUnwrap: true) is { } service)
+            {
+                results.Add(service);
+            }
         }
 
         // Check again after factory execution as disposal may have occurred during construction
@@ -387,7 +376,11 @@ public class ModernDependencyResolver : IDependencyResolver
         var results = new List<T>(list.Count);
         for (var i = 0; i < list.Count; i++)
         {
-            results.Add((T)Unwrap(list[i](), allowNullServiceTypeUnwrap: true)!);
+            // Null results are skipped, as the generic-first resolvers do: the sequence holds non-null services.
+            if (Unwrap(list[i](), allowNullServiceTypeUnwrap: true) is { } service)
+            {
+                results.Add((T)service);
+            }
         }
 
         // Check again after factory execution as disposal may have occurred during construction
@@ -410,10 +403,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
         lock (_gate)
         {
-            ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-
-            // Guaranteed non-null here: Dispose nulls the snapshot under this same gate only after setting the disposed flag, which the check above already rejected.
-            var snap = _snapshot!;
+            var snap = GetSnapshotUnderGate();
 
             if (!snap.Registry.TryGetValue(pair, out var list) || list.Count == 0)
             {
@@ -442,10 +432,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
         lock (_gate)
         {
-            ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-
-            // Guaranteed non-null here: Dispose nulls the snapshot under this same gate only after setting the disposed flag, which the check above already rejected.
-            var snap = _snapshot!;
+            var snap = GetSnapshotUnderGate();
 
             if (!snap.Registry.TryGetValue(pair, out var list) || list.Count == 0)
             {
@@ -475,10 +462,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
         lock (_gate)
         {
-            ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-
-            // Guaranteed non-null here: Dispose nulls the snapshot under this same gate only after setting the disposed flag, which the check above already rejected.
-            var snap = _snapshot!;
+            var snap = GetSnapshotUnderGate();
 
             var newRegistry = CloneRegistryShallow(snap.Registry);
             newRegistry[pair] = [];
@@ -499,10 +483,7 @@ public class ModernDependencyResolver : IDependencyResolver
 
         lock (_gate)
         {
-            ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-
-            // Guaranteed non-null here: Dispose nulls the snapshot under this same gate only after setting the disposed flag, which the check above already rejected.
-            var snap = _snapshot!;
+            var snap = GetSnapshotUnderGate();
 
             var newRegistry = CloneRegistryShallow(snap.Registry);
             newRegistry[pair] = [];
@@ -764,15 +745,12 @@ public class ModernDependencyResolver : IDependencyResolver
     }
 
     /// <summary>Produces the internal dictionary key for a given service type and contract.</summary>
-    /// <param name="serviceType">The service type. Must not be <see langword="null"/>.</param>
+    /// <param name="serviceType">The service type. Callers replace a null service type with <see cref="NullServiceType.CachedType"/> first.</param>
     /// <param name="contract">The optional contract. If <see langword="null"/>, an empty string is used.</param>
     /// <returns>A normalized key consisting of the service type and normalized contract string.</returns>
-    /// <exception cref="NullReferenceException">
-    /// Thrown if <paramref name="serviceType"/> is <see langword="null"/>. Callers normalize null service types before calling.
-    /// </exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static (Type Type, string Contract) GetKey(Type? serviceType, string? contract = null) =>
-        (serviceType!, contract ?? string.Empty);
+    private static (Type Type, string Contract) GetKey(Type serviceType, string? contract = null) =>
+        (serviceType, contract ?? string.Empty);
 
     /// <summary>Returns the last factory delegate in a registration list, or <see langword="null"/> if the list is empty.</summary>
     /// <param name="list">The registration list.</param>
@@ -784,6 +762,18 @@ public class ModernDependencyResolver : IDependencyResolver
         ArgumentExceptionHelper.ThrowIfNull(list);
         var count = list.Count;
         return count == 0 ? null : list[count - 1];
+    }
+
+    /// <summary>Gets the live snapshot for a write made under <see cref="_gate"/>.</summary>
+    /// <returns>The current snapshot.</returns>
+    /// <exception cref="ObjectDisposedException">Thrown when the resolver has been disposed.</exception>
+    private Snapshot GetSnapshotUnderGate()
+    {
+        ObjectDisposedExceptionHelper.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
+
+        // Dispose sets the flag checked above before it clears the snapshot under the same gate,
+        // so a null snapshot here can only mean the resolver was disposed.
+        return Volatile.Read(ref _snapshot) ?? throw new ObjectDisposedException(GetType().FullName);
     }
 
     /// <summary>Unwraps wrapper objects produced by registration helpers.</summary>
@@ -820,7 +810,7 @@ public class ModernDependencyResolver : IDependencyResolver
             return result;
         }
 
-        return allowNullServiceTypeUnwrap && value is NullServiceType nst ? nst.Factory()! : value;
+        return allowNullServiceTypeUnwrap && value is NullServiceType nst ? nst.Factory() : value;
     }
 
     /// <summary>Invokes registration callbacks and removes one-shot callbacks from the registry.</summary>

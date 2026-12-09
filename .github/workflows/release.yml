@@ -18,12 +18,6 @@ on:
         type: string
         default: ''
 
-      sourceRef:
-        description: 'Optional git ref (tag/branch/SHA) to release from. Leave blank to release from this branch (normally main).'
-        required: false
-        type: string
-        default: ''
-
 permissions:
   contents: read
   packages: read
@@ -39,7 +33,8 @@ jobs:
       minverMinimumMajorMinor: '19.3'
       bump: ${{ inputs.version == '' && inputs.bump || '' }}
       versionOverride: ${{ inputs.version }}
-      sourceRef: ${{ inputs.sourceRef }}
+      # No sourceRef: the build checks out the dispatched ref, which the release environment limits to protected
+      # branches. A free-form ref would let a dispatcher sign source that never passed branch protection.
     secrets:
       CERTUM_USER_ID: ${{ secrets.CERTUM_USER_ID }}
       CERTUM_OTP_URI: ${{ secrets.CERTUM_OTP_URI }}

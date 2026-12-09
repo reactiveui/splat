@@ -22,11 +22,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Platforms\**\*.cs"/>
-    <Compile Remove="Resources\**\*.*"/>
     <EmbeddedResource Remove="Platforms\**\*.*"/>
     <None Include="Platforms\**\*.cs"/>
     <None Include="Colors\**\*.cs"/>
-    <None Include="Resources\**\*.*"/>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Platforms\ServiceLocationDrawingInitializationExtensions.cs"/>
@@ -52,7 +50,6 @@
   <ItemGroup Condition=" $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
     <Compile Include="Platforms\Android\**\*.cs"/>
     <Compile Include="Platforms\TypeForwardedSystemDrawing.cs"/>
-    <Compile Include="Resources\**\*.cs"/>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Splat\Splat.csproj"/>

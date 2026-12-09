@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Tests for ContainerCache to verify per-resolver isolation via ConditionalWeakTable.</summary>
@@ -50,8 +52,8 @@ public partial class ContainerCacheTests
         // Assert
         await Assert.That(result1).IsTrue();
         await Assert.That(result2).IsTrue();
-        await Assert.That(service1!.Value).IsEqualTo(FirstStateValue);
-        await Assert.That(service2!.Value).IsEqualTo(SecondStateValue);
+        await Assert.That(RequiredValue.Of(service1).Value).IsEqualTo(FirstStateValue);
+        await Assert.That(RequiredValue.Of(service2).Value).IsEqualTo(SecondStateValue);
     }
 
     /// <summary>Verifies that ContainerCache reuses the same container for the same resolver state.</summary>
@@ -109,7 +111,7 @@ public partial class ContainerCacheTests
 
         // Assert
         await Assert.That(result).IsTrue();
-        await Assert.That(service!.Value).IsEqualTo(FactoryValue);
+        await Assert.That(RequiredValue.Of(service).Value).IsEqualTo(FactoryValue);
         await Assert.That(callCount).IsEqualTo(1);
     }
 
@@ -131,7 +133,7 @@ public partial class ContainerCacheTests
 
         // Assert
         await Assert.That(result).IsTrue();
-        await Assert.That(service!.Value).IsEqualTo(ThirdValue);
+        await Assert.That(RequiredValue.Of(service).Value).IsEqualTo(ThirdValue);
     }
 
     /// <summary>Verifies that ContainerCache removes the current registration, exposing the previous one.</summary>
@@ -151,7 +153,7 @@ public partial class ContainerCacheTests
 
         // Assert
         await Assert.That(result).IsTrue();
-        await Assert.That(service!.Value).IsEqualTo(FirstValue);
+        await Assert.That(RequiredValue.Of(service).Value).IsEqualTo(FirstValue);
     }
 
     /// <summary>Verifies that ContainerCache clears all registrations.</summary>

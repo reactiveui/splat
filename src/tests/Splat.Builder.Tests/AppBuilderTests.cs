@@ -30,7 +30,7 @@ public partial class AppBuilderTests
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [Test]
     public void ConstructorThrowsOnNullResolver() =>
-        Assert.Throws<ArgumentNullException>(static () => _ = new AppBuilder(null!));
+        Assert.Throws<ArgumentNullException>(static () => _ = new AppBuilder(NullArgument.Of<IMutableDependencyResolver>(null)));
 
     /// <summary>Constructors the sets using builder true.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -83,7 +83,7 @@ public partial class AppBuilderTests
     {
         var resolver = new InternalLocator();
         var builder = new AppBuilder(resolver.CurrentMutable);
-        _ = Assert.Throws<ArgumentNullException>(() => builder.UsingModule((IModule)null!));
+        _ = Assert.Throws<ArgumentNullException>(() => builder.UsingModule(NullArgument.Of<IModule>(null)));
         resolver.Dispose();
     }
 
@@ -106,7 +106,7 @@ public partial class AppBuilderTests
         var resolver = new InternalLocator();
         var builder = new AppBuilder(resolver.CurrentMutable);
         _ = Assert.Throws<ArgumentNullException>(() =>
-            builder.WithCustomRegistration(null!));
+            builder.WithCustomRegistration(NullArgument.Of<Action<IMutableDependencyResolver>>(null)));
         resolver.Dispose();
     }
 

@@ -42,7 +42,7 @@ internal static class ContractContainer<T>
     /// <summary>Adds a constant instance registration for a contract.</summary>
     /// <param name="service">The instance to register (may be <see langword="null"/>).</param>
     /// <param name="contract">The contract name. When <see langword="null"/>, the default contract is used.</param>
-    internal static void Add(T service, string? contract)
+    internal static void Add(T? service, string? contract)
     {
         var entry = Entries.GetOrAdd(NormalizeContract(contract), static _ => new());
         entry.Add(Registration<T>.FromInstance(service));

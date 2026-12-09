@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ApplicationPerformanceMonitoring;
 
 /// <summary>Checks identity and parent references in Exceptionless feature sessions.</summary>
@@ -33,7 +35,7 @@ public sealed partial class ExceptionlessFeatureUsageTrackingSessionCoverageTest
             }
 
             await Assert.That(() => root.SubFeature(" ")).Throws<ArgumentException>();
-            await Assert.That(() => root.SubFeature(null!)).Throws<ArgumentNullException>();
+            await Assert.That(() => root.SubFeature(NullArgument.Of<string>(null))).Throws<ArgumentNullException>();
         },
         threads: 1);
 }

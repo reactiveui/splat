@@ -7,6 +7,8 @@ using System.Runtime.CompilerServices;
 
 using SkiaSharp;
 
+using Splat.Common.Test;
+
 namespace Splat.SkiaSharp.Tests;
 
 /// <summary>Unit tests for converting between <see cref="IBitmap"/> and the Skia bitmap behind it.</summary>
@@ -57,12 +59,8 @@ public sealed class BitmapMixinsTests
     /// <summary>Verifies that a bitmap has to be supplied.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task ToNativeWithoutABitmapThrows()
-    {
-        const IBitmap bitmap = null!;
-
-        await Assert.That(static () => bitmap.ToNative()).Throws<ArgumentNullException>();
-    }
+    public async Task ToNativeWithoutABitmapThrows() =>
+        await Assert.That(static () => NullArgument.Of<IBitmap>(null).ToNative()).Throws<ArgumentNullException>();
 
     /// <summary>Verifies that a bitmap from a different loader is rejected rather than reinterpreted.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

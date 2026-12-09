@@ -5,6 +5,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
+using Splat.Common.Test;
 using Splat.Microsoft.Extensions.Logging;
 
 namespace Splat.Tests.Logging;
@@ -36,19 +37,16 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
         var logManager = resolver.GetService<ILogManager>();
         await Assert.That(logManager).IsNotNull();
 
-        var logger = logManager!.GetLogger(typeof(MicrosoftExtensionsLoggingExtensionsCoverageTests));
+        var logger = RequiredValue.Of(logManager).GetLogger(typeof(MicrosoftExtensionsLoggingExtensionsCoverageTests));
         await Assert.That(logger).IsNotNull();
     }
 
     /// <summary>Verifies a null resolver throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLoggerNullResolverThrows()
-    {
-        const IMutableDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.UseMicrosoftExtensionsLoggingWithWrappingFullLogger(NullLoggerFactory.Instance)).Throws<ArgumentNullException>();
-    }
+    public async Task UseMicrosoftExtensionsLoggingWithWrappingFullLoggerNullResolverThrows() =>
+        await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).UseMicrosoftExtensionsLoggingWithWrappingFullLogger(NullLoggerFactory.Instance))
+            .Throws<ArgumentNullException>();
 
     /// <summary>Verifies the logging builder extension registers a Splat logger provider.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
@@ -81,12 +79,8 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies a null logging builder throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplatOnLoggingBuilderNullThrows()
-    {
-        const ILoggingBuilder builder = null!;
-
-        await Assert.That(static () => builder.AddSplat()).Throws<ArgumentNullException>();
-    }
+    public async Task AddSplatOnLoggingBuilderNullThrows() =>
+        await Assert.That(static () => NullArgument.Of<ILoggingBuilder>(null).AddSplat()).Throws<ArgumentNullException>();
 
     /// <summary>Verifies the logger factory extension returns the same factory for chaining.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
@@ -103,10 +97,6 @@ public class MicrosoftExtensionsLoggingExtensionsCoverageTests
     /// <summary>Verifies a null logger factory throws an <see cref="ArgumentNullException"/>.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
-    public async Task AddSplatOnLoggerFactoryNullThrows()
-    {
-        const ILoggerFactory loggerFactory = null!;
-
-        await Assert.That(static () => loggerFactory.AddSplat()).Throws<ArgumentNullException>();
-    }
+    public async Task AddSplatOnLoggerFactoryNullThrows() =>
+        await Assert.That(static () => NullArgument.Of<ILoggerFactory>(null).AddSplat()).Throws<ArgumentNullException>();
 }

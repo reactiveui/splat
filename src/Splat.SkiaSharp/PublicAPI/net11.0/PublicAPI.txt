@@ -49,9 +49,16 @@ namespace Splat.SkiaSharp
     {
         public SkiaBitmapLoader() { }
         public SkiaBitmapLoader(SkiaSharp.SKSamplingOptions sampling) { }
+        public SkiaBitmapLoader(SkiaSharp.SKSamplingOptions sampling, long maxEncodedBytes, long maxDecodedBytes) { }
+        public long MaxDecodedBytes { get; }
+        public long MaxEncodedBytes { get; }
         public SkiaSharp.SKSamplingOptions Sampling { get; }
+        public static long DefaultMaxDecodedBytes { get; }
+        public static long DefaultMaxEncodedBytes { get; }
         public Splat.IBitmap Create(float width, float height) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public System.Threading.Tasks.Task<Splat.IBitmap?> Load(System.IO.Stream sourceStream, float? desiredWidth, float? desiredHeight) { }
+        public System.Threading.Tasks.Task<Splat.IBitmap?> Load(System.IO.Stream sourceStream, float? desiredWidth, float? desiredHeight, System.Threading.CancellationToken cancellationToken) { }
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public Splat.IBitmap? LoadFromMemory(System.ReadOnlyMemory<byte> source, float? desiredWidth, float? desiredHeight) { }
         public Splat.IBitmap? LoadFromMemory(System.ReadOnlyMemory<byte> source, float? desiredWidth, float? desiredHeight, System.Threading.CancellationToken cancellationToken) { }

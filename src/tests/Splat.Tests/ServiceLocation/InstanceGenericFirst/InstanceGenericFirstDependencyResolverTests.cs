@@ -219,7 +219,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
     public async Task GetServicesNonGenericDropsNullResultsAmongServices()
     {
         using var resolver = new InstanceGenericFirstDependencyResolver();
-        resolver.Register(static () => (object?)new NullServiceType(static () => null!), TestType.Erase(typeof(object)));
+        resolver.Register(static () => (object?)new NullServiceType(static () => null), TestType.Erase(typeof(object)));
         resolver.Register(static () => (object?)PlainValue, TestType.Erase(typeof(object)));
 
         await Assert.That(resolver.GetServices(TestType.Erase(typeof(object))).Count()).IsEqualTo(SingleService);
@@ -375,7 +375,7 @@ public sealed class InstanceGenericFirstDependencyResolverTests : BaseDependency
         var probe = resolver.GetService<NestedResolutionProbe<ViewModelOne>>();
 
         await Assert.That(probe).IsNotNull();
-        await Assert.That(probe!.Service).IsNull();
+        await Assert.That(RequiredValue.Of(probe).Service).IsNull();
 
         var service = new ViewModelOne();
         resolver.RegisterConstant(service);

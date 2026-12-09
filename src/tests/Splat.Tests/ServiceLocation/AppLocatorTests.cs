@@ -68,7 +68,8 @@ public sealed class AppLocatorTests
     /// <summary>Verifies that SetLocator throws when given a null resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task SetLocatorWithNullResolverShouldThrow() => await Assert.That(static () => AppLocator.SetLocator(null!)).ThrowsExactly<ArgumentNullException>();
+    public async Task SetLocatorWithNullResolverShouldThrow() =>
+        await Assert.That(static () => AppLocator.SetLocator(NullArgument.Of<IDependencyResolver>(null))).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that SetLocator updates the active resolver.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -76,7 +77,7 @@ public sealed class AppLocatorTests
     public async Task SetLocatorShouldUpdateResolver()
     {
         var newResolver = new FuncDependencyResolver(
-            static (_, _) => null!,
+            static (_, _) => NullArgument.Of<IEnumerable<object>>(null),
             static (_, _, _) => { },
             static (_, _) => { },
             static (_, _) => { });
@@ -351,7 +352,7 @@ public sealed class AppLocatorTests
     [Test]
     public async Task RegisterResolverCallbackChangedWithNullCallbackShouldThrow() =>
         await Assert.That(static () =>
-            AppLocator.RegisterResolverCallbackChanged(null!)).ThrowsExactly<ArgumentNullException>();
+            AppLocator.RegisterResolverCallbackChanged(NullArgument.Of<Action>(null))).ThrowsExactly<ArgumentNullException>();
 
     /// <summary>Verifies that RegisterResolverCallbackChanged invokes the callback immediately.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

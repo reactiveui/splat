@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Drawing.Tests;
 
 /// <summary>Unit tests covering <c>ServiceLocationDrawingInitializationExtensions</c>.</summary>
@@ -32,10 +34,6 @@ public sealed class ServiceLocationDrawingInitializationExtensionsCoverageTests
     /// <summary>Verifies that registering on a null resolver throws an argument exception.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task RegisterPlatformBitmapLoaderNullResolverThrows()
-    {
-        const IMutableDependencyResolver resolver = null!;
-
-        await Assert.That(static () => resolver.RegisterPlatformBitmapLoader()).Throws<ArgumentNullException>();
-    }
+    public async Task RegisterPlatformBitmapLoaderNullResolverThrows() =>
+        await Assert.That(static () => NullArgument.Of<IMutableDependencyResolver>(null).RegisterPlatformBitmapLoader()).Throws<ArgumentNullException>();
 }

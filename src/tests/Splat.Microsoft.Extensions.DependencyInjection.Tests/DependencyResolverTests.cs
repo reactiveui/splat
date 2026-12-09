@@ -166,7 +166,7 @@ public class DependencyResolverTests
         var lm = AppLocator.Current.GetService<ILogManager>();
         await Assert.That(lm).IsNotNull();
 
-        var mgr = lm!.GetLogger<NLogLogger>();
+        var mgr = RequiredValue.Of(lm).GetLogger<NLogLogger>();
         await Assert.That(mgr).IsNotNull();
     }
 }

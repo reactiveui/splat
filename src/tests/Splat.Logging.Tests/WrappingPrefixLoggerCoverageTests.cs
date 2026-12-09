@@ -2,6 +2,7 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 namespace Splat.Tests.Logging;
@@ -83,7 +84,7 @@ public class WrappingPrefixLoggerCoverageTests
     {
         var logger = new WrappingPrefixLogger(new TextLogger(), typeof(DummyObjectClass1));
 
-        await Assert.That(() => logger.Write(TestMessage, null!, LogLevel.Info)).Throws<ArgumentNullException>();
+        await Assert.That(() => logger.Write(TestMessage, NullArgument.Of<Type>(null), LogLevel.Info)).Throws<ArgumentNullException>();
     }
 
     /// <summary>Test that the typed exception Write overload throws when the type argument is null.</summary>
@@ -93,6 +94,6 @@ public class WrappingPrefixLoggerCoverageTests
     {
         var logger = new WrappingPrefixLogger(new TextLogger(), typeof(DummyObjectClass1));
 
-        await Assert.That(() => logger.Write(new("boom"), TestMessage, null!, LogLevel.Info)).Throws<ArgumentNullException>();
+        await Assert.That(() => logger.Write(new("boom"), TestMessage, NullArgument.Of<Type>(null), LogLevel.Info)).Throws<ArgumentNullException>();
     }
 }

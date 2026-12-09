@@ -179,7 +179,9 @@ public class PlatformBitmapLoader : IBitmapLoader, IEnableLogger
     private static Dictionary<string, int> GetDrawableListFromRegisteredType()
     {
         var log = Locator.Current.GetService<ILogManager>()?.GetLogger(typeof(PlatformBitmapLoader));
-        return GetDrawableListFromType(_drawableType!, log);
+
+        // Falls back to assembly scanning should the registered type have been cleared.
+        return GetDrawableList(log);
     }
 
     /// <summary>Builds the dictionary of drawable resource names to resource IDs by scanning the currently loaded assemblies for <c>Resource.Drawable</c> types.</summary>
@@ -312,10 +314,9 @@ public class PlatformBitmapLoader : IBitmapLoader, IEnableLogger
         var drawableTypes = assemblies
             .AsParallel()
             .SelectMany(a => GetTypesFromAssembly(a, log))
-            .Where(static x => x.Name.Equals("Resource", StringComparison.Ordinal) && x.GetNestedType("Drawable") is not null)
+            .Where(static x => x.Name.Equals("Resource", StringComparison.Ordinal))
             .Select(static x => x.GetNestedType("Drawable"))
-            .Where(static x => x is not null)
-            .Select(static x => x!)
+            .OfType<Type>()
             .ToArray();
 
         if (log?.IsDebugEnabled == true)

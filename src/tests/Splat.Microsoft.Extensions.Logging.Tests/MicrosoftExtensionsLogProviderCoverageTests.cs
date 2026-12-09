@@ -22,6 +22,12 @@ public partial class MicrosoftExtensionsLogProviderCoverageTests
     /// <summary>The log state value passed to scope and write calls.</summary>
     private const string LogState = "state";
 
+    /// <summary>A missing formatter for string state, held in a field so the log call does not build it on each call.</summary>
+    private static readonly Func<string, Exception?, string> NullStringFormatter = NullArgument.Of<Func<string, Exception?, string>>(null);
+
+    /// <summary>A missing formatter for integer state, held in a field so the log call does not build it on each call.</summary>
+    private static readonly Func<int, Exception?, string> NullIntegerFormatter = NullArgument.Of<Func<int, Exception?, string>>(null);
+
     /// <summary>Verifies the provider creates a non-null logger.</summary>
     /// <returns>A task representing the asynchronous test operation.</returns>
     [Test]
@@ -135,7 +141,7 @@ public partial class MicrosoftExtensionsLogProviderCoverageTests
         using var provider = new MicrosoftExtensionsLogProvider();
         var logger = provider.CreateLogger(Category);
 
-        await Assert.That(() => logger.Log(MsLogLevel.Information, new(0), LogState, null, null!)).Throws<ArgumentNullException>();
+        await Assert.That(() => logger.Log(MsLogLevel.Information, new(0), LogState, null, NullStringFormatter)).Throws<ArgumentNullException>();
     }
 
     /// <summary>Registers an <see cref="ILogManager"/> backed by a capturing logger so writes can be observed.</summary>

@@ -33,7 +33,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverShouldResolveViews()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         _ = container.Bind<IViewFor<ViewModelOne>>().To<ViewOne>();
         _ = container.Bind<IViewFor<ViewModelTwo>>().To<ViewTwo>();
         container.UseNinjectDependencyResolver();
@@ -57,7 +57,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverShouldReturnNull()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         container.UseNinjectDependencyResolver();
 
         var viewOne = AppLocator.Current.GetService<IViewFor<ViewModelOne>>();
@@ -71,7 +71,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverGetServicesShouldReturnEmptyCollection()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         container.UseNinjectDependencyResolver();
 
         var viewOne = AppLocator.Current.GetServices<IViewFor<ViewModelOne>>();
@@ -85,7 +85,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverShouldResolveNamedView()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         _ = container.Bind<IViewFor<ViewModelTwo>>().To<ViewTwo>();
         container.UseNinjectDependencyResolver();
 
@@ -101,7 +101,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverShouldResolveViewModels()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         _ = container.Bind<ViewModelOne>().ToSelf();
         _ = container.Bind<ViewModelTwo>().ToSelf();
         container.UseNinjectDependencyResolver();
@@ -122,7 +122,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverShouldResolveScreen()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         _ = container.Bind<IScreen>().ToConstant(new MockScreen());
         container.UseNinjectDependencyResolver();
 
@@ -138,7 +138,7 @@ public class DependencyResolverTests
     public void NinjectDependencyResolverShouldThrowIfUnregisterCurrentCalled()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         container.UseNinjectDependencyResolver();
 
         _ = Assert.Throws<NotSupportedException>(static () =>
@@ -151,7 +151,7 @@ public class DependencyResolverTests
     public async Task NinjectDependencyResolverShouldUnregisterAll()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         _ = container.Bind<IScreen>().ToConstant(new MockScreen());
         container.UseNinjectDependencyResolver();
 
@@ -171,7 +171,7 @@ public class DependencyResolverTests
     public void NinjectDependencyResolverShouldThrowIfServiceRegistionCallbackCalled()
     {
         var container = new StandardKernel();
-        _scope!.TrackKernel(container);
+        RequiredValue.Of(_scope).TrackKernel(container);
         container.UseNinjectDependencyResolver();
 
         _ = Assert.Throws<NotSupportedException>(static () =>

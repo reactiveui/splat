@@ -2,6 +2,8 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ModeDetection;
 
 /// <summary>Tests for the <see cref="DefaultModeDetector"/>.</summary>
@@ -29,7 +31,7 @@ public partial class DefaultModeDetectorTests
         using (Assert.Multiple())
         {
             await Assert.That(result.HasValue).IsTrue();
-            await Assert.That(result!.Value).IsTrue();
+            await Assert.That(RequiredValue.Of(result)).IsTrue();
         }
     }
 
@@ -127,7 +129,7 @@ public partial class DefaultModeDetectorTests
             using (Assert.Multiple())
             {
                 await Assert.That(result.HasValue).IsTrue();
-                await Assert.That(result!.Value).IsTrue();
+                await Assert.That(RequiredValue.Of(result)).IsTrue();
             }
         }
         finally
@@ -163,7 +165,7 @@ public partial class DefaultModeDetectorTests
             using (Assert.Multiple())
             {
                 await Assert.That(result.HasValue).IsTrue();
-                await Assert.That(result!.Value).IsTrue();
+                await Assert.That(RequiredValue.Of(result)).IsTrue();
             }
         }
         finally
@@ -200,7 +202,7 @@ public partial class DefaultModeDetectorTests
             using (Assert.Multiple())
             {
                 await Assert.That(result.HasValue).IsTrue();
-                await Assert.That(result!.Value).IsTrue();
+                await Assert.That(RequiredValue.Of(result)).IsTrue();
             }
         }
         finally
@@ -239,7 +241,7 @@ public partial class DefaultModeDetectorTests
             using (Assert.Multiple())
             {
                 await Assert.That(result.HasValue).IsTrue();
-                await Assert.That(result!.Value).IsTrue();
+                await Assert.That(RequiredValue.Of(result)).IsTrue();
             }
         }
         finally
@@ -287,7 +289,7 @@ public partial class DefaultModeDetectorTests
             if (hasMTPAssembly)
             {
                 await Assert.That(result.HasValue).IsTrue();
-                await Assert.That(result!.Value).IsTrue();
+                await Assert.That(RequiredValue.Of(result)).IsTrue();
             }
         }
     }

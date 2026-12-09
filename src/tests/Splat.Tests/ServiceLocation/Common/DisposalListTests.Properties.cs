@@ -5,6 +5,8 @@
 using System.Runtime.CompilerServices;
 using CsCheck;
 
+using Splat.Common.Test;
+
 namespace Splat.Tests.ServiceLocation;
 
 /// <summary>Property-based tests for <see cref="DisposalList"/>.</summary>
@@ -77,7 +79,7 @@ public partial class DisposalListTests
             }
             else
             {
-                await Assert.That(actions!.Length).IsEqualTo(expectedActions);
+                await Assert.That(RequiredValue.Of(actions).Length).IsEqualTo(expectedActions);
                 foreach (var action in actions)
                 {
                     action();

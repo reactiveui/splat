@@ -6,6 +6,7 @@ using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using Autofac;
+using Autofac.Core;
 
 namespace Splat.Autofac;
 
@@ -218,7 +219,7 @@ public class AutofacDependencyResolver : IDependencyResolver
         lock (_lockObject)
         {
             var lifeTimeScope = _lifetimeScope ?? _internalLifetimeScope;
-            return contract is null || string.IsNullOrWhiteSpace(contract)
+            return contract is null || StringHelper.IsNullOrWhiteSpace(contract)
                 ? lifeTimeScope.IsRegistered(serviceType)
                 : lifeTimeScope.IsRegisteredWithName(contract, serviceType);
         }
@@ -357,13 +358,13 @@ public class AutofacDependencyResolver : IDependencyResolver
                 throw new InvalidOperationException(ContainerAlreadyBuiltMessage);
             }
 
-            if (string.IsNullOrWhiteSpace(contract))
+            if (StringHelper.IsNullOrWhiteSpace(contract))
             {
                 Register<TService, TImplementation>();
             }
             else
             {
-                var contractName = contract!;
+                var contractName = contract;
 
                 // Register to both the application-wide container and internal lifetime
                 _ = _builder.Register(static _ => new TImplementation())
@@ -381,6 +382,9 @@ public class AutofacDependencyResolver : IDependencyResolver
     public void RegisterConstant<T>(T? value)
         where T : class
     {
+        // Autofac cannot hold a null instance; RegisterInstance rejects it with the same exception.
+        ArgumentExceptionHelper.ThrowIfNull(value);
+
         lock (_lockObject)
         {
             if (_lifetimeScopeSet)
@@ -389,11 +393,11 @@ public class AutofacDependencyResolver : IDependencyResolver
             }
 
             // Register as singleton instance to both the application-wide container and internal lifetime
-            _ = _builder.RegisterInstance(value!)
+            _ = _builder.RegisterInstance(value)
                 .As<T>()
                 .AsImplementedInterfaces();
             _internalLifetimeScope = _internalLifetimeScope.BeginLifetimeScope(
-                new InstanceScopeConfigurator<T>(value!, null).Configure);
+                new InstanceScopeConfigurator<T>(value, null).Configure);
         }
     }
 
@@ -403,6 +407,9 @@ public class AutofacDependencyResolver : IDependencyResolver
     public void RegisterConstant<T>(T? value, string? contract)
         where T : class
     {
+        // Autofac cannot hold a null instance; RegisterInstance rejects it with the same exception.
+        ArgumentExceptionHelper.ThrowIfNull(value);
+
         lock (_lockObject)
         {
             if (_lifetimeScopeSet)
@@ -410,20 +417,20 @@ public class AutofacDependencyResolver : IDependencyResolver
                 throw new InvalidOperationException(ContainerAlreadyBuiltMessage);
             }
 
-            if (string.IsNullOrWhiteSpace(contract))
+            if (StringHelper.IsNullOrWhiteSpace(contract))
             {
                 RegisterConstant(value);
                 return;
             }
 
-            var contractName = contract!;
+            var contractName = contract;
 
             // Register as singleton instance to both the application-wide container and internal lifetime
-            _ = _builder.RegisterInstance(value!)
+            _ = _builder.RegisterInstance(value)
                 .Named<T>(contractName)
                 .AsImplementedInterfaces();
             _internalLifetimeScope = _internalLifetimeScope.BeginLifetimeScope(
-                new InstanceScopeConfigurator<T>(value!, contractName).Configure);
+                new InstanceScopeConfigurator<T>(value, contractName).Configure);
         }
     }
 
@@ -443,7 +450,7 @@ public class AutofacDependencyResolver : IDependencyResolver
             }
 
             // Register as singleton with factory to both the application-wide container and internal lifetime
-            _ = _builder.Register(_ => CreateLazySingleton(valueFactory)!)
+            _ = _builder.Register(_ => CreateLazySingleton(valueFactory))
                 .As<T>()
                 .SingleInstance()
                 .AsImplementedInterfaces();
@@ -468,16 +475,16 @@ public class AutofacDependencyResolver : IDependencyResolver
                 throw new InvalidOperationException(ContainerAlreadyBuiltMessage);
             }
 
-            if (string.IsNullOrWhiteSpace(contract))
+            if (StringHelper.IsNullOrWhiteSpace(contract))
             {
                 RegisterLazySingleton(valueFactory);
                 return;
             }
 
-            var contractName = contract!;
+            var contractName = contract;
 
             // Register as singleton with factory to both the application-wide container and internal lifetime
-            _ = _builder.Register(_ => CreateLazySingleton(valueFactory)!)
+            _ = _builder.Register(_ => CreateLazySingleton(valueFactory))
                 .Named<T>(contractName)
                 .SingleInstance()
                 .AsImplementedInterfaces();
@@ -646,7 +653,11 @@ public class AutofacDependencyResolver : IDependencyResolver
     {
         foreach (var service in services)
         {
-            yield return service.Factory()!;
+            // Null results are skipped: the sequence holds non-null services.
+            if (service.Factory() is { } value)
+            {
+                yield return value;
+            }
         }
     }
 
@@ -677,9 +688,9 @@ public class AutofacDependencyResolver : IDependencyResolver
         var registration = builder.Register(_ =>
             isNull
                 ? new NullServiceType(factory)
-                : factory()!);
+                : RequireResult(factory(), serviceType));
 
-        if (contract is null || string.IsNullOrWhiteSpace(contract))
+        if (contract is null || StringHelper.IsNullOrWhiteSpace(contract))
         {
             _ = registration.As(serviceType).AsImplementedInterfaces();
         }
@@ -688,6 +699,17 @@ public class AutofacDependencyResolver : IDependencyResolver
             _ = registration.Named(contract, serviceType).AsImplementedInterfaces();
         }
     }
+
+    /// <summary>Returns a registration delegate's result, rejecting <see langword="null"/> as Autofac does.</summary>
+    /// <typeparam name="T">The result type.</typeparam>
+    /// <param name="value">The value the delegate produced.</param>
+    /// <param name="serviceType">The type the delegate is registered for, used in the message.</param>
+    /// <returns><paramref name="value"/>.</returns>
+    /// <exception cref="DependencyResolutionException">Thrown when <paramref name="value"/> is <see langword="null"/>.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static T RequireResult<T>(T? value, Type serviceType)
+        where T : class =>
+        value ?? throw new DependencyResolutionException($"A delegate registered to create instances of '{serviceType}' returned null.");
 
     /// <summary>Resolves a single service instance for the specified type from the active lifetime scope.</summary>
     /// <param name="serviceType">The type of the service to resolve.</param>
@@ -707,9 +729,9 @@ public class AutofacDependencyResolver : IDependencyResolver
     {
         var lifeTimeScope = _lifetimeScope ?? _internalLifetimeScope;
 
-        _ = contract is null || string.IsNullOrWhiteSpace(contract)
+        _ = contract is null || StringHelper.IsNullOrWhiteSpace(contract)
             ? lifeTimeScope.TryResolve(serviceType, out var serviceInstance)
-            : lifeTimeScope.TryResolveNamed(contract, serviceType, out serviceInstance!);
+            : lifeTimeScope.TryResolveNamed(contract, serviceType, out serviceInstance);
 
         return serviceInstance;
     }
@@ -718,7 +740,8 @@ public class AutofacDependencyResolver : IDependencyResolver
     /// <typeparam name="T">The service type.</typeparam>
     /// <param name="valueFactory">The singleton factory.</param>
     /// <returns>The singleton instance.</returns>
-    private T? CreateLazySingleton<T>(Func<T?> valueFactory)
+    /// <exception cref="DependencyResolutionException">Thrown when <paramref name="valueFactory"/> returns <see langword="null"/>, which Autofac cannot hold.</exception>
+    private T CreateLazySingleton<T>(Func<T?> valueFactory)
         where T : class
     {
         var value = valueFactory();
@@ -729,7 +752,7 @@ public class AutofacDependencyResolver : IDependencyResolver
             ObjectDisposedExceptionHelper.ThrowIf(true, this);
         }
 
-        return value;
+        return RequireResult(value, typeof(T));
     }
 
     /// <summary>
@@ -791,7 +814,7 @@ public class AutofacDependencyResolver : IDependencyResolver
         /// <param name="builder">The child scope builder to register against.</param>
         public void Configure(ContainerBuilder builder)
         {
-            var registration = builder.Register(_ => resolver.CreateLazySingleton(valueFactory)!);
+            var registration = builder.Register(_ => resolver.CreateLazySingleton(valueFactory));
             if (contractName is null)
             {
                 _ = registration.As<T>().SingleInstance().AsImplementedInterfaces();

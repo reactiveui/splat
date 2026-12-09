@@ -2,6 +2,7 @@
 // ReactiveUI and Contributors licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using Splat.Common.Test;
 using Splat.Tests.Mocks;
 
 using static Splat.Tests.Logging.WrappingFullLoggerTestFactory;
@@ -38,7 +39,7 @@ public class WrappingFullLoggerValueTests
     {
         var (logger, target) = CreateLogger(LogLevel.Debug);
 
-        logger.Debug((DummyObjectClass1)null!);
+        logger.Debug(NullArgument.Of<DummyObjectClass1>(null));
 
         await Assert.That(target.Logs).IsEmpty();
     }
@@ -74,7 +75,7 @@ public class WrappingFullLoggerValueTests
     {
         var (logger, target) = CreateLogger(LogLevel.Info);
 
-        logger.Info((DummyObjectClass1)null!);
+        logger.Info(NullArgument.Of<DummyObjectClass1>(null));
 
         await Assert.That(target.Logs).IsEmpty();
     }
@@ -110,7 +111,7 @@ public class WrappingFullLoggerValueTests
     {
         var (logger, target) = CreateLogger(LogLevel.Warn);
 
-        logger.Warn((DummyObjectClass1)null!);
+        logger.Warn(NullArgument.Of<DummyObjectClass1>(null));
 
         await Assert.That(target.Logs).IsEmpty();
     }
@@ -146,7 +147,7 @@ public class WrappingFullLoggerValueTests
     {
         var (logger, target) = CreateLogger(LogLevel.Error);
 
-        logger.Error((DummyObjectClass1)null!);
+        logger.Error(NullArgument.Of<DummyObjectClass1>(null));
 
         await Assert.That(target.Logs).IsEmpty();
     }
@@ -182,7 +183,7 @@ public class WrappingFullLoggerValueTests
     {
         var (logger, target) = CreateLogger(LogLevel.Fatal);
 
-        logger.Fatal((DummyObjectClass1)null!);
+        logger.Fatal(NullArgument.Of<DummyObjectClass1>(null));
 
         await Assert.That(target.Logs).IsEmpty();
     }
@@ -218,10 +219,6 @@ public class WrappingFullLoggerValueTests
     {
         /// <summary>Simulates a misbehaving override that returns <see langword="null"/> at runtime.</summary>
         /// <returns>Always <see langword="null"/>.</returns>
-        public override string ToString() => NullText();
-
-        /// <summary>Produces a runtime <see langword="null"/> behind a non-null declared return type.</summary>
-        /// <returns>Always <see langword="null"/>.</returns>
-        private static string NullText() => null!;
+        public override string ToString() => NullArgument.Of<string>(null);
     }
 }

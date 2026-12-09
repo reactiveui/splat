@@ -525,7 +525,7 @@ public class DependencyResolverTests
     {
         using var resolver = new SimpleInjectorDependencyResolver(new Container(), new SimpleInjectorInitializer());
 
-        await Assert.That(() => resolver.Register(null!, typeof(IViewModelOne))).Throws<ArgumentNullException>();
+        await Assert.That(() => resolver.Register(NullArgument.Of<Func<object?>>(null), typeof(IViewModelOne))).Throws<ArgumentNullException>();
     }
 
     /// <summary>SimpleInjector locks its container on the first resolution, so a later registration must fail loudly rather than be dropped.</summary>

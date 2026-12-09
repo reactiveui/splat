@@ -46,7 +46,14 @@ public sealed class MicrosoftExtensionsLogProvider : ILoggerProvider
 
             var message = formatter(state, exception);
 
-            LogHost.Default.Write(exception!, message, splatLogLevel);
+            if (exception is null)
+            {
+                LogHost.Default.Write(message, splatLogLevel);
+            }
+            else
+            {
+                LogHost.Default.Write(exception, message, splatLogLevel);
+            }
         }
 
         /// <inheritdoc />
@@ -54,8 +61,9 @@ public sealed class MicrosoftExtensionsLogProvider : ILoggerProvider
             logLevel is >= global::Microsoft.Extensions.Logging.LogLevel.Trace and <= global::Microsoft.Extensions.Logging.LogLevel.Critical;
 
         /// <inheritdoc />
-        public IDisposable BeginScope<TState>(TState state)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public IDisposable? BeginScope<TState>(TState state)
              where TState : notnull =>
-            null!; // The documentation states we are allowed to return null; the nullable annotations added in net6 made this a build issue.
+            null; // Splat has no scopes; ILogger.BeginScope allows a null result.
     }
 }
