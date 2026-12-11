@@ -678,7 +678,7 @@ public class ModernDependencyResolver : IDependencyResolver
                 var callback = list[i];
                 ResolverExceptionHelpers.RunSwallowingExceptions(() =>
                 {
-                    using var disp = new BooleanDisposable();
+                    using var disp = new FlagDisposable();
                     callback(disp);
                 });
             }
@@ -831,7 +831,7 @@ public class ModernDependencyResolver : IDependencyResolver
         {
             var callback = callbacksToRun[i];
 
-            using var disp = new BooleanDisposable();
+            using var disp = new FlagDisposable();
             callback(disp);
 
             if (disp.IsDisposed)

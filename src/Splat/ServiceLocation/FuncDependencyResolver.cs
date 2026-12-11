@@ -420,7 +420,7 @@ public class FuncDependencyResolver(
         List<int>? toRemove = null;
         for (var i = 0; i < callbacks.Count; i++)
         {
-            using var disp = new BooleanDisposable();
+            using var disp = new FlagDisposable();
             callbacks[i](disp);
 
             if (disp.IsDisposed)
@@ -616,7 +616,7 @@ public class FuncDependencyResolver(
             {
                 try
                 {
-                    using var disp = new BooleanDisposable();
+                    using var disp = new FlagDisposable();
                     list[i](disp);
                 }
                 catch (Exception ex)
