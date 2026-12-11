@@ -11,36 +11,6 @@
   <ItemGroup>
     <PackageReference Include="log4net" />
   </ItemGroup>
-  <ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
-    <!-- Legacy System.* references for net4x only -->
-    <PackageReference Include="System.AppContext" />
-    <PackageReference Include="System.Collections.NonGeneric" />
-    <PackageReference Include="System.Console" />
-    <PackageReference Include="System.Diagnostics.Debug" />
-    <PackageReference Include="System.Diagnostics.Process" />
-    <PackageReference Include="System.Diagnostics.StackTrace" />
-    <PackageReference Include="System.Diagnostics.TraceSource" />
-    <PackageReference Include="System.IO.FileSystem" />
-    <PackageReference Include="System.IO.FileSystem.Watcher" />
-    <PackageReference Include="System.Linq" />
-    <PackageReference Include="System.Net.Http" />
-    <PackageReference Include="System.Net.NameResolution" />
-    <PackageReference Include="System.Net.Requests" />
-    <PackageReference Include="System.Net.Sockets" />
-    <PackageReference Include="System.Reflection" />
-    <PackageReference Include="System.Reflection.Extensions" />
-    <PackageReference Include="System.Reflection.TypeExtensions" />
-    <PackageReference Include="System.Runtime.Extensions" />
-    <PackageReference Include="System.Runtime.InteropServices" />
-    <PackageReference Include="System.Runtime.InteropServices.RuntimeInformation" />
-    <PackageReference Include="System.Runtime.Serialization.Formatters" />
-    <PackageReference Include="System.Text.RegularExpressions" />
-    <PackageReference Include="System.Threading" />
-    <PackageReference Include="System.Threading.Thread" />
-    <PackageReference Include="System.Threading.Timer" />
-    <PackageReference Include="System.Xml.ReaderWriter" />
-    <PackageReference Include="System.Xml.XmlDocument" />
-  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Splat.Logging\Splat.Logging.csproj" />
   </ItemGroup>

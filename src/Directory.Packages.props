@@ -13,13 +13,13 @@
          which Splat.ApplicationInsights exposes on its public API (OnViewNavigation/GetPageViewTelemetry). -->
     <PackageVersion Include="Microsoft.ApplicationInsights" Version="2.23.0" />
     <PackageVersion Include="OpenTelemetry.Api" Version="1.21.0" />
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="Mindscape.Raygun4Net.NetCore" Version="11.2.9" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
     <PackageVersion Include="Ninject" Version="3.3.6" />
     <PackageVersion Include="NLog" Version="6.2.2" />
     <PackageVersion Include="Prism.Core" Version="9.0.537" />
-    <PackageVersion Include="ReactiveUI.Disposables" Version="10.4.1" />
+    <PackageVersion Include="ReactiveUI.Disposables" Version="11.1.0" Condition="'$(MSBuildProjectName)' == 'Splat.Core'" />
     <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
@@ -29,13 +29,11 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
-    <PackageVersion Include="StyleSharp.Analyzers" Version="5.5.4" />
-    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.5.4" />
-    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.5.4" />
-    <PackageVersion Include="System.Net.Http" Version="4.3.4" />
-    <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
-    <PackageVersion Include="TUnit" Version="1.90.6" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="StyleSharp.Analyzers" Version="5.6.1" />
+    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.6.1" />
+    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.6.1" />
+    <PackageVersion Include="TUnit" Version="1.91.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
   </ItemGroup>
@@ -43,30 +41,26 @@
   <Choose>
     <When Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
       <ItemGroup>
-        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="11.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.0" />
-        <PackageVersion Include="System.Collections.Immutable" Version="11.0.0" />
-        <PackageVersion Include="System.Runtime.Serialization.Formatters" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="11.0.1" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+        <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
       </ItemGroup>
     </When>
     <When Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
       <ItemGroup>
-        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
-        <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="10.0.15" />
-        <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
-        <PackageVersion Include="System.Collections.Immutable" Version="10.0.15" />
-        <PackageVersion Include="System.Runtime.Serialization.Formatters" Version="10.0.15" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+        <PackageVersion Include="System.Collections.Immutable" Version="10.0.16" />
       </ItemGroup>
     </When>
     <Otherwise>
       <ItemGroup>
-        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
-        <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="10.0.15" />
-        <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
-        <PackageVersion Include="System.Collections.Immutable" Version="10.0.15" />
-        <PackageVersion Include="System.Runtime.Serialization.Formatters" Version="4.3.0" />
-        <PackageVersion Include="System.Text.Json" Version="10.0.15" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+        <PackageVersion Include="System.Collections.Immutable" Version="10.0.16" />
+        <PackageVersion Include="System.Text.Json" Version="10.0.16" />
       </ItemGroup>
     </Otherwise>
   </Choose>
@@ -74,29 +68,5 @@
   <!-- Scope legacy System.* packages to legacy TFMs only -->
   <ItemGroup Condition="$(TargetFramework.StartsWith('net4')) or $(TargetFramework.StartsWith('netstandard'))">
     <PackageVersion Include="System.Drawing.Primitives" Version="4.3.0" />
-    <PackageVersion Include="System.AppContext" Version="4.3.0" />
-    <PackageVersion Include="System.Collections.NonGeneric" Version="4.3.0" />
-    <PackageVersion Include="System.Console" Version="4.3.1" />
-    <PackageVersion Include="System.Diagnostics.Debug" Version="4.3.0" />
-    <PackageVersion Include="System.Diagnostics.Process" Version="4.3.0" />
-    <PackageVersion Include="System.Diagnostics.StackTrace" Version="4.3.0" />
-    <PackageVersion Include="System.Diagnostics.TraceSource" Version="4.3.0" />
-    <PackageVersion Include="System.IO.FileSystem" Version="4.3.0" />
-    <PackageVersion Include="System.IO.FileSystem.Watcher" Version="4.3.0" />
-    <PackageVersion Include="System.Linq" Version="4.3.0" />
-    <PackageVersion Include="System.Net.NameResolution" Version="4.3.0" />
-    <PackageVersion Include="System.Net.Requests" Version="4.3.0" />
-    <PackageVersion Include="System.Net.Sockets" Version="4.3.0" />
-    <PackageVersion Include="System.Reflection" Version="4.3.0" />
-    <PackageVersion Include="System.Reflection.Extensions" Version="4.3.0" />
-    <PackageVersion Include="System.Reflection.TypeExtensions" Version="4.7.0" />
-    <PackageVersion Include="System.Runtime.Extensions" Version="4.3.1" />
-    <PackageVersion Include="System.Runtime.InteropServices" Version="4.3.0" />
-    <PackageVersion Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" />
-    <PackageVersion Include="System.Threading" Version="4.3.0" />
-    <PackageVersion Include="System.Threading.Thread" Version="4.3.0" />
-    <PackageVersion Include="System.Threading.Timer" Version="4.3.0" />
-    <PackageVersion Include="System.Xml.ReaderWriter" Version="4.3.1" />
-    <PackageVersion Include="System.Xml.XmlDocument" Version="4.3.0" />
   </ItemGroup>
 </Project>
