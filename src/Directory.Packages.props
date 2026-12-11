@@ -19,7 +19,7 @@
     <PackageVersion Include="Ninject" Version="3.3.6" />
     <PackageVersion Include="NLog" Version="6.2.2" />
     <PackageVersion Include="Prism.Core" Version="9.0.537" />
-    <PackageVersion Include="ReactiveUI.Disposables" Version="10.4.1" />
+    <PackageVersion Include="ReactiveUI.Disposables" Version="11.1.0" />
     <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
@@ -29,9 +29,9 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
-    <PackageVersion Include="StyleSharp.Analyzers" Version="5.5.4" />
-    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.5.4" />
-    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.5.4" />
+    <PackageVersion Include="StyleSharp.Analyzers" Version="5.6.1" />
+    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.6.1" />
+    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.6.1" />
     <PackageVersion Include="System.Net.Http" Version="4.3.4" />
     <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
     <PackageVersion Include="TUnit" Version="1.90.6" />
