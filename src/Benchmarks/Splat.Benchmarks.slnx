@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/benchmarks/">
-    <Project Path="./src/Splat.Benchmarks.csproj" />
-  </Folder>
-  <Folder Name="/src/">
-    <Project Path="../Splat/Splat.csproj" />
-  </Folder>
-</Solution>
