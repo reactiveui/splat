@@ -29,9 +29,9 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
-    <PackageVersion Include="StyleSharp.Analyzers" Version="5.6.1" />
-    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.6.1" />
-    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.6.1" />
+    <PackageVersion Include="StyleSharp.Analyzers" Version="5.6.2" />
+    <PackageVersion Include="PerformanceSharp.Analyzers" Version="5.6.2" />
+    <PackageVersion Include="SecuritySharp.Analyzers" Version="5.6.2" />
     <PackageVersion Include="TUnit" Version="1.92.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
