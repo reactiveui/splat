@@ -10,6 +10,9 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/benchmarks/">
+    <Project Path="Benchmarks/src/Splat.Benchmarks.csproj" />
+  </Folder>
   <Folder Name="/Core/">
     <Project Path="Splat.Builder/Splat.Builder.csproj" />
     <Project Path="Splat.Core/Splat.Core.csproj" />
