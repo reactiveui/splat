@@ -12,7 +12,7 @@
     <!-- Pinned at the latest 2.x: Microsoft.ApplicationInsights 3.x removed PageViewTelemetry,
          which Splat.ApplicationInsights exposes on its public API (OnViewNavigation/GetPageViewTelemetry). -->
     <PackageVersion Include="Microsoft.ApplicationInsights" Version="2.23.0" />
-    <PackageVersion Include="OpenTelemetry.Api" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Api" Version="1.22.0" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="Mindscape.Raygun4Net.NetCore" Version="11.2.9" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
