@@ -8,7 +8,7 @@
     <PackageVersion Include="CsCheck" Version="5.0.2" />
     <PackageVersion Include="DryIoc.Dll" Version="6.0.1" />
     <PackageVersion Include="Exceptionless" Version="6.2.0" />
-    <PackageVersion Include="log4net" Version="3.6.0" />
+    <PackageVersion Include="log4net" Version="3.7.0" />
     <!-- Pinned at the latest 2.x: Microsoft.ApplicationInsights 3.x removed PageViewTelemetry,
          which Splat.ApplicationInsights exposes on its public API (OnViewNavigation/GetPageViewTelemetry). -->
     <PackageVersion Include="Microsoft.ApplicationInsights" Version="2.23.0" />
