@@ -28,7 +28,7 @@ jobs:
       contents: read # check out the code to build and pack
       id-token: write # request the certificate that signs the package attestations
       attestations: write # store the package attestations in the repository
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-release.yml@4b9228be72dacbf00a4648cafa4946b92f9fa853 # main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-release.yml@40bdea662c2cb7c9503b0834d13597ca8f6e3756 # main
     with:
       solutionFile: Splat.slnx
       installWorkloads: true
@@ -77,7 +77,7 @@ jobs:
       id-token: write # request the certificate that signs the package attestations
       attestations: write # store the package attestations in the repository
     needs: [release, publish-nuget]
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-create-release.yml@4b9228be72dacbf00a4648cafa4946b92f9fa853 # main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-create-release.yml@40bdea662c2cb7c9503b0834d13597ca8f6e3756 # main
     with:
       version: ${{ needs.release.outputs.semver2 }}
       tag: ${{ needs.release.outputs.tag }}
